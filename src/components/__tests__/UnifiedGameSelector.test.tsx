@@ -47,6 +47,32 @@ describe.each([['desktop', 'App'], ['mobile', 'mobile-app']])('the game picker o
   });
 });
 
+// This picker is the full finder on /seats-shade-finder, under "NFL and Minor
+// League Stadiums" (MLB fans have the seat map on the homepage and each
+// ballpark's page), so on a first visit it opens on the NFL.
+describe('the league it opens on', () => {
+  const open = async () => {
+    render(
+      <I18nProvider>
+        <UnifiedGameSelector selectedVenue={null} selectedGame={null} onGameSelect={() => {}} onVenueChange={() => {}} />
+      </I18nProvider>,
+    );
+    await wait(100);
+  };
+
+  it('is the NFL on a first visit', async () => {
+    await open();
+    expect(screen.getByText(/National Football League \(\d+\)/)).toBeInTheDocument();
+  });
+
+  it("is the fan's own choice after that", async () => {
+    // setupTests' localStorage stores nothing: hand back a saved choice.
+    jest.spyOn(window.localStorage, 'getItem').mockReturnValue(JSON.stringify({ selectedLeague: 'MiLB' }));
+    await open();
+    expect(screen.getByText(/Minor League Baseball \(\d+\)/)).toBeInTheDocument();
+  });
+});
+
 const nflGame = (away: string, home: string): any => ({
   gameId: home, gameDate: '2026-12-20T18:00Z', awayTeam: { name: away }, homeTeam: { name: home },
 });

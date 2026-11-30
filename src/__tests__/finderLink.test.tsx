@@ -60,7 +60,8 @@ describe.each([['desktop', 1280], ['mobile', 390]])('a finder link on %s', (_dev
 
   it('opens nothing without a park', async () => {
     await open('?venue=no-such-park', width);
-    expect(picked('Select league')).toContain('Major League Baseball');
+    // The finder's own first league, as if there were no link.
+    expect(picked('Select league')).toContain('National Football League');
     expect(screen.queryByText(/For the .* game on/)).toBeNull();
   });
 });

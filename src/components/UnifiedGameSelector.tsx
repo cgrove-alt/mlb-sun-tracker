@@ -73,8 +73,11 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
   const [games, setGames] = useState<(MLBGame | MiLBGame | NFLGame)[]>([]);
   const [isMobileContext, setIsMobileContext] = useState(false);
   const gamesLoading = useLoadingState<(MLBGame | MiLBGame | NFLGame)[]>({ minLoadingTime: 500, initialLoading: false });
+  // This is the full finder, under "NFL and Minor League Stadiums" (MLB fans
+  // have the seat map on the homepage and each ballpark's page), so a first
+  // visit opens on the NFL. A league the fan picked before still wins.
   const [selectedLeague, setSelectedLeague] = useState<string>(() => {
-    return preferencesStorage.get('selectedLeague', 'MLB');
+    return preferencesStorage.get('selectedLeague', 'NFL');
   });
   const [selectedMiLBLevel, setSelectedMiLBLevel] = useState<string>(() => {
     return preferencesStorage.get('selectedMiLBLevel', 'AAA');
