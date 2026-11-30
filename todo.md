@@ -8585,6 +8585,94 @@ darker green, its white text now 5.79 to 7.08:1 behind the letters at 1,280 px a
   other order, the same pair §50's builds found swapped the other way round, so their order
   varies from build to build, whatever the change.
 
+**Merged and live:** PR #127 as f431ab57d (2026-11-30 17:09:05 UTC), all four checks passed; its
+tree is the one tested, 2cf1c0327 (code as of ae18f0dfb). Production deployment 8172802587, made
+by itself 98 s after the merge, no manual promote. Nine pages answer as build f431ab57dd75 on
+bare URLs (`/`, Wrigley, Lambeau, Sahlen Field, the finder, `/guide`, `/faq`, `/stadiums`,
+`/blog`), each a fresh prerender (age 0). The 12 stylesheets those pages load are byte-identical
+to §51's scratch production build; the badge's rule has
+`linear-gradient(135deg,var(--accent-600) 0,var(--success) 100%)`. Read with curl only: no
+browser on the live site.
+
+## §52 The search button's grey (plan, 2026-11-30)
+
+Asked: "fix the search button's grey box contrast", left as is in §50. Branch
+`fix/search-button-contrast`, from `main` at f431ab57d (PR #127).
+
+### Findings
+
+**The fault.** The header's search field has a submit button inside its right end, a magnifier
+drawn in `currentColor` (`StickyTopNav.css`: `.search-button { color: #999 }`). It shows above
+768 px; at 768 and below it's hidden and the field submits on Enter. #999999 on the field's
+white is 2.85:1. With more contrast, `app-utilities.css` gives every button `border: 2px solid
+currentColor !important`, so the button gets a box in that same grey, 2.85:1 (§50). Without
+the preference there's no box, but the magnifier itself is 2.85:1, and an icon that identifies a
+control needs 3:1 (WCAG 1.4.11).
+
+*The cause:* the button's one color is too light, and both the icon and, with more contrast,
+its box are drawn in it.
+
+Of the 303 bordered controls on the 18 pages (§50's set) at 1,280 and 375 px with more contrast,
+two have a border under 3:1 against both what's around them and their own fill: this one (every
+page at 1,280) and the finder's menu close button (below).
+
+**The fix that fits.** `tokens.css`'s `--ink-700` #334155 ("secondary/meta text", 10.35:1), the
+slate the header's other icons are close to (the hamburger is #212121). Simulated on Wrigley at
+1,280 px: the magnifier is 10.35:1 on the field with or without more contrast, and with more
+contrast its box is the same slate, like the hamburger's beside it.
+
+### Plan
+
+- [x] S1 (2dc641ae8, with S2). The test first: `src/styles/__tests__/tokenContrast.test.ts` also reads
+      `.search-button`'s `color` in `components/StickyTopNav.css`, follows `var()` to
+      `tokens.css`, and holds it to 3:1 on white. It should fail on #999 (2.85). (It did.)
+- [x] S2 (2dc641ae8). `components/StickyTopNav.css`: `.search-button { color: var(--ink-700); }`. One line.
+- [x] S3. Checks: all tests, types, eslint on the test. In the dev server at 1,280 px on the 18
+      pages, with and without more contrast: the button's color against the field, and the
+      bordered-controls check again (only the finder's close button left under 3:1). A
+      production build in a scratch copy against one of `main`: only the stylesheet with the
+      header's styles differs, in that one declaration. Then the review.
+
+**What a fan sees:** above 768 px, the magnifier at the right end of the header's search field
+in a dark slate instead of light grey. With more contrast, its box is that slate too. Nothing
+else.
+
+**Not planned:**
+- *Hover:* `.search-button:hover` turns the magnifier (and, with more contrast, its box) #ff6b35,
+  the logo's orange, 2.84:1. The field's focus border is the same orange. Changing the site's
+  orange is its own decision.
+- *The field's own border* without more contrast, #e0e0e0 (1.32:1). With more contrast it's
+  2 px #212121.
+- *The finder's menu close button is invisible.* On the finder, with the menu open, its ✕ is
+  white on the menu's near-white panel (`rgba(255, 255, 255, 0.95)`), with or without more
+  contrast; on other pages it's #212121. `src/components/MobileHeader.css`, which only the finder
+  loads, styles its own dark header's `.mobile-menu-close` white, and the site menu's button of
+  the same class name picks it up. A different fault (a class-name clash), so its own section.
+
+### §52 Review (2026-11-30)
+
+**What changed:** one commit, 2dc641ae8, after "Yes, build it":
+- *`components/StickyTopNav.css`:* `.search-button`'s color is `var(--ink-700)` #334155, in place
+  of #999.
+- *The contrast test:* it holds the button's color to 3:1 on white, following `var()` to
+  `tokens.css`. Before the fix it failed at 2.85.
+
+**What a fan sees:** above 768 px, the magnifier in the header's search field in dark slate,
+10.35:1 on the field where it was 2.85:1. With more contrast, its box is that slate too, like
+the hamburger's beside it. Nothing else.
+
+**Checks:**
+- *Tests:* 4,307 of 4,307 in 110 suites, 1 new. *Types* pass. eslint on the test: no errors.
+- *In the dev server* (this worktree's, on 3000), on the 18 pages, with and without more
+  contrast (72 page loads, no page errors): at 1,280 px the button is #334155, 10.35:1 on the
+  field, with no box, or a 2 px slate box with more contrast; at 375 px it's hidden, as before.
+  The bordered-controls check again with more contrast: of the 303, only the finder's menu
+  close button is under 3:1 (left for its own section).
+- *The built CSS:* production builds of `main` (f431ab57d) and of this change, in scratch copies.
+  17 of 19 stylesheets are byte-identical. The header's differs only in `.search-button`'s
+  color. The 19th is the privacy tools' and GPC indicator's modules in the other order again
+  (§51), which varies from build to build.
+
 ---
 ---
 
