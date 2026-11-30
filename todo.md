@@ -8325,11 +8325,21 @@ blocks, in `app-utilities.css` (two), `main.css` and `typography-system.css`. Ch
 - *The page sweep:* all 182 stadium pages and 26 others, at 1,280 and 375 px (416 page views,
   all 200, no errors). Each page's text colors are the same as in §46's sweep.
 
+**Merged and live:** PR #125 as 7e0bab7f4 (2026-11-30 16:04:21 UTC), all four checks passed; its
+tree is the one tested, 618686207. Production deployment 8171150164, made by itself 110 s after
+the merge, no manual promote. Nine pages answer as build 7e0bab7f4bce on bare URLs (`/`,
+Wrigley, Lambeau, Sahlen Field, the finder, `/guide`, `/faq`, `/stadiums`, `/blog`), each a fresh
+prerender (age 0). The 12 stylesheets those pages load are byte-identical to a production build
+of 618686207 (§50's scratch build of its base): `main.css`'s four are `var(--success)` and so on,
+and the high-contrast green is #065F46. Read with curl only: no browser on the live site.
+
 ## §50 The high-contrast styles that never apply (plan, 2026-11-30)
 
 Asked: make the `@media (prefers-contrast: high)` blocks work as intended, after §49 found they
 never match. Branch `fix/prefers-contrast-more`, from §49's `fix/main-css-semantic-contrast`
-at 618686207 (§49 changes the same `modern-features.css` block and has no PR yet).
+at 618686207 (§49 changes the same `modern-features.css` block and had no PR yet). After PR #125
+(§49) merged, `main` was merged in as 0a8668109; no file changed, as `main`'s tree was
+618686207's.
 
 ### Findings
 
