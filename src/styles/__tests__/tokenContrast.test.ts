@@ -47,3 +47,20 @@ describe.each([
     expect(contrastOnWhite(hex)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+// main.css's semantic colors carry no figure, so they're checked here, following a
+// `var(--x)` to tokens.css (§49).
+function value(file: string, name: string): string | undefined {
+  const css = fs.readFileSync(path.join(stylesDir, file), 'utf8');
+  return css.match(new RegExp(`(?<![\\w-])--${name}:\\s*([^;]+);`))?.[1].trim();
+}
+
+describe('main.css semantic colors', () => {
+  it.each(['success', 'warning', 'error', 'info'])('--color-%s is at least 4.5:1 on white', (name) => {
+    let color = value('main.css', `color-${name}`) ?? '';
+    const ref = color.match(/^var\(--([\w-]+)\)$/);
+    if (ref) color = value('tokens.css', ref[1]) ?? '';
+    expect(color).toMatch(/^#[0-9a-fA-F]{6}$/);
+    expect(contrastOnWhite(color)).toBeGreaterThanOrEqual(4.5);
+  });
+});
