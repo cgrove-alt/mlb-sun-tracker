@@ -98,7 +98,7 @@
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .language-selector-dropdown .language-select {
     border-width: 2px;
     border-color: #000;

@@ -1188,9 +1188,8 @@
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .App {
-    --color-primary: #0066cc;
     --color-text: #000000;
     --color-background: #ffffff;
   }

@@ -620,21 +620,6 @@ textarea {
     border: 1px solid #222;
   }
 }
-
-/* High contrast mode support */
-@media (prefers-contrast: high) {
-  button,
-  a,
-  .card {
-    border: 2px solid currentColor;
-  }
-
-  button:focus,
-  a:focus {
-    outline: 3px solid currentColor;
-    outline-offset: 2px;
-  }
-}
 /* ===== accessibility-fixes.css ===== */
 /* Accessibility Color Contrast Fixes */
 /* Ensures WCAG AA compliance (4.5:1 for normal text, 3:1 for large text) */
@@ -745,7 +730,7 @@ textarea:focus-visible,
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   :root {
     --color-text-light: #000;
     --color-text-secondary: #000;
@@ -754,11 +739,7 @@ textarea:focus-visible,
     --color-link-visited: #551A8B;
     --focus-outline-width: 4px;
   }
-  
-  * {
-    border-width: 2px !important;
-  }
-  
+
   button,
   input,
   select,

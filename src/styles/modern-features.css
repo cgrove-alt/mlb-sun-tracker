@@ -251,15 +251,10 @@
   }
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   :root {
-    --color-primary: #0052CC;
     --color-error: #CC0000;
     --color-success: #065F46; /* 7.68:1 on white, darker than --success's 5.48 */
-  }
-  
-  * {
-    border-width: 2px !important;
   }
 }
 

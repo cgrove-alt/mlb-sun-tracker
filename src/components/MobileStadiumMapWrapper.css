@@ -210,7 +210,7 @@
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .zoom-btn {
     border-width: 3px;
     font-weight: 900;

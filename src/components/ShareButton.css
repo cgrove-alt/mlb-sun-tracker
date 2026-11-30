@@ -130,7 +130,7 @@
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .share-button {
     border: 2px solid #fff;
   }

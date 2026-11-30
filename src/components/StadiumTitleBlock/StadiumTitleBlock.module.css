@@ -747,7 +747,7 @@
 }
 
 /* High Contrast Mode */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .titleBlock {
     border: 2px solid #000000;
   }
