@@ -99,7 +99,7 @@
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: #999;
+  color: var(--ink-700);
   cursor: pointer;
   padding: 4px;
   display: flex;
