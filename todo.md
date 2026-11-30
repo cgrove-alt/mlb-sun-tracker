@@ -8325,6 +8325,182 @@ blocks, in `app-utilities.css` (two), `main.css` and `typography-system.css`. Ch
 - *The page sweep:* all 182 stadium pages and 26 others, at 1,280 and 375 px (416 page views,
   all 200, no errors). Each page's text colors are the same as in §46's sweep.
 
+**Merged and live:** PR #125 as 7e0bab7f4 (2026-11-30 16:04:21 UTC), all four checks passed; its
+tree is the one tested, 618686207. Production deployment 8171150164, made by itself 110 s after
+the merge, no manual promote. Nine pages answer as build 7e0bab7f4bce on bare URLs (`/`,
+Wrigley, Lambeau, Sahlen Field, the finder, `/guide`, `/faq`, `/stadiums`, `/blog`), each a fresh
+prerender (age 0). The 12 stylesheets those pages load are byte-identical to a production build
+of 618686207 (§50's scratch build of its base): `main.css`'s four are `var(--success)` and so on,
+and the high-contrast green is #065F46. Read with curl only: no browser on the live site.
+
+## §50 The high-contrast styles that never apply (plan, 2026-11-30)
+
+Asked: make the `@media (prefers-contrast: high)` blocks work as intended, after §49 found they
+never match. Branch `fix/prefers-contrast-more`, from §49's `fix/main-css-semantic-contrast`
+at 618686207 (§49 changes the same `modern-features.css` block and had no PR yet). After PR #125
+(§49) merged, `main` was merged in as 0a8668109; no file changed, as `main`'s tree was
+618686207's.
+
+### Findings
+
+**The fault.** `high` is not a value of `prefers-contrast`; the values are `more`, `less`,
+`custom` and `no-preference`. In headless Chromium with "more contrast" emulated,
+`(prefers-contrast: more)` matches and `(prefers-contrast: high)` doesn't, on every page tried.
+People who turn on macOS's "Increase contrast" (or a Windows contrast theme) get `more`, so none
+of the site's high-contrast styles reach them.
+
+*The cause:* every block was written with `high`, an old draft value that browsers never
+shipped. Nothing checks it: the queries are valid CSS that simply never match.
+
+**There are 14 blocks, not five.** Besides the five in `src/styles/`, there are nine in
+component stylesheets. All use `high`.
+
+**What each would change.** Measured in the dev server: 18 pages (home, Wrigley, Yankee
+Stadium, Lambeau, Sahlen Field, the finder, `/guide` and a guide, `/faq`, `/stadiums`, `/blog`
+and a post, the three league pages, `/how-it-works`, `/accessibility`, `/privacy`) at 1,280 and
+375 px, with contrast `more`. On each page, each block was switched to `more` in the page's own
+stylesheet (CSSOM), one at a time and then all together, and every element's computed borders,
+colors, weight, outline and size were compared with the page as it loads. Transitions were off
+while measuring, since one animates the body's weight at 375 px.
+
+| # | Block | What someone asking for more contrast would get | Plan |
+|---|---|---|---|
+| 1 | `modern-features.css` `:root` | `--color-primary` #0052CC, *lighter* than the default #0F3E7C (6.82:1 against 10.50:1 on white). 23 stylesheets use it, for hover, selected and active states; on load it is only the finder's hidden skip links. `--color-error` #CC0000 and `--color-success` #065F46 are darker than the defaults (§49); nothing uses them on load. | `more`, without the `--color-primary` line |
+| 1b | `modern-features.css` `* { border-width: 2px !important }` | Tailwind's preflight gives every element `border-style: solid` (with width 0), so this draws a 2 px grey (#E5E7EB) box round every element: about 12,800 boxes over the 36 page views, on every `li`, `span`, `p` and `div`. Pages grow 141 to 8,831 px (the MiLB league page at 375: 27,587 to 36,418). | Delete the rule |
+| 2 | `app-utilities.css` ~625, `button, a, .card { border: 2px solid currentColor }` | A box round every link and button: up to 150 links a page, in the nav, the footer and the text. | Delete the rule |
+| 2b | `app-utilities.css` ~625, `button:focus, a:focus` outline | 3 px `currentColor` ring when a link or button is clicked. Keyboard focus is unchanged, as the `:focus-visible` rule's `!important` wins. | `more`, as is (deleted after all: P6) |
+| 3 | `app-utilities.css` ~748 `:root` | Links #0052CC → #0000EE (452 elements, 6.82 → 9.40:1), `--color-text-light` grey → black (8 elements), focus rings 3 → 4 px. | `more`, as is |
+| 3b | `app-utilities.css` ~748 `* { border-width: 2px !important }` | The same as 1b. | Delete the rule |
+| 3c | `app-utilities.css` ~748 form fields and buttons, `2px solid currentColor` | Inputs and selects go from 1 px #E0E0E0 or #E5E7EB (1.2 to 1.3:1, under the 3:1 for controls) to 2 px in their own text color (#212121 for the search fields, 16.10:1); buttons get a box in theirs (the hamburger, the menu close, the league toggles, the title block's three round buttons, Cookie Preferences in the footer). | `more`, as is |
+| 4 | `main.css` ~629, `.btn`, `.form-*`, `.card` | Nothing: no element on any page has these classes. | `more`, as is |
+| 5 | `typography-system.css` ~229 | Body text 400 → 500 (Inter is a variable font, so it renders), 9,362 elements; pages move by up to 71 px. Headings' 900 never applies (each heading's own class sets its weight). | `more`, as is |
+| 6 | `App.css` `.App` | `--color-primary` #0066CC (5.57:1, lighter than the default again); `--color-text` black, `--color-background` white. `.App` is only on the finder at 1,280; nothing changes on load. | `more`, without the `--color-primary` line |
+| 7 | `MobileApp.css` `.mobile-app` | The finder at ≤768 px: a green ring on the loading spinner and black secondary text; neither is defined otherwise. Nothing changes on load. | `more`, as is |
+| 8 | `components/SkipLinks.css` | The focused skip link: #0F3E7C → black behind its white text (21:1). | `more`, as is |
+| 9 | `StadiumTitleBlock.module.css` | Stadium pages: a 2 px black border on the title card and fact pills (from 1 px #E5E7EB), and the "Shade guide" badge black behind its white text (on the blue-to-green gradient now). | `more`, as is |
+| 10 | `i18n/LanguageSelector.css` | Nothing: no page has its classes. | `more`, as is |
+| 11–14 | `Tooltip.css`, `ShareButton.css`, `MobileStadiumMapWrapper.css`, `SectionLabel.module.css` | Nothing: no page loads these (no page imports their components). | `more`, as is |
+
+With all 14 switched to `more` minus the three rules and two lines marked above, on the same 36
+page views: no horizontal scroll at either width, pages move by −62 to +71 px (text reflowing at
+weight 500, and the 2 px boxes), and nothing gets lighter: every color change is to a darker
+color, and the only new backgrounds are black behind white text. Screenshots of the trimmed
+set look like the site with heavier text and dark outlines on controls; with everything on as
+written, every element has a grey box.
+
+### Plan
+
+- [x] P1 (9003484cb, with P2 to P4 and P6). The test first: `src/styles/__tests__/prefersContrast.test.ts` reads every stylesheet
+      in `src/`, `components/` and `app/` with postcss and checks that (a) every
+      `prefers-contrast` query uses a value browsers know (`more`, `less`, `custom`,
+      `no-preference`), and (b) no `prefers-contrast` block has a rule for `*`, which would box
+      every element through Tailwind's preflight. It should fail on all 14 queries and both `*`
+      rules. (It did: 16 failures, 13 passes.)
+- [x] P2 (9003484cb). The 14 queries: `high` → `more`. One word each.
+- [x] P3 (9003484cb). The rules that are too broad: delete the two `* { border-width: 2px !important; }`
+      rules (`modern-features.css`, `app-utilities.css` ~748) and `button, a, .card { border:
+      2px solid currentColor; }` (`app-utilities.css` ~625). Form fields and buttons keep their
+      borders from the ~748 block.
+- [x] P4 (9003484cb). The lighter "high-contrast" primaries: delete `--color-primary` from the
+      `modern-features.css` and `App.css` blocks, so the default #0F3E7C (10.50:1) stays.
+- [x] P6 (9003484cb; added while checking, not in the plan as agreed). Row 2b's `button:focus, a:focus {
+      outline: 3px solid currentColor }` goes too, which leaves the ~625 block empty, so the
+      block goes (13 queries left, and the test expects 13). P5's checks found it: a mouse click
+      leaves a ring in the control's own text color, and on the white-text controls that's
+      white on white, 1:1 (the calls to action such as "Find Shaded Seats", the active nav
+      link, the blog's share buttons, the finder's menu close; 14 kinds). On the favourite star
+      once starred, it's amber #FBBF24 on white. The site's own click ring (`*:focus`,
+      #0052CC) is 5.59:1 or more around every one of them, and with more contrast it's 4 px
+      wide, as `--focus-outline-width` is 4px in the ~748 block.
+- [x] P5. Checks: all tests, types, and eslint on the test. This worktree's dev server on
+      another port (3000 is serving the main checkout, on §49), against that server as the
+      "before": on the same 18 pages at 1,280 and 375 px, with contrast `more` against
+      `no-preference`, the changes should match the trimmed set measured above; with
+      `no-preference`, every element should match the "before" server (so nobody else sees a
+      change); and no text element's contrast with its background should go down. A production
+      build in a scratch copy, against a build of the base: the built CSS should say `more`
+      wherever it said `high` (none dropped or merged by the minifier), and differ in nothing
+      else but the deleted rules. Then the review.
+
+**What a fan sees:** nothing, unless their system asks for more contrast. If it does: slightly
+heavier body text; links in a darker blue; dark 2 px borders on search fields, dropdowns and
+buttons; on stadium pages a black-bordered title card and pills and a black "Shade guide"
+badge; black behind the focused skip link; 4 px focus rings.
+
+**Not planned:**
+- The search button's new box is its icon's grey (#999999, 2.85:1). It sits inside the search
+  field, which gets a dark border, so the field itself is clear.
+- `forced-colors` (Windows contrast themes): the system replaces colors there anyway; the
+  borders kept here help in that mode too.
+- The "Shade guide" badge's default (white on the blue-to-green gradient, about 2.5:1 at the
+  green end) is under AA without more contrast. Its own piece of work.
+- Deleting the blocks no page loads (10, 11–14): switching the word keeps them right if their
+  components come back, and the test then covers every stylesheet.
+
+### §50 Review (2026-11-30)
+
+**What changed:** one commit, 9003484cb, after "Yes, build it":
+- *13 stylesheets:* every `@media (prefers-contrast: high)` is now `(prefers-contrast: more)`.
+- *Deleted, as planned:* the two `* { border-width: 2px !important }` rules
+  (`modern-features.css`, `app-utilities.css`), `app-utilities.css`'s `button, a, .card {
+  border: 2px solid currentColor }`, and `--color-primary` from the `modern-features.css` and
+  `App.css` blocks.
+- *Deleted, not in the plan as agreed (P6):* the `button:focus, a:focus` ring in the same
+  `app-utilities.css` block, which left the block empty, so it's gone (13 queries, not 14).
+- *The test:* `prefersContrast.test.ts`, 27 checks: the count, each query's value, and no `*`
+  rule in any of them. Before the fix it failed 16 (all 14 values, both `*` rules).
+
+**What a fan sees:** nothing, unless their system asks for more contrast. If it does, on the
+18 pages at 1,280 and 375 px:
+- Body text at weight 500 (9,362 elements), links #0000EE instead of #0052CC (452), the grey
+  secondary text black (8).
+- 2 px dark borders on search fields, dropdowns and buttons (219 new, 214 darker or wider).
+- On stadium pages a black-bordered title card and fact pills, and the "Shade guide" badge
+  black behind its white text.
+- Focus rings 4 px instead of 3, from the keyboard or a click, and the focused skip link black
+  behind its white text.
+- Pages move by −62 to +71 px (text reflowing at weight 500, and the borders). No page scrolls
+  sideways.
+
+**Found while checking:**
+- *The click ring (P6).* Kept as planned, the `currentColor` ring would have been white on
+  white for white-text controls after a click. Measured after the fix: with a mouse click
+  first, so focus isn't `:focus-visible`, all 1,901 links and buttons on the 36 page views get
+  the same ring colors with or without more contrast; only the site's blue ring goes from 3 to
+  4 px. Two rings are under 3:1 against their surroundings both ways: a call-to-action's blue
+  ring on its own blue (1.28:1). Not changed here.
+- *Measuring needs transitions off.* At 375 px the body's `font-weight` animates, so a style read
+  straight after a change gets a value part-way (497.75). Every measurement here turns
+  transitions off first. The scripts are in the shared notes folder
+  (`prefers-contrast-50/`).
+
+**Checks:**
+- *Tests:* 4,303 of 4,303 in 110 suites, 27 new (4,305 before P6 took two out). Of four full
+  runs on the final code, one had a suite fail to load (4,246 tests counted, 57 short; the
+  log wasn't kept). The only 57-test suite is `targetShadeReference.test.ts`, which imports
+  shade-engine code this change doesn't touch and reads no files; it passed in the other
+  three full runs and five runs on its own. *Types* pass. eslint on the test: no errors.
+- *In the dev server:* this worktree's on port 3002, against the main checkout's on 3000
+  (§49's tree, still `high`), at 1,280 and 375 px on the 18 pages (108 page loads, all 200, no
+  page errors):
+  - With no preference, every element's computed borders, colors, weight, outline and size are
+    the same on both servers.
+  - With more contrast, `(prefers-contrast: more)` matches, each page's stylesheets have 7 such
+    blocks (8 on stadium pages, 10 on the finder) and none say `high`. The changes against no
+    preference are the ones the plan simulated, element for element (the simulation also
+    counted the focused skip link, which these snapshots don't focus).
+  - Text contrast: 7,216 text elements compared, none lower with more contrast (628 on
+    gradients or images not compared). The lowest anywhere, the same both ways, are two
+    decorative "•" separators.
+  - Keyboard focus: the first Tab stop's ring goes from 3 px to 4 px #0052CC.
+- *The built CSS:* production builds of the base (618686207) and of this change, in scratch
+  copies. 13 of 19 stylesheets are byte-identical. Five differ only in `high` → `more` and the
+  seven deleted declarations; the base had 10 `prefers-contrast:high` blocks, this has 9
+  `prefers-contrast:more` (the minifier kept them all). The sixth holds the same two CSS
+  modules (the privacy tools and the GPC indicator) concatenated in the other order. Neither
+  has a contrast query or was touched, and their class names don't overlap, so the order
+  changes nothing.
+
 ---
 ---
 

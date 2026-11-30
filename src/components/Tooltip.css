@@ -103,7 +103,7 @@
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .tooltip {
     background: #000;
     border: 1px solid #fff;

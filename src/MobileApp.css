@@ -565,7 +565,7 @@
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .mobile-app {
     --color-field-green: #006600;
     --color-neutral-600: #000000;

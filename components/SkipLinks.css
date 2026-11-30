@@ -56,7 +56,7 @@
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .skip-link:focus,
   .skip-link:active {
     outline: 4px solid currentColor;

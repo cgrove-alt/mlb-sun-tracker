@@ -626,7 +626,7 @@ p, li {
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .btn,
   .form-input,
   .form-select,
