@@ -102,8 +102,10 @@
     display: none;
   }
 
+  /* Sides only: the hero's own 32px is the space above the headline, as on
+     desktop. (Its extra 2rem here used to sit under the fixed header.) */
   .home .content {
-    padding: 2rem 1.5rem;
+    padding: 0 1.5rem;
   }
 
   .home .headline {

@@ -64,7 +64,11 @@ body {
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  /* Sides only: a `padding` shorthand here also zeroed the top and bottom,
+     overriding the page's own spacing (`py-8` on the league pages and the
+     full finder), so their first line sat right under the header. */
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 /* Base Typography with WCAG AA compliance and standardized spacing */
@@ -153,7 +157,8 @@ h4, h5, h6 {
   }
   
   .container {
-    padding: 0 16px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
   
   /* Reduced heading margins on mobile */
@@ -505,7 +510,6 @@ button, a, .clickable {
   min-height: 100vh;
   background: #f8f9fa;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  padding-top: 64px; /* Add padding for the fixed header */
 }
 
 .guide-container {
@@ -1108,10 +1112,6 @@ section strong {
 }
 
 @media (max-width: 768px) {
-  .guide-page {
-    padding-top: 56px; /* Adjust for smaller header on mobile */
-  }
-
   .guide-container {
     padding: 1rem;
   }

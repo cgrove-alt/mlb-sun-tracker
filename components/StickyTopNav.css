@@ -10,6 +10,10 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 8px 32px rgba(31, 38, 135, 0.15);
   z-index: 1000;
   transition: all 0.3s ease;
+  /* In the home-screen app on a notched phone (viewport-fit=cover), clear the
+     status bar. The body's room for the header (critical-styles-inline.tsx)
+     includes the same inset. */
+  padding-top: env(safe-area-inset-top);
 }
 
 .sticky-top-nav.scrolled {
@@ -841,16 +845,6 @@
 
   .nav-search {
     display: none; /* Hide search on very small screens - available in hamburger menu */
-  }
-}
-
-body {
-  padding-top: 64px;
-}
-
-@media (max-width: 480px) {
-  body {
-    padding-top: 56px;
   }
 }
 

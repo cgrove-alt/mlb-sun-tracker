@@ -474,7 +474,8 @@ p, li {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 var(--spacing-4);
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-4);
 }
 
 .grid {
@@ -600,7 +601,8 @@ p, li {
   }
   
   .container {
-    padding: 0 var(--spacing-3);
+    padding-left: var(--spacing-3);
+    padding-right: var(--spacing-3);
   }
 }
 

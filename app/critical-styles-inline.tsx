@@ -13,9 +13,24 @@ export const CriticalStylesInline = () => {
       scroll-behavior: smooth;
     }
 
+    /* Height of the fixed site header (StickyTopNav: .nav-content is 64px,
+       56px at 480px and under). The body makes room for it below. */
+    :root {
+      --site-header-height: 64px;
+    }
+
+    @media (max-width: 480px) {
+      :root {
+        --site-header-height: 56px;
+      }
+    }
+
     body {
       margin: 0;
       padding: 0;
+      /* This inline sheet comes after every stylesheet, so this is the one
+         rule that keeps pages out from under the fixed header. */
+      padding-top: var(--site-header-height);
       width: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", sans-serif;
       line-height: 1.5;
@@ -68,10 +83,11 @@ export const CriticalStylesInline = () => {
       to { transform: rotate(360deg); }
     }
 
-    /* Safe area support */
+    /* Safe area support. The header grows by the top inset (StickyTopNav.css),
+       so the body's room for it does too. */
     @supports (padding: env(safe-area-inset-top)) {
       body {
-        padding-top: env(safe-area-inset-top);
+        padding-top: calc(var(--site-header-height) + env(safe-area-inset-top));
         padding-left: env(safe-area-inset-left);
         padding-right: env(safe-area-inset-right);
         padding-bottom: env(safe-area-inset-bottom);

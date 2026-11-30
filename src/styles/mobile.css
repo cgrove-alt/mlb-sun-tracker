@@ -100,7 +100,8 @@
   }
   
   .container {
-    padding: 0 var(--mobile-spacing-md);
+    padding-left: var(--mobile-spacing-md);
+    padding-right: var(--mobile-spacing-md);
   }
   
   /* Stack all grids on mobile */
@@ -644,7 +645,8 @@
   
   .mobile-container,
   .container {
-    padding: 0 var(--mobile-spacing-sm);
+    padding-left: var(--mobile-spacing-sm);
+    padding-right: var(--mobile-spacing-sm);
   }
 }
 
