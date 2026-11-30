@@ -1,8 +1,11 @@
 /* Modern Mobile App Styles - 2025 Design */
-@import './components/MobileHeader.css'; /* For menu styles */
+/* This sheet is global but meant for the finder's own markup. The site-wide header,
+   menu and skip links use some of the same class names (skip-link,
+   mobile-section-title), so those rules are scoped to .mobile-app with :where(),
+   which keeps their specificity as it was (§53). */
 
 /* Skip Navigation Links for Accessibility */
-.skip-link {
+:where(.mobile-app) .skip-link {
   position: absolute;
   top: -40px;
   left: 0;
@@ -16,7 +19,7 @@
   font-weight: 600;
 }
 
-.skip-link:focus {
+:where(.mobile-app) .skip-link:focus {
   top: 0;
 }
 
@@ -98,7 +101,19 @@
   }
 }
 
-.mobile-section-title {
+/* .mobile-empty-state's fade. It used to come from MobileHeader.css, which this
+   sheet imported; ErrorBoundary.css has a fadeIn that also slides, and keyframe
+   names are global, so the finder keeps its own plain one here (§53). */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+:where(.mobile-app) .mobile-section-title {
   font-weight: var(--font-weight-semibold);
   margin-bottom: var(--space-3);
   letter-spacing: -0.025em;
@@ -431,7 +446,7 @@
     max-width: 95vw;
   }
   
-  .mobile-section-title {
+  :where(.mobile-app) .mobile-section-title {
     font-size: clamp(0.625rem, 2.5vw, 0.75rem);
   }
   
@@ -455,7 +470,7 @@
     margin-bottom: var(--space-10);
   }
   
-  .mobile-section-title {
+  :where(.mobile-app) .mobile-section-title {
     font-size: clamp(1.5rem, 3vw, 2rem);
   }
   
