@@ -5,7 +5,7 @@
  * colored Shaded / Partial / Sun at each half hour of the game, find your own
  * section, and share a link to it.
  */
-import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import styles from './ShadeFinder.module.css';
 import type { DetailedSection } from '../../types/stadium-complete';
 import { mlbApi, type MLBGame } from '../../services/mlbApi';
@@ -143,6 +143,20 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
   const selected: SectionGameShade | undefined = selectedId ? byId.get(selectedId) : undefined;
   const sunDown = result ? result.sun.every((s) => s.altitudeDeg <= 0) : false;
 
+  // A section picked on the map, in the list or by search: its card, right
+  // under the map, scrolls into view (on a phone it is often below the screen).
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [cardRequest, setCardRequest] = useState(0);
+  const choose = (id: string) => {
+    setSelectedId(id);
+    setShareNote('');
+    setQueryError('');
+    setCardRequest((n) => n + 1);
+  };
+  useEffect(() => {
+    if (cardRequest) cardRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [cardRequest]);
+
   // On a stadium page, keep the address bar as the share link.
   useEffect(() => {
     if (!lockedStadiumId || !park || !gameKey) return;
@@ -161,8 +175,7 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
       setQueryError(`No section "${query.trim()}" at ${park?.name}. Tap one on the map instead.`);
       return;
     }
-    setSelectedId(found.sectionId);
-    setShareNote('');
+    choose(found.sectionId);
   };
 
   const share = async () => {
@@ -300,7 +313,7 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
                   key={t.id}
                   points={t.cell.map(([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`).join(' ')}
                   className={`${styles.tile} ${styles[status]} ${selectedId === t.id ? styles.selected : ''}`}
-                  onClick={() => { if (s) { setSelectedId(t.id); setShareNote(''); setQueryError(''); } }}
+                  onClick={() => { if (s) choose(t.id); }}
                 >
                   <title>{s ? `Section ${t.id}: ${STATUS_LABEL[s.samples[step].status]}` : `${t.id}: not rated`}</title>
                 </polygon>
@@ -314,26 +327,8 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
             <li><span className={`${styles.swatch} ${styles.none}`} />Not rated</li>
           </ul>
 
-          <form className={styles.search} onSubmit={onFind}>
-            <label htmlFor={`${uid}-find`} className={styles.label}>Find your section</label>
-            <div className={styles.searchRow}>
-              <input
-                id={`${uid}-find`}
-                className={styles.input}
-                value={query}
-                inputMode="text"
-                autoComplete="off"
-                placeholder={best0?.sectionId ?? '214A'}
-                aria-describedby={`${uid}-find-error`}
-                onChange={(e) => { setQuery(e.target.value); setQueryError(''); }}
-              />
-              <button type="submit" className={styles.button}>Find</button>
-            </div>
-            <p id={`${uid}-find-error`} className={styles.error} role="status">{queryError}</p>
-          </form>
-
           {selected && (
-            <div className={styles.card}>
+            <div ref={cardRef} className={styles.card}>
               <p className={styles.cardTitle}>{selected.sentence}</p>
               <p className={styles.cardMeta}>
                 {selected.tierLabel} · <span className={`${styles.pill} ${styles[selected.confidence]}`}>{CONFIDENCE_LABEL[selected.confidence]}</span>
@@ -357,13 +352,32 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
             <p className={styles.notice}>Section {selectedId} isn&apos;t rated (standing room or a table area).</p>
           )}
 
+          <form className={styles.search} onSubmit={onFind}>
+            <label htmlFor={`${uid}-find`} className={styles.label}>Find your section</label>
+            <div className={styles.searchRow}>
+              <input
+                id={`${uid}-find`}
+                className={styles.input}
+                value={query}
+                inputMode="text"
+                autoComplete="off"
+                placeholder={best0?.sectionId ?? '214A'}
+                aria-describedby={`${uid}-find-error`}
+                onChange={(e) => { setQuery(e.target.value); setQueryError(''); }}
+              />
+              <button type="submit" className={styles.button}>Find</button>
+            </div>
+            <p id={`${uid}-find-error`} className={styles.error} role="status">{queryError}</p>
+          </form>
+
+
           {best.length > 0 && park.roof !== 'fixed' && !sunDown && (
             <div className={styles.best}>
               <h3 className={styles.bestTitle}>Most shade this game</h3>
               <ul>
                 {best.map((s) => (
                   <li key={s.sectionId}>
-                    <button type="button" className={styles.bestItem} onClick={() => { setSelectedId(s.sectionId); setShareNote(''); }}>
+                    <button type="button" className={styles.bestItem} onClick={() => choose(s.sectionId)}>
                       <span>Section {s.sectionId} · {s.tierLabel}</span>
                       <span className={styles.bestConfidence}>{CONFIDENCE_LABEL[s.confidence]}</span>
                     </button>

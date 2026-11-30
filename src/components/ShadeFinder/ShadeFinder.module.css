@@ -88,7 +88,8 @@
 .bestItem:hover { background: #e6f1fb; }
 .linkButton { padding: 0; font: inherit; color: #0c447c; text-decoration: underline; background: none; border: 0; cursor: pointer; }
 
-.card { margin-top: 12px; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 10px; }
+/* Scrolled into view when a section is picked: the margin clears the fixed site header. */
+.card { margin-top: 12px; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 10px; scroll-margin: calc(var(--site-header-height, 64px) + 8px) 0 8px; }
 .cardTitle { margin: 0; font-size: 17px; font-weight: 600; }
 .cardMeta { margin: 4px 0 10px; font-size: 14px; color: #4b5563; }
 
