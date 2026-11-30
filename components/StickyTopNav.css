@@ -108,7 +108,7 @@
 }
 
 .search-button:hover {
-  color: #ff6b35;
+  color: #C2410C; /* orange-700, 5.18:1 on white; the logo's #ff6b35 is 2.84 */
 }
 
 .search-results {
