@@ -403,10 +403,13 @@
 /* Enhanced active state styling - prominent visual indication */
 .mobile-nav-links > a.active,
 .mobile-nav-section > a.active {
-  background: linear-gradient(135deg, #ff6b35, #f77737);
+  /* orange-700 to amber-700: white is 5.18 and 5.02:1 on them (the logo's
+     #ff6b35 and #f77737 were 2.84 and 2.75) */
+  background: linear-gradient(135deg, #C2410C, #B45309);
   color: #ffffff !important;
   font-weight: 700;
-  border-left: 4px solid #ff4500;
+  border-left: 4px solid #9A3412;
+  opacity: 1; /* secondary links are 0.8, which would wash this one's fill out */
   padding-left: 20px; /* Adjusted for border */
   cursor: default;
   pointer-events: none; /* Prevent clicking on active page */
@@ -417,7 +420,7 @@
 /* Remove hover effect on active items */
 .mobile-nav-links > a.active:hover,
 .mobile-nav-section > a.active:hover {
-  background: linear-gradient(135deg, #ff6b35, #f77737);
+  background: linear-gradient(135deg, #C2410C, #B45309);
   transform: none;
   color: #ffffff !important;
 }

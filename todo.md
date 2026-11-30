@@ -8882,6 +8882,97 @@ Nothing else.
   18 of 19 stylesheets are byte-identical. The header's differs only in `.search-button:hover`'s
   color.
 
+**Merged and live:** PR #130 as 17ac52577 (2026-11-30 20:57:39 UTC), all four checks passed; its
+tree is the one tested, 7199fcbc7 (code as of 356b73dc0). Production deployment 8178170450, made
+by itself 105 s after the merge, no manual promote. Nine pages answer as build 17ac52577898 on
+bare URLs (`/`, Wrigley, Lambeau, Sahlen Field, the finder, `/guide`, `/faq`, `/stadiums`,
+`/blog`); eight are fresh prerenders (age 0) and `/` an edge hit 3 s old, of the new build. The
+12 stylesheets those pages load, and the finder's own chunk (693debd09b2e5b43.css), are
+byte-identical to §54's scratch production build; the header's has
+`.search-button:hover{color:#C2410C}`. Read with curl only: no browser on the live site.
+
+## §55 The menu's link for the current page (plan, 2026-11-30)
+
+Asked: "fix it here", the menu's active link left in §54. Branch `fix/menu-active-link`, from
+`main` at 17ac52577 (PR #130).
+
+### Findings
+
+**The fault.** In the site menu (opened from the hamburger, at every width), the link for the
+page you're on is filled orange with white text: "🏠 Home" on `/`, "📰 Blog & Guides" on `/blog`
+and its posts, "❓ FAQs" on `/faq`. The text is 16 px bold, not large, so it needs 4.5:1. In the
+dev server, with the text hidden and every pixel under it read off a screenshot: 2.78 to 2.85:1
+behind "Home" and "Blog & Guides", and 2.38 to 2.41:1 behind "FAQs", at 1,280 and 375 px, with
+or without more contrast.
+
+*The causes,* both in `components/StickyTopNav.css`:
+- `.mobile-nav-section > a.active` (and its `:hover` twin) fill it with
+  `linear-gradient(135deg, #ff6b35, #f77737)`, the logo's oranges; white on those is 2.84 and
+  2.75:1.
+- "FAQs" is a secondary link, and `.nav-link-secondary` has `opacity: 0.8`, which dims the
+  inactive ones as intended, but on the current page it also washes its orange out with the
+  white panel behind it (white text over a see-through fill stays white). Darkening the gradient
+  alone wouldn't reach 4.5 there (#C2410C at 80% is about 3.7:1).
+
+**The fix that fits.** The same gradient a step darker: Tailwind's orange-700 #C2410C (5.18:1,
+the hover orange of §54) to amber-700 #B45309 (5.02:1; `tokens.css`'s `--warning` is this color,
+but it means a warning, so the hex), which keeps the original's slight turn toward yellow. Its
+4 px left edge, #ff4500 today (a little darker than the fill), becomes orange-800 #9A3412, still
+darker than the fill. And the active link is fully opaque. Simulated on `/`, `/faq`, `/blog` and a
+post, at 1,280 and 375 px, with and without more contrast: 5.09 to 5.22:1 behind every letter,
+"FAQs" included.
+
+### Plan
+
+- [x] A1 (0f69fb6e9, with A2). The test first: `src/styles/__tests__/tokenContrast.test.ts` also reads the two
+      `.mobile-nav-section > a.active` rules in `components/StickyTopNav.css` and holds their
+      text color to 4.5:1 against each gradient stop, and checks the active rule sets
+      `opacity: 1`. It should fail on all four stops (2.84, 2.75) and on the opacity. (It did.)
+- [x] A2 (0f69fb6e9). `components/StickyTopNav.css`, in the active rule and its `:hover` twin: the gradient
+      becomes `linear-gradient(135deg, #C2410C, #B45309)`; in the active rule, the left border
+      #9A3412, and `opacity: 1` added.
+- [x] A3. Checks: all tests, types, eslint on the test. In the dev server, the measurement above
+      again, live; and the menu's other links, which shouldn't change. A production build in a
+      scratch copy against one of `main`: only the header's stylesheet differs, in those
+      declarations. Then the review.
+
+**What a fan sees:** in the menu, the link for the page you're on is a deeper orange, and its
+white text is easy to read; "FAQs" on the FAQ page is no longer pale. Nothing else.
+
+**Not planned:**
+- The active link's soft glow, `box-shadow: 0 2px 8px rgba(255, 107, 53, 0.2)`, isn't behind
+  the text.
+- The other uses of the logo's orange in the header and menu (§54's list): hovered venue links,
+  the search fields' mouse-focus border, the open league toggle's edge, the cards' hover border,
+  the logo.
+- Another session's branch, `fix/site-audit-nav-and-map` (in the main checkout), also edits
+  `StickyTopNav.css`, near its top and end; this edit is in the middle, so they merge cleanly.
+
+### §55 Review (2026-11-30)
+
+**What changed:** one commit, 0f69fb6e9, after "Yes, build it":
+- *`components/StickyTopNav.css`:* the active link's gradient is `#C2410C` to `#B45309` (in the
+  rule and its `:hover` twin), its left edge #9A3412, and it has `opacity: 1`, with comments
+  giving the figures and why.
+- *The contrast test:* it holds the active link's text to 4.5:1 against both stops of both
+  rules and checks the opacity. Before the fix it failed on all four stops and the opacity.
+
+**What a fan sees:** in the menu, the link for the page you're on is a deeper orange with
+white text at 5.09 to 5.22:1 behind every letter, where it was 2.78 to 2.85 ("Home", "Blog &
+Guides") and 2.38 to 2.41 ("FAQs"). "FAQs" on the FAQ page is no longer pale. Nothing else.
+
+**Checks:**
+- *Tests:* 4,314 of 4,314 in 111 suites, 3 new. *Types* pass. eslint on the test: no errors.
+- *In the dev server* (this worktree's, on 3001; 3000 was the main checkout's, on another
+  branch, which the first measurement hit by mistake and was redone): on `/`, `/faq`, `/blog`
+  and a post, at 1,280 and 375 px, with and without more contrast, white against the pixels
+  under the active link's text is 5.09 to 5.22:1. The header and open menu on those pages and
+  Wrigley, against snapshots taken before the change (two of which agreed exactly): only the
+  active link differs, in its fill, its left edge, and on "FAQs" its opacity (0.8 to 1).
+- *The built CSS:* production builds of `main` (17ac52577) and of this change, in scratch copies.
+  18 of 19 stylesheets are byte-identical. The header's differs only in the two gradients, the
+  left edge and the added opacity.
+
 ## §56 Site audit: the header covers the top of pages, and the seat map (plan, 2026-11-30)
 
 Asked: "run a complete audit of the site. is it intuitive for the user? does it show well in

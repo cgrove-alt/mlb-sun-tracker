@@ -7,6 +7,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import postcss from 'postcss';
 
 const stylesDir = path.join(__dirname, '..');
 
@@ -103,4 +104,47 @@ it.each(['.search-button', '.search-button:hover'])('%s is at least 3:1 on white
   expect(color).toMatch(/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/);
   const hex = color.length === 4 ? '#' + [...color.slice(1)].map((c) => c + c).join('') : color;
   expect(contrastOnWhite(hex)).toBeGreaterThanOrEqual(3);
+});
+
+// The menu's link for the page you're on: 16 px bold text on a gradient, so 4.5:1
+// against both stops, in the rule and its :hover twin. Secondary links are dimmed
+// to 80% opacity, which would wash the current one's fill out with the white panel,
+// so the active rule sets it back to 1 (§55).
+describe("the menu's active link", () => {
+  const css = postcss.parse(
+    fs.readFileSync(path.join(stylesDir, '..', '..', 'components', 'StickyTopNav.css'), 'utf8'),
+  );
+  const ruleFor = (selector: string) => {
+    let found: postcss.Rule | undefined;
+    css.walkRules((r) => { if (r.selectors.map((s) => s.trim()).includes(selector)) found = r; });
+    return found;
+  };
+  const decl = (rule: postcss.Rule | undefined, prop: string) => {
+    let v = '';
+    rule?.walkDecls(prop, (d) => { v = d.value.trim(); });
+    return v;
+  };
+  const expand = (h: string) => (h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h);
+
+  it.each(['.mobile-nav-section > a.active', '.mobile-nav-section > a.active:hover'])(
+    '%s: its text is at least 4.5:1 on both gradient stops',
+    (selector) => {
+      const rule = ruleFor(selector);
+      const text = expand(decl(rule, 'color'));
+      const stops = [...decl(rule, 'background').matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)].map((m) => expand(m[0]));
+      expect(text).toMatch(/^#[0-9a-fA-F]{6}$/);
+      expect(stops).toHaveLength(2);
+      const under = stops
+        .map((stop) => {
+          const [a, b] = [luminance(text), luminance(stop)];
+          return [stop, Number(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(2))] as const;
+        })
+        .filter(([, ratio]) => ratio < 4.5);
+      expect(under).toEqual([]);
+    },
+  );
+
+  it('is fully opaque', () => {
+    expect(decl(ruleFor('.mobile-nav-section > a.active'), 'opacity')).toBe('1');
+  });
 });
