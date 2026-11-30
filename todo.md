@@ -8882,6 +8882,197 @@ Nothing else.
   18 of 19 stylesheets are byte-identical. The header's differs only in `.search-button:hover`'s
   color.
 
+## §56 Site audit: the header covers the top of pages, and the seat map (plan, 2026-11-30)
+
+Asked: "run a complete audit of the site. is it intuitive for the user? does it show well in
+web browser and mobile? right now I see the top of the landing page cut off at the top and the
+stadium diagram looks horrible". Branch `fix/site-audit-nav-and-map`, from `main` at 17ac52577
+(PR #130).
+
+How: the live site (build 77c3cf119), with Playwright at 1,440 × 900 and an iPhone 13
+(390 × 844), Google Analytics blocked so no fake visits were counted: 18 pages (home, four
+stadiums across MLB / MiLB / NFL, `/stadiums`, the full finder, two league pages, guides, blog,
+FAQ, how it works, contact, privacy, terms, accessibility), plus the seat map at six parks
+and, with the site's own code, all 30.
+
+### Findings
+
+**1. The header hides the top of most pages (desktop and phone).** The header is fixed, 64 px
+tall (56 px at 480 px and under). On 12 of 18 pages at 1,440 px and 10 of 18 on the phone, the
+first text on the page sits under it:
+
+| Page | First text, 1,440 px | Phone |
+|---|---|---|
+| `/` | headline at 32 px, under the header | clear (82 px) |
+| `/stadium/yankees`, `/dodgers` | breadcrumb at 24 px | breadcrumb at 32 px |
+| `/stadium/metlife-…`, `/las-vegas-aviators` | breadcrumb at 56 px | clear |
+| `/stadiums` | heading at 32 px | heading at 50 px |
+| `/seats-shade-finder`, `/league/mlb`, `/league/nfl` | breadcrumb at 0 px | at 0 px |
+| `/blog`, `/how-it-works` | 32–35 px | 32 px |
+| `/privacy`, `/terms` | heading at 32 px | heading at 18 px |
+| `/guide`, `/guide/…`, `/faq`, `/contact`, `/accessibility` | clear | clear |
+
+*The cause:* `StickyTopNav.css` makes room with `body { padding-top: 64px }` (56 px on small
+phones), but the inline critical CSS in `<head>` comes after every stylesheet and resets it:
+`body { padding: 0 }` and `@supports (padding: env(safe-area-inset-top)) { body { padding-top:
+env(safe-area-inset-top) } }` (7bcd803a1, 2025-09-02). Measured on the live homepage: the body's
+top padding is 0. Pages that look right add their own room for the header (`.guide-page {
+padding-top: 64px }` in `globals.css`, used by `/guide`, its articles and `/faq`), or happen to
+start lower. On the homepage the fault stayed hidden behind a 600 px hero until 2026-11-10
+(32e08b675), when the hero became a compact band with 32 px of top padding.
+
+A second effect of the same rule: the header stays at `top: 0` while the notch inset goes on the
+body, so in the home-screen app on a notched iPhone (`viewport-fit=cover`) the header sits under
+the status bar.
+
+**2. The seat map is a pile of overlapping rounded squares.** `layoutSeatMap`
+(`finderModel.ts`) draws each section as a rotated, rounded `<rect>`, sized from the section's
+box on the club's seat chart (`chartSeeds` in `parkSectionBuilder.ts` stores each chart
+polygon's axis-aligned bounding box, not its outline). For a section that runs at an angle on
+the chart, the bounding box is much bigger than the section, so neighbors pile on top of each
+other (Yankee Stadium's 222 boxes overlap almost everywhere). The 15% corner rounding makes them
+look like stacked tiles, not a stadium.
+
+*The fix tried in a prototype (not committed, `tmp/audit-proto/`):* each section keeps only the
+part of its own box that is closer to it than to any neighbor (its box, clipped by the halfway
+line to each neighbor). Cells can't overlap, neighbors share an edge like a real seat map, and
+every section stays where the chart puts it. All 30 parks draw with no empty cells, in 1–8 ms.
+Before and after for three parks: `tmp/audit-proto/stadium-map-before-after.png`.
+
+**3. On a phone, the stadium page's shade tool starts below the first screen.** The header card
+is about 520 px tall: the mobile CSS stretches the "Shade guide" badge to full width (it looks
+like a button), drops the three icon buttons onto their own row, and turns the five facts into a
+2 × 2 grid of tall cards with the emoji above the text. The game picker is at 755 px and the map
+at 1,020 px; the screen is 844 px. (`StadiumTitleBlock.module.css`, `@media (max-width: 767px)`.)
+
+**4. Tapping a section on the map shows nothing you can see.** The section's card (its sentence,
+the half-hour strip, Share) renders below the "Find your section" form, off screen on a phone.
+The only visible change is a dark outline on the section.
+
+**5. On most iPhones the header shows only a sun.** `StickyTopNav.css` hides the "The Shadium"
+name (and the search) at `max-width: 390px`, and iPhone 12 to 16 are 390 px wide.
+
+**6. The full finder opens on the wrong league.** `/seats-shade-finder` says "For NFL and minor
+league games, use the finder" under the heading "NFL and Minor League Stadiums", and the finder
+opens on "Major League Baseball (30)" (`UnifiedGameSelector`'s default, `'MLB'`).
+
+**Works well:** no page scrolls sideways at 390 or 1,440 px. On a phone the homepage's stadium
+picker is on the first screen. The finder's order (stadium, game, best bet, time slider, map,
+find your section, most-shade list) is clear, and "Best bet: Section 107 … shaded the whole
+game" answers the question at once.
+
+**Seen, not planned (smaller, or their own piece of work):**
+- `/stadiums`: a third stat, "Field-level / Confidence Disclosures", sits alone on its own row
+  and doesn't say much to a fan.
+- League pages on a phone: the search placeholder is cut off ("Search Major League Baseball
+  venues (te"), and Roof / Sort stack loosely.
+- The header card's icon buttons (☆, 📤, +) have no visible labels; "+" means "show more
+  details".
+- A stadium page is 8,636 px long on a phone (month-by-month sun, tips, amenities, FAQ).
+- The cookie banner covers about a third of a phone screen until answered.
+- Code hygiene from the web interface guidelines: `transition: all` in 29 stylesheets,
+  `outline: none` in 13 places, and two theme colors (#2196f3 and #1e40af), neither the white
+  header.
+- Seat-map data: a few sections sit oddly at the Mets, Cubs, Rockies and Rays (stray cells
+  outside the bowl), and some sections share one chart box (Fenway's D, H and FBC rows, two at
+  the Blue Jays, Padres and Rockies), so on the map only one of each pair can be tapped (as
+  today; search finds both).
+- `InteractiveSeatingBowl` and `MobileStadiumMapWrapper` are no longer rendered anywhere.
+
+### Plan
+
+Each fix is its own small commit.
+
+- [x] A1 (ccc0c5a73, with A2). Test first: `tests/visual-local.spec.ts` checks, on the 18 pages at 1,440 and 390 px,
+      that the first visible text in `<main>` is below the header. It should fail on the 12 / 10
+      pages above.
+- [x] A2 (ccc0c5a73). One place makes room for the header: the inline critical CSS's body rule becomes
+      `padding-top: calc(64px + env(safe-area-inset-top))` (56 px at 480 px and under), keeping
+      the left, right and bottom insets; the header gets `padding-top: env(safe-area-inset-top)`
+      so it clears the notch. `StickyTopNav.css`'s overridden `body` rules go, and so do
+      `.guide-page`'s 64 / 56 px, which would now double. Re-run the survey and take out any
+      other page's own room for the header that now doubles.
+- [x] B1 (5da8fae27, with B2). Test first (`finderModel` unit test): for all 30 parks, every section gets a cell, and
+      no point on a fine grid lies inside two cells (sections that share one chart box
+      excepted).
+- [x] B2 (5da8fae27). `layoutSeatMap` gives each tile its cell (its box clipped by the halfway line to each
+      nearby neighbor); `ShadeFinder` draws it as a `<path>` instead of a rotated, rounded
+      `<rect>`. Colors, click, title, selection outline and viewBox stay as they are.
+- [x] C1 (6efa8edf7). `StadiumTitleBlock.module.css`, phones: the badge stays its own width, the three
+      buttons stay beside the name, and the facts stay as wrapping pills with the emoji beside
+      the text (as on desktop), so the game picker is on the first screen.
+- [x] D1 (e05edd0df). `ShadeFinder`: the selected section's card goes right under the map's key, and when a
+      section is chosen from the list or the search, the card scrolls into view.
+- [x] E1 (994c4145d). `StickyTopNav.css`: the name shows down to 360 px wide; the search stays in the menu on
+      small phones if it doesn't fit beside the name (checked at 360, 375 and 390 px).
+- [x] F1 (e5a653770). The full finder opens on NFL (a stored choice still wins), to match the page's
+      "NFL and Minor League Stadiums".
+- [x] G1. Checks: unit tests, types, build, `npm run test:local`, the 18-page survey and
+      screenshots of the seat map at all 30 parks at 1,440 and 390 px on the dev server. Then
+      the review.
+
+**What a fan sees:** every page starts below the header. The seat map looks like a seat map:
+sections side by side in their rings, no pile of squares. On a phone, a stadium page shows the
+game picker on the first screen, tapping a section shows its answer right under the map, and
+the header says "The Shadium". The full finder opens on NFL.
+
+### §56 Review (2026-11-30)
+
+**What changed:** six commits on `fix/site-audit-nav-and-map`, one per fix.
+- *The header (ccc0c5a73):* the inline critical CSS is now the one place that makes room for
+  the fixed header: `body { padding-top: var(--site-header-height) }` (64 px, 56 px at 480 px and
+  under), plus the notch inset, and the header itself clears the notch. `StickyTopNav.css`'s
+  overridden `body` rules and `.guide-page`'s own 64 / 56 px are gone. Two more causes turned up
+  on the way and are fixed at the source: five global `.container` rules (`globals.css`,
+  `main.css`, `mobile.css`) used a `padding: 0 X` shorthand that zeroed the league pages' and the
+  full finder's `py-8` (they set only the sides now; only those two pages use `.container`), and
+  the homepage hero's extra 2rem on phones, which used to sit under the header, is sides-only.
+- *The seat map (5da8fae27):* `layoutSeatMap` gives each tile a `cell`, its box less whatever is
+  closer to a neighbour's centre, and the finder draws it as a `<polygon>` with a 1 px white line
+  (`vector-effect: non-scaling-stroke`), the selected section drawn last.
+- *The phone stadium header (6efa8edf7):* the badge keeps its own width and the facts wrap as
+  pills with the emoji beside the text. The card went from about 520 px to 444 px.
+- *The section card (e05edd0df):* it sits right under the map's key; picking a section on the
+  map, in the list or by search scrolls it into view, clear of the header (`scroll-margin`).
+- *The header's name (994c4145d):* "The Shadium" shows at every width; only the search hides at
+  390 px and under (it is in the menu).
+- *The full finder (e5a653770):* opens on the NFL on a first visit; a saved league or a park
+  from a link still wins. `finderLink.test.tsx`'s "opens nothing without a park" expected the
+  old default and now expects the new one.
+
+**What a fan sees:** every page starts below the header (the homepage headline, stadium and
+league breadcrumbs, `/stadiums`, legal pages). The seat map shows sections side by side in
+their rings, like a seat map. On a phone, a stadium page has the game picker on the first
+screen (Yankee Stadium 743 px, Oriole Park at Camden Yards 789 px, screen 844), tapping a
+section shows its answer right under the map, and the header reads "The Shadium". The full
+finder opens on the NFL.
+
+**Checks:**
+- *Tests:* 4,343 of 4,343 in 111 suites, 32 new (the seat map at each of the 30 parks, and the
+  full finder's first league, two). *Types* pass. *eslint* on the changed files: no errors (one older
+  warning in `UnifiedGameSelector.tsx`, line 315, not on a changed line).
+- *Production build* of the branch in a scratch worktree: 402 pages, exit 0. Built with a
+  dummy `NEXT_PUBLIC_GA_ID` so local runs sent nothing to the live GA property.
+- *Local Playwright, against that production build:* 36 of 37. The new header check passes on
+  all 18 pages at 1,440 and 390 px, with the overflow, accessibility and SEO checks. The one
+  failure is `trust-boundary-local.spec.ts`'s confidence note on `/stadium/padres`:
+  `ShadeConfidenceNotice` hasn't been on any page since 45cce54f2 (2026-11-10), so that test
+  has failed since then; not from this branch.
+- *The survey (dev server, 18 pages at 1,440 and 390 px):* every page's first text is below the
+  header, most 24–32 px under it; no page scrolls sideways.
+- *The seat map at all 30 parks* at 1,440 and 390 px in the dev server: all 30 draw, no page
+  errors. Picking by map, list and search at 390 × 844 puts the card on screen each time.
+
+**Found while working, not done here:**
+- `app-utilities.css` line 411, at 768 px and under, gives every link and button `padding:
+  12px 16px` and 48 × 48 px minimums (from 7bcd803a1, the commit that broke the header's room).
+  Links inside sentences get pushed apart ("Use the full stadium finder ." on the homepage),
+  and the stadium breadcrumb's three short items wrap to two lines. Fixing it changes every
+  link and button on phones, so it is its own piece of work with its own sweep.
+- The cookie utilities hard-code the GA ID (`ga-disable-G-JXGEKF957C`) instead of reading
+  `NEXT_PUBLIC_GA_ID`, so opt-out would miss a different property if the ID ever changed.
+- `trust-boundary-local.spec.ts`'s first test checks a note no page shows (above).
+
 ---
 ---
 
