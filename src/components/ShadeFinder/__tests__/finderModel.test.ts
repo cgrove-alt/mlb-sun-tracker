@@ -2,6 +2,8 @@ import { bestSections, buildShareUrl, findSection, formatGameOption, layoutSeatM
 import type { SectionGameShade } from '../../../utils/gameShade';
 import type { MLBGame } from '../../../services/mlbApi';
 import { yankeesSections } from '../../../data/sections/mlb/yankees';
+import { MLB_STADIUMS } from '../../../data/stadiums';
+import { getStadiumSections } from '../../../data/stadium-data-aggregator';
 
 const shade = (id: string, fractions: number[], confidence: SectionGameShade['confidence'] = 'high'): SectionGameShade => ({
   sectionId: id,
@@ -103,4 +105,60 @@ describe('seat map layout', () => {
       expect(t.cy).toBeLessThanOrEqual(y + h);
     }
   });
+
+  // Convex polygons overlap unless some edge's normal separates them. Sharing
+  // an edge, or touching at a corner, is not overlapping.
+  type Point = readonly [number, number];
+  const overlaps = (a: readonly Point[], b: readonly Point[]) => {
+    for (const poly of [a, b]) {
+      for (let i = 0; i < poly.length; i++) {
+        const [x1, y1] = poly[i];
+        const [x2, y2] = poly[(i + 1) % poly.length];
+        const nx = y1 - y2;
+        const ny = x2 - x1;
+        const len = Math.hypot(nx, ny);
+        if (len < 1e-12) continue;
+        const project = (p: readonly Point[]) => p.map(([px, py]) => (px * nx + py * ny) / len);
+        const pa = project(a);
+        const pb = project(b);
+        if (Math.min(Math.max(...pa), Math.max(...pb)) - Math.max(Math.min(...pa), Math.min(...pb)) < 1e-6) return false;
+      }
+    }
+    return true;
+  };
+  const contains = (poly: readonly Point[], [px, py]: Point) => {
+    let sign = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const [x1, y1] = poly[i];
+      const [x2, y2] = poly[(i + 1) % poly.length];
+      const cross = (x2 - x1) * (py - y1) - (y2 - y1) * (px - x1);
+      if (Math.abs(cross) < 1e-9) continue;
+      if (sign && Math.sign(cross) !== sign) return false;
+      sign = Math.sign(cross);
+    }
+    return true;
+  };
+
+  it.each(MLB_STADIUMS.map((s) => [s.id, s] as const))(
+    '%s: every section is drawn where it is, and no two sections overlap',
+    async (_id, stadium) => {
+      const { tiles } = layoutSeatMap(await getStadiumSections(stadium.id, 'MLB'), stadium.orientation);
+      for (const t of tiles) {
+        expect(t.cell.length).toBeGreaterThanOrEqual(3);
+        expect(contains(t.cell, [t.cx, t.cy])).toBe(true);
+      }
+      const clashes: string[] = [];
+      for (let i = 0; i < tiles.length; i++) {
+        for (let j = i + 1; j < tiles.length; j++) {
+          const a = tiles[i];
+          const b = tiles[j];
+          // Some sections share one box on the club's chart: drawn as one.
+          if (a.cx === b.cx && a.cy === b.cy) continue;
+          if (Math.hypot(a.cx - b.cx, a.cy - b.cy) > (Math.hypot(a.w, a.h) + Math.hypot(b.w, b.h)) / 2) continue;
+          if (overlaps(a.cell, b.cell)) clashes.push(`${a.id}/${b.id}`);
+        }
+      }
+      expect(clashes).toEqual([]);
+    },
+  );
 });

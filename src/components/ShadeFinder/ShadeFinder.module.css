@@ -56,8 +56,9 @@
 .map { display: block; width: 100%; height: auto; max-height: 70vh; margin-top: 8px; touch-action: manipulation; }
 .grass { fill: #97c459; fill-opacity: 0.45; }
 .dirt { fill: #ef9f27; fill-opacity: 0.35; }
-.tile { stroke: #ffffff; stroke-width: 0.002; cursor: pointer; }
-.selected { stroke: #111827; stroke-width: 0.008; }
+/* Sections meet edge to edge; a 1px white line, the same on any screen, keeps them apart. */
+.tile { stroke: #ffffff; stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; cursor: pointer; }
+.selected { stroke: #111827; stroke-width: 2.5px; }
 
 .shaded { fill: #185fa5; background: #185fa5; }
 .partial { fill: #85b7eb; background: #85b7eb; }

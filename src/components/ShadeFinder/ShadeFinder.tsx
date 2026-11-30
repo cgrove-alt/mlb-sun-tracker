@@ -291,23 +291,19 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
           <svg className={styles.map} viewBox={layout.viewBox} role="img" aria-label={`${park.name} seat map colored by shade at ${clockAt(step)}`}>
             <path d={layout.grassPath} className={styles.grass} />
             <path d={layout.dirtPath} className={styles.dirt} />
-            {layout.tiles.map((t) => {
+            {/* The selected section last, so its outline isn't hidden under its neighbours'. */}
+            {[...layout.tiles].sort((a, b) => Number(a.id === selectedId) - Number(b.id === selectedId)).map((t) => {
               const s = byId.get(t.id);
               const status = s ? s.samples[step].status : 'none';
               return (
-                <rect
+                <polygon
                   key={t.id}
-                  x={t.cx - t.w / 2}
-                  y={t.cy - t.h / 2}
-                  width={t.w}
-                  height={t.h}
-                  rx={Math.min(t.w, t.h) * 0.15}
-                  transform={`rotate(${t.rotate.toFixed(1)} ${t.cx} ${t.cy})`}
+                  points={t.cell.map(([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`).join(' ')}
                   className={`${styles.tile} ${styles[status]} ${selectedId === t.id ? styles.selected : ''}`}
                   onClick={() => { if (s) { setSelectedId(t.id); setShareNote(''); setQueryError(''); } }}
                 >
                   <title>{s ? `Section ${t.id}: ${STATUS_LABEL[s.samples[step].status]}` : `${t.id}: not rated`}</title>
-                </rect>
+                </polygon>
               );
             })}
           </svg>

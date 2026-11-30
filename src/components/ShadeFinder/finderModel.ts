@@ -34,6 +34,14 @@ export interface MapTile {
   h: number;
   /** Degrees to rotate the tile so its long side runs along the stand. */
   rotate: number;
+  /**
+   * The outline to draw: the tile's box, trimmed where it reaches past the
+   * halfway line to a neighbour. The boxes are bounding boxes from the club's
+   * chart, often far bigger than an angled section, so drawn whole they pile
+   * on top of each other; trimmed, neighbours meet edge to edge. Corners in
+   * order, in the map frame.
+   */
+  cell: Array<[number, number]>;
 }
 
 export interface SeatMapLayout {
@@ -45,13 +53,63 @@ export interface SeatMapLayout {
 
 const LEVEL_RADIUS: Record<string, number> = { field: 0.34, lower: 0.5, club: 0.66, suite: 0.74, upper: 0.86, standing: 0.94 };
 
+type Corner = [number, number];
+
+/** The four corners of a tile's box, rotated into place. */
+function boxCorners(t: Omit<MapTile, 'cell'>): Corner[] {
+  const a = (t.rotate * Math.PI) / 180;
+  const cos = Math.cos(a);
+  const sin = Math.sin(a);
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => {
+    const x = (u * t.w) / 2;
+    const y = (v * t.h) / 2;
+    return [t.cx + x * cos - y * sin, t.cy + x * sin + y * cos];
+  });
+}
+
+/** The part of a convex polygon where nx·x + ny·y <= k. */
+function clipToHalfPlane(polygon: Corner[], nx: number, ny: number, k: number): Corner[] {
+  const kept: Corner[] = [];
+  polygon.forEach((p, i) => {
+    const q = polygon[(i + 1) % polygon.length];
+    const fp = nx * p[0] + ny * p[1] - k;
+    const fq = nx * q[0] + ny * q[1] - k;
+    if (fp <= 0) kept.push(p);
+    if ((fp < 0 && fq > 0) || (fp > 0 && fq < 0)) {
+      const r = fp / (fp - fq);
+      kept.push([p[0] + (q[0] - p[0]) * r, p[1] + (q[1] - p[1]) * r]);
+    }
+  });
+  return kept;
+}
+
+/**
+ * Each tile's box, less whatever is closer to another tile's centre: two
+ * tiles split the ground between them at the halfway line, so they never
+ * overlap and each keeps its own centre. Tiles sharing a centre (sections the
+ * club's chart draws as one) are drawn as one.
+ */
+function trimToNeighbours(tiles: Omit<MapTile, 'cell'>[]): MapTile[] {
+  return tiles.map((a) => {
+    let cell = boxCorners(a);
+    const reach = Math.hypot(a.w, a.h) / 2;
+    for (const b of tiles) {
+      if (b === a || (b.cx === a.cx && b.cy === a.cy)) continue;
+      if (Math.hypot(b.cx - a.cx, b.cy - a.cy) > reach + Math.hypot(b.w, b.h) / 2) continue;
+      // Closer to a than to b: |p − a|² ≤ |p − b|², i.e. 2(b − a)·p ≤ |b|² − |a|².
+      cell = clipToHalfPlane(cell, 2 * (b.cx - a.cx), 2 * (b.cy - a.cy), b.cx ** 2 + b.cy ** 2 - a.cx ** 2 - a.cy ** 2);
+    }
+    return { ...a, cell };
+  });
+}
+
 /**
  * Seat-map layout in a frame with home plate at (0, 0) and center field up.
  * Club-map parks use each section's real position; the others are laid out
  * in rings by seating level at their bearing from home plate.
  */
 export function layoutSeatMap(sections: readonly DetailedSection[], orientationDeg: number): SeatMapLayout {
-  const tiles: MapTile[] = sections.map((section) => {
+  const boxes = sections.map((section) => {
     let x: number;
     let y: number;
     let w: number;
@@ -70,6 +128,7 @@ export function layoutSeatMap(sections: readonly DetailedSection[], orientationD
     const rotate = (Math.atan2(y, x) * 180) / Math.PI + 90;
     return { id: section.id, cx: x, cy: y, w: Math.max(w, 0.012), h: Math.max(h, 0.012), rotate };
   });
+  const tiles = trimToNeighbours(boxes);
 
   // Outfield wall just inside the nearest seats toward center field.
   const outfield = tiles
