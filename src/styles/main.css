@@ -26,11 +26,11 @@
   --color-sun-high: #F97316;      /* Orange - high sun */
   --color-sun-extreme: #EF4444;   /* Red - extreme sun */
   
-  /* Semantic Colors */
-  --color-success: #4caf50;
-  --color-warning: #ff9800;
-  --color-error: #f44336;
-  --color-info: #2196f3;
+  /* Semantic Colors - tokens.css's, which pass AA for text on white */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
   
   /* Neutral Colors */
   --color-white: #ffffff;

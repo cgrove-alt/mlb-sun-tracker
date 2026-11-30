@@ -8205,6 +8205,126 @@ for text on white, so any of them can be used for text.
   stylesheets are byte-identical.
 - *In the app's browser:* the home page's `:root` has the new values; no console errors.
 
+**Merged and live:** PR #124, merge commit bb51b3159 (2026-11-27). Three live pages on that
+build; the live tokens' stylesheet has #047857, #B45309 and #0E7490 and is otherwise identical
+to before (the same once those values are masked), and the other 9 stylesheets are
+byte-identical.
+
+## §49 main.css's four semantic colors under AA (plan, 2026-11-30)
+
+Asked: "fix the main.css color tokens that fail AA". Branch `fix/main-css-semantic-contrast`,
+from `main` at bb51b3159 (PR #124).
+
+### Findings
+
+**The fault.** `src/styles/main.css` has its own semantic colors, Material Design's 500 shades,
+brought over from the old `App.css` in the 2025-08-26 consolidation (900ef0fee), the same day
+`tokens.css` got its own set. All four are under AA's 4.5:1 for text (§48's "all the site's
+color tokens now pass" meant `tokens.css`'s):
+
+| main.css | Value | On white | tokens.css's, since §48 |
+|---|---|---|---|
+| `--color-success` | #4caf50 | 2.78:1 | `--success` #047857, 5.48:1 |
+| `--color-warning` | #ff9800 | 2.16:1 | `--warning` #B45309, 5.02:1 |
+| `--color-error` | #f44336 | 3.68:1 | `--error` #DC2626, 4.83:1 |
+| `--color-info` | #2196f3 | 3.12:1 | `--info` #0E7490, 5.36:1 |
+
+*The cause:* two sets of colors for the same four meanings. §48 brought `tokens.css`'s up to
+AA; `main.css`'s was never checked (it has no "on white" figures for the test to find).
+
+**Where a fan sees them.** 12 files use the four; tracing imports from `app/`'s pages and
+layouts, three of the uses are on a page, all on the finder:
+- *The game list when the schedule can't load* (MLB and MiLB; NFL shows its own picker
+  instead). In the dev server with the schedule request blocked, "Unable to load games. Please
+  try again." and its Retry button are #f44336: 3.68:1 on white at 1,280 px, 3.52:1 on #F8FAFC
+  at 375 px. Hovering Retry puts white on #f44336, 3.68:1. All under AA.
+  `app-utilities.css` already tries to fix this message (`.error-message { color: #B91C1C;
+  background-color: #FEE2E2 }`, "Ensure error messages have proper contrast"), but
+  `GameSelector.css`'s `.error-message` has the same specificity and loads later, so it wins.
+  Its background is `var(--color-error-light)`, which is defined nowhere, so the box is
+  see-through and the patch's light red is lost too.
+- *The weather strip's game hour,* once a game is picked: a 2 px `--color-warning` border. Not
+  text; the hour is also marked ⚾.
+- *The finder's crash screen:* the icon's stroke is `--color-error`. Not text.
+
+Everything else is in components no page renders (FloatingActionButton, HapticSettings,
+ShareButton, AttributionFooter, InteractiveEmptyStates, MobileStadiumSelector,
+SwipeableStadiumNav, GameSelector.tsx), or on classes no element has (`App.css`'s
+`.recommendation-item`, `modern-features.css`'s `.field`, `main.css`'s `.text-success`,
+`.bg-success` and the like). §46's sweep (182 stadium and 26 other pages, 1,280 and 375 px)
+found no text in the four when a page loads.
+
+**One more place.** `modern-features.css`'s `@media (prefers-contrast: high)` swaps in darker
+colors for people who ask for more contrast: `--color-success` #008000 (5.14:1) and
+`--color-error` #CC0000 (5.89:1). Once success is #047857 (5.48:1), that green would give
+*less* contrast than the default.
+
+### Plan
+
+- [x] V1 (822e8b59a, with V2 and V3). The test first: `src/styles/__tests__/tokenContrast.test.ts` also checks that
+      `main.css`'s `--color-success`, `-warning`, `-error` and `-info` are at least 4.5:1 on
+      white, following a `var(--x)` to `tokens.css`. It should fail on all four.
+- [x] V2 (822e8b59a). `main.css`: the four point at `tokens.css`'s (`--color-success: var(--success);` and
+      so on), so the site has one set and the two can't drift apart again. The finder's error
+      text becomes #DC2626: 4.83:1 on white, 4.62 on #F8FAFC, and 4.83 for white on it (Retry
+      hovered).
+- [x] V3 (822e8b59a). `modern-features.css`: the high-contrast green becomes #065F46 (Tailwind's
+      emerald-800, 7.68:1), darker than the new default as that block means it to be. Its red,
+      #CC0000 (5.89), is already darker than #DC2626 (4.83) and stays.
+- [x] V4. Checks: all tests, types, eslint on the test, and a production build in a scratch copy
+      whose CSS differs from `main`'s only in those lines. In the dev server: the finder's error
+      state again (message, Retry, Retry hovered), and the game-hour border and crash icon
+      colors. The page sweep again, compared with §46's: no text color on any page should
+      change. Then the review.
+
+**What a fan sees:** on the finder, only when games can't load, the message and Retry in a
+slightly darker red that passes AA. Once a game is picked, the weather strip's game hour has a
+darker amber border. On the crash screen, a slightly darker red icon. Nothing else.
+
+**Not planned:**
+- `--color-error-light` (undefined). Defining it as the light red the box seems meant to have
+  would put the text back under AA (#DC2626 on #FEE2E2 is 3.95:1), and nothing else uses it.
+- `app-utilities.css`'s `.error-message` patch. It loses to `GameSelector.css` on the finder,
+  and no other page has an `.error-message`.
+- `main.css`'s other colors under 4.5:1 on white: the accent yellows (backgrounds), the
+  `--color-sun-*` scale and `--color-gray-400`/`-500` (text only in components no page renders;
+  their rendered uses are borders), and the light ones (white, paper, gray-50 to -300,
+  `ondark-*`), which are backgrounds or text on dark, where "on white" doesn't apply.
+- The game hour's orange glow (`rgba(255, 152, 0, 0.3)`), a shadow, stays.
+
+### §49 Review (2026-11-30)
+
+**What changed:** one commit, 822e8b59a, after "Build it":
+- *`main.css`:* `--color-success`, `-warning`, `-error` and `-info` are now `var(--success)` and so
+  on, so the site has one set of semantic colors, `tokens.css`'s.
+- *`modern-features.css`:* the high-contrast green is #065F46 (7.68:1).
+- *The contrast test:* it also holds `main.css`'s four to 4.5:1 on white, following `var()` to
+  `tokens.css`. Before the fix it failed on all four (2.78, 2.16, 3.68, 3.12).
+
+**What a fan sees:** on the finder, when games can't load, "Unable to load games. Please try
+again." and Retry are #DC2626 instead of #f44336, a slightly darker red: 4.83:1 on white, 4.62 on
+#F8FAFC at 375 px, and 4.83 for white on it with Retry hovered. The weather strip's game hour
+has a #B45309 border, and the crash screen's icon is #DC2626. Nothing else changes.
+
+**Found while checking:** `@media (prefers-contrast: high)` never matches. `high` is not a
+value browsers know (the values are `more`, `less`, `custom` and `no-preference`). In the dev
+server, with "more contrast" emulated, `(prefers-contrast: more)` matches and `(prefers-contrast:
+high)` doesn't. So V3's green is right, but nothing uses it today. Neither do the other four such
+blocks, in `app-utilities.css` (two), `main.css` and `typography-system.css`. Changing them to
+`more` would turn on everything in them, such as `* { border-width: 2px !important; }` in
+`modern-features.css`, for people who ask for more contrast. That's its own piece of work.
+
+**Checks:**
+- *Tests:* 4,276 of 4,276 in 109 suites, 4 new. *Types and build* pass. eslint on the test: no
+  errors.
+- *The built CSS:* 18 of 19 stylesheets are byte-identical to a build of `main`. The 19th, the
+  site's own, differs only in the five declarations above.
+- *In the dev server* (schedule request blocked, at 1,280 and 375 px): the message, Retry and
+  hovered Retry are #DC2626 / white on #DC2626. Elements with the game hour's class and the
+  icon's stroke come out #B45309 and #DC2626. No page errors.
+- *The page sweep:* all 182 stadium pages and 26 others, at 1,280 and 375 px (416 page views,
+  all 200, no errors). Each page's text colors are the same as in §46's sweep.
+
 ---
 ---
 
