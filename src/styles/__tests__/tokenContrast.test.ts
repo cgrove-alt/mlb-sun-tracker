@@ -64,3 +64,29 @@ describe('main.css semantic colors', () => {
     expect(contrastOnWhite(color)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+// The stadium pages' "Shade guide" badge: 10-11 px text on a gradient (§51).
+// Along a gradient between two hex colors, luminance is highest at one end, so
+// the two stops set the lowest contrast anywhere on the badge.
+describe('the Shade guide badge', () => {
+  const css = fs.readFileSync(
+    path.join(stylesDir, '..', 'components', 'StadiumTitleBlock', 'StadiumTitleBlock.module.css'),
+    'utf8',
+  );
+  const rule = (name: string) => css.match(new RegExp(`\\n\\.${name} \\{([^}]*)\\}`))?.[1] ?? '';
+  const text = rule('purposeText').match(/\n\s*color:\s*(#[0-9a-fA-F]{6})/)?.[1] ?? '';
+  const background = rule('purposeBadge').match(/background:\s*([^;]+);/)?.[1] ?? '';
+  const stops = [...background.matchAll(/(#[0-9a-fA-F]{6})|var\(--([\w-]+)\)/g)]
+    .map((m) => m[1] ?? value('tokens.css', m[2]) ?? '');
+
+  it('has a text color and two gradient stops', () => {
+    expect(text).toMatch(/^#[0-9a-fA-F]{6}$/);
+    expect(stops).toHaveLength(2);
+  });
+
+  it.each(stops)('its text is at least 4.5:1 on %s', (stop) => {
+    expect(stop).toMatch(/^#[0-9a-fA-F]{6}$/);
+    const [a, b] = [luminance(text), luminance(stop)];
+    expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThanOrEqual(4.5);
+  });
+});

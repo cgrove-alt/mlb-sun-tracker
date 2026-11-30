@@ -8501,6 +8501,90 @@ badge; black behind the focused skip link; 4 px focus rings.
   has a contrast query or was touched, and their class names don't overlap, so the order
   changes nothing.
 
+**Merged and live:** PR #126 as 86ce252a8 (2026-11-30 16:15:07 UTC), all four checks passed; its
+tree is the one tested, f776d6b9c (code as of 9003484cb). Production deployment 8171430208, made
+by itself 99 s after the merge, no manual promote. Nine pages answer as build 86ce252a8666 on
+bare URLs (`/`, Wrigley, Lambeau, Sahlen Field, the finder, `/guide`, `/faq`, `/stadiums`,
+`/blog`), each a fresh prerender (age 0). The 12 stylesheets those pages load are byte-identical
+to §50's scratch production build: 8 `prefers-contrast:more` blocks among them, no `high`, no
+`*{border-width:2px!important}`. Read with curl only: no browser on the live site.
+
+## §51 The "Shade guide" badge's white text (plan, 2026-11-30)
+
+Asked: "fix the Shade guide badge contrast", left as is in §50. Branch `fix/shade-guide-badge`,
+from `main` at 86ce252a8 (PR #126).
+
+### Findings
+
+**The fault.** Every stadium page's title block opens with a "SHADE GUIDE" badge
+(`StadiumTitleBlock`, purpose `shade-guide`; the other two purposes no page uses). Its text is
+white, bold, uppercase, 10 px (11 px at ≤768 px), on `linear-gradient(135deg, #3b82f6, #10b981)`:
+Tailwind's blue-500 to emerald-500. White on those is 3.68:1 and 2.54:1; text that small needs
+4.5:1 for AA. In the dev server, with the text hidden and every pixel under its box read off a
+screenshot, white against the badge behind the letters is 2.71 to 3.86:1 at 1,280 px (Wrigley,
+Lambeau, Sahlen Field) and 2.93 to 3.37:1 at 375 px. With more contrast it is already black
+behind the text (21:1, §50).
+
+*The cause:* the gradient's colors were picked for the look, not for white text on them; the
+site's tokens, which carry contrast figures, weren't used.
+
+**The tokens that fit.** `tokens.css` has a blue and a green that pass with white:
+`--accent-600` #1D4ED8 (6.70:1) and `--success` #047857 (5.48:1). The same blue-to-green
+gradient between them, simulated in the dev server: white behind the letters is 5.79 to 7.08:1
+at 1,280 px and 6.14 to 6.69:1 at 375 px. Along a gradient interpolated in sRGB (which browsers
+do for hex colors), luminance is highest at one of the two ends, so the stops set the floor:
+5.48:1 anywhere on the badge.
+
+### Plan
+
+- [x] B1 (ae18f0dfb, with B2). The test first: `src/styles/__tests__/tokenContrast.test.ts` also reads the badge's
+      `background` in `StadiumTitleBlock.module.css`, follows each `var(--x)` to
+      `tokens.css`, and holds the text color (`.purposeText`) to 4.5:1 against each stop. It
+      should fail on both of today's stops (3.68, 2.54). (It did, with exactly those.)
+- [x] B2 (ae18f0dfb). `StadiumTitleBlock.module.css`: `.purposeBadge`'s background becomes
+      `linear-gradient(135deg, var(--accent-600) 0%, var(--success) 100%)`. One line.
+- [x] B3. Checks: all tests, types, eslint on the test. In the dev server on the three stadium
+      pages at 1,280 and 375 px: the badge's pixels under its text against white, with no
+      preference (all at least 4.5:1) and with more contrast (still black, 21:1). A production
+      build in a scratch copy against one of `main`: only the stadium pages' stylesheet differs,
+      in that one declaration, which only the badge uses. Then the review.
+
+**What a fan sees:** on every stadium page, the "Shade guide" badge in a darker blue fading to a
+darker green, with its white text now easy to read. Nothing else.
+
+**Not planned:**
+- The badge's shadow, `rgba(59, 130, 246, 0.2)` (blue-500 at 20%), a soft glow and not behind
+  the text, stays.
+- `.purposeBadge:focus-visible`'s #3b82f6 outline: the badge is a `div` nobody can focus.
+- The print style (#111827 on #f3f4f6) and the dark-mode rules (which don't touch the badge) are
+  fine as they are.
+
+### §51 Review (2026-11-30)
+
+**What changed:** one commit, ae18f0dfb, after "Yes, build it":
+- *`StadiumTitleBlock.module.css`:* the badge's gradient runs from `var(--accent-600)` #1D4ED8 to
+  `var(--success)` #047857, in place of #3b82f6 to #10b981.
+- *The contrast test:* it reads the badge's gradient, follows `var()` to `tokens.css`, and holds
+  `.purposeText`'s color to 4.5:1 against each stop. Before the fix it failed on both (3.68,
+  2.54).
+
+**What a fan sees:** on every stadium page, the "Shade guide" badge in a darker blue fading to a
+darker green, its white text now 5.79 to 7.08:1 behind the letters at 1,280 px and 6.14 to
+6.69:1 at 375 px, where it was 2.71 to 3.86 and 2.93 to 3.37. With more contrast it stays black
+(21:1). Nothing else changes.
+
+**Checks:**
+- *Tests:* 4,306 of 4,306 in 110 suites, 3 new. *Types* pass. eslint on the test: no errors.
+- *In the dev server* (this worktree's, on 3000), on Wrigley, Lambeau and Sahlen Field at 1,280
+  and 375 px, with the text hidden and every pixel under its box read off a screenshot: the
+  figures above, the same as the simulation in the plan. On Wrigley in the app's browser: the
+  new badge, no console errors.
+- *The built CSS:* production builds of `main` (86ce252a8) and of this change, in scratch copies.
+  17 of 19 stylesheets are byte-identical. The stadium pages' differs only in the badge's
+  `background`. The 19th holds the privacy tools' and the GPC indicator's CSS modules in the
+  other order, the same pair §50's builds found swapped the other way round, so their order
+  varies from build to build, whatever the change.
+
 ---
 ---
 
