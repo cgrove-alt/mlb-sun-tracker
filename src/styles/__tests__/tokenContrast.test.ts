@@ -93,10 +93,11 @@ describe('the Shade guide badge', () => {
 
 // The header's search button: its magnifier is drawn in the button's color, and
 // with more contrast so is its box. An icon that identifies a control needs 3:1
-// against the field's white (§52).
-it('the search button is at least 3:1 on white', () => {
+// against the field's white, at rest (§52) and hovered (§54).
+it.each(['.search-button', '.search-button:hover'])('%s is at least 3:1 on white', (selector) => {
   const css = fs.readFileSync(path.join(stylesDir, '..', '..', 'components', 'StickyTopNav.css'), 'utf8');
-  let color = css.match(/\n\.search-button \{[^}]*?\n\s*color:\s*([^;]+);/)?.[1].trim() ?? '';
+  const rule = new RegExp(`\\n${selector.replace(/[.:]/g, '\\$&')} \\{[^}]*?\\n\\s*color:\\s*([^;]+);`);
+  let color = css.match(rule)?.[1].trim() ?? '';
   const ref = color.match(/^var\(--([\w-]+)\)$/);
   if (ref) color = value('tokens.css', ref[1]) ?? '';
   expect(color).toMatch(/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/);
