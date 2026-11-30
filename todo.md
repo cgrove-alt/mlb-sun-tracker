@@ -8673,6 +8673,139 @@ the hamburger's beside it. Nothing else.
   color. The 19th is the privacy tools' and GPC indicator's modules in the other order again
   (§51), which varies from build to build.
 
+**Merged and live:** PR #128 as 5ef3b9d6c (2026-11-30 17:56:56 UTC), all four checks passed; its
+tree is the one tested, 8f0078378 (code as of 2dc641ae8). Production deployment 8173959597, made
+by itself 109 s after the merge, no manual promote. Nine pages answer as build 5ef3b9d6c126 on
+bare URLs (`/`, Wrigley, Lambeau, Sahlen Field, the finder, `/guide`, `/faq`, `/stadiums`,
+`/blog`), each a fresh prerender (age 0). The 12 stylesheets those pages load are byte-identical
+to §52's scratch production build; `.search-button` has `color:var(--ink-700)`. Read with curl
+only: no browser on the live site.
+
+## §53 The finder's stylesheet reaches into the site menu (plan, 2026-11-30)
+
+Asked: "fix it here", the finder's invisible menu close button left in §52. Branch
+`fix/finder-menu-close`, from `main` at 5ef3b9d6c (PR #128).
+
+### Findings
+
+**The fault.** On the finder, with the site menu open, the close button's ✕ is white on the
+menu's near-white panel (`rgba(255, 255, 255, 0.95)`): nothing to see, with or without more
+contrast. On every other page it's #212121 in a round grey button.
+
+*The cause:* `src/MobileApp.css`, the finder's own stylesheet (loaded on the finder only, at
+every width), starts with `@import './components/MobileHeader.css'; /* For menu styles */`.
+`MobileHeader.css` styles a header no page renders any more (`MobileHeader.tsx` is imported by
+nothing since 2917aa3d4, "Replace mobile header with sun information banner"). Its
+`.mobile-menu-close { color: white; background: rgba(255,255,255,.2); border-radius: 6px }`,
+meant for that header's dark bar, has the same class name as the site menu's close button
+(`StickyTopNav`), so on the finder it lands on that.
+
+**Two more of the same.** The site menu, header, skip links and footer are the same components
+on every page, so on the finder they should look as they do on Wrigley. Compared element by
+element, with the menu open, at 1,280 and 375 px, with and without more contrast:
+- *The menu's section titles* ("Popular Stadiums", "Search All Stadiums", "Navigate") are
+  12 px grey (#6B7280) on Wrigley, and on the finder 32 px at 1,280 and 10 px at 375, near-black.
+  `MobileApp.css` has three `.mobile-section-title` rules for the finder's own headings ("Game
+  Weather"), and the site menu's titles have that class name too.
+- *The site's skip link*, focused, is 16 px on Wrigley and 14 px on the finder, with a smaller
+  radius. `MobileApp.css`'s `.skip-link` rules are for the finder's own two skip links, and the
+  site's has that class name too. (Unfocused, it's still clipped out of sight.)
+- The footer is the same on both. Two other differences at 375 px aren't from the finder's
+  stylesheet: the search fields' padding (the same global `input` rules, loaded in a different
+  order on the two pages), and the hamburger's ✕ when open (stadium pages' `KillOverhang`
+  turns transforms off at ≤768 px on purpose).
+
+Nothing else in `MobileHeader.css` (or `MobileMenu.css`, which it imports) matches anything a
+page renders: its other classes are only in `MobileHeader.tsx` and `MobileMenuPortal.tsx`,
+neither rendered. Its four `@keyframes`: `pulse-header` and `slideInMenu` are only its own;
+its `fadeIn` and `slideInRight` are the same as `App.css`'s, which the finder loads later
+anyway, so the finder's animations don't change. *(Wrong for `fadeIn` in production; see C5.)*
+
+### Plan
+
+- [x] C1 (b84d16b42, with C2, C3 and C5). The test first: a new `src/styles/__tests__/finderStyles.test.ts` reads `MobileApp.css`
+      with postcss (following its `@import`s), and the class names in the site-wide
+      components' markup (`StickyTopNav`, `SkipLinks`, `FooterModern`). It fails on any
+      `MobileApp.css` selector whose classes are all site-wide ones, so it could land on
+      them. It should fail on `.mobile-menu-close`, `.mobile-section-title` and `.skip-link`.
+      (It did, on those eight selectors: three, three and two.)
+- [x] C2 (b84d16b42). `MobileApp.css`: delete the `@import './components/MobileHeader.css'` line.
+- [x] C3 (b84d16b42). `MobileApp.css`: the three `.mobile-section-title` rules and the two `.skip-link` rules
+      become `:where(.mobile-app) .mobile-section-title` and so on. They then apply only inside
+      the finder's own `<div className="mobile-app">`, where its headings and skip links are.
+      `:where()` adds no specificity, so the finder's own elements resolve exactly as before.
+- [x] C5 (b84d16b42; added while checking, not in the plan as agreed). `MobileApp.css` defines
+      its own `@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }`, and the test also
+      holds it to defining every animation it uses. The production builds found it: the
+      finder's `.mobile-empty-state` animates with `fadeIn`, which `MobileApp.css` never
+      defined; it came with the import. In production `App.css` loads once, in the layout's
+      stylesheet, before `ErrorBoundary.css`, whose `fadeIn` also slides 10 px up. The finder's
+      own sheet loads last, so its `MobileHeader.css` copy (a plain fade) was the one that
+      counted. Without it, `ErrorBoundary.css`'s would. (In the dev server `App.css` loads a
+      second time in the finder's bundle, which hid this.) With its own copy in the same sheet,
+      the finder ends with the same `fadeIn` as before, in whatever order the sheets load.
+- [x] C4. Checks: all tests, types, eslint on the test. In the dev server, against snapshots of
+      the finder taken before the change (every element as loaded, with the site menu open,
+      and each skip link focused, at 1,280 and 375 px, with and without more contrast; two
+      snapshots taken now agree exactly): only the site menu's close button and section titles
+      and the site's skip link change, and the finder-vs-Wrigley comparison finds them the same.
+      A production build in a scratch copy against one of `main`: only the finder's stylesheet
+      differs, in those rules. Then the review.
+
+**What a fan sees:** on the finder, the site menu's close button is the round grey ✕ it is on
+every other page, and its section titles are the same small grey caps. A keyboard user's skip
+link looks as it does elsewhere. Nothing else on the finder changes.
+
+**Not planned:**
+- Deleting `MobileHeader.tsx`, `MobileHeader.css`, `MobileMenu.css` and `MobileMenuPortal.tsx`,
+  which nothing renders. Unused, but removing them is a clean-up of its own.
+- The other direction: the site-wide `StickyTopNav.css` and `SkipLinks.css` also style the
+  finder's own `.mobile-section-title` headings and `.skip-link`s. That's how they look today,
+  and C3 leaves it so.
+- The search fields' padding at 375 px and the hamburger's ✕ on stadium pages (above): not this
+  stylesheet.
+
+### §53 Review (2026-11-30)
+
+**What changed:** one commit, b84d16b42, after "Yes, build it". All in `src/MobileApp.css`, plus
+a new test:
+- *The `@import` of `MobileHeader.css` is gone.*
+- *Five rules are scoped to the finder's own markup:* the three `.mobile-section-title` rules
+  and the two `.skip-link` rules are `:where(.mobile-app) …`, with a comment at the top saying
+  why.
+- *Its own `@keyframes fadeIn`* (C5, added while checking), the plain fade its empty state used
+  to get from the import.
+- *`finderStyles.test.ts`:* `MobileApp.css` (and anything it imports) may have no selector made
+  only of class names that the header and menu, the skip links or the footer use, and must
+  define every animation it uses. Before the fix the first failed on eight selectors and the
+  second on `fadeIn`.
+
+**What a fan sees:** on the finder, the site menu's close button is the round grey ✕ (#212121)
+it is on every other page, not white on white. The menu's section titles are 12 px grey caps
+(#6B7280), not 32 px (10 px on phones). A keyboard user's skip link is 16 px, as elsewhere.
+Nothing else on the finder changes.
+
+**Checks:**
+- *Tests:* 4,310 of 4,310 in 111 suites, 3 new. *Types* pass. eslint on the test: no errors.
+- *The finder in the dev server*, against snapshots taken before the change (every element as
+  loaded, with the site menu open, and each skip link focused; at 1,280 and 375 px, with and
+  without more contrast; two before-snapshots agreed exactly, and so did two after): the
+  only changes are the close button and its ✕ (#212121 on its grey circle), the menu's three
+  section titles and their icons (#6B7280, 12 px, and the menu panels that hold them get
+  shorter at 1,280), and the site's skip link (clipped to 1 px unfocused, 16 px focused). The
+  finder's own two skip links are the same.
+- *The finder against Wrigley:* the header and menu, open, are now the same element for
+  element at 1,280 px. At 375 px what's left is not this stylesheet (the search fields'
+  padding and so the nav's right side by 4 px, and the hamburger's ✕; see Findings). The
+  site's skip link, focused, is the same at both widths; unfocused at 375 it's 44 px tall
+  against 48 px, clipped out of sight, as before. The footer was and is the same.
+- *The built CSS:* production builds of `main` (5ef3b9d6c) and of this change, in scratch copies.
+  17 of 19 stylesheets are byte-identical. The finder's loses 177 declarations, all
+  `MobileHeader.css`'s and `MobileMenu.css`'s, and has the five rules (20 declarations) under
+  `:where(.mobile-app)`, unchanged otherwise; the minifier keeps `:where()`. Its `fadeIn` is
+  the same plain fade as before. The 19th is the privacy and GPC modules in the other order,
+  as in §51 and §52.
+
 ---
 ---
 
