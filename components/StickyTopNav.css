@@ -837,12 +837,10 @@
   }
 }
 
-/* Extra small mobile devices - hide search entirely, show in menu only */
+/* Extra small mobile devices - hide search entirely, show in menu only.
+   The site's name stays: without the search box it fits down to 320px, and
+   iPhone 12 to 16 are 390px wide. */
 @media (max-width: 390px) {
-  .logo-text {
-    display: none;
-  }
-
   .nav-search {
     display: none; /* Hide search on very small screens - available in hamburger menu */
   }
