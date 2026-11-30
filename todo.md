@@ -8806,6 +8806,82 @@ Nothing else on the finder changes.
   the same plain fade as before. The 19th is the privacy and GPC modules in the other order,
   as in §51 and §52.
 
+**Merged and live:** PR #129 as 77c3cf119 (2026-11-30 20:36:54 UTC), all four checks passed; its
+tree is the one tested, f7cf455d8 (code as of b84d16b42). Production deployment 8177713879, made
+by itself 98 s after the merge, no manual promote. Nine pages answer as build 77c3cf119db6 on
+bare URLs (`/`, Wrigley, Lambeau, Sahlen Field, the finder, `/guide`, `/faq`, `/stadiums`,
+`/blog`), each a fresh prerender (age 0). The 12 stylesheets those pages load, and the
+finder's own chunk (693debd09b2e5b43.css), are byte-identical to a production build of
+77c3cf119 in a scratch copy (the §53 scratch builds had been cleared by then, so it was built
+again); the finder's chunk has no `mobile-header` rules and has
+`:where(.mobile-app) .mobile-section-title`. Read with curl only: no browser on the live site.
+
+## §54 The search button's orange on hover (plan, 2026-11-30)
+
+Asked: "fix the search button's hover orange contrast", left as is in §52. Branch
+`fix/search-hover-contrast`, from `main` at 77c3cf119 (PR #129).
+
+### Findings
+
+**The fault.** Hovering the header's search button (above 768 px) turns its magnifier #ff6b35,
+the logo's orange (`StickyTopNav.css`: `.search-button:hover { color: #ff6b35 }`): 2.84:1 on the
+field's white, under the 3:1 an icon needs. With more contrast its box turns that orange too,
+2.84:1. Measured hovering it on Wrigley at 1,280 px, with and without more contrast.
+
+*The cause:* the hover uses the brand orange as it is, and that orange is light (60% lightness).
+
+**The fix that fits.** Tailwind's orange-700, #C2410C: 5.18:1 on white, and almost the same hue
+(17° against #ff6b35's 16°; orange-600, #EA580C, is only 3.56:1 and yellower). `tokens.css` has no
+orange (its `--warning` #B45309 is amber, and means a warning). Simulated: hovered, the
+magnifier is 5.18:1 with or without more contrast, and with more contrast so is its box.
+
+**The same orange elsewhere in the header and menu** (`StickyTopNav.css`), not asked here:
+- *Text:* the menu's link for the page you're on is white on an orange gradient (#ff6b35 to
+  #f77737, 2.84 to 2.75:1, where text needs 4.5), on `/`, `/faq`, `/blog` and the like.
+  Venue links in the menu turn #ff6b35 on hover (2.84:1).
+- *Borders that show a state:* the search fields' border when focused by mouse (keyboard focus
+  also gets the blue ring), and the open league toggle's left edge: 2.84:1, under 3:1.
+- *Decoration:* the popular-stadium cards' border on hover, and the logo's gradient text.
+
+### Plan
+
+- [x] H1 (356b73dc0, with H2). The test first: `src/styles/__tests__/tokenContrast.test.ts` also reads
+      `.search-button:hover`'s `color` in `components/StickyTopNav.css` and holds it to 3:1 on
+      white, like §52's check of its resting color. It should fail on #ff6b35 (2.84). (It did.)
+- [x] H2 (356b73dc0). `components/StickyTopNav.css`: `.search-button:hover { color: #C2410C; }`. One line.
+- [x] H3. Checks: all tests, types, eslint on the test. In the dev server at 1,280 px on the 18
+      pages, hovering the button, with and without more contrast: #C2410C, 5.18:1 on the field,
+      and the same box. A production build in a scratch copy against one of `main`: only the
+      header's stylesheet differs, in that one declaration. Then the review.
+
+**What a fan sees:** above 768 px, hovering the search field's magnifier turns it a deeper
+orange instead of a pale one. With more contrast its box does the same. Nothing else.
+
+**Not planned:**
+- The other uses of the orange (above). The active link's white text is the one that fails for
+  text, so it's the next to fix; changing the orange everywhere is a brand decision.
+
+### §54 Review (2026-11-30)
+
+**What changed:** one commit, 356b73dc0, after "Yes, build it":
+- *`components/StickyTopNav.css`:* `.search-button:hover`'s color is #C2410C (with a comment
+  giving both figures), in place of #ff6b35.
+- *The contrast test:* §52's check of the button's color is now two, at rest and hovered, both
+  held to 3:1 on white. Before the fix the hovered one failed at 2.84.
+
+**What a fan sees:** above 768 px, hovering the search field's magnifier turns it a deeper
+orange, 5.18:1 on the field where it was 2.84:1. With more contrast, its box does the same.
+Nothing else.
+
+**Checks:**
+- *Tests:* 4,311 of 4,311 in 111 suites, 1 new. *Types* pass. eslint on the test: no errors.
+- *In the dev server* (this worktree's, on 3000), hovering the button on the 18 pages at 1,280
+  px (36 page loads, no page errors): #C2410C, 5.18:1 on the field, with no box, or a 2 px box
+  in it with more contrast.
+- *The built CSS:* production builds of `main` (77c3cf119) and of this change, in scratch copies.
+  18 of 19 stylesheets are byte-identical. The header's differs only in `.search-button:hover`'s
+  color.
+
 ---
 ---
 
