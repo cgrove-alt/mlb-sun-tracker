@@ -23,7 +23,7 @@ export default function ContactPage() {
             <div>
               <h3 className="font-semibold text-lg mb-2">General Inquiries</h3>
               <p className="text-ink-700">
-                <a href="mailto:info@theshadium.com" className="text-blue-600 hover:underline">
+                <a href="mailto:info@theshadium.com" className="text-blue-600 hover:underline max-md:inline-flex max-md:min-h-[48px] max-md:items-center">
                   info@theshadium.com
                 </a>
               </p>
@@ -32,7 +32,7 @@ export default function ContactPage() {
             <div>
               <h3 className="font-semibold text-lg mb-2">Technical Support</h3>
               <p className="text-ink-700">
-                <a href="mailto:support@theshadium.com" className="text-blue-600 hover:underline">
+                <a href="mailto:support@theshadium.com" className="text-blue-600 hover:underline max-md:inline-flex max-md:min-h-[48px] max-md:items-center">
                   support@theshadium.com
                 </a>
               </p>
@@ -41,7 +41,7 @@ export default function ContactPage() {
             <div>
               <h3 className="font-semibold text-lg mb-2">Privacy Rights Requests</h3>
               <p className="text-ink-700 mb-2">
-                <a href="mailto:legal@theshadium.com" className="text-blue-600 hover:underline">
+                <a href="mailto:legal@theshadium.com" className="text-blue-600 hover:underline max-md:inline-flex max-md:min-h-[48px] max-md:items-center">
                   legal@theshadium.com
                 </a>
               </p>
@@ -55,7 +55,7 @@ export default function ContactPage() {
             <div>
               <h3 className="font-semibold text-lg mb-2">Partnership Opportunities</h3>
               <p className="text-ink-700">
-                <a href="mailto:partnerships@theshadium.com" className="text-blue-600 hover:underline">
+                <a href="mailto:partnerships@theshadium.com" className="text-blue-600 hover:underline max-md:inline-flex max-md:min-h-[48px] max-md:items-center">
                   partnerships@theshadium.com
                 </a>
               </p>
@@ -64,7 +64,7 @@ export default function ContactPage() {
             <div>
               <h3 className="font-semibold text-lg mb-2">Legal Inquiries</h3>
               <p className="text-ink-700">
-                <a href="mailto:legal@theshadium.com" className="text-blue-600 hover:underline">
+                <a href="mailto:legal@theshadium.com" className="text-blue-600 hover:underline max-md:inline-flex max-md:min-h-[48px] max-md:items-center">
                   legal@theshadium.com
                 </a>
               </p>
@@ -73,7 +73,7 @@ export default function ContactPage() {
             <div>
               <h3 className="font-semibold text-lg mb-2">Media & Press</h3>
               <p className="text-ink-700">
-                <a href="mailto:media@theshadium.com" className="text-blue-600 hover:underline">
+                <a href="mailto:media@theshadium.com" className="text-blue-600 hover:underline max-md:inline-flex max-md:min-h-[48px] max-md:items-center">
                   media@theshadium.com
                 </a>
               </p>
