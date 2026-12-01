@@ -15,8 +15,13 @@ beforeEach(() => {
 });
 
 describe('StickyTopNav navigation, routing, and accessibility', () => {
-  it('renders visible desktop top-level hub links and zero h4 elements', () => {
+  it('renders BrandLogo SVG mark, visible desktop top-level hub links, zero h4 elements, and zero UI emojis', () => {
     const { container } = render(<StickyTopNav />);
+    const logoLink = container.querySelector('a.nav-logo');
+    expect(logoLink).not.toBeNull();
+    expect(logoLink?.querySelector('svg')).not.toBeNull();
+    expect(logoLink?.textContent).toContain('The Shadium');
+
     expect(screen.getByRole('link', { name: 'Shade Finder' })).toHaveAttribute('href', '/seats-shade-finder');
     expect(screen.getByRole('link', { name: 'MLB' })).toHaveAttribute('href', '/league/mlb');
     expect(screen.getByRole('link', { name: 'NFL' })).toHaveAttribute('href', '/league/nfl');
@@ -24,9 +29,12 @@ describe('StickyTopNav navigation, routing, and accessibility', () => {
     expect(screen.getByRole('link', { name: 'All Stadiums' })).toHaveAttribute('href', '/stadiums');
     expect(screen.getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/guide');
     expect(container.querySelectorAll('h4')).toHaveLength(0);
+
+    // Zero UI emojis anywhere in navigation header or drawer
+    expect(container.textContent).not.toMatch(/[☀️⭐🔍🏠🎯📖📰⚙️❓⚾🏈🏟️📍]/u);
   });
 
-  it('keeps the closed drawer inert and hidden, and closes on Escape', () => {
+  it('keeps the closed drawer inert and hidden, hides header menu toggle while open, and closes on Escape', () => {
     render(<StickyTopNav />);
     const drawer = document.getElementById('site-nav-drawer') as HTMLDivElement & { inert?: boolean };
     expect(drawer).toHaveAttribute('aria-hidden', 'true');
@@ -36,10 +44,12 @@ describe('StickyTopNav navigation, routing, and accessibility', () => {
     fireEvent.click(openBtn);
     expect(drawer).toHaveAttribute('aria-hidden', 'false');
     expect(drawer.inert).toBe(false);
+    expect(openBtn).toHaveClass('is-hidden');
 
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(drawer).toHaveAttribute('aria-hidden', 'true');
     expect(drawer.inert).toBe(true);
+    expect(openBtn).not.toHaveClass('is-hidden');
   });
 
   it('routes NFL and MiLB search results directly to /stadium/* with zero /venue/* links', async () => {

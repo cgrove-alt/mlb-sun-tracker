@@ -3,78 +3,168 @@
 import React from 'react';
 import Link from 'next/link';
 import { VENUE_COUNT } from '../src/data/venueCount';
+import {
+  BaseballIcon,
+  BrandLogo,
+  CloudSunIcon,
+  FootballIcon,
+  SunIcon,
+} from '../src/components/Icons';
 
 const FooterModern: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
+  const linkClass =
+    'text-sm text-ink-200 visited:text-ink-200 hover:text-white hover:underline underline-offset-4 transition-colors';
+
   return (
-    <footer id="footer" className="mt-auto border-t border-ink-200 bg-white" role="contentinfo">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
+    <footer
+      id="footer"
+      className="mt-auto border-t border-white/10 bg-[#0B1F3A] text-white"
+      role="contentinfo"
+    >
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Brand Section */}
           <div>
-            <p className="text-lg font-bold text-ink-900 mb-2">The Shadium</p>
-            <p className="text-sm text-ink-700 mb-3">
-              Find the shade for your game at {VENUE_COUNT} MLB, MiLB and NFL venues.
+            <div className="mb-3">
+              <Link
+                href="/"
+                className="inline-flex items-center rounded-md text-white visited:text-white hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun-500"
+              >
+                <BrandLogo variant="dark" size="sm" />
+              </Link>
+            </div>
+            <p className="text-sm text-ink-200 leading-relaxed mb-4 max-w-xs">
+              Find the shade for your game at {VENUE_COUNT} MLB, MiLB and NFL venues using solar geometry and venue architecture.
             </p>
-            <p className="text-xs text-ink-600">
+            <p className="text-xs text-ink-300 mb-0">
               © {currentYear} The Shadium™. All rights reserved.
             </p>
           </div>
 
           {/* Stadium Hubs */}
           <div>
-            <p className="font-semibold text-ink-900 mb-2 text-sm">Stadiums &amp; Finder</p>
-            <ul className="space-y-1.5">
-              <li><Link href="/seats-shade-finder" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Full Shade Finder</Link></li>
-              <li><Link href="/league/mlb" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">MLB Ballparks</Link></li>
-              <li><Link href="/league/nfl" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">NFL Stadiums</Link></li>
-              <li><Link href="/league/milb" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">MiLB Parks</Link></li>
-              <li><Link href="/stadiums" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">All Stadiums</Link></li>
+            <p className="font-display font-semibold text-white uppercase tracking-[0.08em] mb-3 text-xs">
+              Stadiums &amp; Finder
+            </p>
+            <ul className="space-y-2 list-none p-0 m-0">
+              <li className="m-0">
+                <Link href="/seats-shade-finder" className={linkClass}>
+                  Full Shade Finder
+                </Link>
+              </li>
+              <li className="m-0">
+                <Link href="/league/mlb" className={linkClass}>
+                  MLB Ballparks
+                </Link>
+              </li>
+              <li className="m-0">
+                <Link href="/league/nfl" className={linkClass}>
+                  NFL Stadiums
+                </Link>
+              </li>
+              <li className="m-0">
+                <Link href="/league/milb" className={linkClass}>
+                  MiLB Parks
+                </Link>
+              </li>
+              <li className="m-0">
+                <Link href="/stadiums" className={linkClass}>
+                  All Stadiums
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Guides & Info */}
           <div>
-            <p className="font-semibold text-ink-900 mb-2 text-sm">Quick Links</p>
+            <p className="font-display font-semibold text-white uppercase tracking-[0.08em] mb-3 text-xs">
+              Quick Links
+            </p>
             <div className="grid grid-cols-2 gap-x-4">
-              <ul className="space-y-1.5">
-                <li><Link href="/guide" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Shade Guides</Link></li>
-                <li><Link href="/blog" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Blog</Link></li>
-                <li><Link href="/how-it-works" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">How It Works</Link></li>
-                <li><Link href="/faq" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">FAQ</Link></li>
-                <li><Link href="/attributions" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Attributions</Link></li>
+              <ul className="space-y-2 list-none p-0 m-0">
+                <li className="m-0">
+                  <Link href="/guide" className={linkClass}>
+                    Shade Guides
+                  </Link>
+                </li>
+                <li className="m-0">
+                  <Link href="/blog" className={linkClass}>
+                    Blog
+                  </Link>
+                </li>
+                <li className="m-0">
+                  <Link href="/how-it-works" className={linkClass}>
+                    How It Works
+                  </Link>
+                </li>
+                <li className="m-0">
+                  <Link href="/faq" className={linkClass}>
+                    FAQ
+                  </Link>
+                </li>
+                <li className="m-0">
+                  <Link href="/attributions" className={linkClass}>
+                    Attributions
+                  </Link>
+                </li>
               </ul>
-              <ul className="space-y-1.5">
-                <li><Link href="/contact" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Contact</Link></li>
-                <li><Link href="/terms" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Terms</Link></li>
-                <li><Link href="/privacy" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Privacy</Link></li>
-                <li><Link href="/cookies" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Cookies</Link></li>
-                <li><Link href="/accessibility" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Accessibility</Link></li>
+              <ul className="space-y-2 list-none p-0 m-0">
+                <li className="m-0">
+                  <Link href="/contact" className={linkClass}>
+                    Contact
+                  </Link>
+                </li>
+                <li className="m-0">
+                  <Link href="/terms" className={linkClass}>
+                    Terms
+                  </Link>
+                </li>
+                <li className="m-0">
+                  <Link href="/privacy" className={linkClass}>
+                    Privacy
+                  </Link>
+                </li>
+                <li className="m-0">
+                  <Link href="/cookies" className={linkClass}>
+                    Cookies
+                  </Link>
+                </li>
+                <li className="m-0">
+                  <Link href="/accessibility" className={linkClass}>
+                    Accessibility
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
 
           {/* Privacy Section */}
           <div>
-            <p className="font-semibold text-ink-900 mb-2 text-sm">Privacy Options</p>
-            <ul className="space-y-1.5">
-              <li>
-                <Link href="/privacy#california" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">
+            <p className="font-display font-semibold text-white uppercase tracking-[0.08em] mb-3 text-xs">
+              Privacy Options
+            </p>
+            <ul className="space-y-2 list-none p-0 m-0">
+              <li className="m-0">
+                <Link href="/privacy#california" className={linkClass}>
                   California Privacy Rights
                 </Link>
               </li>
-              <li>
-                <Link href="/privacy#gdpr" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">
+              <li className="m-0">
+                <Link href="/privacy#gdpr" className={linkClass}>
                   EU Privacy Rights
                 </Link>
               </li>
-              <li>
+              <li className="m-0">
                 <button
                   type="button"
-                  className="text-sm text-ink-700 hover:text-primary-700 text-left transition-colors"
+                  className="text-sm text-ink-200 hover:text-white hover:underline underline-offset-4 text-left transition-colors bg-transparent border-0 p-0 cursor-pointer"
                   onClick={() => {
-                    if (typeof window !== 'undefined' && (window as unknown as { showCookiePreferences?: () => void }).showCookiePreferences) {
+                    if (
+                      typeof window !== 'undefined' &&
+                      (window as unknown as { showCookiePreferences?: () => void }).showCookiePreferences
+                    ) {
                       (window as unknown as { showCookiePreferences: () => void }).showCookiePreferences();
                     }
                   }}
@@ -82,8 +172,11 @@ const FooterModern: React.FC = () => {
                   Cookie Preferences
                 </button>
               </li>
-              <li>
-                <Link href="/do-not-sell" className="text-xs text-ink-600 hover:text-primary-700">
+              <li className="m-0">
+                <Link
+                  href="/do-not-sell"
+                  className="text-xs text-ink-300 visited:text-ink-300 hover:text-white hover:underline underline-offset-4 transition-colors"
+                >
                   Do Not Sell My Info
                 </Link>
               </li>
@@ -91,13 +184,31 @@ const FooterModern: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Section - Simplified */}
-        <div className="mt-4 pt-4 border-t border-ink-100">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <p className="text-xs text-ink-600">
-              ⚾ MLB data: MLB Advanced Media • 🏈 NFL schedule: ESPN • 🌤️ Weather: Open-Meteo • ☀️ Sun: NREL Solar Position Algorithm
+        {/* Bottom Attribution Strip */}
+        <div className="mt-8 pt-6 border-t border-white/10">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <p className="text-xs text-ink-200 flex flex-wrap items-center gap-x-3 gap-y-1.5 m-0">
+              <span className="inline-flex items-center gap-1.5">
+                <BaseballIcon size={14} className="text-sun-500 shrink-0" />
+                <span>MLB data: MLB Advanced Media</span>
+              </span>
+              <span aria-hidden="true" className="text-white/30">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <FootballIcon size={14} className="text-sun-500 shrink-0" />
+                <span>NFL schedule: ESPN</span>
+              </span>
+              <span aria-hidden="true" className="text-white/30">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <CloudSunIcon size={14} className="text-sun-500 shrink-0" />
+                <span>Weather: Open-Meteo</span>
+              </span>
+              <span aria-hidden="true" className="text-white/30">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <SunIcon size={14} className="text-sun-500 shrink-0" />
+                <span>Sun: NREL Solar Position Algorithm</span>
+              </span>
             </p>
-            <p className="text-xs text-ink-600">
+            <p className="text-xs text-ink-300 m-0 shrink-0">
               Not affiliated with MLB, MiLB, or NFL. Calculations are estimates.
             </p>
           </div>

@@ -6,6 +6,25 @@ import { usePathname, useRouter } from 'next/navigation';
 import type { UnifiedVenue } from '../src/data/unifiedVenues';
 import { VENUE_COUNT, MLB_COUNT, NFL_COUNT, MILB_COUNT } from '../src/data/venueCount';
 import { useHapticFeedback } from '../src/hooks/useHapticFeedback';
+import {
+  BaseballIcon,
+  BookOpenIcon,
+  BrandLogo,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  CompassIcon,
+  FootballIcon,
+  HelpCircleIcon,
+  HomeIcon,
+  MenuIcon,
+  NewspaperIcon,
+  SearchIcon,
+  SettingsIcon,
+  SparklesIcon,
+  StadiumIcon,
+  TargetIcon,
+  XIcon,
+} from '../src/components/Icons';
 import './StickyTopNav.css';
 
 interface SearchResult {
@@ -246,12 +265,16 @@ export default function StickyTopNav() {
 
   return (
     <>
-      <nav id="main-navigation" className={`sticky-top-nav ${isScrolled ? 'scrolled' : ''}`} role="navigation" aria-label="Main navigation">
+      <nav
+        id="main-navigation"
+        className={`sticky-top-nav ${isScrolled ? 'scrolled' : ''}`}
+        role="navigation"
+        aria-label="Main navigation"
+      >
         <div className="nav-container">
           <div className="nav-content">
             <Link href="/" className="nav-logo">
-              <span className="logo-icon" aria-hidden="true">☀️</span>
-              <span className="logo-text">The Shadium</span>
+              <BrandLogo variant="light" size="sm" />
             </Link>
 
             <ul className="desktop-nav-links">
@@ -276,7 +299,7 @@ export default function StickyTopNav() {
                 <form onSubmit={handleSearchSubmit} role="search" aria-label="Header stadium search">
                   <input
                     type="search"
-                    placeholder="Search: Yankee Stadium, Dodgers..."
+                    placeholder="Search stadiums, teams..."
                     value={searchQuery}
                     onChange={(e) => handleSearch(e.target.value)}
                     onFocus={() => {
@@ -302,10 +325,7 @@ export default function StickyTopNav() {
                     aria-label="Search"
                     title="Search"
                   >
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.5" />
-                      <path d="M13 13L16.5 16.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                    </svg>
+                    <SearchIcon size={17} />
                   </button>
                 </form>
 
@@ -348,7 +368,7 @@ export default function StickyTopNav() {
               <button
                 ref={hamburgerRef}
                 type="button"
-                className="hamburger-menu"
+                className={`hamburger-menu ${isMenuOpen ? 'is-hidden' : ''}`}
                 onClick={() => {
                   haptic.tap();
                   setIsMenuOpen((prev) => !prev);
@@ -357,9 +377,7 @@ export default function StickyTopNav() {
                 aria-expanded={isMenuOpen}
                 aria-controls="site-nav-drawer"
               >
-                <span className={`hamburger-line ${isMenuOpen ? 'open' : ''}`}></span>
-                <span className={`hamburger-line ${isMenuOpen ? 'open' : ''}`}></span>
-                <span className={`hamburger-line ${isMenuOpen ? 'open' : ''}`}></span>
+                <MenuIcon size={22} />
               </button>
             </div>
           </div>
@@ -375,7 +393,10 @@ export default function StickyTopNav() {
         aria-label="Site navigation menu"
         aria-hidden={!isMenuOpen}
       >
-        <div className="mobile-menu-content">
+        <div className="mobile-drawer-header">
+          <Link href="/" className="mobile-drawer-brand" onClick={closeMobileMenu}>
+            <BrandLogo variant="light" size="sm" />
+          </Link>
           <button
             ref={closeButtonRef}
             type="button"
@@ -384,38 +405,17 @@ export default function StickyTopNav() {
             aria-label="Close menu"
             title="Close menu"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
+            <XIcon size={20} />
           </button>
+        </div>
 
+        <div className="mobile-menu-content">
           <div className="mobile-nav-links">
-            <div className="mobile-nav-section mobile-section-popular">
-              <p className="mobile-section-title">
-                <span className="section-icon" aria-hidden="true">⭐</span>
-                Popular Stadiums
-              </p>
-              <div className="popular-stadiums-grid">
-                {POPULAR_STADIUMS.map((stadium) => (
-                  <Link
-                    key={stadium.id}
-                    href={`/stadium/${stadium.id}`}
-                    className="popular-stadium-card"
-                    onClick={() => {
-                      haptic.tap();
-                      closeMobileMenu();
-                    }}
-                  >
-                    <span className="stadium-name">{stadium.team}</span>
-                    <span className="stadium-venue">{stadium.name}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
             <div className="mobile-nav-section">
               <p className="mobile-section-title">
-                <span className="section-icon" aria-hidden="true">🔍</span>
+                <span className="section-icon" aria-hidden="true">
+                  <SearchIcon size={15} />
+                </span>
                 Search All Stadiums
               </p>
 
@@ -423,7 +423,7 @@ export default function StickyTopNav() {
                 <form onSubmit={handleSearchSubmit} role="search" aria-label="Menu stadium search">
                   <input
                     type="search"
-                    placeholder={`Search ${VENUE_COUNT} stadiums: Yankee Stadium, Dodgers...`}
+                    placeholder={`Search ${VENUE_COUNT} stadiums, teams, cities...`}
                     value={searchQuery}
                     onChange={(e) => handleSearch(e.target.value)}
                     onFocus={() => ensureVenuesLoaded()}
@@ -442,7 +442,14 @@ export default function StickyTopNav() {
                             className="mobile-search-result"
                             onClick={closeMobileMenu}
                           >
-                            <span>{result.name}</span>
+                            <div className="result-header">
+                              <span className="mobile-search-result-name">{result.name}</span>
+                              {result.league && (
+                                <span className={`league-badge league-${result.league.toLowerCase()}`}>
+                                  {result.league}
+                                </span>
+                              )}
+                            </div>
                             <span className="team-label">{result.team}</span>
                           </Link>
                         ))}
@@ -471,10 +478,12 @@ export default function StickyTopNav() {
                   aria-label="Toggle MLB stadiums menu"
                   aria-controls="mlb-venues-menu"
                 >
-                  MLB Stadiums ({MLB_COUNT})
-                  <svg className="toggle-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                    <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
+                  <span className="mobile-league-toggle-label">
+                    <BaseballIcon size={18} className="mobile-nav-svg" />
+                    <span>MLB Ballparks</span>
+                    <span className="mobile-league-count">{MLB_COUNT}</span>
+                  </span>
+                  <ChevronDownIcon size={16} className="toggle-arrow" />
                 </button>
                 {isMLBOpen && (
                   <div id="mlb-venues-menu" className="mobile-venues-menu" role="region" aria-label="MLB stadiums list">
@@ -488,7 +497,7 @@ export default function StickyTopNav() {
                         className="mobile-venue-link"
                         onClick={closeMobileMenu}
                       >
-                        {venue.name}
+                        <span className="venue-name-text">{venue.name}</span>
                         <span className="venue-team">{venue.team}</span>
                       </Link>
                     ))}
@@ -508,10 +517,12 @@ export default function StickyTopNav() {
                   aria-label="Toggle NFL venues menu"
                   aria-controls="nfl-venues-menu"
                 >
-                  NFL Venues ({NFL_COUNT})
-                  <svg className="toggle-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                    <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
+                  <span className="mobile-league-toggle-label">
+                    <FootballIcon size={18} className="mobile-nav-svg" />
+                    <span>NFL Stadiums</span>
+                    <span className="mobile-league-count">{NFL_COUNT}</span>
+                  </span>
+                  <ChevronDownIcon size={16} className="toggle-arrow" />
                 </button>
                 {isNFLOpen && (
                   <div id="nfl-venues-menu" className="mobile-venues-menu" role="region" aria-label="NFL venues list">
@@ -525,7 +536,7 @@ export default function StickyTopNav() {
                         className="mobile-venue-link"
                         onClick={closeMobileMenu}
                       >
-                        {venue.name}
+                        <span className="venue-name-text">{venue.name}</span>
                         <span className="venue-team">{venue.team}</span>
                       </Link>
                     ))}
@@ -539,21 +550,21 @@ export default function StickyTopNav() {
                 onClick={closeMobileMenu}
               >
                 <span className="browse-label">
-                  <span className="browse-icon" aria-hidden="true">⚾</span>
-                  MiLB Stadiums
+                  <StadiumIcon size={18} className="mobile-nav-svg" />
+                  MiLB Parks
                 </span>
                 <span className="browse-meta">
-                  <span className="browse-count">{MILB_COUNT} stadiums</span>
-                  <svg className="browse-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <span className="browse-count">{MILB_COUNT} parks</span>
+                  <ChevronRightIcon size={16} className="browse-arrow" />
                 </span>
               </Link>
             </div>
 
             <div className="mobile-nav-section">
               <p className="mobile-section-title">
-                <span className="section-icon" aria-hidden="true">📍</span>
+                <span className="section-icon" aria-hidden="true">
+                  <CompassIcon size={15} />
+                </span>
                 Navigate
               </p>
 
@@ -563,7 +574,8 @@ export default function StickyTopNav() {
                 onClick={closeMobileMenu}
                 aria-current={pathname === '/' ? 'page' : undefined}
               >
-                🏠 Home
+                <HomeIcon size={18} className="mobile-nav-svg" />
+                <span>Home</span>
               </Link>
 
               <Link
@@ -572,7 +584,8 @@ export default function StickyTopNav() {
                 onClick={closeMobileMenu}
                 aria-current={pathname === '/seats-shade-finder' ? 'page' : undefined}
               >
-                🎯 Full Shade Finder (NFL &amp; MiLB)
+                <TargetIcon size={18} className="mobile-nav-svg" />
+                <span>Full Shade Finder (NFL &amp; MiLB)</span>
               </Link>
 
               <Link
@@ -580,7 +593,8 @@ export default function StickyTopNav() {
                 className="nav-link-primary"
                 onClick={closeMobileMenu}
               >
-                ⚾ MLB Seat Shade Map
+                <BaseballIcon size={18} className="mobile-nav-svg" />
+                <span>MLB Seat Shade Map</span>
               </Link>
 
               <Link
@@ -589,7 +603,8 @@ export default function StickyTopNav() {
                 onClick={closeMobileMenu}
                 aria-current={pathname === '/stadiums' ? 'page' : undefined}
               >
-                🏟️ All Stadiums
+                <StadiumIcon size={18} className="mobile-nav-svg" />
+                <span>All Stadiums</span>
               </Link>
 
               <Link
@@ -598,7 +613,8 @@ export default function StickyTopNav() {
                 onClick={closeMobileMenu}
                 aria-current={pathname?.startsWith('/guide') ? 'page' : undefined}
               >
-                📖 Shade Guides
+                <BookOpenIcon size={18} className="mobile-nav-svg" />
+                <span>Shade Guides</span>
               </Link>
 
               <Link
@@ -607,7 +623,8 @@ export default function StickyTopNav() {
                 onClick={closeMobileMenu}
                 aria-current={pathname?.startsWith('/blog') ? 'page' : undefined}
               >
-                📰 Blog
+                <NewspaperIcon size={18} className="mobile-nav-svg" />
+                <span>Blog</span>
               </Link>
 
               <Link
@@ -616,7 +633,8 @@ export default function StickyTopNav() {
                 onClick={closeMobileMenu}
                 aria-current={pathname === '/how-it-works' ? 'page' : undefined}
               >
-                ⚙️ How It Works
+                <SettingsIcon size={18} className="mobile-nav-svg" />
+                <span>How It Works</span>
               </Link>
 
               <Link
@@ -625,8 +643,34 @@ export default function StickyTopNav() {
                 onClick={closeMobileMenu}
                 aria-current={pathname === '/faq' ? 'page' : undefined}
               >
-                ❓ FAQs
+                <HelpCircleIcon size={18} className="mobile-nav-svg" />
+                <span>FAQs</span>
               </Link>
+            </div>
+
+            <div className="mobile-nav-section mobile-section-popular">
+              <p className="mobile-section-title">
+                <span className="section-icon" aria-hidden="true">
+                  <SparklesIcon size={15} />
+                </span>
+                Popular Stadiums
+              </p>
+              <div className="popular-stadiums-grid">
+                {POPULAR_STADIUMS.map((stadium) => (
+                  <Link
+                    key={stadium.id}
+                    href={`/stadium/${stadium.id}`}
+                    className="popular-stadium-card"
+                    onClick={() => {
+                      haptic.tap();
+                      closeMobileMenu();
+                    }}
+                  >
+                    <span className="stadium-venue-title">{stadium.name}</span>
+                    <span className="stadium-team-sub">{stadium.team}</span>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -22,10 +22,14 @@ describe.each([
   });
 });
 
-it('the footer credits ESPN beside the others', () => {
-  expect(render(<FooterModern />).container.textContent).toContain(
-    '⚾ MLB data: MLB Advanced Media • 🏈 NFL schedule: ESPN • 🌤️ Weather: Open-Meteo • ☀️ Sun: NREL Solar Position Algorithm',
-  );
+it('the footer credits ESPN beside the others with crisp SVG icons', () => {
+  const { container } = render(<FooterModern />);
+  const text = container.textContent!.replace(/\s+/g, ' ');
+  expect(text).toContain('MLB data: MLB Advanced Media');
+  expect(text).toContain('NFL schedule: ESPN');
+  expect(text).toContain('Weather: Open-Meteo');
+  expect(text).toContain('Sun: NREL Solar Position Algorithm');
+  expect(container.querySelectorAll('svg').length).toBeGreaterThanOrEqual(5);
 });
 
 it('/attributions says where the NFL directions come from', () => {
