@@ -225,4 +225,43 @@ describe('ArchitecturalBowlMap & SpatialSectionGrid interactive rendering', () =
     fireEvent.click(screen.getByRole('button', { name: /^Section 107,/ }));
     expect(onSelect).toHaveBeenCalledWith('107');
   });
+
+  it('resolves alias selectedId/compareId and resets local deck filter on park switch in SpatialSectionGrid', () => {
+    const firstPitch = stadiumLocalToUTC('2026-07-15', '13:05', yankeesPark.timezone);
+    const yankeesRes = parkGameShade(yankeesPark, yankeesSections, firstPitch, 2);
+    const yankeesById = new Map(yankeesRes.sections.map((s) => [s.sectionId, s]));
+
+    const { rerender } = render(
+      React.createElement(SpatialSectionGrid, {
+        park: yankeesPark,
+        sections: yankeesSections,
+        shadeById: yankeesById,
+        step: 0,
+        selectedId: '120AW',
+        onSelectSection: jest.fn(),
+      }),
+    );
+
+    // Alias "120AW" resolves to primary chip "120A" (parity with ArchitecturalBowlMap).
+    expect(screen.getByRole('button', { name: /^Section 120A,/ })).toHaveAttribute('aria-pressed', 'true');
+
+    // Pick a deck tab, then switch parks -> local deck resets cleanly to "All Decks".
+    const deckFilter = screen.getByRole('group', { name: /Filter section grid by deck level/i });
+    fireEvent.click(within(deckFilter).getByRole('button', { name: 'Main' }));
+    expect(within(deckFilter).getByRole('button', { name: 'Main' })).toHaveAttribute('aria-pressed', 'true');
+
+    const raysRes = parkGameShade(raysPark, raysSections, firstPitch, 2);
+    const raysById = new Map(raysRes.sections.map((s) => [s.sectionId, s]));
+    rerender(
+      React.createElement(SpatialSectionGrid, {
+        park: raysPark,
+        sections: raysSections,
+        shadeById: raysById,
+        step: 0,
+        onSelectSection: jest.fn(),
+      }),
+    );
+
+    expect(within(deckFilter).getByRole('button', { name: 'All Decks' })).toHaveAttribute('aria-pressed', 'true');
+  });
 });

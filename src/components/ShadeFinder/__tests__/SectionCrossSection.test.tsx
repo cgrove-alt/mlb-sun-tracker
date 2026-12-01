@@ -59,4 +59,82 @@ describe('SectionCrossSection architectural elevation cut', () => {
     expect(screen.getByText(/Sun below horizon/i)).toBeInTheDocument();
     expect(container.querySelectorAll('[data-light="sun"]')).toHaveLength(0);
   });
+
+  it('omits back-wall shadow ray on far-rim front-sun shade and guards non-contiguous headlines', () => {
+    // Uncovered section with low sun in front -> far rim shades front rows (or all rows), never back wall.
+    const sec104 = yankeesSections.find((s) => s.id === '104')!;
+    const face = sec104.standCompass!;
+    // Low 11° sun directly facing section 104: far rim (134 ft across 569 ft -> 13.2°) shades front rows!
+    const farRimSnap = computeSectionCrossSection(yankeesPark, sec104, {
+      azimuthDeg: (face + 180) % 360,
+      altitudeDeg: 11,
+    })!;
+    expect(farRimSnap.sunBehindStand).toBe(false);
+    expect(farRimSnap.metrics.coveredFromRow).toBeUndefined();
+    expect(farRimSnap.shadedRowCount).toBeGreaterThan(0);
+
+    const { container } = render(<SectionCrossSection data={farRimSnap} clockLabel="6:35 PM" />);
+    // No shadowCutoffLine shooting rightward off the back wall into the right margin.
+    const rays = container.querySelectorAll('line[marker-end]');
+    expect(rays.length).toBe(3);
+    // Only gridLines, treads, floorLine, and the 3 sun arrows exist; no line starts at backWallX going rightward.
+    const allLines = [...container.querySelectorAll('line')];
+    for (const line of allLines) {
+      const x1 = Number(line.getAttribute('x1'));
+      const x2 = Number(line.getAttribute('x2'));
+      if (x1 > 440 && x2 > x1 + 20) {
+        throw new Error(`Unexpected rightward ray from back wall: x1=${x1} -> x2=${x2}`);
+      }
+    }
+
+    // Non-contiguous shade snapshot (e.g. Row 1 shaded, Row 2 sun, Rows 3..5 shaded) never mislabels Rows 1..2 as sun.
+    const nonContig = {
+      ...farRimSnap,
+      metrics: { ...farRimSnap.metrics, rows: 5 },
+      rowStates: [
+        { row: 1, lit: false },
+        { row: 2, lit: true },
+        { row: 3, lit: false },
+        { row: 4, lit: false },
+        { row: 5, lit: false },
+      ],
+      shadedRowCount: 4,
+      sunlitRowCount: 1,
+      shadedFromRow: 3,
+    };
+    const { container: ncContainer } = render(<SectionCrossSection data={nonContig} />);
+    expect(ncContainer.textContent).toContain('4 of 5 rows shaded');
+    expect(ncContainer.textContent).not.toContain('Rows 1–2 sun');
+  });
+
+  it('keeps sun-behind arrows clear of back-wall height label and generates unique marker IDs in compare views', () => {
+    const sec107 = yankeesSections.find((s) => s.id === '107')!;
+    const behindSnap = computeSectionCrossSection(yankeesPark, sec107, {
+      azimuthDeg: sec107.standCompass!,
+      altitudeDeg: 50,
+    })!;
+    expect(behindSnap.sunBehindStand).toBe(true);
+
+    const { container } = render(
+      <>
+        <SectionCrossSection data={behindSnap} clockLabel="1:35 PM" />
+        <SectionCrossSection data={behindSnap} clockLabel="4:05 PM" />
+      </>,
+    );
+
+    // Unique <marker id> per mounted instance via useId().
+    const markers = [...container.querySelectorAll('marker')];
+    expect(markers).toHaveLength(2);
+    expect(markers[0].id).toBeTruthy();
+    expect(markers[1].id).toBeTruthy();
+    expect(markers[0].id).not.toBe(markers[1].id);
+
+    // Every sun-behind arrow stays strictly left of backWallX (<= 430) so it never crosses ↑ 139ft.
+    const sunLines = [...container.querySelectorAll('line[marker-end]')];
+    expect(sunLines.length).toBe(6);
+    for (const line of sunLines) {
+      expect(Number(line.getAttribute('x1'))).toBeLessThanOrEqual(430);
+      expect(Number(line.getAttribute('x2'))).toBeLessThan(Number(line.getAttribute('x1')));
+    }
+  });
 });

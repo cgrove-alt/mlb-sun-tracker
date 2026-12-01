@@ -8,6 +8,7 @@
  * stepped rows 1..N, overhead deck soffit/lip, back wall/canopy, and the live
  * incoming sun ray at the effective cross-section shadow angle.
  */
+import { useId } from 'react';
 import type { SectionCrossSectionSnapshot } from '../../utils/gameShade';
 import styles from './SectionCrossSection.module.css';
 
@@ -35,13 +36,30 @@ function summaryHeadline(data: SectionCrossSectionSnapshot): string {
   if (data.sunDown) return `Sun below horizon · all ${rows} rows out of sun`;
   if (data.shadedRowCount === rows) return `All ${rows} rows shaded`;
   if (data.sunlitRowCount === rows) return `All ${rows} rows in direct sun`;
-  if (data.shadedFromRow !== null && data.shadedFromRow > 1) {
+  if (
+    data.shadedFromRow !== null &&
+    data.shadedFromRow > 1 &&
+    data.shadedRowCount === rows - data.shadedFromRow + 1
+  ) {
     return `Shade cutoff: Rows ${data.shadedFromRow}–${rows} shaded · Rows 1–${data.shadedFromRow - 1} sun`;
+  }
+  if (data.rowStates.length === rows && !data.rowStates[0].lit && data.rowStates[rows - 1].lit) {
+    let lastFrontShaded = 0;
+    while (lastFrontShaded + 1 < rows && !data.rowStates[lastFrontShaded + 1].lit) {
+      lastFrontShaded += 1;
+    }
+    if (data.shadedRowCount === lastFrontShaded + 1) {
+      const frontLabel = lastFrontShaded === 0 ? 'Row 1' : `Rows 1–${lastFrontShaded + 1}`;
+      const backLabel = lastFrontShaded + 2 === rows ? `Row ${rows}` : `Rows ${lastFrontShaded + 2}–${rows}`;
+      return `${frontLabel} shaded (far rim) · ${backLabel} sun`;
+    }
   }
   return `${data.shadedRowCount} of ${rows} rows shaded`;
 }
 
 export default function SectionCrossSection({ data, clockLabel }: SectionCrossSectionProps) {
+  const uid = useId();
+  const markerId = `${uid}-sun-arrow`;
   const { metrics, rowStates, sunBehindStand, sunDown, roof, effectiveAltitudeDeg } = data;
   const rows = Math.max(1, metrics.rows);
   const tread = metrics.rowDepthFt;
@@ -148,8 +166,12 @@ export default function SectionCrossSection({ data, clockLabel }: SectionCrossSe
     const uy = pixelSlope / normLen;
 
     // Draw 3 clean parallel sunbeam arrows along top edge of diagram.
+    // Keep sun-behind arrows strictly left of backWallX so they never cross the ↑ height label.
     const arrowLen = 36;
-    const anchorXs = sunBehindStand ? [330, 405, 480] : [78, 152, 226];
+    const maxBehindAx = Math.min(430, backWallX - 28);
+    const anchorXs = sunBehindStand
+      ? [round1(maxBehindAx - 130), round1(maxBehindAx - 65), round1(maxBehindAx)]
+      : [78, 152, 226];
     for (const ax of anchorXs) {
       sunArrows.push({
         x1: round1(ax),
@@ -160,12 +182,18 @@ export default function SectionCrossSection({ data, clockLabel }: SectionCrossSe
     }
 
     // Cast shadow line from the physical edge blocking the sun.
-    if (data.shadedRowCount > 0) {
+    // Only cast from overhang lip or back wall when an overhang exists or the sun is behind the stand;
+    // when front sun is blocked by the far rim across the field, shade enters from the field side (PAD_L).
+    if (data.shadedRowCount > 0 && (hasOverhang || sunBehindStand)) {
       const castX = hasOverhang ? lipX : backWallX;
       const castY = hasOverhang ? (sunBehindStand ? deckTopY : soffitY) : backWallTopY;
 
-      // Target row boundary: if there's a clear cutoff row, trace toward that transition row;
+      // Target row boundary: if there's a clear contiguous back cutoff row, trace toward that transition;
       // otherwise trace along exact pixelSlope down to FLOOR_Y.
+      const hasContiguousCutoff =
+        data.shadedRowCount < rows &&
+        data.shadedFromRow !== null &&
+        data.shadedRowCount === rows - data.shadedFromRow + 1;
       const cutoffIdx = data.shadedFromRow !== null ? Math.max(0, data.shadedFromRow - 1) : 0;
       const dt = Math.max(10, (FLOOR_Y - castY) / Math.max(uy, 0.15));
       const rawEndX = castX + ux * dt;
@@ -173,15 +201,8 @@ export default function SectionCrossSection({ data, clockLabel }: SectionCrossSe
       const actualT = Math.abs(ux) > 1e-4 ? (clampedEndX - castX) / ux : dt;
       const endY = Math.min(FLOOR_Y, castY + uy * Math.max(0, actualT));
 
-      // Keep ray visually grounded with the computed shadow region.
-      const targetX =
-        data.shadedRowCount < rows && data.shadedFromRow !== null
-          ? rowRects[cutoffIdx].x
-          : clampedEndX;
-      const targetY =
-        data.shadedRowCount < rows && data.shadedFromRow !== null
-          ? rowRects[cutoffIdx].treadY
-          : round1(endY);
+      const targetX = hasContiguousCutoff ? rowRects[cutoffIdx].x : clampedEndX;
+      const targetY = hasContiguousCutoff ? rowRects[cutoffIdx].treadY : round1(endY);
 
       shadowRay = {
         x1: round1(castX),
@@ -191,10 +212,17 @@ export default function SectionCrossSection({ data, clockLabel }: SectionCrossSe
       };
 
       // Subtle translucent shadow wash behind the ray.
-      if (hasOverhang || sunBehindStand) {
-        const backEdgeX = round1(lastR.x + lastR.w);
-        shadowWashPolygon = `${shadowRay.x1},${shadowRay.y1} ${shadowRay.x2},${shadowRay.y2} ${backEdgeX},${FLOOR_Y} ${backEdgeX},${round1(castY)}`;
+      const backEdgeX = round1(lastR.x + lastR.w);
+      shadowWashPolygon = `${shadowRay.x1},${shadowRay.y1} ${shadowRay.x2},${shadowRay.y2} ${backEdgeX},${FLOOR_Y} ${backEdgeX},${round1(castY)}`;
+    } else if (data.shadedRowCount > 0 && !hasOverhang && !sunBehindStand) {
+      // Far-rim shade enters from the field side (left) across the lower shaded rows.
+      let lastShadedIdx = 0;
+      for (let i = 0; i < rowRects.length; i++) {
+        if (!rowRects[i].lit) lastShadedIdx = i;
       }
+      const rimEndX = round1(rowRects[lastShadedIdx].x + rowRects[lastShadedIdx].w);
+      const rimTopY = rowRects[lastShadedIdx].treadY;
+      shadowWashPolygon = `${PAD_L},${rimTopY} ${rimEndX},${rimTopY} ${rimEndX},${FLOOR_Y} ${PAD_L},${FLOOR_Y}`;
     }
   }
 
@@ -220,7 +248,7 @@ export default function SectionCrossSection({ data, clockLabel }: SectionCrossSe
       >
         <defs>
           <marker
-            id={`sun-arrow-${data.sectionId.replace(/[^a-zA-Z0-9_-]/g, '')}`}
+            id={markerId}
             viewBox="0 0 8 8"
             refX="6"
             refY="4"
@@ -342,7 +370,7 @@ export default function SectionCrossSection({ data, clockLabel }: SectionCrossSe
                 y1={ray.y1}
                 x2={ray.x2}
                 y2={ray.y2}
-                markerEnd={`url(#sun-arrow-${data.sectionId.replace(/[^a-zA-Z0-9_-]/g, '')})`}
+                markerEnd={`url(#${markerId})`}
                 className={styles.sunRay}
               />
             ))}
@@ -373,7 +401,10 @@ export default function SectionCrossSection({ data, clockLabel }: SectionCrossSe
             Row {rows} (Back)
           </text>
         )}
-        {data.shadedFromRow !== null && data.shadedFromRow > 1 && data.shadedFromRow <= rows && (
+        {data.shadedFromRow !== null &&
+          data.shadedFromRow > 1 &&
+          data.shadedFromRow <= rows &&
+          data.shadedRowCount === rows - data.shadedFromRow + 1 && (
           <text
             x={rowRects[data.shadedFromRow - 1].x}
             y={FLOOR_Y + 30}

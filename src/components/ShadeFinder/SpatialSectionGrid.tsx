@@ -7,10 +7,11 @@
  * spatially around the diamond (3B Line -> Behind Home -> 1B Line -> Outfield)
  * with >= 44px tappable labeled chips and 7-step inning shade micro-bars.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { DetailedSection } from '../../types/stadium-complete';
 import type { SectionGameShade } from '../../utils/gameShade';
 import type { ShadeStatus } from '../../utils/shadeEngine';
+import { resolvePrimarySectionId } from '../../data/mlbDeckRings';
 import { compactSectionLabel, groupSectionsSpatially } from './finderModel';
 import styles from './SpatialSectionGrid.module.css';
 
@@ -51,12 +52,23 @@ export default function SpatialSectionGrid({
   onSelectSection,
 }: SpatialSectionGridProps) {
   const [internalDeckId, setInternalDeckId] = useState<string>('all');
+  useEffect(() => {
+    setInternalDeckId('all');
+  }, [park.id]);
+
   const activeDeckId = controlledDeckId ?? internalDeckId;
 
   const deckGroups = useMemo(
     () => groupSectionsSpatially(park.id, sections, park.orientation, park.roof),
     [park.id, sections, park.orientation, park.roof],
   );
+
+  const primaryIds = useMemo(
+    () => new Set(deckGroups.flatMap((g) => g.zones.flatMap((z) => z.sectionIds))),
+    [deckGroups],
+  );
+  const resolvedSelectedId = selectedId ? resolvePrimarySectionId(park.id, selectedId, primaryIds) : undefined;
+  const resolvedCompareId = compareId ? resolvePrimarySectionId(park.id, compareId, primaryIds) : undefined;
 
   const visibleGroups = useMemo(() => {
     if (activeDeckId === 'all') return deckGroups;
@@ -111,8 +123,8 @@ export default function SpatialSectionGrid({
                     {zone.sectionIds.map((id) => {
                       const shade = shadeById.get(id);
                       const status: ShadeStatus | 'none' = shade ? (shade.samples[step]?.status ?? 'none') : 'none';
-                      const isSelected = selectedId === id;
-                      const isCompared = compareId === id && compareId !== selectedId;
+                      const isSelected = resolvedSelectedId === id;
+                      const isCompared = resolvedCompareId === id && resolvedCompareId !== resolvedSelectedId;
 
                       return (
                         <button
