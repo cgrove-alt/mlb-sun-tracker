@@ -79,8 +79,8 @@ describe("an NFL stadium's home games", () => {
     ['at kickoff', '2025-09-07T17:00:00Z', 'Panthers'],
     ['a second after kickoff', '2025-09-07T17:00:01Z', 'Panthers'],
     ['an hour after kickoff', '2025-09-07T18:00:00Z', 'Panthers'],
-    ['three hours after kickoff', '2025-09-07T20:00:00Z', 'Panthers'],
-    ['a minute after that', '2025-09-07T20:01:00Z', 'Texans'],
+    ['three and a half hours after kickoff', '2025-09-07T20:30:00Z', 'Panthers'],
+    ['a minute after that', '2025-09-07T20:31:00Z', 'Texans'],
   ])('%s, the first one listed is right', async (_when, now, awayTeam) => {
     jest.setSystemTime(new Date(now));
     answer(jaguars2025);

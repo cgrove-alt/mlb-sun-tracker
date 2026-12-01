@@ -7,7 +7,7 @@ import { MLBGame, mlbApi, upcomingScheduleRange } from '../services/mlbApi';
 import { MiLBGame, milbApi, MILB_LEVELS } from '../services/milbApi';
 import { NFLGame, nflApi } from '../services/nflApi';
 import { UnifiedVenue, getAllLeagues, getVenuesByLeague, getLeagueInfo, getMiLBVenuesByLevel, getMiLBLevels, isMiLBVenue } from '../data/unifiedVenues';
-import { getTeamIdFromVenueId, getVenueIdFromStringId } from '../data/milbTeamMapping';
+import { getTeamIdFromStringId, getVenueIdFromStringId } from '../data/milbTeamMapping';
 import { preferencesStorage } from '../utils/preferences';
 import { formatGameTimeInStadiumTZ } from '../utils/dateTimeUtils';
 import { formatStadiumLocal, stadiumLocalToUTC, utcToStadiumLocal } from '../utils/stadiumTime';
@@ -217,8 +217,8 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
           return;
         }
         
-        // Get the team ID for this venue
-        const teamId = getTeamIdFromVenueId(venueId);
+        // Get the team ID for this venue (uses stringId so shared venues like Roger Dean resolve the right co-tenant)
+        const teamId = getTeamIdFromStringId(selectedVenue.id);
         
         if (!teamId) {
           console.error('[GameSelector] No team ID found for venue:', venueId, 'in mapping');

@@ -4696,7 +4696,7 @@ export const aaaStadiumGuides: Record<string, StadiumGuide> = {
   'oklahoma-city-dodgers': {
     id: 'oklahoma-city-dodgers',
     name: 'Chickasaw Bricktown Ballpark',
-    team: 'Oklahoma City Baseball Club',
+    team: 'Oklahoma City Comets',
     opened: 1998,
     capacity: 13066,
 

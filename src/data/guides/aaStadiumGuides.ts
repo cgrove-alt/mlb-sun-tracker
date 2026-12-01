@@ -757,7 +757,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
   'bowie-baysox': {
     id: 'bowie-baysox',
     name: 'Prince George\'s Stadium',
-    team: 'Bowie Baysox',
+    team: 'Chesapeake Baysox',
     opened: 2000,
     capacity: 10000,
     overview: {

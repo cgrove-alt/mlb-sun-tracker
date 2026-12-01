@@ -12,7 +12,8 @@ import { ALL_UNIFIED_VENUES } from '@/src/data/unifiedVenues';
 import { getStadiumSections } from '@/src/data/stadium-data-aggregator';
 import { getCanonicalStadiumId, needsRedirect } from '@/src/utils/stadiumSlugMapping';
 import { addressCountryForState, formatStadiumTitle } from '@/src/utils/pageMetadata';
-import { computeMlbSsrShadeSummary, buildMlbStadiumFaqs } from '../stadium/[stadiumId]/mlbShadeSummary';
+import { computeMlbSsrShadeSummary, buildMlbStadiumFaqs, buildNonMlbStadiumFaqs } from '../stadium/[stadiumId]/mlbShadeSummary';
+import { kickoffSunSides } from '@/src/utils/nflSunSide';
 import { HOMEPAGE_FAQS } from '../HomepageSchema';
 import HomePage from '../HomePage';
 import { finderParks } from '@/src/components/ShadeFinder/finderParks';
@@ -131,6 +132,27 @@ describe('SEO & AEO guardrails', () => {
       const meta = await generateStadiumMetadata({ params: Promise.resolve({ stadiumId: 'loanDepot-park' }) });
       expect(meta.title).toContain('loanDepot park');
       expect(meta.alternates?.canonical).toBe('https://theshadium.com/stadium/marlins');
+    });
+
+    it('uses true local kickoff labels for NFL PT/MT venues in metadata and FAQs instead of 1:00 PM', async () => {
+      const levis = ALL_UNIFIED_VENUES.find((v) => v.id === 'levis-stadium')!;
+      const mileHigh = ALL_UNIFIED_VENUES.find((v) => v.id === 'empower-field')!;
+
+      const levisMeta = await generateStadiumMetadata({ params: Promise.resolve({ stadiumId: 'levis-stadium' }) });
+      expect(levisMeta.description).toContain('1:25 PM PDT');
+      expect(levisMeta.description).not.toContain('1:00 PM');
+
+      const levisFaqs = buildNonMlbStadiumFaqs(levis, { nflSunSides: kickoffSunSides(levis) });
+      expect(levisFaqs[0].answer).toContain('1:25 PM PDT');
+      expect(levisFaqs[0].answer).not.toContain('1:00 PM');
+
+      const mileHighMeta = await generateStadiumMetadata({ params: Promise.resolve({ stadiumId: 'empower-field' }) });
+      expect(mileHighMeta.description).toContain('2:25 PM MDT');
+      expect(mileHighMeta.description).not.toContain('1:00 PM');
+
+      const mileHighFaqs = buildNonMlbStadiumFaqs(mileHigh, { nflSunSides: kickoffSunSides(mileHigh) });
+      expect(mileHighFaqs[0].answer).toContain('2:25 PM MDT');
+      expect(mileHighFaqs[0].answer).not.toContain('1:00 PM');
     });
 
     it('normalizes mixed-case league canonical URLs to lowercase', async () => {

@@ -134,12 +134,19 @@ describe('the NFL shade answer for one game (the finder)', () => {
   });
 
   it('a fixed roof shades every seat, whatever the game', () => {
-    expect(gameAnswer({ time: '1:00 PM', date: 'September 14', side }, 'allegiant-stadium'))
+    expect(gameAnswer({ time: '1:00 PM', date: 'September 14', side }, 'caesars-superdome'))
       .toContain('has a fixed roof, so every seat is out of the sun for the whole game');
   });
 
+  it('discloses translucent ETFE and open-sided canopies instead of opaque dome copy', () => {
+    expect(gameAnswer({ time: '1:00 PM', date: 'September 14', side }, 'allegiant-stadium'))
+      .toContain('translucent ETFE roof');
+    expect(gameAnswer({ time: '1:00 PM', date: 'September 14', side }, 'sofi-stadium-chargers'))
+      .toContain('translucent ETFE canopy with open sides');
+  });
+
   it('without a game, says what it says now for a field we could not measure', () => {
-    expect(gameAnswer(undefined, 'at-t-stadium')).toContain("can't yet say which sideline shades first");
+    expect(gameAnswer(undefined, 'lucas-oil-stadium')).toContain("can't yet say which sideline shades first");
   });
 
   it('without a game, still gives the stadium page its own answer', () => {
@@ -147,7 +154,7 @@ describe('the NFL shade answer for one game (the finder)', () => {
     const text = screen.getByLabelText('Where are the shaded seats at Lambeau Field?').textContent;
     expect(text).toContain('For a 1:00 PM kickoff at Lambeau Field, the sun is on the west side of the field');
     expect(text).toContain('Based on the sun');
-    expect(text).toContain('September 14, 2025');
+    expect(text).toContain('September 13, 2026');
   });
 
   const pageAnswer = (early: object, late: object) => {

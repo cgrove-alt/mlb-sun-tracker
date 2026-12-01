@@ -5,10 +5,19 @@ import Link from 'next/link';
 import type { UnifiedVenue } from '../data/unifiedVenues';
 import { nflApi, type NFLGame } from '../services/nflApi';
 import { milbApi, MILB_LEVELS, type MiLBGame } from '../services/milbApi';
-import { getTeamIdFromVenueId, getVenueIdFromStringId } from '../data/milbTeamMapping';
-import { nflGameShade, type NflGameShade } from '../utils/nflSunSide';
+import { getTeamIdFromStringId, getVenueIdFromStringId } from '../data/milbTeamMapping';
+import {
+  EARLY_SEASON_DATE,
+  KICKOFF,
+  LATE_KICKOFF,
+  NFL_BROADCAST_TIMEZONE,
+  NIGHT_KICKOFF,
+  hostsEarlyEasternSlot,
+  nflGameShade,
+  type NflGameShade,
+} from '../utils/nflSunSide';
 import { gameShade, type GameShade } from '../utils/shadeSide';
-import { stadiumLocalToUTC } from '../utils/stadiumTime';
+import { calendarDateAndTimeToUTC, formatStadiumLocal, stadiumLocalToUTC } from '../utils/stadiumTime';
 import styles from './VenueGameLookup.module.css';
 
 interface VenueGameLookupProps {
@@ -79,24 +88,37 @@ function formatGameLabel(isoDate: string, opponent: string, timeZone: string, tb
   return `${day} · ${time} · vs ${opponent}`;
 }
 
+function nflLocalPresets(timeZone: string): Array<{ label: string; value: string }> {
+  const slots = hostsEarlyEasternSlot(timeZone, EARLY_SEASON_DATE)
+    ? [KICKOFF, LATE_KICKOFF, NIGHT_KICKOFF]
+    : [{ hour: 16, minute: 5 }, LATE_KICKOFF, NIGHT_KICKOFF];
+  return slots.map(({ hour, minute }) => {
+    const utc = calendarDateAndTimeToUTC(EARLY_SEASON_DATE, hour, minute, NFL_BROADCAST_TIMEZONE);
+    return {
+      label: formatStadiumLocal(utc, timeZone, 'h:mm a'),
+      value: formatStadiumLocal(utc, timeZone, 'HH:mm'),
+    };
+  });
+}
+
 export const VenueGameLookup: React.FC<VenueGameLookupProps> = ({
   venue,
   fieldAxisMeasured = true,
 }) => {
   const uid = useId();
   const isNfl = venue.league === 'NFL';
-  const defaultTime = isNfl ? '13:00' : '13:05';
-  const presets = isNfl
-    ? [
-        { label: '1:00 PM', value: '13:00' },
-        { label: '4:25 PM', value: '16:25' },
-        { label: '8:20 PM', value: '20:20' },
-      ]
-    : [
-        { label: '1:05 PM', value: '13:05' },
-        { label: '4:05 PM', value: '16:05' },
-        { label: '7:05 PM', value: '19:05' },
-      ];
+  const presets = useMemo(
+    () =>
+      isNfl
+        ? nflLocalPresets(venue.timezone)
+        : [
+            { label: '1:05 PM', value: '13:05' },
+            { label: '4:05 PM', value: '16:05' },
+            { label: '7:05 PM', value: '19:05' },
+          ],
+    [isNfl, venue.timezone],
+  );
+  const defaultTime = presets[0].value;
 
   const [games, setGames] = useState<GameChoice[] | null>(null);
   const [selectedKey, setSelectedKey] = useState<string>(CUSTOM_KEY);
@@ -128,7 +150,7 @@ export const VenueGameLookup: React.FC<VenueGameLookupProps> = ({
           }
         } else if (venue.league === 'MiLB') {
           const venueId = getVenueIdFromStringId(venue.id);
-          const teamId = venueId ? getTeamIdFromVenueId(venueId) : null;
+          const teamId = getTeamIdFromStringId(venue.id);
           if (!venueId || !teamId) {
             if (!cancelled) setGames([]);
             return;

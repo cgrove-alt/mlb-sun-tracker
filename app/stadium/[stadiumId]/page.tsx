@@ -57,15 +57,27 @@ export async function generateStaticParams() {
 
 function buildNonMlbMetaDescription(venue: NonNullable<ReturnType<typeof getUnifiedVenueById>>): string {
   if (venue.roof === 'fixed') {
+    if (venue.roofTranslucency === 'translucent-open-sides') {
+      return `${venue.name} (${venue.team}) has a translucent ETFE canopy with open sides. Check sun glare notes, seating layout, and game-day tips on The Shadium.`;
+    }
+    if (venue.roofTranslucency === 'translucent') {
+      return `${venue.name} (${venue.team}) has a translucent ETFE roof. Check diffused daylight and glare notes, layout, and game-day guide on The Shadium.`;
+    }
     return `${venue.name} (${venue.team}) has a fixed roof covering the seating bowl. Check sun notes, seating layout, and game-day guide on The Shadium.`;
   }
   if (venue.league === 'NFL') {
     if (isFieldAxisMeasured(venue.id)) {
-      const { early } = kickoffSunSides(venue);
-      const sideText = early.clear
-        ? `the ${early.shadedSideline} sideline shades first at early kickoffs`
+      const { early, late, hostsEarlySlot, earlyLabel, lateLabel } = kickoffSunSides(venue);
+      const primary = hostsEarlySlot === false ? late : early;
+      const slotLabel = hostsEarlySlot === false
+        ? (lateLabel ?? earlyLabel ?? 'afternoon')
+        : (earlyLabel ?? '1:00 PM');
+      const sideText = primary.clear
+        ? `the ${primary.shadedSideline} sideline shades first for ${slotLabel} kickoffs`
         : 'sun runs along the field — overhang seats shade best';
-      const prefix = venue.roof === 'retractable' ? 'Roof closed shades all seats; when open, ' : '';
+      const prefix = venue.roof === 'retractable'
+        ? (venue.sunGlareNote ? 'Roof closed blocks overhead sun; when open, ' : 'Roof closed shades all seats; when open, ')
+        : '';
       return `Shaded seats at ${venue.name} (${venue.team}): ${prefix}${sideText}. Check any kickoff date and time on The Shadium.`;
     }
     return `Sun and shade guide for ${venue.team} games at ${venue.name}. Check kickoff sun angles, roof notes, and seating tips on The Shadium.`;

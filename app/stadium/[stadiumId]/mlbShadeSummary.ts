@@ -280,15 +280,29 @@ export function buildNonMlbStadiumFaqs(
 
   let bestShadeAnswer: string;
   if (isDome) {
-    bestShadeAnswer = `${venue.name} has a fixed roof structure covering the seating bowl for ${venue.team} games. Check the sun summary above for any roof-translucency or glass-wall notes.`;
+    if (venue.roofTranslucency === 'translucent-open-sides') {
+      bestShadeAnswer = `${venue.name} has a translucent ETFE canopy with open sides rather than an opaque dome. ${venue.sunGlareNote ?? 'Overhead sunlight is diffused while low afternoon sun can enter through the open sides.'}`;
+    } else if (venue.roofTranslucency === 'translucent') {
+      bestShadeAnswer = `${venue.name} has a translucent ETFE roof rather than a solid opaque dome. ${venue.sunGlareNote ?? 'Direct sunburn is reduced, though diffused daylight and glass glare still enter the bowl.'}`;
+    } else {
+      bestShadeAnswer = `${venue.name} has a fixed roof covering the seating bowl for ${venue.team} games. Check the sun summary above for seating layout and game-day tips.`;
+    }
   } else if (venue.league === 'NFL' && nflSunSides) {
-    const earlyText = nflSunSides.early.clear
-      ? `the ${nflSunSides.early.shadedSideline} sideline has the sun at its back and shades first`
-      : nflSunSides.early.shadedEndZone
-      ? `the sun runs along the field while the ${nflSunSides.early.shadedEndZone} end zone has the sun at its back`
+    const primarySide = nflSunSides.hostsEarlySlot === false ? nflSunSides.late : nflSunSides.early;
+    const kickoffSlotLabel = nflSunSides.hostsEarlySlot === false
+      ? (nflSunSides.lateLabel ?? nflSunSides.earlyLabel ?? 'afternoon')
+      : (nflSunSides.earlyLabel ?? '1:00 PM');
+    const earlyText = primarySide.clear
+      ? `the ${primarySide.shadedSideline} sideline has the sun at its back and shades first`
+      : primarySide.shadedEndZone
+      ? `the sun runs along the field while the ${primarySide.shadedEndZone} end zone has the sun at its back`
       : `the sun runs along the length of the field, making seats under an overhang the surest shade`;
-    const roofPrefix = isRetractable ? `With the roof closed, every seat at ${venue.name} is shaded. With it open, ` : '';
-    bestShadeAnswer = `${roofPrefix}for an early afternoon kickoff at ${venue.name}, ${earlyText}. Use the game lookup above to check your exact ${venue.team} kickoff date and time.`;
+    const roofPrefix = isRetractable
+      ? (venue.sunGlareNote
+          ? `With the roof closed, overhead sun at ${venue.name} is blocked, though ${venue.sunGlareNote.charAt(0).toLowerCase()}${venue.sunGlareNote.slice(1)} With it open, `
+          : `With the roof closed, every seat at ${venue.name} is shaded. With it open, `)
+      : '';
+    bestShadeAnswer = `${roofPrefix}for a ${kickoffSlotLabel} kickoff at ${venue.name}, ${earlyText}. Use the game lookup above to check your exact ${venue.team} kickoff date and time.`;
   } else if (venue.league === 'NFL') {
     bestShadeAnswer = isRetractable
       ? `With the retractable roof closed, every seat at ${venue.name} is shaded. When open, choose seats under an upper-deck overhang or club cover, and check your specific game time in the lookup tool above.`

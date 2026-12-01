@@ -2513,7 +2513,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
   'rome-braves': {
     id: 'rome-braves',
     name: 'State Mutual Stadium',
-    team: 'Rome Braves',
+    team: 'Rome Emperors',
     opened: 2003,
     capacity: 5105,
     overview: {

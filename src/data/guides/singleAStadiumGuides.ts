@@ -751,7 +751,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
   'carolina-mudcats': {
     id: 'carolina-mudcats',
     name: 'Five County Stadium',
-    team: 'Carolina Mudcats',
+    team: 'Wilson Warbirds',
     opened: 1991,
     capacity: 6500,
     overview: {
@@ -2498,7 +2498,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
   'salem-red-sox': {
     id: 'salem-red-sox',
     name: 'Carilion Clinic Field',
-    team: 'Salem Red Sox',
+    team: 'Salem RidgeYaks',
     opened: 1995,
     capacity: 6419,
     overview: {
@@ -2736,257 +2736,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         'Stadium entrance plaza',
         'With Mugsy at Kids zone',
         'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
-  'down-east-wood-ducks': {
-    id: 'down-east-wood-ducks',
-    name: 'Grainger Stadium',
-    team: 'Down East Wood Ducks',
-    opened: 1949,
-    capacity: 4100,
-    overview: {
-      description: 'Grainger Stadium in Kinston, North Carolina, is the home of the Down East Wood Ducks, Rangers Single-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 4100 fans.',
-      highlights: [
-        'Rangers Single-A affiliate since 2000',
-        'Historic facility',
-        'Kinston landmark',
-        'Family-friendly atmosphere',
-        'Intimate setting'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Historic ballpark',
-        'Home of Dewd',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Upper rows'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Limited coverage', 'Picnic pavilions'],
-      shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Dewd team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['General admission', 'Field level seats'],
-      monthlyPatterns: []
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
-        },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 82 }
-        ]
-      },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Alcohol-free sections', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '102',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['Carolina BBQ', 'Hush puppies', 'Sweet tea', 'Cheerwine floats'],
-      local: ['Carolina BBQ', 'Hush puppies', 'Sweet tea', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Mini corn dogs', 'Chicken tenders', 'Ice cream'],
-      alcohol: {
-        beer: ['Highland', 'Wicked Weed', 'NoDa', 'Domestic options'],
-        wine: false,
-        cocktails: false,
-        localBreweries: ['Highland', 'Wicked Weed', 'NoDa']
-      }
-    },
-    parking: {
-      lots: [],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Down East Wood Ducks authentic gear', 'Dewd merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Dewds Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['Designated areas'],
-        entrance: 'Main gate accessible',
-        elevators: ['Main entrance']
-      },
-      assistiveListening: false,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Throughout'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Dewd', description: 'Wood duck appears pregame', category: 'family' },
-        { title: 'Try the Carolina BBQ', description: 'Local favorite', category: 'food' },
-        { title: 'Dollar beers', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Kinston area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: 'Kinston, North Carolina',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 1949, event: 'Stadium opens' },
-        { year: 2000, event: 'Rangers affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
-      ],
-      traditions: [
-        { name: 'Dewd race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Dewd', description: 'Wood duck' },
-      bestExperiences: ['Meeting Dewd', 'Fireworks shows', 'Trying Carolina BBQ', 'Theme nights'],
-      traditions: ['Dewd antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Carolina BBQ at Section 100',
-        'Early bird specials'
-      ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Dewd meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Dewd at Kids zone',
-        'Team logo at entrance',
         'Historic photos display'
       ],
       bestValue: [
@@ -6269,7 +6018,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
   'modesto-nuts': {
     id: 'modesto-nuts',
     name: 'John Thurman Field',
-    team: 'Modesto Nuts',
+    team: 'Ontario Tower Buzzers',
     opened: 1955,
     capacity: 4000,
     overview: {
