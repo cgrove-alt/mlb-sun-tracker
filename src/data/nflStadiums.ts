@@ -1,5 +1,7 @@
 // NFL Stadium Data
-// Comprehensive data for all 30 NFL stadiums with accurate 2025 information
+// Comprehensive data for all 30 NFL stadiums (32 team entries) with 2026 venue information
+
+export type RoofTranslucency = 'opaque' | 'translucent' | 'translucent-open-sides';
 
 export interface NFLStadium {
   id: string;
@@ -16,6 +18,12 @@ export interface NFLStadium {
   opened: number;
   surface: 'grass' | 'turf' | 'hybrid';
   roof: 'open' | 'retractable' | 'fixed';
+  /** Distinguishes opaque fixed domes from translucent ETFE / open-sided roofs. */
+  roofTranslucency?: RoofTranslucency;
+  /** Specific direct-sun or glare warning (e.g. translucent ETFE roof, open sides, west glass wall). */
+  sunGlareNote?: string;
+  /** Approximate percentage of seats under a permanent canopy in open-air stadiums. */
+  canopyCoveragePct?: number;
   timezone: string;
   elevation?: number; // Feet above sea level
   roofHeight?: number; // Height in feet for covered stadiums
@@ -40,9 +48,10 @@ export const NFL_STADIUMS: NFLStadium[] = [
     opened: 2026,
     surface: 'grass',
     roof: 'open',
+    canopyCoveragePct: 65,
     timezone: 'America/New_York',
     elevation: 770,
-    features: ['Wind-prone', 'Lake effect weather']
+    features: ['Canopy covers ~65% of seats', 'Wind-prone', 'Lake effect weather']
   },
   {
     id: 'hard-rock-stadium',
@@ -59,6 +68,7 @@ export const NFL_STADIUMS: NFLStadium[] = [
     opened: 1987,
     surface: 'grass',
     roof: 'open',
+    canopyCoveragePct: 92,
     timezone: 'America/New_York',
     elevation: 8,
     upperDeckHeight: 140,
@@ -315,6 +325,8 @@ export const NFL_STADIUMS: NFLStadium[] = [
     opened: 2020,
     surface: 'grass',
     roof: 'fixed',
+    roofTranslucency: 'translucent',
+    sunGlareNote: 'Its translucent ETFE roof blocks direct sunburn but admits bright diffused daylight; the north lanai glass doors can also add glare when open.',
     timezone: 'America/Los_Angeles',
     elevation: 2030,
     roofHeight: 275,
@@ -330,15 +342,17 @@ export const NFL_STADIUMS: NFLStadium[] = [
     state: 'CA',
     latitude: 33.9535,
     longitude: -118.3392,
-    orientation: 90, // E-W (not measured; see nflOrientationMeasurements.ts)
+    orientation: 335, // NNW-SSE / NW-SE (see nflOrientationMeasurements.ts)
     capacity: 70240,
     opened: 2020,
     surface: 'turf',
     roof: 'fixed',
+    roofTranslucency: 'translucent-open-sides',
+    sunGlareNote: 'Its translucent ETFE canopy filters overhead sun but lets bright glare through, and the open sides admit direct low afternoon sunlight into lower bowls and end zones.',
     timezone: 'America/Los_Angeles',
     elevation: 125,
     roofHeight: 150,
-    features: ['Open sides', 'Oculus video board']
+    features: ['Translucent ETFE canopy', 'Open sides', 'Oculus video board']
   },
   
   // NFC East
@@ -352,15 +366,16 @@ export const NFL_STADIUMS: NFLStadium[] = [
     state: 'TX',
     latitude: 32.7473,
     longitude: -97.0945,
-    orientation: 340, // NNW-SSE (not measured; see nflOrientationMeasurements.ts)
+    orientation: 65, // ENE-WSW (see nflOrientationMeasurements.ts)
     capacity: 80000,
     opened: 2009,
     surface: 'turf',
     roof: 'retractable',
+    sunGlareNote: 'The huge west-facing end-zone glass wall sends direct late-afternoon sun beams across the field and into east-end seats even when the roof is closed.',
     timezone: 'America/Chicago',
     elevation: 600,
     roofHeight: 292,
-    features: ['Largest video board', 'Glass doors']
+    features: ['Largest video board', 'West-facing glass doors']
   },
   {
     id: 'metlife-stadium-giants',
@@ -455,6 +470,7 @@ export const NFL_STADIUMS: NFLStadium[] = [
     opened: 2002,
     surface: 'turf',
     roof: 'fixed',
+    roofTranslucency: 'opaque',
     timezone: 'America/Detroit',
     elevation: 600,
     roofHeight: 235,
@@ -489,15 +505,17 @@ export const NFL_STADIUMS: NFLStadium[] = [
     state: 'MN',
     latitude: 44.9738,
     longitude: -93.2575,
-    orientation: 88, // E-W (not measured; see nflOrientationMeasurements.ts)
+    orientation: 116, // WNW-ESE / NW-SE (see nflOrientationMeasurements.ts)
     capacity: 66655,
     opened: 2016,
     surface: 'turf',
     roof: 'fixed',
+    roofTranslucency: 'translucent',
+    sunGlareNote: 'About 60% of its pitched roof (the entire south half) is transparent ETFE and its west-northwest Legacy Gate is glass, so direct afternoon sunlight floods the field and north stands.',
     timezone: 'America/Chicago',
     elevation: 830,
     roofHeight: 245,
-    features: ['ETFE roof', 'Nordic design']
+    features: ['60% transparent ETFE roof', 'West-northwest glass Legacy Gate', 'Nordic design']
   },
   
   // NFC South
@@ -555,6 +573,7 @@ export const NFL_STADIUMS: NFLStadium[] = [
     opened: 1975,
     surface: 'turf',
     roof: 'fixed',
+    roofTranslucency: 'opaque',
     timezone: 'America/Chicago',
     elevation: 3,
     roofHeight: 273,
@@ -611,15 +630,17 @@ export const NFL_STADIUMS: NFLStadium[] = [
     state: 'CA',
     latitude: 33.9535,
     longitude: -118.3392,
-    orientation: 90, // E-W (not measured; see nflOrientationMeasurements.ts)
+    orientation: 335, // NNW-SSE / NW-SE (see nflOrientationMeasurements.ts)
     capacity: 70240,
     opened: 2020,
     surface: 'turf',
     roof: 'fixed',
+    roofTranslucency: 'translucent-open-sides',
+    sunGlareNote: 'Its translucent ETFE canopy filters overhead sun but lets bright glare through, and the open sides admit direct low afternoon sunlight into lower bowls and end zones.',
     timezone: 'America/Los_Angeles',
     elevation: 125,
     roofHeight: 150,
-    features: ['Open sides', 'Oculus video board']
+    features: ['Translucent ETFE canopy', 'Open sides', 'Oculus video board']
   },
   {
     id: 'levis-stadium',
@@ -655,10 +676,11 @@ export const NFL_STADIUMS: NFLStadium[] = [
     opened: 2002,
     surface: 'turf',
     roof: 'open',
+    canopyCoveragePct: 70,
     timezone: 'America/Los_Angeles',
     elevation: 0,
     upperDeckHeight: 180,
-    features: ['Partial roof coverage', '12th Man', 'Extremely loud']
+    features: ['Canopy covers ~70% of seats', '12th Man', 'Extremely loud']
   }
 ];
 

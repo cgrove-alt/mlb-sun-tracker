@@ -11,8 +11,8 @@
  * horizontal direction (cos elevation), as in `nflSunSide.ts`. A side is named
  * when it is within 60° of the mean direction.
  *
- * The park's page answers for a 1:05 PM game (the usual 2025 MiLB day start) on
- * six Sundays across the 2025 season. The sun starts near due south but is in
+ * The park's page answers for a 1:05 PM game (the usual 2026 MiLB day start) on
+ * six Sundays across the 2026 season. The sun starts near due south but is in
  * the southwest for most of the game, so a fixed due-south sun names the wrong
  * side at many parks. The finder answers for the game the fan picked: most are
  * in the evening, when the sun is in the west.
@@ -23,7 +23,7 @@ import { gameClock, type GameClock } from './gameClock';
 import { getSolarPosition } from './solarPosition';
 import { calendarDateAndTimeToUTC } from './stadiumTime';
 
-const SEASON_SUNDAYS = ['2025-04-13', '2025-05-18', '2025-06-15', '2025-07-20', '2025-08-24', '2025-09-14'];
+export const SEASON_SUNDAYS = ['2026-04-12', '2026-05-17', '2026-06-14', '2026-07-19', '2026-08-23', '2026-09-13'];
 const FIRST_PITCH = { hour: 13, minute: 5 };
 const GAME_MINUTES = 180;
 export const SUN_BEHIND_WITHIN_DEG = 60;

@@ -447,20 +447,35 @@ function standCompasses(
         .sort((p, q) => p.d - q.d)
         .slice(0, 4);
       const size = Math.max(seeds[i].width, seeds[i].height);
+      const rx = seeds[i].x - fieldCenter.x;
+      const ry = seeds[i].y - fieldCenter.y;
+      const rLen = Math.hypot(rx, ry);
+      const urx = rLen > 0 ? rx / rLen : 0;
+      const ury = rLen > 0 ? ry / rLen : 0;
+
       let nx: number;
       let ny: number;
       if (near.length >= 2 && near[near.length - 1].d <= size * 4) {
         const line = fitLine([seeds[i], ...near.map(({ j }) => seeds[j])]);
         nx = -line.dy;
         ny = line.dx;
+        // Reject radial line fits (e.g. an isolated dugout/suite cluster whose
+        // nearest same-tier neighbors stack front-to-back instead of along the
+        // row ring): a real stand's outward normal faces roughly away from the
+        // field, not 60–90° sideways. Fall back to radial outward from fieldCenter.
+        const nLen = Math.hypot(nx, ny);
+        if (nLen > 0 && rLen > 0 && Math.abs((nx * urx + ny * ury) / nLen) < Math.cos((55 * Math.PI) / 180)) {
+          nx = rx;
+          ny = ry;
+        }
       } else {
         // Too few ring-mates nearby to fit a row line (a lone deck or a
         // small group spread around the park): face straight away from
         // the middle of the field.
-        nx = seeds[i].x - fieldCenter.x;
-        ny = seeds[i].y - fieldCenter.y;
+        nx = rx;
+        ny = ry;
       }
-      if (nx * (seeds[i].x - fieldCenter.x) + ny * (seeds[i].y - fieldCenter.y) < 0) {
+      if (nx * rx + ny * ry < 0) {
         nx = -nx;
         ny = -ny;
       }
@@ -468,6 +483,42 @@ function standCompasses(
       const cross = frame.axisX * ny - frame.axisY * nx;
       result[i] = normalize(orientation + (Math.atan2(cross, dot) * 180) / Math.PI);
     }
+
+    // Neighbor-consensus guard: if a single section's fitted normal still jumps
+    // >60° from the consistent circular mean of its nearest same-tier neighbors,
+    // snap it to that consensus so lone edge/corner fits never flip shade sides.
+    const raw = new Map<number, number>();
+    for (const i of fitters) {
+      if (result[i] !== undefined) raw.set(i, result[i]!);
+    }
+    for (const i of fitters) {
+      const cur = raw.get(i);
+      if (cur === undefined) continue;
+      const size = Math.max(seeds[i].width, seeds[i].height);
+      const near = fitters
+        .filter((j) => j !== i && raw.has(j))
+        .map((j) => ({ j, d: Math.hypot(seeds[i].x - seeds[j].x, seeds[i].y - seeds[j].y) }))
+        .sort((p, q) => p.d - q.d)
+        .slice(0, 4)
+        .filter((n) => n.d <= size * 5);
+      if (near.length < 2) continue;
+      let sx = 0;
+      let sy = 0;
+      for (const n of near) {
+        const rad = (raw.get(n.j)! * Math.PI) / 180;
+        sx += Math.cos(rad);
+        sy += Math.sin(rad);
+      }
+      const meanLen = Math.hypot(sx, sy) / near.length;
+      if (meanLen < 0.8) continue;
+      const meanDeg = normalize((Math.atan2(sy, sx) * 180) / Math.PI);
+      const d = Math.abs(cur - meanDeg) % 360;
+      const angularDiff = d > 180 ? 360 - d : d;
+      if (angularDiff > 60) {
+        result[i] = meanDeg;
+      }
+    }
+
     for (const i of indices) {
       let parent = parents.get(i);
       // Follow marker-of-marker chains to the section that was fitted.
@@ -477,6 +528,38 @@ function standCompasses(
       if (parent !== undefined && result[i] === undefined) result[i] = result[parent];
     }
   }
+
+  // Final cross-tier consensus guard for isolated club/suite/dugout boxes
+  // (e.g. Mets CADI, Reds PRESSCLUB) whose nearest same-tier neighbors sit far
+  // away: if the 5 nearest sections across all tiers agree tightly (meanLen >= 0.92)
+  // yet this section differs by >60°, snap to that local stand direction.
+  const snapshot = [...result];
+  for (let i = 0; i < seeds.length; i++) {
+    const cur = snapshot[i];
+    if (cur === undefined) continue;
+    const near = seeds
+      .map((s, j) => ({ j, d: Math.hypot(seeds[i].x - s.x, seeds[i].y - s.y) }))
+      .filter((n) => n.j !== i && snapshot[n.j] !== undefined)
+      .sort((p, q) => p.d - q.d)
+      .slice(0, 5);
+    if (near.length < 3) continue;
+    let sx = 0;
+    let sy = 0;
+    for (const n of near) {
+      const rad = (snapshot[n.j]! * Math.PI) / 180;
+      sx += Math.cos(rad);
+      sy += Math.sin(rad);
+    }
+    const meanLen = Math.hypot(sx, sy) / near.length;
+    if (meanLen < 0.92) continue;
+    const meanDeg = normalize((Math.atan2(sy, sx) * 180) / Math.PI);
+    const d = Math.abs(cur - meanDeg) % 360;
+    const angularDiff = d > 180 ? 360 - d : d;
+    if (angularDiff > 60) {
+      result[i] = meanDeg;
+    }
+  }
+
   return result;
 }
 

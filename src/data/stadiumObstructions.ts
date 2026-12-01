@@ -376,17 +376,8 @@ export const MLB_OBSTRUCTIONS: Record<string, Obstruction[]> = {
       opacity: 0.7
     }
   ],
-  'athletics': [
-    {
-      id: 'mt-davis',
-      type: 'structure',
-      boundingBox: {
-        min: polarTo3D(315, 380, 0),
-        max: polarTo3D(45, 450, 100)
-      },
-      opacity: 1
-    }
-  ],
+  // Sutter Health Park (West Sacramento, 2025+): Oakland Coliseum's Mt. Davis removed.
+  'athletics': [],
   'bluejays': [
     {
       id: 'hotel-windows',
@@ -420,17 +411,8 @@ export const MLB_OBSTRUCTIONS: Record<string, Obstruction[]> = {
       opacity: 0.6
     }
   ],
-  'marlins': [
-    {
-      id: 'home-run-sculpture',
-      type: 'structure',
-      boundingBox: {
-        min: polarTo3D(270, 390, 20),
-        max: polarTo3D(290, 410, 70)
-      },
-      opacity: 0.8
-    }
-  ]
+  // loanDepot park: the center-field home-run sculpture was removed before the 2019 season.
+  'marlins': []
 };
 
 // MiLB Stadium Obstructions (Triple-A and Double-A)

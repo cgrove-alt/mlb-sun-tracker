@@ -33,10 +33,7 @@ const SECTION_LOADERS: Record<string, SectionLoader> = {
 
   // MLB
   'yankees': () => import('./sections/mlb/yankees').then(m => m.yankeesSections),
-  'redsox': () =>
-    import('./sections/mlb/redsox').then(
-      m => m.redsoxSections ?? import('./sections/mlb/fenway-park').then(f => f.fenwayParkSections),
-    ),
+  'redsox': () => import('./sections/mlb/redsox').then(m => m.redsoxSections),
   'dodgers': () => import('./sections/mlb/dodgers').then(m => m.dodgersSections),
   'cubs': () => import('./sections/mlb/cubs').then(m => m.cubsSections),
   'mets': () => import('./sections/mlb/mets').then(m => m.metsSections),
@@ -74,6 +71,8 @@ const SECTION_LOADERS: Record<string, SectionLoader> = {
   
   // NFL
   'sofi-stadium': () => import('./sections/nfl/sofi-stadium').then(m => m.sofiStadiumSections),
+  'sofi-stadium-rams': () => import('./sections/nfl/sofi-stadium').then(m => m.sofiStadiumSections),
+  'sofi-stadium-chargers': () => import('./sections/nfl/sofi-stadium').then(m => m.sofiStadiumSections),
   
   // Add more as they're created...
 };

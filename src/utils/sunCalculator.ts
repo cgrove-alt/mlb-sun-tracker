@@ -617,7 +617,8 @@ export function calculateRowShadows(
       // --- Sun across the bowl: the overhang lip shades the rows behind it.
       // Distance measured from the lip (see lipDepthFt above), not from the
       // front of the section.
-      const overhangCoverage = (row.overhangHeight ?? 0) > 0
+      const hasOpenOverhang = (row.overhangHeight ?? 0) > 0;
+      const overhangCoverage = hasOpenOverhang
         ? 100 * sunFacing * overhangShadeFraction(
             sunAltitudeDeg,
             lipHeightFt || row.overhangHeight,
@@ -625,12 +626,22 @@ export function calculateRowShadows(
           )
         : 0;
 
-      coverage = Math.max(backCoverage + overhangCoverage, canopyCoverage, rimCoverage);
+      // For an open-front deck overhang (`row.overhangHeight > 0`), `row.covered`
+      // means "a deck sits overhead", NOT an enclosed windowless room — low sun
+      // in front still shines under the lip. Weight the overhead canopy by
+      // `sunBehind` + the overhang's geometric shade when an overhang height is
+      // present; keep full canopy coverage for enclosed/solid roofs with no
+      // open-front overhang height.
+      const effectiveCanopy = hasOpenOverhang && section.covered !== true
+        ? canopyCoverage * Math.max(sunBehind, overhangShadeFraction(sunAltitudeDeg, lipHeightFt || row.overhangHeight, row.depth - lipDepthFt))
+        : canopyCoverage;
+
+      coverage = Math.max(backCoverage + overhangCoverage, effectiveCanopy, rimCoverage);
 
       sources.upperDeck = Math.round(backCoverage);
       sources.overhang = Math.round(overhangCoverage);
       sources.bowl = Math.round(rimCoverage);
-      sources.roof = Math.round(canopyCoverage);
+      sources.roof = Math.round(effectiveCanopy);
     }
 
     const clamped = Math.max(0, Math.min(100, Math.round(coverage)));

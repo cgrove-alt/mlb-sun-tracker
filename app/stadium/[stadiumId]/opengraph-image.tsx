@@ -22,12 +22,36 @@ export function generateStaticParams() {
 
 /** Same sun-path answer as the NFL page's ShadeAnswer. */
 function nflTakeaway(venue: NonNullable<ReturnType<typeof getUnifiedVenueById>>): string {
-  if (!isFieldAxisMeasured(venue.id)) return 'Roof closed: every seat is shaded';
-  const { early } = kickoffSunSides(venue);
-  const answer = early.clear
-    ? `1 PM kickoffs: the ${early.shadedSideline} sideline shades first`
-    : '1 PM kickoffs: the sun runs along the field';
-  return venue.roof === 'retractable' ? `Roof open, ${answer.charAt(0).toLowerCase()}${answer.slice(1)}` : answer;
+  if (!isFieldAxisMeasured(venue.id)) {
+    return venue.sunGlareNote ? 'Retractable roof + west end-zone glare' : 'Roof closed: every seat is shaded';
+  }
+  const { early, earlyLabel } = kickoffSunSides(venue);
+  const slot = earlyLabel ?? '1 PM';
+  const base = early.clear
+    ? `${slot}: ${early.shadedSideline} sideline shades first`
+    : `${slot}: sun runs along the field`;
+  if (venue.roof === 'retractable') {
+    return venue.sunGlareNote
+      ? `Roof open (${base}) · west glass glare when closed`
+      : `Roof open · ${base}`;
+  }
+  if (venue.canopyCoveragePct) {
+    return `${base} · ~${venue.canopyCoveragePct}% canopy`;
+  }
+  return base;
+}
+
+function fixedRoofTakeaway(venue?: ReturnType<typeof getUnifiedVenueById>): string {
+  if (venue?.roofTranslucency === 'translucent-open-sides') {
+    return 'Translucent ETFE canopy & open sides: filtered sun + side glare';
+  }
+  if (venue?.roofTranslucency === 'translucent') {
+    if (venue.id === 'us-bank-stadium') {
+      return '60% transparent ETFE roof: afternoon sun hits field & north bowl';
+    }
+    return 'Translucent ETFE roof: diffused daylight, no direct sunburn';
+  }
+  return 'Fixed roof: every seat is shaded';
 }
 
 export default async function Image({ params }: { params: Promise<{ stadiumId: string }> }) {
@@ -40,7 +64,7 @@ export default async function Image({ params }: { params: Promise<{ stadiumId: s
   const league = venue?.league ?? 'MLB';
   const roof = stadium?.roof ?? venue?.roof;
   const takeaway = roof === 'fixed'
-    ? 'Fixed roof: every seat is shaded'
+    ? fixedRoofTakeaway(venue)
     : stadium
       ? 'Shade for every section, every game'
       : venue?.league === 'NFL'

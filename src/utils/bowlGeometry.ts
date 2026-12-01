@@ -231,14 +231,16 @@ export function backStructureShadeFraction(
 
 /**
  * Fraction of a row (0–1) shaded by an overhang lip ABOVE it when the sun is
- * in front, across the bowl. The lip's shadow lands `reach` feet back from the
- * lip; a seat `distanceBehindLipFt` behind it is shaded once the shadow gets
- * that far.
+ * in front, across the bowl.
  *
- * `distanceBehindLipFt` must be a real measurement. Passing 0 or a missing
- * value used to mean "divide by ~zero" and pinned the row to 100% shade
- * forever; callers must now detect that case and fall back, so this function
- * reports 0 rather than fabricating full shade.
+ * Direct sunlight passes under the lip and penetrates `penetrationFt = H / tan(altitude)`
+ * behind the lip before hitting the seating deck:
+ *   - High sun → small penetration → almost the whole deck behind the lip is shaded.
+ *   - Low front sun → large penetration → sunlight reaches deep under the overhang,
+ *     leaving front rows near the lip in direct sun.
+ *   - Deeper behind the lip (`distanceBehindLipFt >= penetrationFt`) → shaded.
+ *
+ * `distanceBehindLipFt` must be a real measurement; 0 or missing reports 0.
  */
 export function overhangShadeFraction(
   altitudeDeg: number,
@@ -248,9 +250,11 @@ export function overhangShadeFraction(
   if (altitudeDeg <= 0) return 1;
   if (!overhangHeightFt || overhangHeightFt <= 0) return 0;
   if (!distanceBehindLipFt || distanceBehindLipFt <= 0) return 0;
-  const reach = shadowReachFt(overhangHeightFt, altitudeDeg);
-  if (!Number.isFinite(reach)) return 1;
-  return Math.max(0, Math.min(1, reach / distanceBehindLipFt));
+  const penetrationFt = shadowReachFt(overhangHeightFt, altitudeDeg);
+  if (!Number.isFinite(penetrationFt)) return 0;
+  // Soften across roughly one row tread (~3 ft) around the lip shadow line.
+  const EDGE_SOFTEN_FT = 3;
+  return Math.max(0, Math.min(1, (distanceBehindLipFt - penetrationFt + EDGE_SOFTEN_FT / 2) / EDGE_SOFTEN_FT));
 }
 
 /**
