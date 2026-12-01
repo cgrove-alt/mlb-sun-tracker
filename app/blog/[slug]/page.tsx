@@ -194,11 +194,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 background: '#eff6ff',
               }}
             >
-              <strong>📍 Going to a game?</strong> Pick it on our{' '}
-              <Link href={`/stadium/${matchedVenue.id}`} style={{ fontWeight: 600, textDecoration: 'underline' }}>
-                {matchedVenue.name} page
-              </Link>{' '}
-              to see the shade in every section, inning by inning.
+              <p style={{ margin: 0, maxWidth: 'none' }}>
+                <strong>📍 Going to a game?</strong> Pick it on our{' '}
+                <Link href={`/stadium/${matchedVenue.id}`} style={{ fontWeight: 600, textDecoration: 'underline' }}>
+                  {matchedVenue.name} page
+                </Link>{' '}
+                to see the shade in every section, inning by inning.
+              </p>
             </aside>
           )}
 
