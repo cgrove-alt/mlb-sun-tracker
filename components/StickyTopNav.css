@@ -380,7 +380,7 @@
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
   z-index: 10;
 }
 
@@ -462,7 +462,7 @@
   font-weight: 500;
   font-size: 15px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
   border-left: 3px solid transparent;
 }
 
@@ -475,7 +475,7 @@
   font-weight: 400;
   font-size: 16px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
   border-left: 3px solid transparent;
   margin: 4px 0;
 }
@@ -580,7 +580,7 @@
   border: 1px solid rgba(59, 130, 246, 0.15);
   border-radius: 8px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .mobile-league-browse:hover {
@@ -679,7 +679,7 @@
   text-decoration: none;
   font-size: 14px;
   border-radius: 6px;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
   margin-bottom: 2px;
 }
 
@@ -717,7 +717,7 @@
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
   min-height: 60px;
 }
 
@@ -808,7 +808,7 @@
   text-decoration: none;
   font-size: 15px;
   border-radius: 6px;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
   pointer-events: auto;
 }
 
