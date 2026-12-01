@@ -30,18 +30,18 @@ export const FidelityNotice: React.FC<FidelityNoticeProps> = ({ note }) => {
       style={{
         display: 'flex',
         alignItems: 'flex-start',
-        gap: '8px',
-        margin: '12px 0',
-        padding: '10px 14px',
-        background: '#f1f5f9',
-        border: '1px solid #e2e8f0',
-        borderRadius: '8px',
-        color: '#475569',
+        gap: '10px',
+        margin: '0.75rem 0 1rem',
+        padding: '0.75rem 1rem',
+        background: 'var(--paper-soft, #F1F5F9)',
+        border: '1px solid var(--ui-border, #E2E8F0)',
+        borderRadius: 'var(--radius-md, 10px)',
+        color: 'var(--ink-700, #334155)',
         fontSize: '0.85rem',
-        lineHeight: 1.4,
+        lineHeight: 1.5,
       }}
     >
-      <span style={{ flexShrink: 0, marginTop: '1px', color: '#0052CC' }} aria-hidden="true">
+      <span style={{ flexShrink: 0, marginTop: '2px', color: 'var(--accent-700, #15437D)', display: 'inline-flex' }} aria-hidden="true">
         <InfoIcon size={16} />
       </span>
       <span>{note}</span>

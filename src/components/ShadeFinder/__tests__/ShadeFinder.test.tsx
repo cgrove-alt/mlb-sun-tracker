@@ -39,7 +39,7 @@ beforeEach(() => {
   jest.spyOn(aggregator, 'getStadiumSections').mockResolvedValue(yankeesSections);
 });
 
-describe('ShadeFinder UX, error recovery, off-season, TBD, and interactive features', () => {
+describe('ShadeFinder UX, Option A Blueprint Suite, error recovery, off-season, TBD, and interactive features', () => {
   it('shows the retry error banner when MLB schedule loading fails', async () => {
     jest.spyOn(mlbApi, 'getUpcomingHomeGames').mockRejectedValueOnce(new Error('network down'));
     render(<ShadeFinder parks={[YANKEES_PARK]} lockedStadiumId="yankees" />);
@@ -126,7 +126,7 @@ describe('ShadeFinder UX, error recovery, off-season, TBD, and interactive featu
     expect((fallbackInput as HTMLInputElement).value).toContain('date=');
   });
 
-  it('supports keyboard section selection, clickable strip, zoom, rowSummary, filters, and 2-section comparison', async () => {
+  it('supports ArchitecturalBowlMap keyboard navigation, SpatialSectionGrid view toggle, live SectionCrossSection, clickable strip, zoom, rowSummary, filters, and 2-section comparison', async () => {
     jest.spyOn(mlbApi, 'getUpcomingHomeGames').mockResolvedValue([makeGame()]);
     const real = parkShadeMod.parkGameShade;
     jest.spyOn(parkShadeMod, 'parkGameShade').mockImplementation((...args) => {
@@ -143,13 +143,13 @@ describe('ShadeFinder UX, error recovery, off-season, TBD, and interactive featu
 
     render(<ShadeFinder parks={[YANKEES_PARK]} lockedStadiumId="yankees" />);
     const map = await screen.findByRole('group', { name: /Yankee Stadium seat map/i });
-    // Field orientation labels present inside SVG.
+    // Field orientation labels present inside ArchitecturalBowlMap SVG.
     expect(map.textContent).toContain('HOME');
     expect(map.textContent).toContain('1B');
     expect(map.textContent).toContain('3B');
     expect(map.textContent).toContain('CF');
 
-    // Zoom controls work.
+    // Zoom controls work inside ArchitecturalBowlMap.
     const zoomIn = screen.getByRole('button', { name: 'Zoom in seat map' });
     const resetZoom = screen.getByRole('button', { name: 'Reset seat map zoom' });
     expect(resetZoom).toBeDisabled();
@@ -158,29 +158,47 @@ describe('ShadeFinder UX, error recovery, off-season, TBD, and interactive featu
     fireEvent.click(resetZoom);
     expect(resetZoom).toBeDisabled();
 
-    // Roving tabIndex: only 1 rated polygon is in the Tab order; ArrowRight moves focus to the next tile.
-    const tabbablePolys = map.querySelectorAll('polygon[tabindex="0"]');
-    expect(tabbablePolys).toHaveLength(1);
-    const allRatedPolys = map.querySelectorAll('polygon[role="button"]');
-    expect(allRatedPolys.length).toBeGreaterThan(10);
-    const firstTabbable = tabbablePolys[0] as SVGPolygonElement;
+    // Roving tabIndex on ArchitecturalBowlMap annular wedges: only 1 wedge is in Tab order; ArrowRight moves focus.
+    const tabbableWedges = map.querySelectorAll('path[tabindex="0"]');
+    expect(tabbableWedges).toHaveLength(1);
+    const allRatedWedges = map.querySelectorAll('path[role="button"]');
+    expect(allRatedWedges.length).toBeGreaterThan(10);
+    const firstTabbable = tabbableWedges[0] as SVGPathElement;
     fireEvent.focus(firstTabbable);
     fireEvent.keyDown(firstTabbable, { key: 'ArrowRight' });
-    const afterArrow = map.querySelectorAll('polygon[tabindex="0"]');
+    const afterArrow = map.querySelectorAll('path[tabindex="0"]');
     expect(afterArrow).toHaveLength(1);
     expect(afterArrow[0]).not.toBe(firstTabbable);
 
-    // Select Section 214A via keyboard Enter on its SVG polygon.
-    const poly214A = screen.getByRole('button', { name: /^Section 214A,/ });
-    fireEvent.keyDown(poly214A, { key: 'Enter' });
+    // Select Section 214A via keyboard Enter on its architectural SVG wedge.
+    const wedge214A = screen.getByRole('button', { name: /^Section 214A,/ });
+    fireEvent.keyDown(wedge214A, { key: 'Enter' });
 
     expect(await screen.findByText(/Rows 12–20 shaded all game/)).toBeInTheDocument();
+    // Live 2D row cross-section renders inside the selected section card.
+    expect(screen.getByRole('img', { name: /Cross-section of Section 214A/i })).toBeInTheDocument();
 
     // Clicking the 4th half-hour slot in the timeline strip updates the map time slider.
     const stripButtons = screen.getAllByRole('button', { name: /Show map at this time/i });
     expect(stripButtons).toHaveLength(7);
     fireEvent.click(stripButtons[3]);
     expect((screen.getByRole('slider') as HTMLInputElement).value).toBe('3');
+
+    // Clickable inning stop in the Apple-Weather timeline scrubber also updates the slider.
+    const inningStopButtons = screen.getAllByRole('button', { name: /^Jump to /i });
+    expect(inningStopButtons).toHaveLength(7);
+    fireEvent.click(inningStopButtons[5]);
+    expect((screen.getByRole('slider') as HTMLInputElement).value).toBe('5');
+
+    // View switcher toggles cleanly between Bowl Map and Spatial Section Grid while sharing deck state.
+    const gridBtn = screen.getByRole('button', { name: 'Section Grid' });
+    const mapBtn = screen.getByRole('button', { name: 'Bowl Map' });
+    expect(mapBtn).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(gridBtn);
+    expect(gridBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText(/Yankee Stadium sections grouped by deck and field side/i)).toBeInTheDocument();
+    fireEvent.click(mapBtn);
+    expect(screen.getByRole('group', { name: /Yankee Stadium seat map/i })).toBeInTheDocument();
 
     // Pin 214A for comparison, then pick another section to compare side by side.
     fireEvent.click(screen.getByRole('button', { name: 'Compare section' }));
