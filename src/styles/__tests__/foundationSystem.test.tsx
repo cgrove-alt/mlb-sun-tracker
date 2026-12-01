@@ -39,6 +39,28 @@ describe('Phase 1 Foundation: Typography & CSS Detox Guardrails', () => {
     const utils = fs.readFileSync(path.join(root, 'src', 'styles', 'app-utilities.css'), 'utf8');
     expect(utils).not.toMatch(/outline:\s*var\(--focus-outline-width\)[^;]*!important/);
   });
+
+  it('no CSS file in src/styles/ or app/ redeclares next/font CSS variables (--font-sans, --font-display, --font-mono)', () => {
+    const collectCss = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) return collectCss(full);
+        return entry.name.endsWith('.css') ? [full] : [];
+      });
+
+    const files = [
+      ...collectCss(path.join(root, 'src', 'styles')),
+      ...collectCss(path.join(root, 'app')),
+    ];
+    const collisions: string[] = [];
+    for (const file of files) {
+      const css = fs.readFileSync(file, 'utf8');
+      if (/(?<![\w-])--font-(sans|display|mono)\s*:/.test(css)) {
+        collisions.push(path.relative(root, file));
+      }
+    }
+    expect(collisions).toEqual([]);
+  });
 });
 
 describe('Phase 1 Foundation: BrandLogo & Complete SVG Icon Set', () => {
@@ -114,14 +136,15 @@ describe('Phase 1 Foundation: BrandLogo & Complete SVG Icon Set', () => {
     'LuxuryPriceIcon',
   ] as const;
 
-  it.each(ICON_EXPORTS)('%s renders an accessible aria-hidden SVG', (name) => {
+  it.each(ICON_EXPORTS)('%s renders an accessible aria-hidden SVG and honors custom color', (name) => {
     const Icon = Icons[name] as React.FC<Icons.IconProps>;
     expect(typeof Icon).toBe('function');
-    const { container } = render(<Icon size={20} className="test-icon" />);
+    const { container } = render(<Icon size={20} color="#15437D" className="test-icon" />);
     const svg = container.querySelector('svg');
     expect(svg).not.toBeNull();
     expect(svg?.getAttribute('aria-hidden')).toBe('true');
     expect(svg?.getAttribute('width')).toBe('20');
+    expect(container.innerHTML).not.toContain('currentColor');
   });
 
   it('BrandMarkIcon and BrandLogo render light and dark variants', () => {

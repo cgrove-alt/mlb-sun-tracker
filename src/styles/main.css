@@ -66,10 +66,11 @@
   --color-ui-surface: #FFFFFF;
   --color-ui-surface-dark: #0B1F3A;
 
-  /* ===== Typography (wired directly to next/font/google CSS variables) ===== */
+  /* ===== Typography (wired directly to next/font/google CSS variables via tokens.css) ===== */
+  /* Note: do NOT declare --font-sans / --font-display / --font-mono on :root, because
+     next/font/google sets those exact variable names on <html>; redefining them here
+     would create a cyclic CSS variable dependency with --font-family-*. */
   --font-primary: var(--font-family-sans);
-  --font-display: var(--font-family-display);
-  --font-mono: var(--font-family-mono);
 
   /* Font Sizes - Fluid Scale */
   --font-size-xs: clamp(0.75rem, 1.5vw, 0.8125rem);
@@ -249,7 +250,7 @@ h6 {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-family-display);
 }
 
 h1 {

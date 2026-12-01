@@ -501,9 +501,9 @@ export const MenuIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor
 export const SlidersIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
     <path d="M4 6h16M4 12h16M4 18h16" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
-    <circle cx="8" cy="6" r="2" fill="currentColor" />
-    <circle cx="16" cy="12" r="2" fill="currentColor" />
-    <circle cx="10" cy="18" r="2" fill="currentColor" />
+    <circle cx="8" cy="6" r="2" fill={color} />
+    <circle cx="16" cy="12" r="2" fill={color} />
+    <circle cx="10" cy="18" r="2" fill={color} />
   </svg>
 );
 

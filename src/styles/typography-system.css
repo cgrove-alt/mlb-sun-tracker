@@ -32,9 +32,9 @@
   --letter-spacing-wide: 0.025em;
   --letter-spacing-wider: 0.05em;
 
-  /* Font Families — wired to next/font/google CSS variables (never overriding to -apple-system) */
+  /* Font Families — wired to next/font/google CSS variables via tokens.css.
+     Do not redeclare --font-sans / --font-display / --font-mono on :root. */
   --font-system: var(--font-family-sans);
-  --font-mono: var(--font-family-mono);
 }
 
 /* Base Typography */
