@@ -330,7 +330,7 @@
 .divisionCount {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--ink-500);
+  color: var(--ink-600);
   font-variant-numeric: tabular-nums;
 }
 

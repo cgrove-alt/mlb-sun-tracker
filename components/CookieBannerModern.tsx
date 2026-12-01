@@ -308,15 +308,15 @@ const CookieBannerModern: React.FC = () => {
       {/* Main Banner */}
       {showBanner && !showPreferences && (
         <div
-          className="fixed bottom-0 left-0 right-0 z-50 p-3 sm:p-4 animate-slide-up"
+          className="fixed bottom-0 left-0 right-0 z-50 p-3 sm:p-4"
           role="region"
           aria-label="Cookie consent"
         >
           <div className="mx-auto max-w-5xl">
             <div
-              className="border p-4 sm:p-5 backdrop-blur-md"
+              className="bg-white border p-4 sm:p-5"
               style={{
-                backgroundColor: 'var(--paper)',
+                backgroundColor: '#ffffff',
                 borderColor: 'var(--ui-border)',
                 borderRadius: 'var(--radius-lg)',
                 boxShadow: 'var(--shadow-md)',

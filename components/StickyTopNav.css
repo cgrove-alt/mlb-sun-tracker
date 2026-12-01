@@ -102,10 +102,6 @@
   .desktop-nav-links {
     display: flex;
   }
-
-  .hamburger-menu {
-    display: none;
-  }
 }
 
 .nav-search {
@@ -318,7 +314,14 @@
 
 .hamburger-menu.is-hidden {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .hamburger-menu {
+    display: none;
+  }
 }
 
 /* Full-height slide-over navigation drawer (covers header so there is only one close X) */

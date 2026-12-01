@@ -42,6 +42,10 @@
   outline-offset: 2px;
 }
 
+.wedge:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .deckTabActive {
   color: #ffffff;
   background: var(--brand-900, #0B1F3A);
