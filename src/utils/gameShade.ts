@@ -15,9 +15,9 @@
  * more, Low.
  */
 import type { DetailedSection } from '../types/stadium-complete';
-import type { StadiumStructure, TierStructure } from '../data/stadiumStructures';
+import { genericStructure, getStadiumStructure, type StadiumStructure, type TierStructure } from '../data/stadiumStructures';
 import { getSolarPosition } from './solarPosition';
-import { DEFAULT_TREAD_FT, rowLight, shadedFraction, statusFor, type ShadeStatus, type StandProfile, type SunAngles } from './shadeEngine';
+import { DEFAULT_TREAD_FT, rowLight, shadedFraction, statusFor, type ParkEnvelope, type ShadeStatus, type StandProfile, type SunAngles } from './shadeEngine';
 
 export const GAME_WINDOW_MINUTES = 180;
 export const STEP_MINUTES = 30;
@@ -380,4 +380,167 @@ export function computeGameShade(input: GameShadeInput): GameShadeResult {
     });
   }
   return { sun, sections };
+}
+
+export interface RowLightState {
+  /** 1-based row number (1 = front row closest to field). */
+  row: number;
+  /** True when the row is in direct sun; false when shaded. */
+  lit: boolean;
+}
+
+export type StandProvenance = 'lidar' | 'sourced' | 'estimated';
+
+export interface CrossSectionStandMetrics {
+  rows: number;
+  frontHeightFt: number;
+  rakeDeg: number;
+  rowDepthFt: number;
+  coveredFromRow?: number;
+  soffitHeightFt?: number;
+  overhangReachFt: number;
+  deckFrontFt?: number;
+  backWallHeightFt: number;
+  backSetbackFt: number;
+}
+
+export interface SectionCrossSectionSnapshot {
+  parkId: string;
+  sectionId: string;
+  sectionName: string;
+  tierKey: string;
+  tierLabel: string;
+  roof: ParkEnvelope['roof'];
+  farRimHeightFt: number;
+  fieldCrossingFt: number;
+  stand: StandProfile;
+  metrics: CrossSectionStandMetrics;
+  /** Outward compass bearing(s) the stand's back faces. */
+  facesDeg: readonly number[];
+  primaryFaceDeg: number;
+  /** Row-by-row light states 1..rows from shadeEngine.rowLight(). */
+  rowStates: RowLightState[];
+  shadedRowCount: number;
+  sunlitRowCount: number;
+  /** First 1-based row from which all remaining back rows are shaded, or null if back row is sunlit. */
+  shadedFromRow: number | null;
+  sunAltitudeDeg: number;
+  sunAzimuthDeg: number;
+  /** True when sun is behind the stand (within 90° of the stand's back normal). */
+  sunBehindStand: boolean;
+  /** In-plane cross-section sun elevation angle: atan(tan(alt) / |cos(psi)|), degrees (0–90). */
+  effectiveAltitudeDeg: number;
+  /** True when the sun is at or below the horizon. */
+  sunDown: boolean;
+  provenance: StandProvenance;
+  provenanceLabel: string;
+}
+
+const CROSS_SECTION_DEG = Math.PI / 180;
+
+function crossSectionAngleBetween(a: number, b: number): number {
+  const d = Math.abs(a - b) % 360;
+  return d > 180 ? 360 - d : d;
+}
+
+function classifyProvenance(tier: TierStructure): { provenance: StandProvenance; provenanceLabel: string } {
+  const hasLidarSource = tier.sources.some((src) => /lidar/i.test(src));
+  if (tier.heightsSourced && hasLidarSource) {
+    return { provenance: 'lidar', provenanceLabel: 'USGS Lidar Stand Profile' };
+  }
+  if (tier.coverSourced || tier.heightsSourced) {
+    return { provenance: 'sourced', provenanceLabel: 'Verified Overhang Data' };
+  }
+  return { provenance: 'estimated', provenanceLabel: 'Estimated Stand Profile' };
+}
+
+/**
+ * Compute an exact 2D architectural cross-section snapshot for one MLB section
+ * at a given solar position, using `standFor()` and `shadeEngine.rowLight()`
+ * directly with zero duplicated shading physics.
+ */
+export function computeSectionCrossSection(
+  park: { id: string; orientation: number; roof: ParkEnvelope['roof'] },
+  section: DetailedSection,
+  sun: SunAngles,
+  structureOverride?: StadiumStructure,
+): SectionCrossSectionSnapshot | null {
+  const structure =
+    structureOverride ??
+    getStadiumStructure(park.id) ??
+    genericStructure(park.id, park.roof, [section]);
+  const resolved = standFor(structure, section.id, section.rows?.length);
+  if (!resolved) return null;
+
+  const { tierKey, tier, stand } = resolved;
+  const rows = Math.max(1, Math.round(stand.rows));
+  const facing = section.standCompass ?? bearingFromHome(section, park.orientation);
+  const facesDeg = section.standFaces?.length ? section.standFaces : [facing];
+  const primaryFaceDeg = facesDeg[Math.floor(facesDeg.length / 2)];
+
+  const faceLights = facesDeg.map((face) => rowLight(stand, face, structure.park, sun));
+  const rowStates: RowLightState[] = Array.from({ length: rows }, (_, idx) => {
+    const shadedVotes = faceLights.reduce((acc, fl) => acc + (fl[idx] === 'shade' ? 1 : 0), 0);
+    const isShaded = shadedVotes * 2 >= faceLights.length;
+    return { row: idx + 1, lit: !isShaded };
+  });
+
+  const shadedRowCount = rowStates.filter((r) => !r.lit).length;
+  const sunlitRowCount = rows - shadedRowCount;
+
+  // Earliest contiguous back-row shade start (e.g., Rows 14–22 shaded -> 14).
+  let shadedFromRow: number | null = null;
+  if (!rowStates[rows - 1].lit) {
+    let idx = rows - 1;
+    while (idx > 0 && !rowStates[idx - 1].lit) idx -= 1;
+    shadedFromRow = idx + 1;
+  }
+
+  const sunDown = sun.altitudeDeg <= 0;
+  const psiRad = crossSectionAngleBetween(sun.azimuthDeg, primaryFaceDeg) * CROSS_SECTION_DEG;
+  const cosPsi = Math.cos(psiRad);
+  const sunBehindStand = cosPsi > 0;
+  const effectiveAltitudeDeg = sunDown
+    ? 0
+    : (Math.atan(Math.tan(sun.altitudeDeg * CROSS_SECTION_DEG) / Math.max(Math.abs(cosPsi), 1e-9)) * 180) / Math.PI;
+
+  const { provenance, provenanceLabel } = classifyProvenance(tier);
+  const metrics: CrossSectionStandMetrics = {
+    rows,
+    frontHeightFt: stand.frontRowHeightFt,
+    rakeDeg: stand.rakeDeg,
+    rowDepthFt: stand.treadFt ?? DEFAULT_TREAD_FT,
+    coveredFromRow: stand.overhang?.coveredFromRow,
+    soffitHeightFt: stand.overhang?.soffitHeightFt,
+    overhangReachFt: stand.overhang?.reachFt ?? 0,
+    deckFrontFt: stand.deckFrontFt,
+    backWallHeightFt: stand.backHeightFt,
+    backSetbackFt: stand.backSetbackFt ?? 0,
+  };
+
+  return {
+    parkId: park.id,
+    sectionId: section.id,
+    sectionName: section.name,
+    tierKey,
+    tierLabel: tier.label,
+    roof: structure.park.roof,
+    farRimHeightFt: structure.park.farRimHeightFt,
+    fieldCrossingFt: structure.park.fieldCrossingFt,
+    stand,
+    metrics,
+    facesDeg,
+    primaryFaceDeg,
+    rowStates,
+    shadedRowCount,
+    sunlitRowCount,
+    shadedFromRow,
+    sunAltitudeDeg: sun.altitudeDeg,
+    sunAzimuthDeg: sun.azimuthDeg,
+    sunBehindStand,
+    effectiveAltitudeDeg,
+    sunDown,
+    provenance,
+    provenanceLabel,
+  };
 }

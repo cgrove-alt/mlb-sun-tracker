@@ -1,0 +1,506 @@
+/* Precision Deck-Separated Architectural Bowl Map */
+.wrapper {
+  display: grid;
+  gap: 10px;
+}
+
+.deckBar {
+  display: grid;
+  gap: 6px;
+}
+
+.deckTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.deckTab {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-700, #334155);
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.deckTab:hover {
+  background: var(--brand-50, #F3F8FE);
+  border-color: var(--border-control, #CBD5E1);
+  color: var(--ink-900, #0B1220);
+}
+
+.deckTab:focus-visible,
+.zoomBtn:focus-visible,
+.wedge:focus-visible {
+  outline: 2.5px solid var(--accent-700, #15437D);
+  outline-offset: 2px;
+}
+
+.deckTabActive {
+  color: #ffffff;
+  background: var(--brand-900, #0B1F3A);
+  border-color: var(--brand-900, #0B1F3A);
+}
+
+.deckTabActive:hover {
+  color: #ffffff;
+  background: var(--brand-800, #102F57);
+  border-color: var(--brand-800, #102F57);
+}
+
+.deckLabelFull {
+  display: none;
+}
+
+.deckLabelShort {
+  display: inline;
+}
+
+@media (min-width: 640px) {
+  .deckLabelFull {
+    display: inline;
+  }
+
+  .deckLabelShort {
+    display: none;
+  }
+}
+
+.schematicCaption {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-600, #475569);
+  letter-spacing: 0.01em;
+}
+
+.readoutBar {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-700, #334155);
+}
+
+.readoutActive {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-900, #0B1220);
+}
+
+.readoutDot {
+  color: var(--ink-500, #64748B);
+}
+
+.readoutIdle {
+  color: var(--ink-600, #475569);
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 9999px);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge_shaded {
+  color: var(--viz-shaded-ink, #0E3A6B);
+  background: var(--viz-shaded-bg, #E6F0FA);
+}
+
+.badge_partial {
+  color: var(--viz-shaded-ink, #0E3A6B);
+  background: var(--viz-partial-bg, #EEF6FC);
+}
+
+.badge_sun {
+  color: var(--viz-sun-ink, #8A4506);
+  background: var(--viz-sun-bg, #FEF4E4);
+}
+
+.badge_none {
+  color: var(--ink-700, #334155);
+  background: var(--paper-soft, #F1F5F9);
+}
+
+.stage {
+  position: relative;
+  background: var(--paper, #FFFFFF);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-lg, 14px);
+  padding: 10px;
+  overflow: hidden;
+}
+
+.zoomOverlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-control, #CBD5E1);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(11, 18, 32, 0.06));
+  overflow: hidden;
+}
+
+.zoomBtn {
+  min-width: 38px;
+  min-height: 36px;
+  padding: 4px 9px;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-900, #0B1F3A);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--ui-border, #E2E8F0);
+  cursor: pointer;
+}
+
+.zoomBtn:last-child {
+  border-right: 0;
+}
+
+.zoomBtn:hover:not(:disabled) {
+  background: var(--brand-50, #F3F8FE);
+}
+
+.zoomBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* Compass & Blueprint Guides */
+.compassRing {
+  fill: none;
+  stroke: var(--ui-border, #CBD5E1);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+}
+
+.perimeterRing {
+  fill: none;
+  stroke: var(--paper-soft, #F1F5F9);
+  stroke-width: 1;
+}
+
+.tickMajor {
+  stroke: var(--ink-500, #64748B);
+  stroke-width: 1.5;
+}
+
+.tickMinor {
+  stroke: var(--border-control, #CBD5E1);
+  stroke-width: 1;
+}
+
+.northArrow {
+  fill: var(--brand-900, #0B1F3A);
+}
+
+.northBadge {
+  fill: var(--brand-900, #0B1F3A);
+}
+
+.northText {
+  fill: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.cardinalText {
+  fill: var(--ink-600, #475569);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Precision Architectural Baseball Field */
+.outfieldGrass {
+  fill: #DCECCF;
+}
+
+.grassStripe {
+  stroke: #D0E4BF;
+  stroke-width: 7;
+}
+
+.warningTrack {
+  fill: #DFC8A2;
+  fill-opacity: 0.72;
+}
+
+.outfieldWall {
+  fill: none;
+  stroke: #64748B;
+  stroke-width: 1.6;
+}
+
+.infieldDirt {
+  fill: #DFC49A;
+}
+
+.infieldGrass {
+  fill: #CFE4BE;
+}
+
+.foulLine {
+  stroke: #ffffff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.mound {
+  fill: #D2B282;
+  stroke: #B8935F;
+  stroke-width: 0.75;
+}
+
+.base {
+  fill: #ffffff;
+  stroke: #94A3B8;
+  stroke-width: 0.6;
+}
+
+.fieldLabel {
+  fill: var(--ink-800, #1B2432);
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+/* Seating Wedges */
+.wedge {
+  stroke: var(--paper, #FFFFFF);
+  stroke-width: 1.25px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: opacity 140ms ease, filter 120ms ease;
+}
+
+.wedge:hover {
+  filter: brightness(1.07);
+}
+
+.fill_shaded {
+  fill: var(--viz-shaded, #164E8A);
+}
+
+.fill_partial {
+  fill: var(--viz-partial, #6BA3D6);
+}
+
+.fill_sun {
+  fill: var(--viz-sun, #E89624);
+}
+
+.fill_none {
+  fill: var(--viz-unrated, #D8DCE3);
+  cursor: default;
+}
+
+.wedgeDimmed {
+  opacity: 0.22;
+}
+
+.wedgeSelected {
+  stroke: var(--ink-900, #0B1220);
+  stroke-width: 2.5px;
+}
+
+.wedgeCompared {
+  stroke: #9A3412;
+  stroke-width: 2.4px;
+  stroke-dasharray: 4 2;
+}
+
+.wedgeLabel {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.wedgeLabelLight {
+  fill: #ffffff;
+}
+
+.wedgeLabelDark {
+  fill: var(--ink-900, #0B1220);
+}
+
+/* Fixed Dome Overlay */
+.domeOverlay {
+  pointer-events: none;
+}
+
+.domeShell {
+  fill: rgba(15, 23, 42, 0.04);
+  stroke: var(--ink-500, #64748B);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.domeRib {
+  stroke: rgba(100, 116, 139, 0.22);
+  stroke-width: 1;
+}
+
+.domePill {
+  fill: var(--brand-900, #0B1F3A);
+  fill-opacity: 0.94;
+}
+
+.domePillText {
+  fill: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* External Sun-Path Arc & Live Sun Orb */
+.sunArcTrack {
+  fill: none;
+  stroke: var(--sun-500, #F59E0B);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+}
+
+.sunStepDot {
+  fill: var(--sun-600, #D97706);
+  stroke: var(--paper, #FFFFFF);
+  stroke-width: 1.25;
+}
+
+.sunHalo {
+  fill: var(--sun-500, #F59E0B);
+  fill-opacity: 0.22;
+}
+
+.sunOrb {
+  fill: var(--sun-500, #F59E0B);
+  stroke: var(--sun-700, #B45309);
+  stroke-width: 1.8;
+}
+
+.sunAltText {
+  fill: var(--ink-900, #0B1220);
+  font-size: 8.5px;
+  font-weight: 800;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.sunRayMain {
+  stroke: var(--sun-700, #B45309);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.sunRaySide {
+  stroke: var(--sun-600, #D97706);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-opacity: 0.7;
+}
+
+.nightPill {
+  fill: var(--brand-900, #0B1F3A);
+}
+
+.nightPillText {
+  fill: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Color Key Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink-700, #334155);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.swatchShaded {
+  background: var(--viz-shaded, #164E8A);
+}
+
+.swatchPartial {
+  background: var(--viz-partial, #6BA3D6);
+}
+
+.swatchSun {
+  background: var(--viz-sun, #E89624);
+}
+
+.swatchSunOrb {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--sun-500, #F59E0B);
+  border: 1.5px solid var(--sun-700, #B45309);
+}
+
+.legendSunNote {
+  color: var(--ink-600, #475569);
+  font-variant-numeric: tabular-nums;
+}

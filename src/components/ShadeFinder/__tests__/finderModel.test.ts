@@ -1,10 +1,13 @@
 import {
+  annularWedgePath,
   bestSections,
   buildShareUrl,
+  compactSectionLabel,
   compassVectorInMapFrame,
   defaultSummerGameDate,
   findSection,
   formatGameOption,
+  groupSectionsSpatially,
   layoutSeatMap,
   matchesSectionFilter,
   parseShareParams,
@@ -251,5 +254,27 @@ describe('matchesSectionFilter across MLB park tier schemes', () => {
     expect(matchingTiers('yankees', 'lower')).toContain('field');
     expect(matchingTiers('yankees', 'club')).toContain('legends');
     expect(matchingTiers('yankees', 'upper')).toEqual(expect.arrayContaining(['terrace', 'grandstand']));
+  });
+});
+
+describe('spatial section grouping & architectural path helpers', () => {
+  it('groups Yankees public sections by deck ordered 3B Line -> Behind Home -> 1B Line -> Outfield', () => {
+    const groups = groupSectionsSpatially('yankees', yankeesSections, 75, 'open');
+    expect(groups.map((g) => g.deckId)).toEqual(['lower', 'club', 'upper', 'outfield']);
+    const main = groups.find((g) => g.deckId === 'club')!;
+    expect(main.zones.map((z) => z.zoneId)).toEqual(['third-base', 'home', 'first-base']);
+    expect(main.zones.find((z) => z.zoneId === 'first-base')!.sectionIds).toContain('214A');
+    expect(main.zones.find((z) => z.zoneId === 'home')!.sectionIds).toContain('220B');
+    expect(main.zones.find((z) => z.zoneId === 'third-base')!.sectionIds).toContain('228');
+  });
+
+  it('produces compact labels and valid rounded SVG annular wedge paths', () => {
+    expect(compactSectionLabel('214A')).toBe('214A');
+    expect(compactSectionLabel('SEC228')).toBe('228');
+    expect(compactSectionLabel('CLUB106')).toBe('C106');
+    expect(compactSectionLabel('HPBX109')).toBe('HP109');
+
+    const d = annularWedgePath(120, 180, 90, 120);
+    expect(d).toMatch(/^M [\d.-]+ [\d.-]+ A 180 180 0 0 1 [\d.-]+ [\d.-]+ L [\d.-]+ [\d.-]+ A 120 120 0 0 0 [\d.-]+ [\d.-]+ Z$/);
   });
 });
