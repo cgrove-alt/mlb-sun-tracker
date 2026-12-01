@@ -31,7 +31,7 @@ function claims(file: string): Array<[string, string, number]> {
 }
 
 describe.each([
-  ['tokens.css', 9],
+  ['tokens.css', 26],
   ['main.css', 3],
 ])('%s', (file, count) => {
   const found = claims(file);
@@ -63,6 +63,35 @@ describe('main.css semantic colors', () => {
     if (ref) color = value('tokens.css', ref[1]) ?? '';
     expect(color).toMatch(/^#[0-9a-fA-F]{6}$/);
     expect(contrastOnWhite(color)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+// Tinted surface/ink token pairs (confidence pills, league chips, shade viz badges)
+// must all meet WCAG AA (>= 4.5:1) against their paired background surface.
+describe('tokens.css tinted surface/ink pairs', () => {
+  const pairRatio = (a: string, b: string) => {
+    const [la, lb] = [luminance(a), luminance(b)];
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+
+  it.each([
+    ['conf-high-ink', 'conf-high-bg'],
+    ['conf-med-ink', 'conf-med-bg'],
+    ['conf-low-ink', 'conf-low-bg'],
+    ['league-mlb-ink', 'league-mlb-bg'],
+    ['league-nfl-ink', 'league-nfl-bg'],
+    ['league-milb-ink', 'league-milb-bg'],
+    ['viz-shaded-ink', 'viz-shaded-bg'],
+    ['viz-partial-ink', 'viz-partial-bg'],
+    ['viz-sun-ink', 'viz-sun-bg'],
+    ['brand-700', 'brand-100'],
+    ['brand-600', 'bg-canvas'],
+  ])('--%s on --%s is at least 4.5:1 (AA)', (fgName, bgName) => {
+    const fg = value('tokens.css', fgName) ?? '';
+    const bg = value('tokens.css', bgName) ?? '';
+    expect(fg).toMatch(/^#[0-9a-fA-F]{6}$/);
+    expect(bg).toMatch(/^#[0-9a-fA-F]{6}$/);
+    expect(pairRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
 });
 

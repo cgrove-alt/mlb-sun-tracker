@@ -1,5 +1,5 @@
 export const CriticalStylesInline = () => {
-  // Critical CSS for above-the-fold content
+  // Critical CSS for above-the-fold layout stability and fixed-header clearance
   const criticalCSS = `
     /* Critical reset and base styles */
     *, *::before, *::after {
@@ -9,6 +9,7 @@ export const CriticalStylesInline = () => {
     html {
       overflow-x: hidden;
       font-size: 16px;
+      color-scheme: light;
       -webkit-text-size-adjust: 100%;
       scroll-behavior: smooth;
     }
@@ -32,10 +33,10 @@ export const CriticalStylesInline = () => {
          rule that keeps pages out from under the fixed header. */
       padding-top: var(--site-header-height);
       width: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", sans-serif;
+      font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
       line-height: 1.5;
-      color: #212121;
-      background: #ffffff;
+      color: var(--ink-900, #0B1220);
+      background: var(--bg-canvas, #F6F8FB);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -73,9 +74,9 @@ export const CriticalStylesInline = () => {
       display: inline-block;
       width: 40px;
       height: 40px;
-      border: 3px solid rgba(0, 0, 0, 0.1);
+      border: 3px solid rgba(11, 31, 58, 0.1);
       border-radius: 50%;
-      border-top-color: #1e40af;
+      border-top-color: #15437D;
       animation: spin 1s ease-in-out infinite;
     }
 

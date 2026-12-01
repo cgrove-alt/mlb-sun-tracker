@@ -1,303 +1,770 @@
 import React from 'react';
 
-interface IconProps {
+export interface IconProps {
   size?: number;
   color?: string;
   className?: string;
+  strokeWidth?: number;
 }
 
-// Sun/Weather Icons
-export const SunIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="12" cy="12" r="4" fill={color}/>
-    <path d="M12 2v4M12 18v4M22 12h-4M6 12H2M19.07 4.93l-2.83 2.83M7.76 16.24l-2.83 2.83M19.07 19.07l-2.83-2.83M7.76 7.76L4.93 4.93" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+export interface BrandMarkProps {
+  size?: number;
+  variant?: 'light' | 'dark';
+  className?: string;
+}
+
+export interface BrandLogoProps {
+  variant?: 'light' | 'dark';
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+  showWordmark?: boolean;
+}
+
+const S = 1.75; // Unified architectural stroke weight across the 24x24 icon set
+
+// ============================================================================
+// BRAND MARK & WORDMARK LOCKUP
+// ============================================================================
+
+/**
+ * Geometric stadium-bowl + solar-arc brand mark.
+ * Light variant uses #0B1F3A bowl + #D97706 sun (verified >= 3.19:1 UI contrast on white).
+ * Dark variant uses #FFFFFF bowl + #F59E0B sun (verified 7.69:1 on #0B1F3A).
+ */
+export const BrandMarkIcon: React.FC<BrandMarkProps> = ({
+  size = 28,
+  variant = 'light',
+  className,
+}) => {
+  const bowlStroke = variant === 'dark' ? '#FFFFFF' : '#0B1F3A';
+  const shadeFill = variant === 'dark' ? '#6BA3D6' : '#15437D';
+  const sunFill = variant === 'dark' ? '#F59E0B' : '#D97706';
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Solar disc rising behind upper-right rim */}
+      <circle cx="19.5" cy="8.5" r="3.25" fill={sunFill} />
+      <path
+        d="M19.5 2.5V4M24.2 4.3L23.1 5.4M25.5 8.5H24"
+        stroke={sunFill}
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      {/* Shaded interior half of stadium bowl */}
+      <path
+        d="M4.5 13.5C4.5 19.3 8.75 23.5 14 23.5V13.5H4.5Z"
+        fill={shadeFill}
+        fillOpacity={variant === 'dark' ? 0.35 : 0.16}
+      />
+      {/* Outer stadium amphitheater rim */}
+      <path
+        d="M3.5 12.5C3.5 19.127 8.201 24 14 24C19.799 24 24.5 19.127 24.5 12.5"
+        stroke={bowlStroke}
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+      {/* Inner seating tier arc */}
+      <path
+        d="M7.25 13.5C7.25 17.6 10.272 20.5 14 20.5C17.728 20.5 20.75 17.6 20.75 13.5"
+        stroke={bowlStroke}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeOpacity="0.72"
+      />
+      {/* Field horizon / rim chord */}
+      <path
+        d="M3.5 12.5H24.5"
+        stroke={bowlStroke}
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+};
+
+const LOGO_SIZES = {
+  sm: { mark: 22, fontSize: '1.0625rem', gap: '8px' },
+  md: { mark: 28, fontSize: '1.25rem', gap: '10px' },
+  lg: { mark: 34, fontSize: '1.5rem', gap: '12px' },
+} as const;
+
+export const BrandLogo: React.FC<BrandLogoProps> = ({
+  variant = 'light',
+  size = 'md',
+  className,
+  showWordmark = true,
+}) => {
+  const dims = LOGO_SIZES[size];
+  const wordmarkColor = variant === 'dark' ? '#FFFFFF' : '#0B1F3A';
+
+  return (
+    <span
+      className={className}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: dims.gap,
+        lineHeight: 1,
+      }}
+    >
+      <BrandMarkIcon size={dims.mark} variant={variant} />
+      {showWordmark && (
+        <span
+          style={{
+            fontFamily: 'var(--font-family-display)',
+            fontSize: dims.fontSize,
+            fontWeight: 800,
+            letterSpacing: '-0.03em',
+            color: wordmarkColor,
+          }}
+        >
+          The Shadium
+        </span>
+      )}
+    </span>
+  );
+};
+
+// ============================================================================
+// SUN, SHADE & WEATHER ICONS
+// ============================================================================
+
+export const SunIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="4" stroke={color} strokeWidth={strokeWidth} />
+    <path
+      d="M12 2.5v2.5M12 19v2.5M21.5 12H19M5 12H2.5M18.72 5.28l-1.77 1.77M7.05 16.95l-1.77 1.77M18.72 18.72l-1.77-1.77M7.05 7.05L5.28 5.28"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+    />
   </svg>
 );
 
-export const CloudIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" fill={color} opacity="0.3"/>
-    <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+export const CloudIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18 11a4 4 0 0 1-.5 8Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
-export const PartlyCloudyIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="10" cy="9" r="3" fill={color}/>
-    <path d="M10 2v3M10 14v1M17 9h-3M4 9h3M15.54 3.46l-2.12 2.12M7.58 11.42l-1.06 1.06" stroke={color} strokeWidth="1.5" strokeLinecap="round"/>
-    <path d="M18 13h-.5A6 6 0 1012 22h6a4 4 0 000-8z" fill={color} opacity="0.3"/>
-    <path d="M18 13h-.5A6 6 0 1012 22h6a4 4 0 000-8z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+export const CloudSunIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M12 3v2M17.66 6.34l-1.41 1.41M20 12h2M6.34 6.34l1.41 1.41" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <path d="M15.65 11.4A4 4 0 0 0 8.5 9.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <path
+      d="M16 20H7a4 4 0 0 1-.35-7.98A5 5 0 0 1 16.4 13a3.5 3.5 0 0 1-.4 7Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
-export const FireIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M12 2C12 2 7 8 7 13C7 16.3137 9.23858 19 12 19C14.7614 19 17 16.3137 17 13C17 8 12 2 12 2Z" fill={color} opacity="0.3"/>
-    <path d="M12 2C12 2 7 8 7 13C7 16.3137 9.23858 19 12 19C14.7614 19 17 16.3137 17 13C17 8 12 2 12 2Z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M12 13C12 13 10 15 10 16C10 17.1046 10.8954 18 12 18C13.1046 18 14 17.1046 14 16C14 15 12 13 12 13Z" fill={color}/>
+export const PartlySunIcon: React.FC<IconProps> = CloudSunIcon;
+export const PartlyCloudyIcon: React.FC<IconProps> = CloudSunIcon;
+
+export const MoonIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
-export const MoonIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill={color} opacity="0.3"/>
-    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+export const ShadeHalfIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+    <path d="M12 3a9 9 0 0 0 0 18V3Z" fill={color} fillOpacity="0.22" />
+    <path d="M12 3v18" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const ShadeIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M3 12h18M3 12c0 4.97 4.03 9 9 9s9-4.03 9-9M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-    <path d="M12 3v18" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-    <path d="M12 3C7.03 3 3 7.03 3 12s4.03 9 9 9V3z" fill={color} opacity="0.3"/>
+export const ShadeIcon: React.FC<IconProps> = ShadeHalfIcon;
+
+export const RainIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M17.5 15H7a4 4 0 0 1-.35-7.98A5.5 5.5 0 0 1 17.5 8a3.5 3.5 0 0 1 0 7Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M8 18.5l-1 2.5M12 18.5l-1 2.5M16 18.5l-1 2.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const RainIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" fill={color} opacity="0.3"/>
-    <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M8 17v2M8 22v2M12 19v2M12 24v2M16 17v2M16 22v2" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+export const FireIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M12 2.5c0 4-4.5 6-4.5 11a4.5 4.5 0 0 0 9 0c0-2.5-1.5-4.5-2.5-6-.5 1.5-1.5 2-2 2 1-2.5 0-5 0-7Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
-// UI Icons
-export const CalendarIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke={color} strokeWidth="2"/>
-    <line x1="16" y1="2" x2="16" y2="6" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-    <line x1="8" y1="2" x2="8" y2="6" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-    <line x1="3" y1="10" x2="21" y2="10" stroke={color} strokeWidth="2"/>
-    <path d="M8 14h8M8 18h5" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+export const WindIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h8a2 2 0 1 1-2 2"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
-export const StadiumIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <ellipse cx="12" cy="12" rx="10" ry="6" stroke={color} strokeWidth="2"/>
-    <path d="M2 12v4c0 3.314 4.477 6 10 6s10-2.686 10-6v-4" stroke={color} strokeWidth="2"/>
-    <path d="M7 12v2M12 12v2M17 12v2" stroke={color} strokeWidth="1.5" strokeLinecap="round"/>
+export const DropletIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M12 3l5.5 6.2a7.5 7.5 0 1 1-11 0L12 3Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
-export const BaseballIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="2"/>
-    <path d="M8.5 4.5C8.5 4.5 9.5 8 9.5 12C9.5 16 8.5 19.5 8.5 19.5" stroke={color} strokeWidth="1.5"/>
-    <path d="M15.5 4.5C15.5 4.5 14.5 8 14.5 12C14.5 16 15.5 19.5 15.5 19.5" stroke={color} strokeWidth="1.5"/>
+export const ThermometerIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M14 14.76V4.5a2 2 0 0 0-4 0v10.26a4 4 0 1 0 4 0Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M12 10v5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const ClockIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="2"/>
-    <path d="M12 6v6l4 2" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+export const UmbrellaIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M21 12a9 9 0 0 0-18 0h18Z" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M12 12v7a2 2 0 0 1-4 0" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const SearchIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="11" cy="11" r="8" stroke={color} strokeWidth="2"/>
-    <path d="M21 21l-4.35-4.35" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+export const CapIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M4 15v-1a7 7 0 0 1 14 0v1"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M3 15h14.5c2 0 3.5.9 3.5 2s-1.5 1.5-3.5 1.5H5a2 2 0 0 1-2-2V15Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M11 7v8" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const ListIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <line x1="8" y1="6" x2="21" y2="6" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-    <line x1="8" y1="12" x2="21" y2="12" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-    <line x1="8" y1="18" x2="21" y2="18" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-    <circle cx="4" cy="6" r="1" fill={color}/>
-    <circle cx="4" cy="12" r="1" fill={color}/>
-    <circle cx="4" cy="18" r="1" fill={color}/>
+// ============================================================================
+// SPORTS, STADIUM & ROOF ARCHITECTURE ICONS
+// ============================================================================
+
+export const BaseballIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+    <path d="M7.5 4.8c1.5 2 2.2 4.5 2.2 7.2s-.7 5.2-2.2 7.2" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <path d="M16.5 4.8c-1.5 2-2.2 4.5-2.2 7.2s.7 5.2 2.2 7.2" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const InfoIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="2"/>
-    <circle cx="12" cy="8" r="1" fill={color}/>
-    <path d="M12 11v6" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+export const FootballIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M19.5 4.5c-4.5-1.2-9.5.5-12.7 3.7S1.9 16.4 3.1 20.9c4.5 1.2 9.5-.5 12.7-3.7s4.9-8.2 3.7-12.7Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M9.5 14.5l5-5M10.5 10.5l3 3M8.5 12.5l3 3M12.5 8.5l3 3" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const WarningIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <line x1="12" y1="9" x2="12" y2="13" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-    <circle cx="12" cy="17" r="1" fill={color}/>
+export const StadiumIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <ellipse cx="12" cy="9.5" rx="9" ry="4.5" stroke={color} strokeWidth={strokeWidth} />
+    <path
+      d="M3 9.5v5.5c0 2.49 4.03 4.5 9 4.5s9-2.01 9-4.5V9.5"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M8 14v5M16 14v5M12 14v5.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const ErrorIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="2"/>
-    <path d="M15 9l-6 6M9 9l6 6" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+export const RoofOpenIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M3 13c0 4.4 4.03 8 9 8s9-3.6 9-8" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <path d="M3 13h4.5M16.5 13H21" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <circle cx="12" cy="7.5" r="2.5" stroke={color} strokeWidth={strokeWidth} />
+    <path d="M12 2.5v1M16.5 4.5l-.8.8M7.5 4.5l.8.8" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const CloseIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M18 6L6 18M6 6l12 12" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+export const RoofRetractableIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M3 13c0 4.4 4.03 8 9 8s9-3.6 9-8" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <path d="M3 13c0-3.3 2.5-6.1 6-7v7H3Z" stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round" />
+    <path d="M21 13c0-3.3-2.5-6.1-6-7v7h6Z" stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round" />
+    <path d="M9.5 9.5h5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeDasharray="1.5 2" />
   </svg>
 );
 
-export const ChartIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <rect x="3" y="13" width="4" height="8" fill={color} opacity="0.3"/>
-    <rect x="10" y="8" width="4" height="13" fill={color} opacity="0.5"/>
-    <rect x="17" y="3" width="4" height="18" fill={color}/>
+export const RoofFixedIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M3 13a9 9 0 0 1 18 0" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <path d="M3 13c0 4.2 4.03 7.5 9 7.5s9-3.3 9-7.5H3Z" stroke={color} strokeWidth={strokeWidth} strokeLinejoin="round" />
+    <path d="M12 4v9M7.5 6.2L9 13M16.5 6.2L15 13" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-export const MoneyIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="2"/>
-    <path d="M12 6v12M9 10h6c0.55 0 1 0.45 1 1v0c0 0.55-0.45 1-1 1h-6c-0.55 0-1 0.45-1 1v0c0 0.55 0.45 1 1 1h6" stroke={color} strokeWidth="2" strokeLinecap="round"/>
+export const CompassIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+    <polygon
+      points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
-export const TicketIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M20 12v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5a2 2 0 102 2h12a2 2 0 102-2z" stroke={color} strokeWidth="2"/>
-    <path d="M20 7V5a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 112 2h12a2 2 0 112-2z" stroke={color} strokeWidth="2"/>
-    <line x1="12" y1="3" x2="12" y2="7" stroke={color} strokeWidth="1" strokeDasharray="2 2"/>
-    <line x1="12" y1="14" x2="12" y2="19" stroke={color} strokeWidth="1" strokeDasharray="2 2"/>
+export const MapPinIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M20 10c0 6-8 11.5-8 11.5S4 16 4 10a8 8 0 0 1 16 0Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <circle cx="12" cy="10" r="2.75" stroke={color} strokeWidth={strokeWidth} />
   </svg>
 );
 
-export const CrownIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M5 16L3 7l4.5 3L12 4l4.5 6L21 7l-2 9H5z" fill={color} opacity="0.3"/>
-    <path d="M5 16L3 7l4.5 3L12 4l4.5 6L21 7l-2 9H5z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M5 16h14v3a1 1 0 01-1 1H6a1 1 0 01-1-1v-3z" fill={color}/>
+// ============================================================================
+// NAVIGATION, ACTIONS & UI CHROME ICONS
+// ============================================================================
+
+export const CalendarIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <rect x="3.5" y="4.5" width="17" height="16" rx="2.5" stroke={color} strokeWidth={strokeWidth} />
+    <path d="M8 2.5v4M16 2.5v4M3.5 9.5h17" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
   </svg>
 );
 
-// Level Icons
+export const ClockIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+    <path d="M12 7v5l3.5 2" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const SearchIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="11" cy="11" r="7.5" stroke={color} strokeWidth={strokeWidth} />
+    <path d="M20.5 20.5L16.35 16.35" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+export const ShareIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M12 3.5v11M8 7.5l4-4 4 4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    <path
+      d="M5 13.5v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+export const LinkCopyIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.2 4.72"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.63-1.62"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+export const CheckIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M5 12.5l4.5 4.5L19 7.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const ChevronRightIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M9 6l6 6-6 6" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const ChevronDownIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M6 9l6 6 6-6" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const ChevronUpIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M18 15l-6-6-6 6" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const ArrowRightIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const ExternalLinkIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M14 4h6v6M10 14L20 4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const PlusIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M12 5v14M5 12h14" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+export const MinusIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M5 12h14" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+export const XIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M18 6L6 18M6 6l12 12" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+export const CloseIcon: React.FC<IconProps> = XIcon;
+
+export const MenuIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M4 6.5h16M4 12h16M4 17.5h16" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+export const SlidersIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M4 6h16M4 12h16M4 18h16" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <circle cx="8" cy="6" r="2" fill="currentColor" />
+    <circle cx="16" cy="12" r="2" fill="currentColor" />
+    <circle cx="10" cy="18" r="2" fill="currentColor" />
+  </svg>
+);
+
+export const FilterIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M3.5 4.5h17l-6.5 7.7V19l-4-2v-4.8L3.5 4.5Z" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const LayersIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M12 3L3 8l9 5 9-5-9-5Z" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M3 12.5l9 5 9-5M3 17l9 5 9-5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const GridIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke={color} strokeWidth={strokeWidth} />
+    <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke={color} strokeWidth={strokeWidth} />
+    <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke={color} strokeWidth={strokeWidth} />
+    <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke={color} strokeWidth={strokeWidth} />
+  </svg>
+);
+
+export const ShieldCheckIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M9 12l2 2 4-4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const BookOpenIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M12 6.5C10.3 5 7.5 4.5 3.5 4.5v13c4 0 6.8.5 8.5 2 1.7-1.5 4.5-2 8.5-2v-13c-4 0-6.8.5-8.5 2Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M12 6.5v13" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+export const NewspaperIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M4 5.5A1.5 1.5 0 0 1 5.5 4h11A1.5 1.5 0 0 1 18 5.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5.5Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinejoin="round"
+    />
+    <path d="M18 9h2a1 1 0 0 1 1 1v8a3 3 0 0 1-3 3" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <path d="M8 8.5h6M8 12.5h6M8 16.5h4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+export const HomeIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M3.5 10.5L12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19v-8.5Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+export const TargetIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+    <circle cx="12" cy="12" r="5" stroke={color} strokeWidth={strokeWidth} />
+    <circle cx="12" cy="12" r="1.5" fill={color} />
+  </svg>
+);
+
+export const SparklesIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M12 3l1.6 4.8L18.5 9.5l-4.9 1.7L12 16l-1.6-4.8-4.9-1.7 4.9-1.7L12 3Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M18.5 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
+  </svg>
+);
+
+export const ListIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <circle cx="4.5" cy="6.5" r="1.1" fill={color} />
+    <circle cx="4.5" cy="12" r="1.1" fill={color} />
+    <circle cx="4.5" cy="17.5" r="1.1" fill={color} />
+  </svg>
+);
+
+export const InfoIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+    <circle cx="12" cy="8.25" r="1" fill={color} />
+    <path d="M12 11.25v5.25" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+export const AlertTriangleIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M10.4 4.1L2.2 18.2a1.8 1.8 0 0 0 1.6 2.7h16.4a1.8 1.8 0 0 0 1.6-2.7L13.6 4.1a1.8 1.8 0 0 0-3.2 0Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M12 9.5v4" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <circle cx="12" cy="16.8" r="1" fill={color} />
+  </svg>
+);
+
+export const WarningIcon: React.FC<IconProps> = AlertTriangleIcon;
+
+export const ErrorIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+    <path d="M15 9l-6 6M9 9l6 6" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+export const HelpCircleIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+    <path d="M9.2 9.2a2.8 2.8 0 0 1 5.4 1c0 1.8-2.6 2.3-2.6 3.5" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+    <circle cx="12" cy="16.8" r="1" fill={color} />
+  </svg>
+);
+
+export const QuestionIcon: React.FC<IconProps> = HelpCircleIcon;
+
+export const SettingsIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="3" stroke={color} strokeWidth={strokeWidth} />
+    <path
+      d="M12 2.5v3M12 18.5v3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M2.5 12h3M18.5 12h3M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+export const ChartIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <rect x="3.5" y="13" width="4" height="7.5" rx="1" stroke={color} strokeWidth={strokeWidth} />
+    <rect x="10" y="8.5" width="4" height="12" rx="1" stroke={color} strokeWidth={strokeWidth} />
+    <rect x="16.5" y="4" width="4" height="16.5" rx="1" stroke={color} strokeWidth={strokeWidth} />
+  </svg>
+);
+
+export const MoneyIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={strokeWidth} />
+    <path
+      d="M12 6.5v11M14.5 9.5c0-1-1.1-1.75-2.5-1.75S9.5 8.5 9.5 9.5s1 1.75 2.5 2 2.5 1 2.5 2-1.1 1.75-2.5 1.75-2.5-.75-2.5-1.75"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+export const TicketIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M3.5 7.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v2.2a2.3 2.3 0 0 0 0 4.6v2.2a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-2.2a2.3 2.3 0 0 0 0-4.6V7.5Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinejoin="round"
+    />
+    <path d="M12 6v12" stroke={color} strokeWidth={strokeWidth} strokeDasharray="2 2.5" strokeLinecap="round" />
+  </svg>
+);
+
+export const CrownIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className, strokeWidth = S }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M4 17L2.5 7.5 7.5 11 12 5l4.5 6 5-3.5L20 17H4Z"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M4 20h16" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" />
+  </svg>
+);
+
+// ============================================================================
+// LEGACY LEVEL & PRICE TIER ICONS (preserved for full backward compatibility)
+// ============================================================================
+
 export const FieldLevelIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <rect x="4" y="16" width="16" height="4" fill={color} opacity="0.8"/>
-    <path d="M12 16V12" stroke={color} strokeWidth="2"/>
-    <circle cx="12" cy="10" r="2" fill={color}/>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <rect x="4" y="16" width="16" height="4" rx="1" fill={color} opacity="0.85" />
+    <path d="M12 16v-4" stroke={color} strokeWidth={S} strokeLinecap="round" />
+    <circle cx="12" cy="10" r="2" fill={color} />
   </svg>
 );
 
 export const LowerLevelIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <rect x="4" y="12" width="16" height="4" fill={color} opacity="0.6"/>
-    <rect x="4" y="16" width="16" height="4" fill={color} opacity="0.3"/>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <rect x="4" y="12" width="16" height="3.5" rx="1" fill={color} opacity="0.7" />
+    <rect x="4" y="16.5" width="16" height="3.5" rx="1" fill={color} opacity="0.35" />
   </svg>
 );
 
 export const ClubLevelIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <rect x="4" y="8" width="16" height="4" fill={color} opacity="0.8"/>
-    <rect x="4" y="12" width="16" height="4" fill={color} opacity="0.4"/>
-    <rect x="4" y="16" width="16" height="4" fill={color} opacity="0.2"/>
-    <path d="M8 8V6h8v2" stroke={color} strokeWidth="2"/>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <rect x="4" y="8" width="16" height="3.5" rx="1" fill={color} opacity="0.85" />
+    <rect x="4" y="12.5" width="16" height="3.5" rx="1" fill={color} opacity="0.45" />
+    <rect x="4" y="17" width="16" height="3" rx="1" fill={color} opacity="0.22" />
+    <path d="M8 8V6h8v2" stroke={color} strokeWidth={S} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
 export const UpperLevelIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <rect x="4" y="4" width="16" height="4" fill={color} opacity="0.8"/>
-    <rect x="4" y="8" width="16" height="4" fill={color} opacity="0.5"/>
-    <rect x="4" y="12" width="16" height="4" fill={color} opacity="0.3"/>
-    <rect x="4" y="16" width="16" height="4" fill={color} opacity="0.1"/>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <rect x="4" y="4" width="16" height="3.5" rx="1" fill={color} opacity="0.85" />
+    <rect x="4" y="8.5" width="16" height="3.5" rx="1" fill={color} opacity="0.55" />
+    <rect x="4" y="13" width="16" height="3" rx="1" fill={color} opacity="0.32" />
+    <rect x="4" y="17" width="16" height="3" rx="1" fill={color} opacity="0.16" />
   </svg>
 );
 
-// Price tier icons
 export const ValuePriceIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
     <text x="12" y="16" fontSize="14" fontWeight="bold" textAnchor="middle" fill={color}>$</text>
   </svg>
 );
 
 export const ModeratePriceIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
     <text x="12" y="16" fontSize="14" fontWeight="bold" textAnchor="middle" fill={color}>$$</text>
   </svg>
 );
 
 export const PremiumPriceIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
     <text x="12" y="16" fontSize="14" fontWeight="bold" textAnchor="middle" fill={color}>$$$</text>
   </svg>
 );
 
 export const LuxuryPriceIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
     <text x="12" y="16" fontSize="14" fontWeight="bold" textAnchor="middle" fill={color}>$$$$</text>
-  </svg>
-);
-
-// Weather icons
-export const WindIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M12 2C6.48 2 2 6.48 2 12H4C4 7.58 7.58 4 12 4S20 7.58 20 12 16.42 20 12 20C9.45 20 7.19 18.92 5.61 17.23L7.03 15.81C8.23 17.1 9.97 17.9 12 17.9 15.31 17.9 17.9 15.31 17.9 12S15.31 6.1 12 6.1 6.1 8.69 6.1 12H8.2C8.2 9.85 10.01 8.04 12.26 8.04S16.32 9.85 16.32 12.1 14.51 16.16 12.26 16.16C10.81 16.16 9.58 15.35 8.96 14.17H6.68C7.39 16.46 9.58 18.26 12.26 18.26 15.66 18.26 18.42 15.5 18.42 12.1S15.66 5.94 12.26 5.94 6.1 8.7 6.1 12.1" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M2 16H18M14 16L17 13" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-export const DropletIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-export const MapPinIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke={color} strokeWidth="2"/>
-    <circle cx="12" cy="10" r="3" stroke={color} strokeWidth="2"/>
-  </svg>
-);
-
-export const ChevronDownIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M6 9l6 6 6-6" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-export const ChevronUpIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M18 15l-6-6-6 6" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-export const FilterIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-export const UmbrellaIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M22 12A10 10 0 0 0 12 2v0a10 10 0 0 0-10 10h20z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M12 12v8" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-    <path d="M12 20a2 2 0 0 1-2 2" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-  </svg>
-);
-
-export const ThermometerIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <line x1="12" y1="9" x2="12" y2="14" stroke={color} strokeWidth="2" strokeLinecap="round"/>
-  </svg>
-);
-
-export const QuestionIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="2"/>
-    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <circle cx="12" cy="17" r="1" fill={color}/>
-  </svg>
-);
-
-export const SettingsIcon: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-    <circle cx="12" cy="12" r="3" stroke={color} strokeWidth="2"/>
-    <path d="M12 1v6m0 6v10M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h10M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" stroke={color} strokeWidth="2" strokeLinecap="round"/>
   </svg>
 );
