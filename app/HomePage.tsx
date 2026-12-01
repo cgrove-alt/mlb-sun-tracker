@@ -80,7 +80,7 @@ const DEFAULT_FEATURED_VENUES: FeaturedStadiumCard[] = [
     league: 'MLB',
     roof: 'open',
     orientation: 75,
-    takeaway: 'Third-base stands and back rows beneath the upper deck shade earliest during afternoon games.',
+    takeaway: 'First-base stands and back rows beneath the upper deck shade earliest during afternoon games.',
   },
   {
     id: 'dodgers',

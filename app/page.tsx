@@ -16,7 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
 const FEATURED_SPECS: Array<{ id: string; takeaway: string; teamOverride?: string }> = [
   {
     id: 'yankees',
-    takeaway: 'Third-base stands and back rows beneath the upper deck shade earliest during afternoon games.',
+    takeaway: 'First-base stands and back rows beneath the upper deck shade earliest during afternoon games.',
   },
   {
     id: 'dodgers',
