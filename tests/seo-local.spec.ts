@@ -52,15 +52,16 @@ test.describe('Server-rendered SEO basics (local)', () => {
     const res = await request.get('/stadium/yankees');
     expect(res.status()).toBe(200);
     const html = await res.text();
+    const plainHtml = html.replace(/<!--[\s\S]*?-->/g, '');
 
-    expect(html).toContain('Shaded seats at Yankee Stadium by game start time');
-    expect(html).toContain('<table');
-    expect(html).toContain('Most-Shaded Sections by Tier');
-    expect(html).toContain('1:05 PM');
-    expect(html).toContain('4:05 PM');
-    expect(html).toContain('7:05 PM');
+    expect(plainHtml).toContain('Shaded seats at Yankee Stadium by game start time');
+    expect(plainHtml).toContain('<table');
+    expect(plainHtml).toContain('Most-Shaded Sections by Tier');
+    expect(plainHtml).toContain('1:05 PM');
+    expect(plainHtml).toContain('4:05 PM');
+    expect(plainHtml).toContain('7:05 PM');
 
-    const tbodyMatch = html.match(/<tbody[\s>][\s\S]*?<\/tbody>/i);
+    const tbodyMatch = plainHtml.match(/<tbody[\s>][\s\S]*?<\/tbody>/i);
     expect(tbodyMatch, 'SSR HTML must include a populated <tbody> for start-time shade rows').not.toBeNull();
     const tbodyText = decode(tbodyMatch![0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
     expect(tbodyText).toContain('Sec.');

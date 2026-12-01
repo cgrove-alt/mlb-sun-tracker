@@ -1,6 +1,8 @@
 .stadiumSsrPage {
   min-height: 100vh;
   background: #f8f9fa;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Shade Result Banner */
@@ -150,9 +152,12 @@
 }
 
 .container {
+  width: 100%;
   max-width: 1200px;
+  min-width: 0;
   margin: 0 auto;
   padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .section {
@@ -533,6 +538,9 @@
   border-radius: 10px;
   padding: 1.25rem 1.5rem;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .summaryLead {
@@ -544,6 +552,9 @@
 
 .summaryTableWrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+  max-width: 100%;
   margin-bottom: 0.875rem;
 }
 
@@ -603,10 +614,15 @@
   .sectionsGrid,
   .monthsGrid,
   .timeGrid,
-  .tipsGrid {
-    grid-template-columns: 1fr;
+  .tipsGrid,
+  .amenitiesGrid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px; /* Reduced mobile gap */
     margin-top: 20px; /* Reduced mobile margin */
+  }
+
+  .summaryCard {
+    padding: 1rem;
   }
   
   .sectionCard,

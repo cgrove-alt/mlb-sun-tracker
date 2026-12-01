@@ -60,7 +60,6 @@ export default function StickyTopNav() {
   const haptic = useHapticFeedback();
 
   const ensureVenuesLoaded = useCallback((): Promise<UnifiedVenue[]> => {
-    if (allVenues) return Promise.resolve(allVenues);
     if (!venuesPromiseRef.current) {
       venuesPromiseRef.current = import('../src/data/unifiedVenues').then((mod) => {
         setAllVenues(mod.ALL_UNIFIED_VENUES);
@@ -68,7 +67,7 @@ export default function StickyTopNav() {
       });
     }
     return venuesPromiseRef.current;
-  }, [allVenues]);
+  }, []);
 
   const mlbVenues = allVenues ? allVenues.filter((v) => v.league === 'MLB') : [];
   const nflVenues = allVenues ? allVenues.filter((v) => v.league === 'NFL') : [];

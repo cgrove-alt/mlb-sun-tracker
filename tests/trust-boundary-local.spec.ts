@@ -25,7 +25,7 @@ test.describe('MLB shade trust boundary (production runtime)', () => {
     await expect(ssrSummaryHeading).toBeVisible();
     await expect(ssrSummaryHeading).toContainText('Shaded seats at Petco Park by game start time');
     await expect(page.locator('table th', { hasText: 'Confidence' })).toBeVisible();
-    await expect(page.locator('a[href="/how-it-works"]').first()).toBeVisible();
+    await expect(page.locator('main a[href="/how-it-works"]').first()).toBeVisible();
 
     // Interactive ShadeFinder explains what confidence ratings mean without claiming exact row certainty.
     await expect(

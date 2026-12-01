@@ -94,38 +94,79 @@ test.describe('Visual Overflow Tests (Local)', () => {
         // Wait for page to be fully loaded
         await page.waitForLoadState('networkidle');
         
-        // Check for horizontal overflow
-        const hasHorizontalOverflow = await page.evaluate(() => {
-          return document.documentElement.scrollWidth > document.documentElement.clientWidth;
-        });
-        
-        if (hasHorizontalOverflow) {
-          // Take screenshot for debugging
-          await page.screenshot({ 
+        // Check for horizontal overflow (both root scrollWidth and clipped #main-content descendants
+        // that body { overflow-x: hidden } would otherwise mask, ignoring legitimate scroll containers).
+        const checkOverflow = () =>
+          page.evaluate(() => {
+            const rootOverflow = document.documentElement.scrollWidth > document.documentElement.clientWidth;
+            const main = document.querySelector('#main-content');
+            const vw = window.innerWidth;
+            const clippedDescendants: string[] = [];
+
+            if (main) {
+              const isInsideHorizontalScroller = (el: Element): boolean => {
+                let cur = el.parentElement;
+                while (cur && cur !== main) {
+                  const style = window.getComputedStyle(cur);
+                  if (style.overflowX === 'auto' || style.overflowX === 'scroll') return true;
+                  cur = cur.parentElement;
+                }
+                return false;
+              };
+
+              for (const el of Array.from(main.querySelectorAll('*'))) {
+                if (el instanceof SVGElement && el.tagName.toLowerCase() !== 'svg') continue;
+                if (el.closest('.sr-only, [aria-hidden="true"], [hidden]')) continue;
+                const style = window.getComputedStyle(el);
+                if (style.display === 'none' || style.visibility === 'hidden') continue;
+                const rect = el.getBoundingClientRect();
+                if (rect.width <= 1 || rect.height <= 1) continue;
+                if (rect.right > vw + 2 && !isInsideHorizontalScroller(el)) {
+                  const cls = typeof el.className === 'string' && el.className.trim()
+                    ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}`
+                    : '';
+                  clippedDescendants.push(`${el.tagName.toLowerCase()}${cls} (right=${Math.round(rect.right)}px > vw=${vw}px)`);
+                  if (clippedDescendants.length >= 8) break;
+                }
+              }
+            }
+
+            return { rootOverflow, clippedDescendants };
+          });
+
+        const initial = await checkOverflow();
+        if (initial.rootOverflow || initial.clippedDescendants.length > 0) {
+          await page.screenshot({
             path: `test-results/overflow-${path.replace(/\//g, '-')}-360px.png`,
-            fullPage: true 
+            fullPage: true,
           });
         }
-        
-        expect(hasHorizontalOverflow, `Page ${path} has horizontal overflow at 360px width`).toBeFalsy();
-        
+
+        expect(initial.rootOverflow, `Page ${path} has horizontal overflow at 360px width`).toBeFalsy();
+        expect(
+          initial.clippedDescendants,
+          `Page ${path} has clipped #main-content descendants at 360px: ${initial.clippedDescendants.join(', ')}`,
+        ).toEqual([]);
+
         // Also test at common mobile breakpoints
         const breakpoints = [375, 390, 414]; // iPhone sizes
-        
+
         for (const width of breakpoints) {
           await page.setViewportSize({ width, height: 800 });
-          const overflow = await page.evaluate(() => {
-            return document.documentElement.scrollWidth > document.documentElement.clientWidth;
-          });
-          
-          if (overflow) {
-            await page.screenshot({ 
+          const result = await checkOverflow();
+
+          if (result.rootOverflow || result.clippedDescendants.length > 0) {
+            await page.screenshot({
               path: `test-results/overflow-${path.replace(/\//g, '-')}-${width}px.png`,
-              fullPage: true 
+              fullPage: true,
             });
           }
-          
-          expect(overflow, `Page ${path} has horizontal overflow at ${width}px width`).toBeFalsy();
+
+          expect(result.rootOverflow, `Page ${path} has horizontal overflow at ${width}px width`).toBeFalsy();
+          expect(
+            result.clippedDescendants,
+            `Page ${path} has clipped #main-content descendants at ${width}px: ${result.clippedDescendants.join(', ')}`,
+          ).toEqual([]);
         }
       });
     }
