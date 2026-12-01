@@ -1,48 +1,48 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import './App.css';
-import { UnifiedVenue, ALL_UNIFIED_VENUES, convertToLegacyStadium } from './data/unifiedVenues';
+import { UnifiedVenue, convertToLegacyStadium } from './data/unifiedVenues';
 import { UnifiedGameSelector } from './components/UnifiedGameSelector';
 import { WeatherDisplay } from './components/WeatherDisplay';
 import { EmptyState } from './components/EmptyStates';
 import { ErrorProvider } from './components/ErrorNotification';
-// Renamed from './components/Breadcrumb': a file Breadcrumb.tsx and a directory
-// Breadcrumb/ both existed, so this specifier resolved to the FILE by extension
-// precedence — silently, and the two components have incompatible props (this
-// one is the stateful venue/game navigator; Breadcrumb/ takes an items array).
-// Deleting either would have swapped implementations without a type error.
-import { Breadcrumb } from './components/NavigationBreadcrumb';
 import { FidelityNotice } from './components/FidelityNotice';
 import { getStadiumDataFidelity, fidelityNote } from './data/stadiumDataFidelity';
 import { VenueChangeSkeleton } from './components/SkeletonScreens';
 import { SunIcon, MoonIcon } from './components/Icons';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ShadeAnswer } from './components/ShadeAnswer';
-import MobileApp from './MobileApp';
+import { buildShareUrl } from './components/ShadeFinder/finderModel';
 
-import { I18nProvider, useTranslation } from './i18n/i18nContext';
-import { getSunPosition, getSunDescription, getCompassDirection } from './utils/sunCalculations';
+import { I18nProvider } from './i18n/i18nContext';
+import { getSunPosition, getSunDescription, getCompassDirection, type SunPosition } from './utils/sunCalculations';
 import { isFieldAxisMeasured } from './data/nflOrientationMeasurements';
 import { MLBGame } from './services/mlbApi';
 import { NFLGame } from './services/nflApi';
 import { MiLBGame } from './services/milbApi';
 import { gameShade } from './utils/shadeSide';
 import { nflGameShade } from './utils/nflSunSide';
-import { readFinderLink } from './utils/finderLink';
+import { buildFinderLink, readFinderLink } from './utils/finderLink';
+import { formatStadiumLocal } from './utils/stadiumTime';
 import { WeatherForecast, weatherApi } from './services/weatherApi';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { trackStadiumSelection, trackGameSelection } from './utils/analytics';
 
 function UnifiedAppContent() {
-  const { t } = useTranslation();
   const [selectedVenue, setSelectedVenue] = useState<UnifiedVenue | null>(null);
   const [selectedGame, setSelectedGame] = useState<MLBGame | MiLBGame | NFLGame | null>(null);
   const [gameDateTime, setGameDateTime] = useState<Date | null>(null);
-  const [stadiumGames, setStadiumGames] = useState<(MLBGame | MiLBGame | NFLGame)[]>([]);
-  const [sunPosition, setSunPosition] = useState<any>(null);
+  const [, setStadiumGames] = useState<(MLBGame | MiLBGame | NFLGame)[]>([]);
+  const [sunPosition, setSunPosition] = useState<SunPosition | null>(null);
   const [weatherForecast, setWeatherForecast] = useState<WeatherForecast | null>(null);
   const [loadingWeather, setLoadingWeather] = useState(false);
+  const [weatherError, setWeatherError] = useState<string | null>(null);
   const [changingVenue, setChangingVenue] = useState(false);
+  const [shareNote, setShareNote] = useState('');
+  const [shareFallbackUrl, setShareFallbackUrl] = useState('');
+
+  // Only update URL via history.replaceState after explicit user interaction.
+  const userInteractedRef = useRef(false);
 
   // Convert unified venue to legacy stadium format for compatibility
   const legacyStadium = selectedVenue ? convertToLegacyStadium(selectedVenue) : null;
@@ -66,12 +66,21 @@ function UnifiedAppContent() {
     const { venue, dateTime } = readFinderLink(window.location.search);
     if (venue) setSelectedVenue(venue);
     if (dateTime) setGameDateTime(dateTime);
-  }, []); // Only run once on mount
+  }, []);
+
+  // Sync URL after explicit user interaction so NFL/MiLB game lookups are bookmarkable & shareable.
+  useEffect(() => {
+    if (!userInteractedRef.current || !selectedVenue) return;
+    if (typeof window === 'undefined') return;
+    const url = buildFinderLink('', selectedVenue.id, gameDateTime, selectedVenue.timezone);
+    window.history.replaceState(window.history.state, '', url);
+  }, [selectedVenue, gameDateTime]);
 
   // Load weather forecast
   const loadWeatherForecast = useCallback(async () => {
     if (!selectedVenue || !gameDateTime) {
       setWeatherForecast(null);
+      setWeatherError(null);
       return;
     }
 
@@ -82,42 +91,50 @@ function UnifiedAppContent() {
         selectedVenue.longitude
       );
       setWeatherForecast(forecast);
+      setWeatherError(null);
     } catch (error) {
       console.error('Error loading weather:', error);
       setWeatherForecast(null);
+      setWeatherError('Weather forecast unavailable — shade estimates assume clear skies.');
     } finally {
       setLoadingWeather(false);
     }
   }, [selectedVenue, gameDateTime]);
 
   // Handle venue change
-  const handleVenueChange = (venue: UnifiedVenue | null) => {
+  const handleVenueChange = useCallback((venue: UnifiedVenue | null) => {
+    userInteractedRef.current = true;
     setChangingVenue(true);
     setSelectedVenue(venue);
-    
-    // Track venue view
+    setShareNote('');
+    setShareFallbackUrl('');
+
     if (venue) {
       trackStadiumSelection(venue.id);
     }
-    
+
     // Clear game data when venue changes
     setSelectedGame(null);
     setGameDateTime(null);
     setSunPosition(null);
     setWeatherForecast(null);
+    setWeatherError(null);
 
-    setTimeout(() => setChangingVenue(false), 300);
-  };
+    setTimeout(() => setChangingVenue(false), 200);
+  }, []);
 
   // Handle game/time selection
-  const handleGameSelect = (game: MLBGame | MiLBGame | NFLGame | null, dateTime: Date | null) => {
+  const handleGameSelect = useCallback((game: MLBGame | MiLBGame | NFLGame | null, dateTime: Date | null) => {
+    userInteractedRef.current = true;
     setSelectedGame(game);
     setGameDateTime(dateTime);
-    
+    setShareNote('');
+    setShareFallbackUrl('');
+
     if (game && selectedVenue) {
       trackGameSelection(selectedVenue.name, new Date(game.gameDate).toISOString());
     }
-  };
+  }, [selectedVenue]);
 
   // Work out the sun's position when the venue or time changes
   useEffect(() => {
@@ -126,12 +143,7 @@ function UnifiedAppContent() {
       return;
     }
     const position = getSunPosition(gameDateTime, selectedVenue.latitude, selectedVenue.longitude);
-    setSunPosition({
-      altitudeDegrees: position.altitudeDegrees,
-      azimuthDegrees: position.azimuthDegrees,
-      altitude: position.altitude,
-      azimuth: position.azimuth,
-    });
+    setSunPosition(position);
   }, [selectedVenue, gameDateTime]);
 
   // Load weather forecast when venue AND game time are selected
@@ -139,35 +151,74 @@ function UnifiedAppContent() {
     if (selectedVenue && gameDateTime) {
       const timeoutId = setTimeout(() => {
         loadWeatherForecast();
-      }, 1000);
+      }, 600);
 
       return () => clearTimeout(timeoutId);
     }
+    setWeatherForecast(null);
+    setWeatherError(null);
+    return undefined;
   }, [selectedVenue, gameDateTime, loadWeatherForecast]);
+
+  const handleShare = async () => {
+    if (!selectedVenue || !gameDateTime) return;
+    const url = buildFinderLink(window.location.origin, selectedVenue.id, gameDateTime, selectedVenue.timezone);
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareNote('Link copied!');
+      setShareFallbackUrl('');
+    } catch {
+      setShareNote('Copy this link:');
+      setShareFallbackUrl(url);
+    }
+  };
+
+  const mlbShadeMapHref = useMemo(() => {
+    if (!selectedVenue || !isMlb) return '';
+    const gamePk = selectedGame && 'gamePk' in selectedGame ? Number(selectedGame.gamePk) : undefined;
+    const validGamePk = gamePk && Number.isInteger(gamePk) && gamePk > 0 ? gamePk : undefined;
+    const custom = !validGamePk && gameDateTime
+      ? {
+          date: formatStadiumLocal(gameDateTime, selectedVenue.timezone, 'yyyy-MM-dd'),
+          time: formatStadiumLocal(gameDateTime, selectedVenue.timezone, 'HH:mm'),
+        }
+      : undefined;
+    return buildShareUrl('', selectedVenue.id, validGamePk, undefined, custom);
+  }, [selectedVenue, isMlb, selectedGame, gameDateTime]);
 
   return (
     <div className="App">
       <OfflineIndicator />
-      {/* Duplicate header removed - StickyTopNav in layout.tsx provides global navigation */}
 
       <div className="App-main">
         <div className="sun-tracker-container">
           {changingVenue && (
             <VenueChangeSkeleton venueName={selectedVenue?.name} />
           )}
-          
-          <Breadcrumb
-            selectedStadium={legacyStadium}
-            selectedGame={selectedGame}
-            gameDateTime={gameDateTime}
-            onStadiumChange={(stadium) => {
-              // Find the unified venue matching this stadium
-              const unifiedVenue = ALL_UNIFIED_VENUES.find(v => v.id === stadium?.id);
-              handleVenueChange(unifiedVenue || null);
-            }}
-            onGameSelect={handleGameSelect}
-          />
-          
+
+          {weatherError && (
+            <div
+              role="alert"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                marginBottom: '16px',
+                padding: '12px 14px',
+                border: '1px solid #f5c26b',
+                borderLeft: '4px solid #b45309',
+                borderRadius: '8px',
+                background: '#fff8ec',
+                color: '#7a4a06',
+                fontSize: '0.9rem',
+                lineHeight: 1.4,
+              }}
+            >
+              <span aria-hidden="true">⚠️</span>
+              <span>{weatherError}</span>
+            </div>
+          )}
+
           <UnifiedGameSelector
             selectedVenue={selectedVenue}
             selectedGame={selectedGame}
@@ -176,17 +227,16 @@ function UnifiedAppContent() {
             onGamesLoaded={setStadiumGames}
           />
 
-          {/* Honest disclosure for MLB parks whose seating data is templated.
-              Gated to MLB — the fidelity classifier is MLB-specific. */}
+          {/* Honest disclosure for MLB parks whose seating data is templated. */}
           {selectedVenue?.league === 'MLB' && (
             <FidelityNotice note={fidelityNote(getStadiumDataFidelity(selectedVenue.id))} />
           )}
 
           {!selectedVenue && (
-            <EmptyState 
+            <EmptyState
               type="no-stadium"
               action={
-                <p style={{fontSize: '0.9rem', color: '#666', margin: 0}}>
+                <p style={{ fontSize: '0.9rem', color: '#4b5563', margin: 0 }}>
                   Choose from MLB, MiLB and NFL venues to see where the sun and shade will be
                 </p>
               }
@@ -194,83 +244,50 @@ function UnifiedAppContent() {
           )}
 
           {selectedVenue && !gameDateTime && (
-            <>
-              <EmptyState 
-                type="no-game"
-                action={
-                  <div style={{textAlign: 'center'}}>
-                    <p style={{fontSize: '0.9rem', color: '#666', margin: '0 0 1rem 0'}}>
-                      If your game isn&apos;t listed or its time is TBD, set a date and time
-                    </p>
-                    <Link 
-                      href={`/stadium/${selectedVenue.id}`}
-                      style={{
-                        color: '#2196f3',
-                        textDecoration: 'none',
-                        fontWeight: 500,
-                        fontSize: '0.9rem'
-                      }}
-                    >
-                      View {selectedVenue.name} Shade Guide →
-                    </Link>
-                  </div>
-                }
-              />
-            </>
+            <EmptyState
+              type="no-game"
+              league={selectedVenue.league}
+              action={
+                <div style={{ textAlign: 'center' }}>
+                  <p style={{ fontSize: '0.9rem', color: '#4b5563', margin: '0 0 1rem 0' }}>
+                    If your game isn&apos;t listed or its time is TBD, set a date and time
+                  </p>
+                  <Link
+                    href={`/stadium/${selectedVenue.id}`}
+                    style={{
+                      color: '#0c447c',
+                      textDecoration: 'underline',
+                      fontWeight: 600,
+                      fontSize: '0.95rem',
+                    }}
+                  >
+                    View {selectedVenue.name} Shade Guide →
+                  </Link>
+                </div>
+              }
+            />
           )}
 
           {selectedVenue && gameDateTime && (
-            <div className="results">
-              <div className="weather-info-section">
-                {weatherForecast && (
-                  <WeatherDisplay
-                    key={`weather-${gameDateTime?.toISOString() || 'no-game'}`}
-                    weather={weatherForecast}
-                    gameTime={gameDateTime}
-                    loading={loadingWeather}
-                    stadium={legacyStadium!}
-                  />
-                )}
-
-                {sunPosition && (
-                  <div className="sun-info">
-                    <h2>
-                      Sun Information
-                      {selectedVenue?.roofHeight && (
-                        <span className="enhanced-indicator" title="Using enhanced shadow calculations with venue geometry">
-                          ✨ Enhanced
-                        </span>
-                      )}
-                    </h2>
-                    <div className="sun-position">
-                      <p>
-                        {sunPosition.altitudeDegrees > 0 ? (
-                          <>
-                            <SunIcon size={20} /> {getSunDescription(sunPosition)} at {sunPosition.altitudeDegrees.toFixed(1)}° elevation
-                          </>
-                        ) : (
-                          <>
-                            <MoonIcon size={20} /> Sun is below horizon (night game)
-                          </>
-                        )}
-                      </p>
-                      {sunPosition.altitudeDegrees > 0 && (
-                        <p>
-                          Direction: {getCompassDirection(sunPosition.azimuthDegrees)} ({sunPosition.azimuthDegrees.toFixed(1)}°)
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
+            <div className="results" id="results">
               {isMlb && (
-                <section style={{ margin: '1rem 0', padding: '1rem', border: '1px solid #b5d4f4', borderRadius: '8px', background: '#e6f1fb', color: '#0c447c' }}>
-                  <h2 style={{ marginTop: 0 }}>Every section&apos;s shade for this game</h2>
-                  <p style={{ marginBottom: 0 }}>
-                    <a href={`/stadium/${selectedVenue.id}${selectedGame && 'gamePk' in selectedGame ? `?game=${selectedGame.gamePk}` : ''}`} style={{ color: '#0c447c', fontWeight: 600 }}>
+                <section
+                  style={{
+                    margin: '0.5rem 0',
+                    padding: '1rem 1.25rem',
+                    border: '1px solid #b5d4f4',
+                    borderRadius: '10px',
+                    background: '#e6f1fb',
+                    color: '#0c447c',
+                  }}
+                >
+                  <h2 style={{ marginTop: 0, fontSize: '1.2rem', color: '#0c447c' }}>
+                    Every section&apos;s shade for this game
+                  </h2>
+                  <p style={{ marginBottom: 0, color: '#0c447c' }}>
+                    <Link href={mlbShadeMapHref} style={{ color: '#0c447c', fontWeight: 700, textDecoration: 'underline' }}>
                       See the {selectedVenue.name} shade map
-                    </a>{' '}
+                    </Link>{' '}
                     — sun or shade for every section, inning by inning.
                   </p>
                 </section>
@@ -278,6 +295,109 @@ function UnifiedAppContent() {
 
               {milbGame && <ShadeAnswer venue={selectedVenue} milbGame={milbGame} />}
               {selectedVenue.league === 'NFL' && <ShadeAnswer venue={selectedVenue} nflGame={nflGame} />}
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: '10px',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  style={{
+                    minHeight: '44px',
+                    padding: '8px 16px',
+                    fontSize: '0.95rem',
+                    fontWeight: 600,
+                    color: '#0c447c',
+                    background: '#ffffff',
+                    border: '1px solid #0c447c',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Share this game lookup
+                </button>
+                {shareNote && (
+                  <span role="status" style={{ fontSize: '0.875rem', fontWeight: 600, color: '#15803d' }}>
+                    {shareNote}
+                  </span>
+                )}
+              </div>
+
+              {shareFallbackUrl && (
+                <input
+                  type="text"
+                  readOnly
+                  value={shareFallbackUrl}
+                  aria-label="Shareable game lookup link"
+                  onFocus={(e) => e.currentTarget.select()}
+                  style={{
+                    width: '100%',
+                    minHeight: '40px',
+                    padding: '6px 10px',
+                    fontSize: '0.875rem',
+                    color: '#111827',
+                    background: '#f9fafb',
+                    border: '1px solid #9ca3af',
+                    borderRadius: '6px',
+                  }}
+                />
+              )}
+
+              <div className="weather-info-section">
+                {sunPosition && (
+                  <div className="sun-info">
+                    <h2 style={{ marginTop: 0, fontSize: '1.2rem' }}>
+                      Sun Information
+                      {selectedVenue?.roofHeight && (
+                        <span className="enhanced-indicator" title="Using enhanced shadow calculations with venue geometry">
+                          ✨ Enhanced
+                        </span>
+                      )}
+                    </h2>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      {sunPosition.altitudeDegrees > 0 ? (
+                        <>
+                          <SunIcon size={24} />
+                          <div className="sun-details">
+                            <span className="sun-status" style={{ fontWeight: 600, color: '#111827' }}>
+                              {getSunDescription(sunPosition)}
+                            </span>
+                            <span className="sun-position">
+                              {sunPosition.altitudeDegrees.toFixed(1)}° · {getCompassDirection(sunPosition.azimuthDegrees)}
+                            </span>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <MoonIcon size={24} />
+                          <div className="sun-details">
+                            <span className="sun-status" style={{ fontWeight: 600, color: '#111827' }}>
+                              Night Game
+                            </span>
+                            <span className="sun-position">Sun below horizon</span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {weatherForecast && (
+                  <WeatherDisplay
+                    key={`weather-${gameDateTime?.toISOString() || 'no-game'}`}
+                    weather={weatherForecast}
+                    gameTime={gameDateTime}
+                    loading={loadingWeather}
+                    stadium={legacyStadium!}
+                    league={selectedVenue.league}
+                  />
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -287,38 +407,14 @@ function UnifiedAppContent() {
 }
 
 function UnifiedApp() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  if (isMobile) {
-    return (
-        <ErrorBoundary>
-          <I18nProvider>
-            <ErrorProvider>
-              <MobileApp />
-            </ErrorProvider>
-          </I18nProvider>
-        </ErrorBoundary>
-    );
-  }
-
   return (
-      <ErrorBoundary>
-        <I18nProvider>
-          <ErrorProvider>
-            <UnifiedAppContent />
-          </ErrorProvider>
-        </I18nProvider>
-      </ErrorBoundary>
+    <ErrorBoundary>
+      <I18nProvider>
+        <ErrorProvider>
+          <UnifiedAppContent />
+        </ErrorProvider>
+      </I18nProvider>
+    </ErrorBoundary>
   );
 }
 

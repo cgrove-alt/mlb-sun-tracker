@@ -1,4 +1,14 @@
-import { bestSections, buildShareUrl, findSection, formatGameOption, layoutSeatMap, parseShareParams } from '../finderModel';
+import {
+  bestSections,
+  buildShareUrl,
+  compassVectorInMapFrame,
+  defaultSummerGameDate,
+  findSection,
+  formatGameOption,
+  layoutSeatMap,
+  parseShareParams,
+  zoomedViewBox,
+} from '../finderModel';
 import type { SectionGameShade } from '../../../utils/gameShade';
 import type { MLBGame } from '../../../services/mlbApi';
 import { yankeesSections } from '../../../data/sections/mlb/yankees';
@@ -24,6 +34,40 @@ describe('share links', () => {
 
   it('ignores junk', () => {
     expect(parseShareParams('?game=abc&section=')).toEqual({ gamePk: undefined, sectionId: undefined });
+  });
+
+  it('round-trips a custom date, time, and section', () => {
+    const url = buildShareUrl('https://theshadium.com', 'yankees', undefined, '214A', { date: '2026-07-15', time: '13:05' });
+    expect(url).toBe('https://theshadium.com/stadium/yankees?date=2026-07-15&time=13%3A05&section=214A');
+    expect(parseShareParams(new URL(url).search)).toEqual({
+      gamePk: undefined,
+      sectionId: '214A',
+      date: '2026-07-15',
+      time: '13:05',
+    });
+  });
+});
+
+describe('off-season default date and map helpers', () => {
+  it('picks a summer Saturday in July during off-season (Dec 2026 -> Jul 3, 2027)', () => {
+    expect(defaultSummerGameDate(new Date('2026-12-01T15:00:00Z'), 'America/New_York')).toBe('2027-07-03');
+  });
+
+  it('maps compass bearings into the center-field-up map frame', () => {
+    // CF faces North (0°): East (90°) is +x right, South (180°) is +y down, West (270°) is -x left.
+    const east = compassVectorInMapFrame(90, 0);
+    expect(east.dx).toBeCloseTo(1, 5);
+    expect(east.dy).toBeCloseTo(0, 5);
+    const south = compassVectorInMapFrame(180, 0);
+    expect(south.dx).toBeCloseTo(0, 5);
+    expect(south.dy).toBeCloseTo(1, 5);
+  });
+
+  it('zooms the viewBox cleanly while staying inside bounds', () => {
+    const layout = layoutSeatMap(yankeesSections, 75);
+    const zoomed = zoomedViewBox(layout.bounds, 2, 0, 0).split(' ').map(Number);
+    expect(zoomed[2]).toBeCloseTo(layout.bounds.width / 2, 3);
+    expect(zoomed[3]).toBeCloseTo(layout.bounds.height / 2, 3);
   });
 });
 

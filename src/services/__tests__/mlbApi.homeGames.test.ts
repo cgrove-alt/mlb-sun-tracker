@@ -84,4 +84,13 @@ describe('getUpcomingHomeGames', () => {
     expect(games.map((g) => g.gamePk)).toEqual([2, 3]);
     spy.mockRestore();
   });
+
+  it('propagates network/HTTP errors from getTeamSchedule instead of silently returning []', async () => {
+    const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const fetchSpy = jest.spyOn(mlbApi as unknown as { retryableFetch: () => Promise<Response> }, 'retryableFetch')
+      .mockRejectedValueOnce(new Error('network down'));
+    await expect(mlbApi.getUpcomingHomeGames('yankees', new Date(2026, 10, 10))).rejects.toThrow('network down');
+    fetchSpy.mockRestore();
+    errSpy.mockRestore();
+  });
 });

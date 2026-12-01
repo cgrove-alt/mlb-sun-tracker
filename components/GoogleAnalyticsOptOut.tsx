@@ -1,8 +1,15 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { googleAnalytics, cookieConsent } from '../utils/cookies';
 import styles from '../styles/PrivacyComponents.module.css';
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-JXGEKF957C';
+
+function setBrowserGaDisable(optedOut: boolean) {
+  if (typeof window === 'undefined' || !GA_ID) return;
+  (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = optedOut;
+}
 
 export default function GoogleAnalyticsOptOut() {
   const [gaStatus, setGAStatus] = useState({
@@ -11,36 +18,38 @@ export default function GoogleAnalyticsOptOut() {
     consentGiven: false
   });
   const [loading, setLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string>('');
+
+  const updateStatus = useCallback(() => {
+    const status = googleAnalytics.getStatus();
+    const envDisabled =
+      typeof window !== 'undefined' &&
+      Boolean((window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`]);
+    setGAStatus({ ...status, optedOut: status.optedOut || envDisabled });
+  }, []);
 
   useEffect(() => {
-    // Check initial status
     updateStatus();
-    
-    // Listen for consent changes
+
     const handleConsentChange = () => {
       updateStatus();
     };
-    
+
     window.addEventListener('cookieConsentChanged', handleConsentChange);
-    
+
     return () => {
       window.removeEventListener('cookieConsentChanged', handleConsentChange);
     };
-  }, []);
-
-  const updateStatus = () => {
-    const status = googleAnalytics.getStatus();
-    setGAStatus(status);
-  };
+  }, [updateStatus]);
 
   const handleOptOut = async () => {
     setLoading(true);
-    
+    setStatusMessage('');
+
     try {
-      // Set GA opt-out
       googleAnalytics.setOptOut(true);
-      
-      // Update cookie consent to reflect this
+      setBrowserGaDisable(true);
+
       const consent = cookieConsent.getConsent();
       if (consent && consent.performance) {
         const updatedConsent = {
@@ -49,21 +58,17 @@ export default function GoogleAnalyticsOptOut() {
           timestamp: Date.now()
         };
         cookieConsent.setConsent(updatedConsent);
-        
-        // Emit event for other components
-        window.dispatchEvent(new CustomEvent('cookieConsentChanged', { 
-          detail: updatedConsent 
+
+        window.dispatchEvent(new CustomEvent('cookieConsentChanged', {
+          detail: updatedConsent
         }));
       }
-      
-      // Update status
+
       updateStatus();
-      
-      // Show success message
-      alert('You have successfully opted out of Google Analytics tracking.');
+      setStatusMessage('You have successfully opted out of Google Analytics tracking.');
     } catch (error) {
       console.error('Error opting out of GA:', error);
-      alert('There was an error processing your opt-out request. Please try again.');
+      setStatusMessage('There was an error processing your opt-out request. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -71,19 +76,19 @@ export default function GoogleAnalyticsOptOut() {
 
   const handleOptIn = async () => {
     setLoading(true);
-    
+    setStatusMessage('');
+
     try {
-      // Remove GA opt-out
       googleAnalytics.setOptOut(false);
-      
-      // Update cookie consent to reflect this
+      setBrowserGaDisable(false);
+
       const consent = cookieConsent.getConsent() || {
         necessary: true,
         performance: true,
         functional: false,
         timestamp: Date.now()
       };
-      
+
       if (!consent.performance) {
         const updatedConsent = {
           ...consent,
@@ -91,21 +96,17 @@ export default function GoogleAnalyticsOptOut() {
           timestamp: Date.now()
         };
         cookieConsent.setConsent(updatedConsent);
-        
-        // Emit event for other components
-        window.dispatchEvent(new CustomEvent('cookieConsentChanged', { 
-          detail: updatedConsent 
+
+        window.dispatchEvent(new CustomEvent('cookieConsentChanged', {
+          detail: updatedConsent
         }));
       }
-      
-      // Update status
+
       updateStatus();
-      
-      // Show success message
-      alert('You have successfully opted in to Google Analytics tracking.');
+      setStatusMessage('You have successfully opted in to Google Analytics tracking.');
     } catch (error) {
       console.error('Error opting in to GA:', error);
-      alert('There was an error processing your opt-in request. Please try again.');
+      setStatusMessage('There was an error processing your opt-in request. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -120,14 +121,14 @@ export default function GoogleAnalyticsOptOut() {
             {gaStatus.optedOut ? 'Opted Out' : 'Active'}
           </span>
         </div>
-        
+
         <div className={styles.categoryDescription}>
           <p>
-            Google Analytics helps us understand how visitors use our website. 
+            Google Analytics helps us understand how visitors use our website.
             This data is anonymous and used solely to improve our services.
           </p>
         </div>
-        
+
         <div className={styles.dataTable} tabIndex={0} role="region" aria-label="Google Analytics status">
           <table>
             <tbody>
@@ -135,9 +136,9 @@ export default function GoogleAnalyticsOptOut() {
                 <td className={styles.dataKey}>Tracking Status:</td>
                 <td className={styles.dataValue}>
                   {gaStatus.optedOut ? (
-                    <span style={{ color: '#4caf50' }}>✓ Opted Out</span>
+                    <span style={{ color: '#15803d', fontWeight: 600 }}>✓ Opted Out</span>
                   ) : (
-                    <span style={{ color: '#ff9800' }}>Active</span>
+                    <span style={{ color: '#b45309', fontWeight: 600 }}>Active</span>
                   )}
                 </td>
               </tr>
@@ -156,14 +157,21 @@ export default function GoogleAnalyticsOptOut() {
             </tbody>
           </table>
         </div>
-        
-        <div style={{ marginTop: '20px', display: 'flex', gap: '12px' }}>
+
+        {statusMessage && (
+          <p role="status" style={{ marginTop: '12px', fontSize: '0.9rem', fontWeight: 500, color: '#0c447c' }}>
+            {statusMessage}
+          </p>
+        )}
+
+        <div style={{ marginTop: '20px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           {gaStatus.optedOut ? (
             <button
+              type="button"
               onClick={handleOptIn}
               disabled={loading}
               className={styles.exportButton}
-              style={{ background: 'linear-gradient(135deg, #4caf50 0%, #45a049 100%)' }}
+              style={{ background: 'linear-gradient(135deg, #15803d 0%, #166534 100%)' }}
             >
               {loading ? (
                 <>
@@ -175,6 +183,7 @@ export default function GoogleAnalyticsOptOut() {
             </button>
           ) : (
             <button
+              type="button"
               onClick={handleOptOut}
               disabled={loading}
               className={styles.deleteButton}
@@ -188,13 +197,14 @@ export default function GoogleAnalyticsOptOut() {
               )}
             </button>
           )}
-          
+
           {gaStatus.hasGACookies && (
             <button
+              type="button"
               onClick={() => {
                 googleAnalytics.clearCookies();
                 updateStatus();
-                alert('Google Analytics cookies have been cleared.');
+                setStatusMessage('Google Analytics cookies have been cleared.');
               }}
               className={styles.cancelButton}
             >
@@ -202,11 +212,11 @@ export default function GoogleAnalyticsOptOut() {
             </button>
           )}
         </div>
-        
+
         <div className={styles.privacyNotice} style={{ marginTop: '20px' }}>
           <p>
-            <strong>Note:</strong> Opting out will prevent Google Analytics from collecting 
-            data about your visits. This setting will persist across browser sessions. 
+            <strong>Note:</strong> Opting out will prevent Google Analytics from collecting
+            data about your visits. This setting will persist across browser sessions.
             You can change this preference at any time.
           </p>
         </div>

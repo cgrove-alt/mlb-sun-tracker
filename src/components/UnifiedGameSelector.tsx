@@ -89,11 +89,13 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
     return preferencesStorage.get('lastUsedDate', format(new Date(), 'yyyy-MM-dd'));
   });
   const [customTime, setCustomTime] = useState<string>(() => {
-    return preferencesStorage.get('lastUsedTime', format(new Date(), 'HH:mm'));
+    return preferencesStorage.get('lastUsedTime', '13:00');
   });
   const [error, setError] = useState<string | null>(null);
   const venueSelect = useRef<SelectInstance<any, any, any>>(null);
   const gameSelect = useRef<SelectInstance<any, any, any>>(null);
+  const gamesTabRef = useRef<HTMLButtonElement>(null);
+  const customTabRef = useRef<HTMLButtonElement>(null);
   
   // Check if we're in mobile context
   useEffect(() => {
@@ -373,88 +375,73 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
   const chosenOption = chosen && (listed
     .find(option => option.value === chosen.value && option.label === chosen.label) ?? chosen);
 
-  // Custom styles to ensure dropdown text is always visible
-
+  // Inherit react-select option text color (white on dark navy when selected, dark ink otherwise).
   const formatOptionLabel = (option: any) => {
-    return <span style={{ color: '#000', fontWeight: 600 }}>{option.label}</span>;
+    return <span style={{ fontWeight: 600 }}>{option.label}</span>;
+  };
+
+  const switchViewMode = (mode: 'games' | 'custom', moveFocus = false) => {
+    haptic.light();
+    setViewMode(mode);
+    preferencesStorage.update('viewMode', mode);
+    if (moveFocus) {
+      requestAnimationFrame(() => {
+        (mode === 'games' ? gamesTabRef : customTabRef).current?.focus();
+      });
+    }
+  };
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      switchViewMode(viewMode === 'games' ? 'custom' : 'games', true);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      switchViewMode('games', true);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      switchViewMode('custom', true);
+    }
   };
 
   return (
     <div className="game-selector">
-      {!isMobileContext && (
-        <div className="selector-header">
-          <h3 id="game-selector-title">{t('gameSelector.title')}</h3>
-          
-          {(selectedVenue?.league === 'MLB' || selectedVenue?.league === 'MiLB' || selectedVenue?.league === 'NFL') && (
-            <div className="view-mode-toggle" role="tablist" aria-labelledby="game-selector-title">
-              <button
-                className={`toggle-btn ${viewMode === 'games' ? 'active' : ''}`}
-                onClick={() => {
-                  haptic.light();
-                  setViewMode('games');
-                  preferencesStorage.update('viewMode', 'games');
-                }}
-                role="tab"
-                aria-selected={viewMode === 'games'}
-                aria-controls="games-panel"
-                id="games-tab"
-                tabIndex={viewMode === 'games' ? 0 : -1}
-              >
-                📅 {t('gameSelector.realGames')}
-              </button>
-              <button
-                className={`toggle-btn ${viewMode === 'custom' ? 'active' : ''}`}
-                onClick={() => {
-                  haptic.light();
-                  setViewMode('custom');
-                  preferencesStorage.update('viewMode', 'custom');
-                }}
-                role="tab"
-                aria-selected={viewMode === 'custom'}
-                aria-controls="custom-panel"
-                id="custom-tab"
-                tabIndex={viewMode === 'custom' ? 0 : -1}
-              >
-                🕐 {t('gameSelector.customTime')}
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-      
-      {/* Show toggle buttons for mobile but without the header wrapper */}
-      {isMobileContext && (selectedVenue?.league === 'MLB' || selectedVenue?.league === 'MiLB' || selectedVenue?.league === 'NFL') && (
-        <div className="view-mode-toggle mobile-toggle" role="tablist">
-          <button
-            className={`toggle-btn ${viewMode === 'games' ? 'active' : ''}`}
-            onClick={() => {
-              haptic.light();
-              setViewMode('games');
-              preferencesStorage.update('viewMode', 'games');
-            }}
-            role="tab"
-            aria-selected={viewMode === 'games'}
-            aria-controls="games-panel"
-            id="games-tab-mobile"
-            tabIndex={viewMode === 'games' ? 0 : -1}
+      {(selectedVenue?.league === 'MLB' || selectedVenue?.league === 'MiLB' || selectedVenue?.league === 'NFL') && (
+        <div className={isMobileContext ? 'selector-header selector-header-mobile' : 'selector-header'}>
+          <div
+            className={`view-mode-toggle ${isMobileContext ? 'mobile-toggle' : ''}`.trim()}
+            role="tablist"
+            aria-label={t('gameSelector.title')}
           >
-            📅 {t('gameSelector.realGames')}
-          </button>
-          <button
-            className={`toggle-btn ${viewMode === 'custom' ? 'active' : ''}`}
-            onClick={() => {
-              haptic.light();
-              setViewMode('custom');
-              preferencesStorage.update('viewMode', 'custom');
-            }}
-            role="tab"
-            aria-selected={viewMode === 'custom'}
-            aria-controls="custom-panel"
-            id="custom-tab-mobile"
-            tabIndex={viewMode === 'custom' ? 0 : -1}
-          >
-            🕐 {t('gameSelector.customTime')}
-          </button>
+            <button
+              ref={gamesTabRef}
+              type="button"
+              className={`toggle-btn ${viewMode === 'games' ? 'active' : ''}`}
+              onClick={() => switchViewMode('games')}
+              onKeyDown={handleTabKeyDown}
+              role="tab"
+              aria-selected={viewMode === 'games'}
+              aria-controls="games-panel"
+              id="games-tab"
+              tabIndex={viewMode === 'games' ? 0 : -1}
+            >
+              📅 {t('gameSelector.realGames')}
+            </button>
+            <button
+              ref={customTabRef}
+              type="button"
+              className={`toggle-btn ${viewMode === 'custom' ? 'active' : ''}`}
+              onClick={() => switchViewMode('custom')}
+              onKeyDown={handleTabKeyDown}
+              role="tab"
+              aria-selected={viewMode === 'custom'}
+              aria-controls="custom-panel"
+              id="custom-tab"
+              tabIndex={viewMode === 'custom' ? 0 : -1}
+            >
+              🕐 {t('gameSelector.customTime')}
+            </button>
+          </div>
         </div>
       )}
 

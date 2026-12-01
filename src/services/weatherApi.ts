@@ -132,7 +132,9 @@ export class WeatherApiService {
           temperature_unit: 'fahrenheit',
           wind_speed_unit: 'mph',
           precipitation_unit: 'inch',
-          timezone: 'auto',
+          // Request UTC timestamps so `new Date(...)` resolves to the exact instant
+          // in every browser/server timezone instead of shifting cross-country lookups.
+          timezone: 'GMT',
           forecast_days: '7'
         });
 
@@ -157,12 +159,16 @@ export class WeatherApiService {
     10 * 60 * 1000 // Cache for 10 minutes
   );
 
+  private normalizeUtcTime(time: string): string {
+    return /(?:Z|[+-]\d{2}:\d{2})$/.test(time) ? time : `${time}Z`;
+  }
+
   private parseWeatherResponse(data: any): WeatherForecast {
     const current = this.parseCurrentWeather(data.current);
     
-    // Get all hourly data (7 days * 24 hours = 168 hours)
+    // Get all hourly data (7 days * 24 hours = 168 hours), normalized to UTC ISO
     const hourly = data.hourly.time.map((time: string, index: number) => ({
-      time,
+      time: this.normalizeUtcTime(time),
       weather: this.parseHourlyWeather(data.hourly, index)
     }));
     
