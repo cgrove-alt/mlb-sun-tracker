@@ -390,9 +390,11 @@
 
 /* Optimize touch targets for mobile */
 @media (max-width: 768px) {
-  /* Ensure all interactive elements are at least 48x48px */
+  /* Ensure all interactive elements are at least 48x48px. A link inside a
+     paragraph is part of its sentence (WCAG 2.5.8's inline exception), so it
+     is left alone here, in the padding rule below and in mobile.css. */
   button,
-  a,
+  a:not(p a),
   input,
   select,
   textarea,
@@ -408,7 +410,7 @@
 
   /* Add touch-friendly padding to small buttons */
   button:not(.hero-cta-button),
-  a:not(.nav-link) {
+  a:not(.nav-link, p a) {
     padding: 12px 16px;
   }
 

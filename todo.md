@@ -9164,6 +9164,174 @@ finder opens on the NFL.
   `NEXT_PUBLIC_GA_ID`, so opt-out would miss a different property if the ID ever changed.
 - `trust-boundary-local.spec.ts`'s first test checks a note no page shows (above).
 
+## §57 Phone touch targets: links inside sentences, and the stadium breadcrumb (plan, 2026-11-30)
+
+Asked (from the §56 audit): fix the global phone touch-target rule in `app-utilities.css`.
+Links inside sentences keep normal text flow; buttons, menu and nav items and list rows keep
+targets of at least 44–48 px. Branch `fix/phone-touch-targets`, from `fix/site-audit-nav-and-map`
+at 450954078 (PR #132, with PR #131 merged in), because it builds on that branch's header
+check; it gets rebased on `main` once #132 is merged.
+
+How: Playwright against this worktree's dev server (port 3007), Google Analytics blocked: the
+18 pages at 1,440 × 900 and at 390 × 844 as a touch phone. Every visible link, button and form
+field was measured, and the phone menu was opened and measured too. Each candidate fix was
+first tried in the browser only (the stylesheet rules edited in place), to see everything it
+would move before any code changed. Two baseline runs matched exactly. Plus a scan of the HTML
+of all 209 pages (the sitemap's 202 and seven pages not in it) for links in sentences.
+
+### Findings
+
+**1. Three global rules make every `<a>` a button on phones (768 px and under).**
+- `mobile.css`, `a, .clickable, [role="link"]`: `display: inline-flex`, `min-height: 44px`,
+  `padding: 8px 12px`. (From `mobile-touch-targets.css`, 2025-08-04, merged into `mobile.css`
+  in 900ef0fee.)
+- `app-utilities.css` (7bcd803a1, 2025-09-02): `button, a, input, select, textarea, [role=…],
+  .clickable` get `min-height` and `min-width: 48px`, and `button:not(.hero-cta-button),
+  a:not(.nav-link)` get `padding: 12px 16px`. At specificity 0-1-1 that padding beats any
+  component's own one-class rule.
+
+An `inline-flex` box can't break across lines, and its padding pushes the words around it away.
+So a link inside a sentence turns into a 48 px-tall block. On the 18 pages that's 11 links:
+"Use the full stadium finder ." (home, with the full stop pushed off), "How it works" (home),
+"How we work this out" (MetLife, Las Vegas), "Solar Position Algorithm", "Open-Meteo" and
+"Browse all stadium sun guides" (how it works), "FAQs page" (contact), "Cookie Policy" and
+"Contact page" (privacy), "Contact page" (terms). `.clickable` and `role="link"` are used
+nowhere in the app, and no element has the class `.hero-cta-button`.
+
+**2. The stadium breadcrumb wraps.** Its row is 286 px wide on a 390 px phone. "Home /
+Stadiums / Yankee Stadium" needs 330 px with 16 px of padding on each side of the two links,
+and 266 px without it.
+
+**3. For every other link the rule does useful work.** With links taken out of the rules
+altogether (tried in the browser), about 80 kinds of links drop to 15–22 px tall: the footer
+(every page), the nearby-stadium lists, the tables of contents on privacy, terms,
+accessibility and the FAQ, the league and guide breadcrumbs, "Read more", plus the league tabs
+(to 42 px) and the logo (to 32 px). So the rule stays; it just has to leave sentences alone.
+
+**4. What sets a sentence link apart: it's inside a `<p>`.** Every link in running text on the
+18 pages is inside a `<p>`. Across all 209 pages there are two exceptions: the blog's "Going to
+a game?" callout (its text sits straight in an `<aside>`, on 2 posts) and one list item on
+`/attributions` ("… from OpenStreetMap (© OpenStreetMap contributors), …"). Only one page has
+links alone in a `<p>`: the six email addresses on `/contact`.
+
+Today on the phone every link and button on the 18 pages is at least 44 × 44 (the only
+exception is react-select's invisible 4 px input).
+
+### Plan
+
+Each fix is its own small commit.
+
+- [x] A1 (823a46910, with A2). Test first, in `tests/visual-local.spec.ts`, at 390 px on the 18 pages plus
+      `/blog/shaded-seats-fenway-park` and `/attributions`: every visible link inside a `<p>`
+      is `display: inline` (part of its sentence); every other visible link and button is at
+      least 44 × 44; the stadium breadcrumb is one row. It should fail now on the 11 links
+      and the breadcrumb.
+- [x] A2 (823a46910). The three rules leave links inside paragraphs alone: `a` becomes `a:not(p a)` in
+      `mobile.css`'s link rule and in `app-utilities.css`'s 48 × 48 rule, and
+      `a:not(.nav-link)` becomes `a:not(.nav-link, p a)` in the padding rule, with a comment on
+      why. Buttons, form fields and every other link are untouched.
+- [x] B1 (de9dfc12f). `Breadcrumb.module.css`, phones: `.nav .link { padding-left: 0; padding-right: 0 }`.
+      The links keep their 48 px height and the 48 px minimum width ("Home" 48 × 48,
+      "Stadiums" 61 × 48), and the breadcrumb is one row.
+- [x] C1 (70432a712). `/contact`: the six email links sit alone in their `<p>`, so A2 makes them plain
+      text links, 20 px tall. They keep a 48 px target on phones with
+      `max-md:inline-flex max-md:min-h-[48px] max-md:items-center` (desktop unchanged).
+- [x] D1 (4588fcdeb). Blog callout (`app/blog/[slug]/page.tsx`): its sentence goes in a
+      `<p style={{ margin: 0 }}>`. It then reads like the post's own paragraphs (color #334155
+      instead of #212121, 25.6 px lines instead of 24, the same 656 px measure on desktop).
+- [x] D2 (993477614). `/attributions`: the OpenStreetMap item's sentence goes in `<p className="inline">`.
+      An inline `<p>` keeps the bullet on the first line and renders as today, apart from the
+      link.
+- [x] E1. Checks: unit tests, types, the browser sweep again (18 pages, both widths: only the
+      sentence links, the breadcrumb, the contact emails and the two D items may change; no
+      link or button under 44 px), screenshots before and after, a production build (built
+      CSS keeps `:not(p a)`), and `tests/visual-local.spec.ts` against it. Then the review.
+
+Tried in the browser (A2 and B1): at 1,440 px nothing changes. At 390 px the 11 sentence links
+go back into their sentences, the breadcrumb fits on one row, and the contact emails turn into
+plain text (which C1 handles); nothing else moves. Pages with sentence links get 24–98 px
+shorter.
+
+**What a fan sees:** on a phone, links read as part of their sentence ("Use the full stadium
+finder." wraps with the sentence, full stop attached), the stadium breadcrumb is one line, and every button,
+menu item and list link is as easy to tap as before.
+
+### §57 Review (2026-12-01)
+
+**What changed:** five commits on `fix/phone-touch-targets` (on top of `fix/site-audit-nav-and-map`,
+PR #132), one per fix.
+- *Sentence links (823a46910):* `mobile.css`'s link rule and `app-utilities.css`'s 48 × 48 and
+  padding rules now say `a:not(p a)` / `a:not(.nav-link, p a)`, with a comment on why. Links
+  inside a paragraph stay ordinary inline text; buttons, form fields and every other link keep
+  exactly the size they had. The test is in the same commit.
+- *The stadium breadcrumb (de9dfc12f):* on phones its links drop the 16 px side padding and keep
+  the 48 px height and minimum width.
+- *Contact emails (70432a712):* the six addresses keep a 48 px tap height on phones
+  (`max-md:inline-flex max-md:min-h-[48px] max-md:items-center`); desktop unchanged.
+- *Blog callout (4588fcdeb):* the "Going to a game?" sentence is a `<p>`.
+- *OpenStreetMap credit (993477614):* the `/attributions` list item's sentence is an inline `<p>`.
+
+**Changes from the plan:**
+- *Long stadium names still wrap (B1).* B1 took the breadcrumb from wrapping on all 180 measured
+  stadium pages down to 88. On those 88 the name itself is too long for the row (Las Vegas
+  Ballpark: the row is 278 px and needs 294 px with no padding at all), so it goes onto a
+  second line. Asked: let long names wrap (no ellipsis). The test's one-row check covers Yankee
+  Stadium, Dodger Stadium and MetLife Stadium.
+- *The blog callout keeps its full width on desktop (D1).* With the post's 656 px paragraph
+  measure, the sentence broke halfway across a 1,168 px box at 1,440 px (58 → 85 px tall, the
+  right half empty). The `<p>` also gets `maxWidth: 'none'`: one line again (59.6 px), in the
+  paragraph color (#334155) and line height (25.6 px).
+- *The test's "in a sentence" (A1)* means a link whose `<p>` has other words in it. A link alone
+  in its `<p>` (the contact emails) is checked as a control, at least 44 × 44. The test has
+  the same 120 s timeout as the header check above it.
+
+**What a fan sees:** on a phone, "Going to an NFL or minor league game? Use the full stadium
+finder." reads as one sentence, full stop included, and so do the other 10 sentence links on the
+18 pages, the links in `/attributions`' paragraphs and its OpenStreetMap credit, and the blog
+callout's. "Home / Stadiums / Yankee Stadium"
+is one line. The footer, nearby-stadium lists, tables of contents, menu and buttons are as big
+as before.
+
+**Checks:**
+- *The sweep (dev server, GA blocked, 18 pages at 1,440 × 900 and 390 × 844 as a touch phone,
+  every visible link, button and field, plus the open phone menu), before and after:* at
+  1,440 px nothing changed. At 390 px exactly what was planned changed: the 11 sentence links
+  (now inline, 20 px lines), the breadcrumb's two links (71 × 48 → 48 × 48, 93 × 48 → 61 × 48)
+  and the contact emails (49.6 → 48 px tall). No link or button dropped below 44 px. Pages with
+  sentence links got 24–98 px shorter; no page scrolls sideways.
+- *Screenshots (390 px), before and after:* homepage, Yankee breadcrumb, contact, blog callout,
+  `/attributions`, how it works. On desktop the `/attributions` item is identical (same height
+  and link position, measured with and without the `<p>` in the page).
+- *`tests/visual-local.spec.ts`, against a production build of this branch (port 3008, built
+  with a dummy `NEXT_PUBLIC_GA_ID`):* 40 of 40, including the new touch-target check on 20 pages
+  and the header check on 18, before and again after the rebase below. Before the fix the new
+  check failed on 11 of the 20 pages (sentence links boxed, breadcrumb on two rows).
+- *The build:* 402 pages, exit 0. The built CSS keeps `a:not(p a)` and `a:not(.nav-link,p a)`.
+  The build rewrites the four tracked sitemap files' dates; they were restored.
+- *Tests:* 4,346 of 4,346 in 111 suites (4,343 before the rebase; PR #131 added three).
+  *Types* pass. *eslint* on the changed files: no errors (five older warnings, none on a
+  changed line).
+- *Rebase:* the audit branch merged `main` (PR #131, the menu's active-link colors) while this
+  was in progress; these commits were rebased onto it (450954078). The sweep and screenshots ran
+  before that; #131 changes only the menu's colors, and the build, visual tests, unit tests
+  and types were run again after it.
+
+**Found while working, not done here:**
+- *Running Playwright beside another server:* `playwright.config.ts`'s `webServer` starts
+  `npm run dev` in the current checkout whenever nothing answers on port 3000. A second dev
+  server in the same checkout shares `.next` and broke this worktree's dev server (every route
+  but `/` returned 404). Against a server on another port, run with a config that leaves
+  `webServer` out.
+- `/stadium/columbus-clingstones` and `/stadium/knoxville-smokies` render no breadcrumb at all.
+- `globals.css` gives every link `user-select: none` (`button, a, .clickable`), so a link's text
+  can't be selected, an email address on `/contact` included.
+- `mobile.css` has more rules aimed at every button or link: `button { width: 100% }` at 479 px
+  and under, and on touch screens `overflow: hidden` plus a tap ripple (`::after`) on every link
+  and button.
+- Unused selectors: `.clickable` and `[role="link"]` match nothing in the app, and no element has
+  `.hero-cta-button`. `Breadcrumb.module.css` has `aria-current: page;` as a CSS property
+  (ignored by browsers).
+
 ---
 ---
 
