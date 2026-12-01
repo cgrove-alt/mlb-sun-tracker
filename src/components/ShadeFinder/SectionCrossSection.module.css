@@ -1,0 +1,204 @@
+/* Live 2D Architectural Elevation Cut (SectionCrossSection) */
+.container {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--paper-soft, #F8FAFC);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-md, 10px);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.titleBlock {
+  display: grid;
+  gap: 2px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-600, #475569);
+}
+
+.headline {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-900, #0B1220);
+  font-variant-numeric: tabular-nums;
+}
+
+.provenancePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-full, 9999px);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.prov_lidar {
+  color: var(--conf-high-ink, #14532D);
+  background: var(--conf-high-bg, #DCFCE7);
+}
+
+.prov_sourced {
+  color: var(--viz-shaded-ink, #0E3A6B);
+  background: var(--viz-shaded-bg, #E6F0FA);
+}
+
+.prov_estimated {
+  color: var(--conf-med-ink, #78350F);
+  background: var(--conf-med-bg, #FEF3C7);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper, #FFFFFF);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-sm, 6px);
+}
+
+.gridLine {
+  stroke: var(--paper-soft, #F1F5F9);
+  stroke-width: 1;
+}
+
+.shadowWash {
+  fill: var(--viz-shaded, #164E8A);
+  fill-opacity: 0.11;
+}
+
+.bowlStructure {
+  fill: var(--paper-soft, #E2E8F0);
+  stroke: var(--border-control, #CBD5E1);
+  stroke-width: 1;
+}
+
+.rowShaded {
+  fill: var(--viz-shaded, #164E8A);
+  fill-opacity: 0.88;
+  stroke: var(--paper, #FFFFFF);
+  stroke-width: 0.6;
+}
+
+.rowSun {
+  fill: var(--viz-sun, #E89624);
+  fill-opacity: 0.88;
+  stroke: var(--paper, #FFFFFF);
+  stroke-width: 0.6;
+}
+
+.treadShaded {
+  stroke: #0E3A6B;
+  stroke-width: 1.8;
+}
+
+.treadSun {
+  stroke: #B45309;
+  stroke-width: 1.8;
+}
+
+.structureSlab {
+  fill: var(--brand-900, #1E293B);
+  stroke: var(--ink-900, #0B1220);
+  stroke-width: 1;
+}
+
+.overhangDropLine {
+  stroke: var(--ink-500, #64748B);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.overhangLabel {
+  fill: var(--ink-800, #1B2432);
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+.fixedRoofLabel {
+  fill: var(--ink-700, #334155);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.dimLabel {
+  fill: var(--ink-600, #475569);
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-anchor: middle;
+}
+
+.sunRay {
+  stroke: var(--sun-600, #D97706);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.shadowCutoffLine {
+  stroke: var(--brand-900, #0B1F3A);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.floorLine {
+  stroke: var(--ink-500, #64748B);
+  stroke-width: 1.5;
+}
+
+.axisField {
+  fill: var(--ink-600, #475569);
+  font-size: 10px;
+  font-weight: 700;
+  text-anchor: start;
+}
+
+.axisRowStart {
+  fill: var(--ink-800, #1B2432);
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-anchor: middle;
+}
+
+.axisRowEnd {
+  fill: var(--ink-800, #1B2432);
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-anchor: end;
+}
+
+.cutoffTickLabel {
+  fill: var(--viz-shaded-ink, #0E3A6B);
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-anchor: middle;
+}
+
+.metaStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-600, #475569);
+}
