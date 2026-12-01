@@ -1228,7 +1228,7 @@ export const nflStadiumGuides: Record<string, StadiumGuide> = {
       radius: '1-2 miles of downtown attractions'
     },
     transportation: {
-      address: '1 Paul Brown Stadium, Cincinnati, OH 45202',
+      address: 'One Paycor Stadium, Cincinnati, OH 45202',
       publicTransit: {
         bus: [{ routes: ['Metro buses'], stops: ['Downtown Cincinnati'] }]
       },
@@ -2935,7 +2935,7 @@ export const nflStadiumGuides: Record<string, StadiumGuide> = {
       premiumSeating: {
         clubs: [
           { name: 'Mercedes-Benz Club', perks: ['All-inclusive F&B', 'Padded seats', 'Private entry'], access: 'Sideline club level' },
-          { name: 'SunTrust Club', perks: ['Field-level views', 'Premium dining', 'In-seat service'], access: 'Behind home bench' },
+          { name: 'Truist Club', perks: ['Field-level views', 'Premium dining', 'In-seat service'], access: 'Behind home bench' },
           { name: 'Delta Sky360 Club', perks: ['All-inclusive premium', 'Field access', 'VIP parking'], access: 'Field level corners' }
         ],
         suites: {

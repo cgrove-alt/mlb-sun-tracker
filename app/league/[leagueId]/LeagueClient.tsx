@@ -12,16 +12,25 @@ interface VenueItem {
   state: string;
   capacity: number;
   roof: "open" | "retractable" | "fixed" | string;
+  level?: string;
 }
 
 interface LeagueClientProps {
   leagueName: string;
   venues: VenueItem[];
+  showLevelFilter?: boolean;
 }
 
-export default function LeagueClient({ leagueName, venues }: LeagueClientProps) {
+const MILB_LEVEL_OPTIONS = ["all", "AAA", "AA", "A+", "A"] as const;
+
+export default function LeagueClient({
+  leagueName,
+  venues,
+  showLevelFilter = false,
+}: LeagueClientProps) {
   const [query, setQuery] = useState("");
   const [roof, setRoof] = useState<string>("all");
+  const [level, setLevel] = useState<string>("all");
   const [sort, setSort] = useState<string>("name-asc");
 
   const filtered = useMemo(() => {
@@ -37,6 +46,10 @@ export default function LeagueClient({ leagueName, venues }: LeagueClientProps) 
 
     if (roof !== "all") {
       list = list.filter((v) => v.roof === roof);
+    }
+
+    if (showLevelFilter && level !== "all") {
+      list = list.filter((v) => v.level === level);
     }
 
     switch (sort) {
@@ -57,7 +70,7 @@ export default function LeagueClient({ leagueName, venues }: LeagueClientProps) 
     }
 
     return list;
-  }, [venues, query, roof, sort]);
+  }, [venues, query, roof, level, sort, showLevelFilter]);
 
   return (
     <div className={styles.leagueClient}>
@@ -67,12 +80,28 @@ export default function LeagueClient({ leagueName, venues }: LeagueClientProps) 
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Search ${leagueName} venues (team, city, name)`}
+            placeholder="Search venues, teams, cities…"
             aria-label={`Search ${leagueName} venues`}
             className={styles.searchInput}
           />
         </div>
         <div className={styles.filters}>
+          {showLevelFilter && (
+            <label className={styles.filter}>
+              <span>Level</span>
+              <select
+                value={level}
+                onChange={(e) => setLevel(e.target.value)}
+                className={styles.filterSelect}
+              >
+                {MILB_LEVEL_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt === "all" ? "All Levels" : opt}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className={styles.filter}>
             <span>Roof</span>
             <select value={roof} onChange={(e) => setRoof(e.target.value)} className={styles.filterSelect}>
@@ -119,7 +148,9 @@ export default function LeagueClient({ leagueName, venues }: LeagueClientProps) 
                   : "☀️ Open Air"}
               </span>
             </div>
-            <p className={styles.muted}>{venue.team}</p>
+            <p className={styles.muted}>
+              {venue.team}{venue.level ? ` · ${venue.level}` : ""}
+            </p>
             <p className={styles.sub}>📍 {venue.city}, {venue.state}</p>
             <div className={styles.meta}>
               <span>🏟️ {venue.capacity.toLocaleString()} seats</span>

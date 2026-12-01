@@ -2,6 +2,8 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllPosts, getCategories, categoryLabel } from '@/lib/blog';
+import { SafeSchema } from '../../../../components/SafeSchema';
+import { buildPageMetadata, SITE_URL } from '../../../../src/utils/pageMetadata';
 import '../../blog.css';
 
 interface CategoryPageProps {
@@ -18,13 +20,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category } = await params;
   const label = categoryLabel(category);
-  const url = `https://theshadium.com/blog/category/${category}`;
-  return {
+  const singleCategory = getCategories().length <= 1;
+
+  return buildPageMetadata({
     title: `${label} | The Shadium Blog`,
     description: `${label} from The Shadium: where to find shade at MLB ballparks.`,
-    alternates: { canonical: url },
-    openGraph: { title: `${label} | The Shadium Blog`, type: 'website', url },
-  };
+    path: `/blog/category/${category}`,
+    // When only one category exists, this page is a 100% duplicate of /blog;
+    // keep links crawlable while preventing duplicate-taxonomy indexation.
+    robots: singleCategory ? { index: false, follow: true } : { index: true, follow: true },
+  });
 }
 
 export default async function BlogCategoryPage({ params }: CategoryPageProps) {
@@ -37,15 +42,15 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://theshadium.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://theshadium.com/blog' },
-      { '@type': 'ListItem', position: 3, name: label, item: `https://theshadium.com/blog/category/${category}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+      { '@type': 'ListItem', position: 3, name: label, item: `${SITE_URL}/blog/category/${category}` },
     ],
   };
 
   return (
     <div className="blog-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <SafeSchema schema={breadcrumbJsonLd} />
       <div className="blog-container">
         <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
           <Link href="/" className="hover:underline">Home</Link>
@@ -55,7 +60,9 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
           <span>{label}</span>
         </nav>
 
-        <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] mb-6">{label}</h1>
+        <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] mb-6 break-words">
+          {label}
+        </h1>
 
         <section className="blog-posts">
           {posts.map((post) => (

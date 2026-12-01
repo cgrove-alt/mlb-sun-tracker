@@ -11,6 +11,9 @@ const RENAMED_POSTS = {
   'shaded-seats-guaranteed-rate-field': 'shaded-seats-rate-field',
   // The old title promised Green Monster shade; those seats get none by day.
   'fenway-park-green-monster-shade-guide': 'shaded-seats-fenway-park',
+  // Case-insensitive alias + Rays home park redirect
+  'shaded-seats-loandepot-park': 'shaded-seats-loanDepot-park',
+  'shaded-seats-tropicana-field': 'shaded-seats-steinbrenner-field',
 };
 
 /**
@@ -113,6 +116,11 @@ const nextConfig = {
       {
         source: '/faqs',
         destination: '/faq',
+        statusCode: 301,
+      },
+      {
+        source: '/stadium/down-east-wood-ducks',
+        destination: '/stadium/hub-city-spartanburgers',
         statusCode: 301,
       },
       ...blogRedirects(),

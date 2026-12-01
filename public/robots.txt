@@ -1,58 +1,70 @@
 # The Shadium Robots.txt
-# Last Updated: January 2025
+# Last Updated: December 2026
 # Contact: webmaster@theshadium.com
 # https://www.robotstxt.org/robotstxt.html
 
-# Allow search engines to crawl public content
+# Default rules for all search and AI crawlers.
+# Next.js static assets (/_next/static) and JSON manifests remain crawlable so
+# rendering crawlers can evaluate layout, CSS, and client hydration properly.
 User-agent: *
 Allow: /
-Allow: /stadiums
-Allow: /guide
-Allow: /blog
-Allow: /faq
-Allow: /contact
-
-# Disallow private/admin areas
+Disallow: /api/
 Disallow: /admin
-Disallow: /api/private
 Disallow: /.env
 Disallow: /config
-Disallow: /_next/static
 Disallow: /.git
 Disallow: /node_modules
 Disallow: /src
 Disallow: /scripts
 Disallow: /tests
-
-# Disallow temporary and development files
-Disallow: /*.json$
-Disallow: /*.map$
-Disallow: /*.lock$
 Disallow: /temp
 Disallow: /tmp
 Disallow: /draft
 Disallow: /staging
 
-# Protect user data endpoints
-Disallow: /api/user/
-Disallow: /api/auth/
-Disallow: /api/analytics/
-
-# Rate limiting for aggressive crawlers
-Crawl-delay: 1
-
-# Specific crawler rules
-# Google
+# Major search engines
 User-agent: Googlebot
 Allow: /
-Crawl-delay: 0
+Disallow: /api/
 
-# Bing
 User-agent: Bingbot
 Allow: /
-Crawl-delay: 0
+Disallow: /api/
 
-# Block bad bots and scrapers
+# AI search and answer engines (AEO)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+# Block aggressive SEO scrapers
 User-agent: AhrefsBot
 Disallow: /
 
@@ -77,26 +89,5 @@ Disallow: /
 User-agent: DataForSeoBot
 Disallow: /
 
-# Block AI/ML training bots (optional - uncomment if desired)
-# User-agent: GPTBot
-# Disallow: /
-
-# User-agent: ChatGPT-User
-# Disallow: /
-
-# User-agent: CCBot
-# Disallow: /
-
-# User-agent: anthropic-ai
-# Disallow: /
-
-# User-agent: Claude-Web
-# Disallow: /
-
-# Sitemap location — index references all sub-sitemaps (stadiums, guides, images)
+# Sitemap index referencing all sub-sitemaps (main, stadiums, guides, blog, images)
 Sitemap: https://theshadium.com/sitemap-index.xml
-
-# Legal notice
-# Unauthorized data scraping is prohibited.
-# Violation of robots.txt may result in IP blocking and legal action.
-# For API access or data licensing, contact: api@theshadium.com

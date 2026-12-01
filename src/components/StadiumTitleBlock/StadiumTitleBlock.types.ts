@@ -20,6 +20,8 @@ export interface StadiumQuickFacts {
   orientation?: number;
   roofType: RoofType;
   yearBuilt?: number;
+  /** IANA timezone identifier (e.g. 'America/Chicago', 'America/Los_Angeles'). */
+  timezone?: string;
 }
 
 export interface StadiumTitleData {

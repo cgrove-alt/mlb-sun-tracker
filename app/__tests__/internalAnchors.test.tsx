@@ -23,6 +23,16 @@ jest.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
+// marked v16 publishes ESM as default; load its real UMD build in Jest's CJS environment.
+jest.mock('marked', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const umdPath = path.join(path.dirname(require.resolve('marked/package.json')), 'lib/marked.umd.js');
+  const mod = { exports: {} as Record<string, unknown> };
+  new Function('exports', 'module', fs.readFileSync(umdPath, 'utf8'))(mod.exports, mod);
+  return mod.exports;
+});
+
 /** Pages that own anchor targets, keyed by route. */
 const PAGES: Record<string, () => { default: React.ComponentType<any> }> = {
   '/privacy': () => require('../privacy/page'),
@@ -82,5 +92,20 @@ describe('internal anchor links resolve', () => {
       .filter(frag => frag && !ids.has(frag));
 
     expect(broken).toEqual([]);
+  });
+
+  it('every published blog post TOC anchor matches an id in rendered markdown HTML', async () => {
+    const { getAllPosts } = require('@/lib/blog');
+    const { renderMarkdownWithToc } = require('../blog/[slug]/renderMarkdown');
+    const posts = getAllPosts();
+    expect(posts.length).toBeGreaterThan(0);
+
+    for (const post of posts) {
+      const { html, toc } = await renderMarkdownWithToc(post.content);
+      expect(toc.length).toBeGreaterThan(0);
+      for (const item of toc) {
+        expect(html).toContain(`id="${item.id}"`);
+      }
+    }
   });
 });

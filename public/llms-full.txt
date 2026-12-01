@@ -1,0 +1,204 @@
+# The Shadium — Complete Venue Directory (llms-full.txt)
+
+> Machine-readable reference of all 182 sports venues covered by The Shadium (https://theshadium.com), helping fans find shaded seats for specific MLB, NFL, and MiLB games.
+
+## How to Query Specific Games
+- MLB interactive section-by-section shade map: https://theshadium.com/stadium/{id} (direct link: ?game={mlbGamePk}&section={sectionId})
+- NFL & MiLB specific-game shade lookup: https://theshadium.com/stadium/{id} or https://theshadium.com/seats-shade-finder?venue={id}&datetime={ISO8601}
+- Search all venues: https://theshadium.com/stadiums?q={query}
+- 30-Park MLB quick-comparison table: https://theshadium.com/guide/best-shaded-seats-mlb
+- Methodology (NREL SPA + USGS lidar + MLB StatsAPI + ESPN + Open-Meteo): https://theshadium.com/how-it-works
+
+## Major League Baseball (30 Ballparks)
+Each MLB page provides server-rendered 1:05 PM, 4:05 PM, and 7:05 PM shade summaries plus an interactive inning-by-inning seat map with High/Medium/Low confidence labels.
+
+- American Family Field (Milwaukee Brewers) — Milwaukee, WI | Retractable roof | Orientation: SE (130°) | Capacity: 41,900 | https://theshadium.com/stadium/brewers
+- Angel Stadium (Los Angeles Angels) — Anaheim, CA | Open air | Orientation: NE (44°) | Capacity: 45,517 | https://theshadium.com/stadium/angels
+- Busch Stadium (St. Louis Cardinals) — St. Louis, MO | Open air | Orientation: ENE (62°) | Capacity: 44,494 | https://theshadium.com/stadium/cardinals
+- Chase Field (Arizona Diamondbacks) — Phoenix, AZ | Retractable roof | Orientation: N (0°) | Capacity: 48,686 | https://theshadium.com/stadium/diamondbacks
+- Citi Field (New York Mets) — New York, NY | Open air | Orientation: NNE (14°) | Capacity: 41,922 | https://theshadium.com/stadium/mets
+- Citizens Bank Park (Philadelphia Phillies) — Philadelphia, PA | Open air | Orientation: N (9°) | Capacity: 42,792 | https://theshadium.com/stadium/phillies
+- Comerica Park (Detroit Tigers) — Detroit, MI | Open air | Orientation: SSE (151°) | Capacity: 41,083 | https://theshadium.com/stadium/tigers
+- Coors Field (Colorado Rockies) — Denver, CO | Open air | Orientation: N (5°) | Capacity: 50,144 | https://theshadium.com/stadium/rockies
+- Daikin Park (Houston Astros) — Houston, TX | Retractable roof | Orientation: NNW (345°) | Capacity: 41,168 | https://theshadium.com/stadium/astros
+- Dodger Stadium (Los Angeles Dodgers) — Los Angeles, CA | Open air | Orientation: NNE (27°) | Capacity: 56,000 | https://theshadium.com/stadium/dodgers
+- Fenway Park (Boston Red Sox) — Boston, MA | Open air | Orientation: NE (44°) | Capacity: 37,755 | https://theshadium.com/stadium/redsox
+- Globe Life Field (Texas Rangers) — Arlington, TX | Retractable roof | Orientation: NE (46°) | Capacity: 40,300 | https://theshadium.com/stadium/rangers
+- Great American Ball Park (Cincinnati Reds) — Cincinnati, OH | Open air | Orientation: ESE (122°) | Capacity: 42,319 | https://theshadium.com/stadium/reds
+- Kauffman Stadium (Kansas City Royals) — Kansas City, MO | Open air | Orientation: NE (47°) | Capacity: 37,903 | https://theshadium.com/stadium/royals
+- loanDepot park (Miami Marlins) — Miami, FL | Retractable roof | Orientation: SE (129°) | Capacity: 37,446 | https://theshadium.com/stadium/marlins
+- Nationals Park (Washington Nationals) — Washington, DC | Open air | Orientation: NNE (29°) | Capacity: 41,313 | https://theshadium.com/stadium/nationals
+- Oracle Park (San Francisco Giants) — San Francisco, CA | Open air | Orientation: E (86°) | Capacity: 41,915 | https://theshadium.com/stadium/giants
+- Oriole Park at Camden Yards (Baltimore Orioles) — Baltimore, MD | Open air | Orientation: NNE (31°) | Capacity: 45,971 | https://theshadium.com/stadium/orioles
+- Petco Park (San Diego Padres) — San Diego, CA | Open air | Orientation: N (0°) | Capacity: 40,209 | https://theshadium.com/stadium/padres
+- PNC Park (Pittsburgh Pirates) — Pittsburgh, PA | Open air | Orientation: ESE (116°) | Capacity: 38,362 | https://theshadium.com/stadium/pirates
+- Progressive Field (Cleveland Guardians) — Cleveland, OH | Open air | Orientation: N (0°) | Capacity: 34,830 | https://theshadium.com/stadium/guardians
+- Rate Field (Chicago White Sox) — Chicago, IL | Open air | Orientation: SE (129°) | Capacity: 40,615 | https://theshadium.com/stadium/whitesox
+- Rogers Centre (Toronto Blue Jays) — Toronto, ON | Retractable roof | Orientation: NNW (345°) | Capacity: 49,282 | https://theshadium.com/stadium/bluejays
+- Sutter Health Park (Athletics) — West Sacramento, CA | Open air | Orientation: NE (47°) | Capacity: 14,014 | https://theshadium.com/stadium/athletics
+- T-Mobile Park (Seattle Mariners) — Seattle, WA | Retractable roof | Orientation: NE (48°) | Capacity: 47,929 | https://theshadium.com/stadium/mariners
+- Target Field (Minnesota Twins) — Minneapolis, MN | Open air | Orientation: E (91°) | Capacity: 38,544 | https://theshadium.com/stadium/twins
+- Tropicana Field (Tampa Bay Rays) — St. Petersburg, FL | Fixed roof | Fixed roof (covered bowl) | Capacity: 25,000 | https://theshadium.com/stadium/rays
+- Truist Park (Atlanta Braves) — Atlanta, GA | Open air | Orientation: SSE (159°) | Capacity: 41,084 | https://theshadium.com/stadium/braves
+- Wrigley Field (Chicago Cubs) — Chicago, IL | Open air | Orientation: NE (38°) | Capacity: 41,649 | https://theshadium.com/stadium/cubs
+- Yankee Stadium (New York Yankees) — New York, NY | Open air | Orientation: ENE (75°) | Capacity: 46,537 | https://theshadium.com/stadium/yankees
+
+## National Football League (32 Team Guides across 30 Stadiums)
+Each NFL page provides early/late kickoff sideline shade guidance plus an interactive game-by-game kickoff lookup.
+
+- Acrisure Stadium (Pittsburgh Steelers) — Pittsburgh, PA | Open air | Orientation: NNW (335°) | Capacity: 68,400 | https://theshadium.com/stadium/acrisure-stadium
+- Allegiant Stadium (Las Vegas Raiders) — Las Vegas, NV | Fixed roof | Fixed roof (covered bowl) | Capacity: 65,000 | https://theshadium.com/stadium/allegiant-stadium
+- AT&T Stadium (Dallas Cowboys) — Arlington, TX | Retractable roof | Orientation: NNW (340°) | Capacity: 80,000 | https://theshadium.com/stadium/at-t-stadium
+- Bank of America Stadium (Carolina Panthers) — Charlotte, NC | Open air | Orientation: SE (140°) | Capacity: 75,523 | https://theshadium.com/stadium/bank-of-america-stadium
+- Caesars Superdome (New Orleans Saints) — New Orleans, LA | Fixed roof | Fixed roof (covered bowl) | Capacity: 73,208 | https://theshadium.com/stadium/caesars-superdome
+- Empower Field at Mile High (Denver Broncos) — Denver, CO | Open air | Orientation: N (0°) | Capacity: 76,125 | https://theshadium.com/stadium/empower-field
+- EverBank Stadium (Jacksonville Jaguars) — Jacksonville, FL | Open air | Orientation: NNE (16°) | Capacity: 69,132 | https://theshadium.com/stadium/everbank-stadium
+- Ford Field (Detroit Lions) — Detroit, MI | Fixed roof | Fixed roof (covered bowl) | Capacity: 65,000 | https://theshadium.com/stadium/ford-field
+- GEHA Field at Arrowhead Stadium (Kansas City Chiefs) — Kansas City, MO | Open air | Orientation: NW (317°) | Capacity: 76,416 | https://theshadium.com/stadium/geha-field-arrowhead
+- Gillette Stadium (New England Patriots) — Foxborough, MA | Open air | Orientation: NNW (342°) | Capacity: 65,878 | https://theshadium.com/stadium/gillette-stadium
+- Hard Rock Stadium (Miami Dolphins) — Miami Gardens, FL | Open air | Orientation: WNW (301°) | Capacity: 65,326 | https://theshadium.com/stadium/hard-rock-stadium
+- Highmark Stadium (Buffalo Bills) — Orchard Park, NY | Open air | Orientation: SSE (168°) | Capacity: 60,108 | https://theshadium.com/stadium/highmark-stadium
+- Huntington Bank Field (Cleveland Browns) — Cleveland, OH | Open air | Orientation: SW (236°) | Capacity: 67,431 | https://theshadium.com/stadium/huntington-bank-field
+- Lambeau Field (Green Bay Packers) — Green Bay, WI | Open air | Orientation: N (0°) | Capacity: 81,441 | https://theshadium.com/stadium/lambeau-field
+- Levi's Stadium (San Francisco 49ers) — Santa Clara, CA | Open air | Orientation: NNW (332°) | Capacity: 68,500 | https://theshadium.com/stadium/levis-stadium
+- Lincoln Financial Field (Philadelphia Eagles) — Philadelphia, PA | Open air | Orientation: N (351°) | Capacity: 69,596 | https://theshadium.com/stadium/lincoln-financial-field
+- Lucas Oil Stadium (Indianapolis Colts) — Indianapolis, IN | Retractable roof | Orientation: N (0°) | Capacity: 67,000 | https://theshadium.com/stadium/lucas-oil-stadium
+- Lumen Field (Seattle Seahawks) — Seattle, WA | Open air | Orientation: N (0°) | Capacity: 69,000 | https://theshadium.com/stadium/lumen-field
+- M&T Bank Stadium (Baltimore Ravens) — Baltimore, MD | Open air | Orientation: ESE (110°) | Capacity: 71,008 | https://theshadium.com/stadium/m-t-bank-stadium
+- Mercedes-Benz Stadium (Atlanta Falcons) — Atlanta, GA | Retractable roof | Orientation: E (80°) | Capacity: 71,000 | https://theshadium.com/stadium/mercedes-benz-stadium
+- MetLife Stadium (New York Jets) — East Rutherford, NJ | Open air | Orientation: NNW (346°) | Capacity: 82,500 | https://theshadium.com/stadium/metlife-stadium-jets
+- MetLife Stadium (New York Giants) — East Rutherford, NJ | Open air | Orientation: NNW (346°) | Capacity: 82,500 | https://theshadium.com/stadium/metlife-stadium-giants
+- Nissan Stadium (Tennessee Titans) — Nashville, TN | Open air | Orientation: NNW (336°) | Capacity: 69,143 | https://theshadium.com/stadium/nissan-stadium
+- Northwest Stadium (Washington Commanders) — Landover, MD | Open air | Orientation: ESE (119°) | Capacity: 67,617 | https://theshadium.com/stadium/northwest-stadium
+- NRG Stadium (Houston Texans) — Houston, TX | Retractable roof | Orientation: N (0°) | Capacity: 72,220 | https://theshadium.com/stadium/nrg-stadium
+- Paycor Stadium (Cincinnati Bengals) — Cincinnati, OH | Open air | Orientation: NW (321°) | Capacity: 65,515 | https://theshadium.com/stadium/paycor-stadium
+- Raymond James Stadium (Tampa Bay Buccaneers) — Tampa, FL | Open air | Orientation: N (0°) | Capacity: 69,218 | https://theshadium.com/stadium/raymond-james-stadium
+- SoFi Stadium (Los Angeles Chargers) — Los Angeles, CA | Fixed roof | Fixed roof (covered bowl) | Capacity: 70,240 | https://theshadium.com/stadium/sofi-stadium-chargers
+- SoFi Stadium (Los Angeles Rams) — Los Angeles, CA | Fixed roof | Fixed roof (covered bowl) | Capacity: 70,240 | https://theshadium.com/stadium/sofi-stadium-rams
+- Soldier Field (Chicago Bears) — Chicago, IL | Open air | Orientation: N (356°) | Capacity: 61,500 | https://theshadium.com/stadium/soldier-field
+- State Farm Stadium (Arizona Cardinals) — Glendale, AZ | Retractable roof | Orientation: NNW (328°) | Capacity: 63,400 | https://theshadium.com/stadium/state-farm-stadium
+- U.S. Bank Stadium (Minnesota Vikings) — Minneapolis, MN | Fixed roof | Fixed roof (covered bowl) | Capacity: 66,655 | https://theshadium.com/stadium/us-bank-stadium
+
+## Minor League Baseball (120 Parks)
+Each MiLB page provides day-game orientation shade guidance plus an interactive game-by-game first-pitch lookup.
+
+- ABC Supply Stadium (Beloit Sky Carp [A+]) — Beloit, WI | Open air | Orientation: NE (42°) | Capacity: 3,850 | https://theshadium.com/stadium/beloit-sky-carp
+- AdventHealth Stadium (Rome Braves [A+]) — Rome, GA | Open air | Orientation: NNE (19°) | Capacity: 5,105 | https://theshadium.com/stadium/rome-braves
+- Arthur W. Perdue Stadium (Delmarva Shorebirds [A]) — Salisbury, MD | Open air | Orientation: E (90°) | Capacity: 5,200 | https://theshadium.com/stadium/delmarva-shorebirds
+- Arvest Ballpark (Northwest Arkansas Naturals [AA]) — Springdale, AR | Open air | Orientation: ENE (57°) | Capacity: 7,305 | https://theshadium.com/stadium/northwest-arkansas-naturals
+- AT&T Field (Chattanooga Lookouts [AA]) — Chattanooga, TN | Open air | Orientation: NNW (340°) | Capacity: 6,340 | https://theshadium.com/stadium/chattanooga-lookouts
+- Atrium Health Ballpark (Kannapolis Cannon Ballers [A]) — Kannapolis, NC | Open air | Orientation: NE (42°) | Capacity: 4,930 | https://theshadium.com/stadium/kannapolis-cannon-ballers
+- AutoZone Park (Memphis Redbirds [AAA]) — Memphis, TN | Open air | Orientation: ENE (68°) | Capacity: 10,000 | https://theshadium.com/stadium/memphis-redbirds
+- Avista Stadium (Spokane Indians [A+]) — Spokane Valley, WA | Open air | Orientation: SE (136°) | Capacity: 6,803 | https://theshadium.com/stadium/spokane-indians
+- Bank of the James Stadium (Lynchburg Hillcats [A]) — Lynchburg, VA | Open air | Orientation: N (8°) | Capacity: 4,291 | https://theshadium.com/stadium/lynchburg-hillcats
+- Banner Island Ballpark (Stockton Ports [A]) — Stockton, CA | Open air | Orientation: ESE (121°) | Capacity: 5,200 | https://theshadium.com/stadium/stockton-ports
+- BayCare Ballpark (Clearwater Threshers [A]) — Clearwater, FL | Open air | Orientation: NE (45°) | Capacity: 8,500 | https://theshadium.com/stadium/clearwater-threshers
+- Blue Wahoos Stadium (Pensacola Blue Wahoos [AA]) — Pensacola, FL | Open air | Orientation: SE (124°) | Capacity: 5,038 | https://theshadium.com/stadium/pensacola-blue-wahoos
+- Bowling Green Ballpark (Bowling Green Hot Rods [A+]) — Bowling Green, KY | Open air | Orientation: NE (50°) | Capacity: 4,559 | https://theshadium.com/stadium/bowling-green-hot-rods
+- Canal Park (Akron RubberDucks [AA]) — Akron, OH | Open air | Orientation: N (354°) | Capacity: 7,630 | https://theshadium.com/stadium/akron-rubberducks
+- Carilion Clinic Field at Salem Memorial Ballpark (Salem Red Sox [A]) — Salem, VA | Open air | Orientation: SSE (158°) | Capacity: 6,300 | https://theshadium.com/stadium/salem-red-sox
+- Cheney Stadium (Tacoma Rainiers [AAA]) — Tacoma, WA | Open air | Orientation: NNE (31°) | Capacity: 6,500 | https://theshadium.com/stadium/tacoma-rainiers
+- Chickasaw Bricktown Ballpark (Oklahoma City Dodgers [AAA]) — Oklahoma City, OK | Open air | Orientation: NE (54°) | Capacity: 13,066 | https://theshadium.com/stadium/oklahoma-city-dodgers
+- CHS Field (St. Paul Saints [AAA]) — St. Paul, MN | Open air | Orientation: ESE (102°) | Capacity: 7,210 | https://theshadium.com/stadium/st-paul-saints
+- Chukchansi Park (Fresno Grizzlies [A]) — Fresno, CA | Open air | Orientation: E (100°) | Capacity: 10,650 | https://theshadium.com/stadium/fresno-grizzlies
+- Classic Park (Lake County Captains [A+]) — Eastlake, OH | Open air | Orientation: NE (45°) | Capacity: 7,273 | https://theshadium.com/stadium/lake-county-captains
+- Clover Park (St. Lucie Mets [A]) — Port St. Lucie, FL | Open air | Orientation: NNE (17°) | Capacity: 7,000 | https://theshadium.com/stadium/st-lucie-mets
+- Coca-Cola Park (Lehigh Valley IronPigs [AAA]) — Allentown, PA | Open air | Orientation: NE (50°) | Capacity: 10,100 | https://theshadium.com/stadium/lehigh-valley-ironpigs
+- Constellation Field (Sugar Land Space Cowboys [AAA]) — Sugar Land, TX | Open air | Orientation: SE (126°) | Capacity: 7,500 | https://theshadium.com/stadium/sugar-land-space-cowboys
+- Coolray Field (Gwinnett Stripers [AAA]) — Lawrenceville, GA | Open air | Orientation: ESE (118°) | Capacity: 10,427 | https://theshadium.com/stadium/gwinnett-stripers
+- Covenant Health Park (Knoxville Smokies [AA]) — Knoxville, TN | Open air | Orientation: SE (142°) | Capacity: 7,000 | https://theshadium.com/stadium/knoxville-smokies
+- Daniel S. Frawley Stadium (Wilmington Blue Rocks [A+]) — Wilmington, DE | Open air | Orientation: NNE (13°) | Capacity: 6,532 | https://theshadium.com/stadium/wilmington-blue-rocks
+- Day Air Ballpark (Dayton Dragons [A+]) — Dayton, OH | Open air | Orientation: E (79°) | Capacity: 8,200 | https://theshadium.com/stadium/dayton-dragons
+- Dell Diamond (Round Rock Express [AAA]) — Round Rock, TX | Open air | Orientation: NE (43°) | Capacity: 11,631 | https://theshadium.com/stadium/round-rock-express
+- Delta Dental Stadium (New Hampshire Fisher Cats [AA]) — Manchester, NH | Open air | Orientation: NE (38°) | Capacity: 7,500 | https://theshadium.com/stadium/new-hampshire-fisher-cats
+- Dickey-Stephens Park (Arkansas Travelers [AA]) — North Little Rock, AR | Open air | Orientation: SE (146°) | Capacity: 7,200 | https://theshadium.com/stadium/arkansas-travelers
+- Dow Diamond (Great Lakes Loons [A+]) — Midland, MI | Open air | Orientation: E (91°) | Capacity: 5,200 | https://theshadium.com/stadium/great-lakes-loons
+- Dozer Park (Peoria Chiefs [A+]) — Peoria, IL | Open air | Orientation: NE (50°) | Capacity: 7,000 | https://theshadium.com/stadium/peoria-chiefs
+- Dunkin' Park (Hartford Yard Goats [AA]) — Hartford, CT | Open air | Orientation: ESE (103°) | Capacity: 6,121 | https://theshadium.com/stadium/hartford-yard-goats
+- Durham Bulls Athletic Park (Durham Bulls [AAA]) — Durham, NC | Open air | Orientation: ENE (73°) | Capacity: 10,000 | https://theshadium.com/stadium/durham-bulls
+- Excite Ballpark (San Jose Giants [A]) — San Jose, CA | Open air | Orientation: SSW (196°) | Capacity: 4,200 | https://theshadium.com/stadium/san-jose-giants
+- Fifth Third Field (Toledo Mud Hens [AAA]) — Toledo, OH | Open air | Orientation: E (86°) | Capacity: 10,300 | https://theshadium.com/stadium/toledo-mud-hens
+- First Horizon Park (Nashville Sounds [AAA]) — Nashville, TN | Open air | Orientation: SSE (150°) | Capacity: 10,000 | https://theshadium.com/stadium/nashville-sounds
+- First National Bank Field (Greensboro Grasshoppers [A+]) — Greensboro, NC | Open air | Orientation: NE (53°) | Capacity: 7,499 | https://theshadium.com/stadium/greensboro-grasshoppers
+- FirstEnergy Stadium (Reading Fightin Phils [AA]) — Reading, PA | Open air | Orientation: NE (39°) | Capacity: 9,000 | https://theshadium.com/stadium/reading-fightin-phils
+- Five County Stadium (Carolina Mudcats [A]) — Zebulon, NC | Open air | Orientation: NE (47°) | Capacity: 6,500 | https://theshadium.com/stadium/carolina-mudcats
+- Fluor Field at the West End (Greenville Drive [A+]) — Greenville, SC | Open air | Orientation: NNE (27°) | Capacity: 5,700 | https://theshadium.com/stadium/greenville-drive
+- FNB Field (Harrisburg Senators [AA]) — Harrisburg, PA | Open air | Orientation: S (175°) | Capacity: 6,187 | https://theshadium.com/stadium/harrisburg-senators
+- Four Winds Field (South Bend Cubs [A+]) — South Bend, IN | Open air | Orientation: NE (44°) | Capacity: 5,000 | https://theshadium.com/stadium/south-bend-cubs
+- Funko Field (Everett AquaSox [A+]) — Everett, WA | Open air | Orientation: ENE (64°) | Capacity: 3,682 | https://theshadium.com/stadium/everett-aquasox
+- George M. Steinbrenner Field (Tampa Tarpons [A]) — Tampa, FL | Open air | Orientation: ENE (62°) | Capacity: 11,026 | https://theshadium.com/stadium/tampa-tarpons
+- Gesa Stadium (Tri-City Dust Devils [A+]) — Pasco, WA | Open air | Orientation: S (181°) | Capacity: 3,654 | https://theshadium.com/stadium/tri-city-dust-devils
+- Grainger Stadium (Down East Wood Ducks [A]) — Kinston, NC | Open air | Orientation: NE (46°) | Capacity: 4,100 | https://theshadium.com/stadium/down-east-wood-ducks
+- Greater Nevada Field (Reno Aces [AAA]) — Reno, NV | Open air | Orientation: NNE (25°) | Capacity: 9,100 | https://theshadium.com/stadium/reno-aces
+- Hadlock Field (Portland Sea Dogs [AA]) — Portland, ME | Open air | Orientation: NNE (14°) | Capacity: 7,368 | https://theshadium.com/stadium/portland-sea-dogs
+- Hammond Stadium (Fort Myers Mighty Mussels [A]) — Fort Myers, FL | Open air | Orientation: NNE (27°) | Capacity: 9,300 | https://theshadium.com/stadium/fort-myers-mighty-mussels
+- Hammons Field (Springfield Cardinals [AA]) — Springfield, MO | Open air | Orientation: NE (46°) | Capacity: 7,986 | https://theshadium.com/stadium/springfield-cardinals
+- Harbor Park (Norfolk Tides [AAA]) — Norfolk, VA | Open air | Orientation: SE (135°) | Capacity: 12,067 | https://theshadium.com/stadium/norfolk-tides
+- Heritage Financial Park (Hudson Valley Renegades [A+]) — Wappingers Falls, NY | Open air | Orientation: E (84°) | Capacity: 4,494 | https://theshadium.com/stadium/hudson-valley-renegades
+- HODGETOWN (Amarillo Sod Poodles [AA]) — Amarillo, TX | Open air | Orientation: NE (54°) | Capacity: 6,631 | https://theshadium.com/stadium/amarillo-sod-poodles
+- Huntington Park (Columbus Clippers [AAA]) — Columbus, OH | Open air | Orientation: SE (133°) | Capacity: 10,100 | https://theshadium.com/stadium/columbus-clippers
+- Innovative Field (Rochester Red Wings [AAA]) — Rochester, NY | Open air | Orientation: ENE (68°) | Capacity: 10,840 | https://theshadium.com/stadium/rochester-red-wings
+- Isotopes Park (Albuquerque Isotopes [AAA]) — Albuquerque, NM | Open air | Orientation: NE (45°) | Capacity: 13,279 | https://theshadium.com/stadium/albuquerque-isotopes
+- Jackie Robinson Ballpark (Daytona Tortugas [A]) — Daytona Beach, FL | Open air | Orientation: N (352°) | Capacity: 4,200 | https://theshadium.com/stadium/daytona-tortugas
+- Jackson Field (Lansing Lugnuts [A+]) — Lansing, MI | Open air | Orientation: N (1°) | Capacity: 11,000 | https://theshadium.com/stadium/lansing-lugnuts
+- John Thurman Field (Modesto Nuts [A]) — Modesto, CA | Open air | Orientation: S (179°) | Capacity: 4,000 | https://theshadium.com/stadium/modesto-nuts
+- Joseph P. Riley Jr. Park (Charleston RiverDogs [A]) — Charleston, SC | Open air | Orientation: SSW (193°) | Capacity: 7,000 | https://theshadium.com/stadium/charleston-riverdogs
+- L.P. Frans Stadium (Hickory Crawdads [A+]) — Hickory, NC | Open air | Orientation: NE (35°) | Capacity: 5,062 | https://theshadium.com/stadium/hickory-crawdads
+- Lake Elsinore Diamond (Lake Elsinore Storm [A]) — Lake Elsinore, CA | Open air | Orientation: ENE (62°) | Capacity: 7,866 | https://theshadium.com/stadium/lake-elsinore-storm
+- Las Vegas Ballpark (Las Vegas Aviators [AAA]) — Las Vegas, NV | Open air | Orientation: NE (43°) | Capacity: 10,000 | https://theshadium.com/stadium/las-vegas-aviators
+- LECOM Park (Bradenton Marauders [A]) — Bradenton, FL | Open air | Orientation: NE (44°) | Capacity: 8,500 | https://theshadium.com/stadium/bradenton-marauders
+- Leidos Field at Ripken Stadium (Aberdeen IronBirds [A+]) — Aberdeen, MD | Open air | Orientation: ESE (102°) | Capacity: 6,300 | https://theshadium.com/stadium/aberdeen-ironbirds
+- LMCU Ballpark (West Michigan Whitecaps [A+]) — Comstock Park, MI | Open air | Orientation: NNE (17°) | Capacity: 9,281 | https://theshadium.com/stadium/west-michigan-whitecaps
+- LoanMart Field (Rancho Cucamonga Quakes [A]) — Rancho Cucamonga, CA | Open air | Orientation: NE (45°) | Capacity: 6,615 | https://theshadium.com/stadium/rancho-cucamonga-quakes
+- Louisville Slugger Field (Louisville Bats [AAA]) — Louisville, KY | Open air | Orientation: NNE (15°) | Capacity: 13,131 | https://theshadium.com/stadium/louisville-bats
+- Maimonides Park (Brooklyn Cyclones [A+]) — Brooklyn, NY | Open air | Orientation: SE (127°) | Capacity: 7,000 | https://theshadium.com/stadium/brooklyn-cyclones
+- McCormick Field (Asheville Tourists [A+]) — Asheville, NC | Open air | Orientation: SE (143°) | Capacity: 4,000 | https://theshadium.com/stadium/asheville-tourists
+- MGM Park (Biloxi Shuckers [AA]) — Biloxi, MS | Open air | Orientation: SE (135°) | Capacity: 6,000 | https://theshadium.com/stadium/biloxi-shuckers
+- Mirabito Stadium (Binghamton Rumble Ponies [AA]) — Binghamton, NY | Open air | Orientation: NNE (32°) | Capacity: 6,012 | https://theshadium.com/stadium/binghamton-rumble-ponies
+- Modern Woodmen Park (Quad Cities River Bandits [A+]) — Davenport, IA | Open air | Orientation: SE (133°) | Capacity: 7,140 | https://theshadium.com/stadium/quad-cities-river-bandits
+- Momentum Bank Ballpark (Midland RockHounds [AA]) — Midland, TX | Open air | Orientation: ESE (120°) | Capacity: 6,669 | https://theshadium.com/stadium/midland-rockhounds
+- Nat Bailey Stadium (Vancouver Canadians [A+]) — Vancouver, BC | Open air | Orientation: SSW (213°) | Capacity: 6,413 | https://theshadium.com/stadium/vancouver-canadians
+- NBT Bank Stadium (Syracuse Mets [AAA]) — Syracuse, NY | Open air | Orientation: N (1°) | Capacity: 10,815 | https://theshadium.com/stadium/syracuse-mets
+- Nelson W. Wolff Municipal Stadium (San Antonio Missions [AA]) — San Antonio, TX | Open air | Orientation: SE (134°) | Capacity: 9,200 | https://theshadium.com/stadium/san-antonio-missions
+- Neuroscience Group Field at Fox Cities Stadium (Wisconsin Timber Rattlers [A+]) — Grand Chute, WI | Open air | Orientation: NE (47°) | Capacity: 5,900 | https://theshadium.com/stadium/wisconsin-timber-rattlers
+- ONEOK Field (Tulsa Drillers [AA]) — Tulsa, OK | Open air | Orientation: SSE (158°) | Capacity: 7,833 | https://theshadium.com/stadium/tulsa-drillers
+- Parkview Field (Fort Wayne TinCaps [A+]) — Fort Wayne, IN | Open air | Orientation: NE (35°) | Capacity: 8,100 | https://theshadium.com/stadium/fort-wayne-tincaps
+- Pelicans Ballpark (Myrtle Beach Pelicans [A]) — Myrtle Beach, SC | Open air | Orientation: SSE (154°) | Capacity: 6,599 | https://theshadium.com/stadium/myrtle-beach-pelicans
+- Peoples Natural Gas Field (Altoona Curve [AA]) — Altoona, PA | Open air | Orientation: S (172°) | Capacity: 7,210 | https://theshadium.com/stadium/altoona-curve
+- PK Park (Eugene Emeralds [A+]) — Eugene, OR | Open air | Orientation: SE (131°) | Capacity: 4,000 | https://theshadium.com/stadium/eugene-emeralds
+- PNC Field (Scranton/Wilkes-Barre RailRiders [AAA]) — Moosic, PA | Open air | Orientation: NE (44°) | Capacity: 10,000 | https://theshadium.com/stadium/scranton-railriders
+- Polar Park (Worcester Red Sox [AAA]) — Worcester, MA | Open air | Orientation: NE (49°) | Capacity: 9,508 | https://theshadium.com/stadium/worcester-red-sox
+- Prince George's Stadium (Bowie Baysox [AA]) — Bowie, MD | Open air | Orientation: NNE (25°) | Capacity: 10,000 | https://theshadium.com/stadium/bowie-baysox
+- Principal Park (Iowa Cubs [AAA]) — Des Moines, IA | Open air | Orientation: NE (36°) | Capacity: 11,500 | https://theshadium.com/stadium/iowa-cubs
+- Publix Field at Joker Marchant Stadium (Lakeland Flying Tigers [A]) — Lakeland, FL | Open air | Orientation: NE (38°) | Capacity: 8,500 | https://theshadium.com/stadium/lakeland-flying-tigers
+- Regions Field (Birmingham Barons [AA]) — Birmingham, AL | Open air | Orientation: ESE (104°) | Capacity: 8,500 | https://theshadium.com/stadium/birmingham-barons
+- Riders Field (Frisco RoughRiders [AA]) — Frisco, TX | Open air | Orientation: NE (46°) | Capacity: 10,316 | https://theshadium.com/stadium/frisco-roughriders
+- Riverfront Stadium (Wichita Wind Surge [AA]) — Wichita, KS | Open air | Orientation: NE (43°) | Capacity: 10,025 | https://theshadium.com/stadium/wichita-wind-surge
+- Riverwalk Stadium (Montgomery Biscuits [AA]) — Montgomery, AL | Open air | Orientation: NNE (14°) | Capacity: 7,000 | https://theshadium.com/stadium/montgomery-biscuits
+- Roger Dean Chevrolet Stadium (Jupiter Hammerheads [A]) — Jupiter, FL | Open air | Orientation: ENE (59°) | Capacity: 6,871 | https://theshadium.com/stadium/jupiter-hammerheads
+- Roger Dean Chevrolet Stadium (Palm Beach Cardinals [A]) — Jupiter, FL | Open air | Orientation: ENE (59°) | Capacity: 6,871 | https://theshadium.com/stadium/palm-beach-cardinals
+- Ron Tonkin Field (Hillsboro Hops [A+]) — Hillsboro, OR | Open air | Orientation: SSW (192°) | Capacity: 4,500 | https://theshadium.com/stadium/hillsboro-hops
+- Sahlen Field (Buffalo Bisons [AAA]) — Buffalo, NY | Open air | Orientation: SSE (157°) | Capacity: 16,600 | https://theshadium.com/stadium/buffalo-bisons
+- San Manuel Stadium (Inland Empire 66ers [A]) — San Bernardino, CA | Open air | Orientation: NE (45°) | Capacity: 8,000 | https://theshadium.com/stadium/inland-empire-66ers
+- Segra Park (Columbia Fireflies [A]) — Columbia, SC | Open air | Orientation: ESE (118°) | Capacity: 9,077 | https://theshadium.com/stadium/columbia-fireflies
+- Segra Stadium (Fayetteville Woodpeckers [A]) — Fayetteville, NC | Open air | Orientation: NE (43°) | Capacity: 5,200 | https://theshadium.com/stadium/fayetteville-woodpeckers
+- ShoreTown Ballpark (Jersey Shore BlueClaws [A+]) — Lakewood, NJ | Open air | Orientation: ENE (58°) | Capacity: 6,588 | https://theshadium.com/stadium/jersey-shore-blueclaws
+- Southwest University Park (El Paso Chihuahuas [AAA]) — El Paso, TX | Open air | Orientation: NE (34°) | Capacity: 9,500 | https://theshadium.com/stadium/el-paso-chihuahuas
+- SRP Park (Augusta GreenJackets [A]) — North Augusta, SC | Open air | Orientation: SE (140°) | Capacity: 4,782 | https://theshadium.com/stadium/augusta-greenjackets
+- Sutter Health Park (Sacramento River Cats [AAA]) — West Sacramento, CA | Open air | Orientation: NE (45°) | Capacity: 14,014 | https://theshadium.com/stadium/sacramento-river-cats
+- Synovus Park (Columbus Clingstones [AA]) — Columbus, GA | Open air | Orientation: E (88°) | Capacity: 5,000 | https://theshadium.com/stadium/columbus-clingstones
+- TD Ballpark (Dunedin Blue Jays [A]) — Dunedin, FL | Open air | Orientation: SE (139°) | Capacity: 8,500 | https://theshadium.com/stadium/dunedin-blue-jays
+- TD Bank Ballpark (Somerset Patriots [AA]) — Bridgewater, NJ | Open air | Orientation: SE (125°) | Capacity: 6,100 | https://theshadium.com/stadium/somerset-patriots
+- The Ballpark at America First Square (Salt Lake Bees [AAA]) — South Jordan, UT | Open air | Orientation: E (99°) | Capacity: 15,411 | https://theshadium.com/stadium/salt-lake-bees
+- The Diamond (Richmond Flying Squirrels [AA]) — Richmond, VA | Open air | Orientation: ESE (104°) | Capacity: 12,134 | https://theshadium.com/stadium/richmond-flying-squirrels
+- Toyota Field (Rocket City Trash Pandas [AA]) — Madison, AL | Open air | Orientation: ESE (121°) | Capacity: 7,500 | https://theshadium.com/stadium/rocket-city-trash-pandas
+- Truist Field (Charlotte Knights [AAA]) — Charlotte, NC | Open air | Orientation: E (82°) | Capacity: 10,200 | https://theshadium.com/stadium/charlotte-knights
+- Truist Stadium (Winston-Salem Dash [A+]) — Winston-Salem, NC | Open air | Orientation: ENE (59°) | Capacity: 5,500 | https://theshadium.com/stadium/winston-salem-dash
+- UPMC Park (Erie SeaWolves [AA]) — Erie, PA | Open air | Orientation: NNE (17°) | Capacity: 6,000 | https://theshadium.com/stadium/erie-seawolves
+- Valley Strong Ballpark (Visalia Rawhide [A]) — Visalia, CA | Open air | Orientation: SE (142°) | Capacity: 2,468 | https://theshadium.com/stadium/visalia-rawhide
+- Veterans Memorial Stadium (Cedar Rapids Kernels [A+]) — Cedar Rapids, IA | Open air | Orientation: NE (44°) | Capacity: 5,300 | https://theshadium.com/stadium/cedar-rapids-kernels
+- Victory Field (Indianapolis Indians [AAA]) — Indianapolis, IN | Open air | Orientation: NE (55°) | Capacity: 14,230 | https://theshadium.com/stadium/indianapolis-indians
+- Virginia Credit Union Stadium (Fredericksburg Nationals [A]) — Fredericksburg, VA | Open air | Orientation: ENE (67°) | Capacity: 5,000 | https://theshadium.com/stadium/fredericksburg-nationals
+- VyStar Ballpark (Jacksonville Jumbo Shrimp [AAA]) — Jacksonville, FL | Open air | Orientation: ENE (68°) | Capacity: 11,000 | https://theshadium.com/stadium/jacksonville-jumbo-shrimp
+- Werner Park (Omaha Storm Chasers [AAA]) — Papillion, NE | Open air | Orientation: NE (47°) | Capacity: 9,023 | https://theshadium.com/stadium/omaha-storm-chasers
+- Whataburger Field (Corpus Christi Hooks [AA]) — Corpus Christi, TX | Open air | Orientation: NE (44°) | Capacity: 7,014 | https://theshadium.com/stadium/corpus-christi-hooks

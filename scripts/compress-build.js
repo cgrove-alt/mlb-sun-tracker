@@ -96,7 +96,7 @@ async function compressDirectory(dirPath) {
 async function main() {
   console.log('🗜️  Starting compression of build output...\n');
 
-  const buildDirs = ['out', '.next/static'];
+  const buildDirs = ['.next/static'];
   let grandTotalOriginal = 0;
   let grandTotalBrotli = 0;
   let grandTotalGzip = 0;
@@ -118,9 +118,11 @@ async function main() {
   console.log('📊 Compression Results:');
   console.log('='.repeat(50));
   console.log(`Files compressed: ${totalFilesCompressed}`);
-  console.log(`Original size: ${(grandTotalOriginal / 1024 / 1024).toFixed(2)} MB`);
-  console.log(`Brotli size: ${(grandTotalBrotli / 1024 / 1024).toFixed(2)} MB (${((1 - grandTotalBrotli / grandTotalOriginal) * 100).toFixed(2)}% reduction)`);
-  console.log(`Gzip size: ${(grandTotalGzip / 1024 / 1024).toFixed(2)} MB (${((1 - grandTotalGzip / grandTotalOriginal) * 100).toFixed(2)}% reduction)`);
+  if (grandTotalOriginal > 0) {
+    console.log(`Original size: ${(grandTotalOriginal / 1024 / 1024).toFixed(2)} MB`);
+    console.log(`Brotli size: ${(grandTotalBrotli / 1024 / 1024).toFixed(2)} MB (${((1 - grandTotalBrotli / grandTotalOriginal) * 100).toFixed(2)}% reduction)`);
+    console.log(`Gzip size: ${(grandTotalGzip / 1024 / 1024).toFixed(2)} MB (${((1 - grandTotalGzip / grandTotalOriginal) * 100).toFixed(2)}% reduction)`);
+  }
   console.log('\n✅ Compression complete!');
 }
 
