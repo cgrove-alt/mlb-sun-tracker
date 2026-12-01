@@ -3,16 +3,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import existing styles from CRA */
-@import url('../src/index.css');
-@import url('../src/App.css');
-/* ErrorBoundary styles are imported by src/components/ErrorBoundary.tsx itself.
-   A second, older copy (components/ErrorBoundary.css, 116 lines) used to be
-   pulled in here as well, so two different stylesheets defined the same
-   .error-boundary-* classes and the winner depended on load order. Deleted; the
-   component-scoped 192-line file is the single source. */
-
-/* Import critical design system files (base.css imports tokens.css) */
+/* Design System & Scoped Mobile Styles (base.css imports tokens.css) */
+@import url('../src/styles/mobile.css');
 @import url('../src/styles/base.css');
 @import url('../src/styles/main.css');
 @import url('../src/styles/typography-system.css');
@@ -20,32 +12,29 @@
 @import url('../src/styles/z-index-system.css');
 @import url('../src/styles/modern-features.css');
 
-/* Additional Next.js specific styles */
+/* Light theme lock & Next.js font-family wiring */
 :root {
   color-scheme: light;
 }
 
 html {
-  font-size: 16px; /* Explicit base font size for accessibility */
+  font-size: 16px;
   scroll-behavior: smooth;
-  font-feature-settings: "kern", "liga";
+  font-feature-settings: 'kern' 1, 'liga' 1;
 }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-family-sans);
+  font-feature-settings: 'kern' 1, 'liga' 1, 'cv02' 1, 'cv03' 1, 'cv04' 1, 'cv11' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
-  -webkit-touch-callout: none;
-  background-color: var(--color-paper, #FFFFFF);
-  color: #333333; /* Darker default text color */
-  /* Removed overscroll-behavior: none to allow scrolling on mobile */
+  background-color: var(--bg-canvas);
+  color: var(--ink-900);
 }
 
-/* Ensure league pages don't overflow on mobile */
+/* Ensure league pages never overflow on mobile */
 .league-page {
   width: 100%;
   max-width: 100%;
@@ -53,75 +42,79 @@ body {
 }
 
 /* =================================================================
-   STANDARDIZED SPACING SYSTEM
-   Base: 8px grid for consistent vertical rhythm
+   LAYOUT & SPACING PRIMITIVES (8px Grid)
    ================================================================= */
 
-/* Section Spacing */
 .section {
-  margin: 40px 0;
-  padding: 32px 0;
+  margin: 32px 0;
+  padding: 24px 0;
 }
 
-/* Container Styles */
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  /* Sides only: a `padding` shorthand here also zeroed the top and bottom,
-     overriding the page's own spacing (`py-8` on the league pages and the
-     full finder), so their first line sat right under the header. */
   padding-left: 20px;
   padding-right: 20px;
 }
 
-/* Base Typography with WCAG AA compliance and standardized spacing */
 p {
   font-size: 1rem;
-  line-height: 1.6; /* Improved readability */
-  color: var(--ink-700, #334155);
-  margin: 0 0 16px 0; /* Consistent bottom margin */
+  line-height: 1.65;
+  color: var(--ink-700);
+  margin: 0 0 16px 0;
 }
 
 li {
   font-size: 1rem;
-  line-height: 1.6;
-  color: var(--ink-700, #334155);
-  margin-bottom: 8px;
+  line-height: 1.65;
+  color: var(--ink-700);
+  margin-bottom: 6px;
 }
 
-/* Standardized Heading Margins */
+h1,
+h2,
+h3 {
+  font-family: var(--font-family-display);
+  color: var(--ink-900);
+}
+
 h1 {
-  color: var(--color-ink-800, #1B2432);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   text-wrap: balance;
-  margin: 0 0 24px 0; /* Consistent bottom margin */
+  margin: 0 0 20px 0;
 }
 
 h2 {
-  color: var(--color-ink-800, #1B2432);
-  font-weight: 600;
-  line-height: 1.375;
-  margin: 32px 0 16px 0; /* Top margin for section separation */
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin: 28px 0 14px 0;
 }
 
 h3 {
-  color: var(--color-ink-800, #1B2432);
-  font-weight: 500;
-  line-height: 1.4;
-  margin: 24px 0 12px 0;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 20px 0 10px 0;
 }
 
-h4, h5, h6 {
-  color: var(--color-ink-800, #1B2432);
-  font-weight: 500;
+h4,
+h5,
+h6 {
+  color: var(--ink-800);
+  font-weight: 600;
   line-height: 1.4;
   margin: 16px 0 8px 0;
 }
 
-/* Muted text helper */
 .muted {
-  color: var(--color-ink-700, #334155);
+  color: var(--ink-600);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Cookie Banner Animations */
@@ -140,135 +133,61 @@ h4, h5, h6 {
   animation: slide-up 0.3s ease-out forwards;
 }
 
-/* Mobile-specific scrolling fixes and spacing adjustments */
+/* Mobile spacing adjustments */
 @media (max-width: 768px) {
-  html, body {
-    overflow-y: auto !important;
-    overscroll-behavior-y: auto !important;
-    height: auto !important;
-    position: relative !important;
+  .section {
+    margin: 20px 0;
+    padding: 16px 0;
   }
 
-  body {
-    touch-action: pan-y !important;
-  }
-  
-  /* Reduced spacing on mobile */
-  .section {
-    margin: 24px 0;
-    padding: 20px 0;
-  }
-  
   .container {
     padding-left: 16px;
     padding-right: 16px;
   }
-  
-  /* Reduced heading margins on mobile */
+
   h1 {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
-  
+
   h2 {
-    margin: 24px 0 12px 0;
-  }
-  
-  h3 {
     margin: 20px 0 10px 0;
   }
-  
-  h4, h5, h6 {
-    margin: 12px 0 8px 0;
+
+  h3 {
+    margin: 16px 0 8px 0;
   }
-  
-  /* Reduced paragraph spacing on mobile */
+
   p {
     margin-bottom: 12px;
   }
 }
 
-/* Prevent text selection on interactive elements */
-button, a, .clickable {
+/* Prevent accidental selection on interactive controls */
+button,
+a,
+.clickable {
   -webkit-user-select: none;
   user-select: none;
 }
 
-/* Improve scrolling performance */
-.scrollable, [data-scrollable] {
+.scrollable,
+[data-scrollable] {
   -webkit-overflow-scrolling: touch;
-  overflow-scrolling: touch;
 }
 
 #root {
   min-height: 100vh;
 }
 
-/* PWA specific styles - disabled */
+/* PWA install prompt (disabled) */
 .pwa-install-prompt {
-  display: none !important; /* Hide PWA install prompt */
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--accent-700);
-  color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  animation: slideUp 0.3s ease;
+  display: none !important;
 }
 
-@keyframes slideUp {
-  from {
-    transform: translateX(-50%) translateY(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-  }
-}
-
-.pwa-install-prompt button {
-  background: white;
-  color: #1a237e;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: all 0.2s ease;
-}
-
-.pwa-install-prompt button:hover {
-  background: #f0f0f0;
-}
-
-.pwa-install-prompt .close-btn {
-  background: transparent;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 4px 8px;
-  font-size: 12px;
-}
-
-.pwa-install-prompt .close-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-/* Loading states for PWA */
 .pwa-loading {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--accent-700);
+  inset: 0;
+  background: var(--brand-900);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -278,36 +197,25 @@ button, a, .clickable {
 .pwa-loading .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top: 4px solid white;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #FFFFFF;
   border-radius: 50%;
-  animation: pulse 1.5s ease-in-out infinite;
+  animation: spin 0.9s linear infinite;
 }
 
-@keyframes pulse {
-  0%, 100% { 
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% { 
-    transform: scale(1.1);
-    opacity: 0.8;
-  }
-}
-
-
-/* Update available notification */
+/* Service Worker update notification */
 .update-available {
   position: fixed;
   top: 20px;
   right: 20px;
-  background: #2e7d32;
-  color: white;
+  background: var(--brand-900);
+  color: #FFFFFF;
   padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-md);
   z-index: 1000;
-  max-width: 300px;
+  max-width: 320px;
   animation: slideIn 0.3s ease;
 }
 
@@ -325,54 +233,57 @@ button, a, .clickable {
 .update-available,
 .update-available h4,
 .update-available p {
-  color: #ffffff !important;
+  color: #FFFFFF;
 }
 
 .update-available h4 {
-  margin: 0 0 8px 0;
-  font-size: 16px;
+  margin: 0 0 6px 0;
+  font-size: 15px;
 }
 
 .update-available p {
   margin: 0 0 12px 0;
-  font-size: 16px; /* Better readability */
+  font-size: 14px;
+  color: var(--ondark-700);
 }
 
 .update-available button {
-  background: white;
-  color: #2e7d32;
+  background: #FFFFFF;
+  color: var(--brand-900);
   border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 600;
   margin-right: 8px;
-  font-size: 16px; /* Better readability */
+  font-size: 14px;
 }
 
 .update-available button:hover {
-  background: #f0f0f0;
+  background: var(--paper-soft);
 }
 
 .update-available .dismiss-btn {
   background: transparent;
-  color: white;
+  color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .update-available .dismiss-btn:hover {
   background: rgba(255, 255, 255, 0.1);
 }
+
+/* Stadium info & sun indicator utilities */
 .stadium-info h4 {
   margin: 0 0 4px 0;
-  color: #1a237e;
-  font-size: 1.1rem;
+  color: var(--ink-900);
+  font-size: 1.0625rem;
 }
 
 .stadium-info p {
   margin: 0;
-  color: var(--ink-700);
-  font-size: 1rem; /* 16px for better readability */
+  color: var(--ink-600);
+  font-size: 0.9375rem;
 }
 
 .sun-indicator {
@@ -382,172 +293,179 @@ button, a, .clickable {
 }
 
 .sun-position {
-  background: #fff3cd;
-  color: #856404;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  background: var(--sun-100);
+  color: var(--viz-sun-ink);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .sun-position svg {
   display: inline;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .stadium-info h4 {
-    font-size: 1rem;
-  }
+/* =================================================================
+   GUIDE & EDITORIAL PAGES (Strictly Scoped to .guide-page / .guide-prose)
+   Never leaks border-top, margins, or indigo colors onto other routes!
+   ================================================================= */
 
-  .stadium-info p {
-    font-size: 1rem; /* 16px minimum for readability */
-  }
-
-  .sun-position {
-    font-size: 1rem; /* 16px minimum for readability */
-  }
-}
-
-/* Guide pages styles */
 .guide-page {
   min-height: 100vh;
-  background: #f8f9fa;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: var(--bg-canvas);
+  font-family: var(--font-family-sans);
 }
 
 .guide-container {
-  max-width: 800px;
+  max-width: 840px;
   margin: 0 auto;
-  padding: 32px 20px; /* Standardized padding */
+  padding: 32px 20px 56px;
   position: relative;
 }
 
 .breadcrumb {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 2rem;
-  font-size: 1rem; /* 16px for better readability */
-  color: var(--ink-700);
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-600);
   font-weight: 500;
 }
 
 .breadcrumb a {
-  color: var(--accent-700);
+  color: var(--ink-600);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease;
 }
 
 .breadcrumb a:hover {
-  color: #1976d2;
+  color: var(--accent-700);
+  text-decoration: underline;
 }
 
-article {
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  padding: 32px; /* Standardized padding */
-  margin-bottom: 32px; /* Consistent margin */
+.guide-page article {
+  background: var(--paper);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 32px;
+  margin-bottom: 24px;
 }
 
-article h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+.guide-page article h1 {
+  font-family: var(--font-family-display);
+  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
   font-weight: 800;
-  color: #1a237e;
-  margin: 0 0 24px; /* Standardized margin */
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  color: var(--ink-900);
+  margin: 0 0 18px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
-article .lead {
-  font-size: clamp(1rem, 3vw, 1.25rem);
-  color: #495057;
-  margin-bottom: 32px; /* Standardized margin */
-  line-height: 1.6;
-  font-weight: 400;
+.guide-page article .lead {
+  font-size: clamp(1rem, 2vw, 1.1875rem);
+  color: var(--ink-600);
+  margin-bottom: 28px;
+  line-height: 1.65;
 }
 
-section {
-  margin-top: 40px; /* Standardized margin */
-  padding-top: 32px; /* Standardized padding */
-  border-top: 1px solid #f0f0f0;
+.guide-page article section,
+.guide-prose section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ui-border);
 }
 
-section:first-of-type {
+.guide-page article section:first-of-type,
+.guide-prose section:first-of-type {
   margin-top: 0;
   padding-top: 0;
   border-top: none;
 }
 
-section h2 {
-  font-size: clamp(1.375rem, 3vw, 1.75rem);
+.guide-page section h2,
+.guide-prose h2 {
+  font-family: var(--font-family-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.625rem);
   font-weight: 700;
-  color: #1a237e;
-  margin: 32px 0 16px; /* Standardized margins */
-  line-height: 1.3;
+  color: var(--ink-900);
+  margin: 28px 0 12px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
-section h3 {
-  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
-  font-weight: 500;
-  color: #475569;
-  margin: 24px 0 12px; /* Standardized margins */
-  line-height: 1.4;
+.guide-page section h3,
+.guide-prose h3 {
+  font-family: var(--font-family-display);
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  font-weight: 600;
+  color: var(--ink-800);
+  margin: 20px 0 10px;
+  line-height: 1.35;
 }
 
-section p {
+.guide-page section p,
+.guide-prose p {
   font-size: 1rem;
-  line-height: 1.6; /* Improved line-height */
-  color: #333333;
-  margin: 0 0 16px; /* Standardized margin */
+  line-height: 1.7;
+  color: var(--ink-700);
+  margin: 0 0 16px;
 }
 
-section ul, section ol {
-  list-style: revert; /* Tailwind's base takes the bullets and numbers off */
-  margin: 16px 0; /* Standardized margin */
-  padding-left: 20px; /* Consistent padding */
+.guide-page section ul,
+.guide-page section ol,
+.guide-prose ul,
+.guide-prose ol {
+  list-style: revert;
+  margin: 14px 0 18px;
+  padding-left: 22px;
 }
 
-section li {
-  margin-bottom: 8px; /* Standardized margin */
-  line-height: 1.6; /* Improved line-height */
+.guide-page section li,
+.guide-prose li {
+  margin-bottom: 8px;
+  line-height: 1.65;
   font-size: 1rem;
-  color: #333333;
+  color: var(--ink-700);
 }
 
 [class*="space-y-"] > li:first-child {
-  margin-bottom: 0; /* space-y takes it off the other items */
+  margin-bottom: 0;
 }
 
-section li::marker {
-  color: #1a237e;
+.guide-page section li::marker,
+.guide-prose li::marker {
+  color: var(--brand-600);
 }
 
-section strong {
-  color: #1a237e;
+.guide-page section strong,
+.guide-prose strong {
+  color: var(--ink-900);
   font-weight: 600;
 }
 
-/* Fun facts box - reduced size on mobile */
+/* Feature list grid */
 .feature-list {
-  list-style: none;
-  padding: 0;
-  margin: 24px 0; /* Standardized margin */
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 24px 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px; /* Standardized gap */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
 }
 
 .feature-list li {
   display: flex;
-  gap: 16px; /* Standardized gap */
+  gap: 14px;
   align-items: flex-start;
   margin: 0;
-  padding: 16px; /* Standardized padding */
-  background: #f8f9fa;
-  border-radius: 8px;
-  border: 1px solid #e9ecef;
+  padding: 18px;
+  background: var(--paper-soft);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ui-border);
 }
 
 .feature-icon {
@@ -558,9 +476,9 @@ section strong {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  background: #e8eaf6;
-  color: #1a237e;
+  border-radius: var(--radius-md);
+  background: var(--brand-100);
+  color: var(--brand-700);
 }
 
 .feature-content {
@@ -570,101 +488,74 @@ section strong {
 
 .feature-content strong {
   display: block;
-  margin-bottom: 0.375rem;
+  margin-bottom: 0.35rem;
   font-size: 1rem;
+  color: var(--ink-900);
 }
 
 .feature-content p {
   margin: 0;
-  font-size: 1rem; /* 16px for better readability */
-  color: var(--ink-700);
-  line-height: 1.5;
+  font-size: 0.9375rem;
+  color: var(--ink-600);
+  line-height: 1.55;
 }
 
-.feature-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.feature-list li {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  margin: 0;
-}
-
-.feature-icon {
-  font-size: 1.5rem;
-  flex-shrink: 0;
-  background: #e8eaf6;
-  width: 3rem;
-  height: 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-}
-
-.feature-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.feature-content strong {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-size: 1.125rem;
-}
-
-.feature-content p {
-  margin: 0;
-  font-size: 1rem; /* 16px for better readability */
-  color: var(--ink-700);
-  line-height: 1.6;
-}
-
-.cta-box {
-  background: #e3f2fd;
-  border: 2px solid var(--accent-700);
-  border-radius: 8px;
-  padding: 24px; /* Standardized padding */
-  margin: 32px 0; /* Standardized margin */
+/* Callout & CTA boxes */
+.cta-box,
+.cta-section,
+.faq-contact {
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+  border-left: 4px solid var(--brand-700);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin: 28px 0;
   text-align: center;
 }
 
+.tips-section {
+  background: var(--sun-50);
+  border: 1px solid var(--conf-med-border);
+  border-left: 4px solid var(--sun-600);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+
 .cta-button {
-  display: inline-block;
-  padding: 0.75rem 2rem;
-  background: var(--accent-700) !important;
-  color: white !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0.7rem 1.5rem;
+  background: var(--brand-700);
+  color: #FFFFFF;
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-weight: 600;
-  transition: all 0.2s ease;
+  font-size: 0.9375rem;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .cta-button:hover {
-  background: var(--accent-600) !important;
-  color: white !important;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+  background: var(--brand-800);
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
 }
 
 .cta-button.primary {
-  background: var(--accent-700) !important;
-  color: white !important;
+  background: var(--brand-700);
+  color: #FFFFFF;
 }
 
 .cta-button.primary:hover {
-  background: var(--accent-600) !important;
-  color: white !important;
+  background: var(--brand-800);
+  color: #FFFFFF;
 }
 
-/* Stadium shade cards */
+/* Stadium shade cards (Guides) */
 .stadium-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -673,48 +564,50 @@ section strong {
 }
 
 .stadium-shade-card {
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
-  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
   overflow: hidden;
 }
 
 .stadium-shade-header {
-  background: #1a237e;
-  padding: 1rem;
-  color: white;
+  background: var(--brand-900);
+  padding: 1rem 1.25rem;
+  color: #FFFFFF;
 }
 
 .stadium-shade-header h3 {
   margin: 0;
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
-  color: white;
+  color: #FFFFFF;
 }
 
 .team-name {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 1rem; /* 16px for better readability */
+  color: var(--ondark-700);
+  font-size: 0.9375rem;
   margin: 0.25rem 0 0 0;
   line-height: 1.4;
 }
 
 .stadium-shade-content {
-  padding: 1rem;
-  background: white;
+  padding: 1.125rem 1.25rem;
+  background: var(--paper);
 }
 
 .shade-info {
   margin-bottom: 1rem;
 }
 
-.shade-info h4, .shade-tip h4 {
-  font-size: 1rem; /* 16px for better readability */ /* 14px minimum for accessibility */
-  font-weight: 600;
+.shade-info h4,
+.shade-tip h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-700);
+  letter-spacing: 0.06em;
+  color: var(--ink-600);
   margin: 0 0 0.5rem 0;
 }
 
@@ -726,34 +619,36 @@ section strong {
 }
 
 .section-tag {
-  background: #f0f4ff;
-  color: #1a237e;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-size: 1rem; /* 16px for better readability */ /* 14px minimum for readability */
-  font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
-  font-weight: 500;
+  background: var(--brand-100);
+  color: var(--brand-900);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
 }
 
 .shade-tip {
-  background: #fff8e1;
-  border-radius: 6px;
-  padding: 0.75rem;
-  font-size: 1rem; /* 16px for better readability */
-  color: #5d4037;
+  background: var(--sun-50);
+  border: 1px solid var(--conf-med-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--viz-sun-ink);
   line-height: 1.5;
-  position: relative;
 }
 
 .shade-tip h4 {
-  color: #5d4037;
-  margin-bottom: 0.375rem;
+  color: var(--viz-sun-ink);
+  margin-bottom: 0.35rem;
 }
 
 .shade-tip p {
   margin: 0;
+  color: inherit;
 }
 
 @media (min-width: 640px) {
@@ -768,67 +663,47 @@ section strong {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
-
-  .stadium-shade-header {
-    padding: 1.25rem;
-  }
-
-  .stadium-shade-header h3 {
-    font-size: 1.25rem;
-  }
-
-  .stadium-shade-content {
-    padding: 1.25rem;
-  }
-
-  .section-tag {
-    font-size: 0.8125rem;
-    padding: 0.375rem 0.625rem;
-  }
-
-  .shade-tip {
-    padding: 1rem;
-    font-size: 1rem; /* 16px for better readability */
-  }
 }
 
 /* Guide index page */
 .guides-header {
   text-align: center;
-  margin-bottom: 40px; /* Standardized margin */
+  margin-bottom: 32px;
 }
 
 .guides-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-bottom: 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
 }
 
 .guide-card {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  transition: all 0.2s ease;
+  background: var(--paper);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .guide-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  border-color: var(--border-control);
+  box-shadow: var(--shadow-md);
 }
 
 .guide-card.featured {
-  border: 2px solid var(--accent-700);
+  border-color: var(--brand-600);
 }
 
 .guide-card h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
+  font-family: var(--font-family-display);
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
 }
 
 .guide-card h2 a {
-  color: #1a237e;
+  color: var(--ink-900);
   text-decoration: none;
 }
 
@@ -837,86 +712,92 @@ section strong {
 }
 
 .guide-card p {
-  color: var(--ink-700);
+  color: var(--ink-600);
   line-height: 1.6;
   margin-bottom: 1rem;
+  font-size: 0.9375rem;
 }
 
 .read-more {
   color: var(--accent-700);
   text-decoration: none;
   font-weight: 600;
+  font-size: 0.9375rem;
 }
 
 .read-more:hover {
   text-decoration: underline;
-  color: var(--accent-600);
+  color: var(--brand-900);
 }
 
 .guide-cta {
-  background: var(--accent-700);
-  color: white;
-  border-radius: 12px;
-  padding: 3rem;
+  background: linear-gradient(145deg, #0B1F3A 0%, #132E52 60%, #1B3B63 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-xl);
+  padding: 2.5rem 2rem;
   text-align: center;
 }
 
 .guide-cta h2 {
-  color: white;
-  margin-bottom: 1rem;
+  color: #FFFFFF;
+  margin: 0 0 0.75rem;
 }
 
 .guide-cta p {
-  margin: 0 auto 2rem;
-  color: white;
-  opacity: 1;
+  margin: 0 auto 1.5rem;
+  color: var(--ondark-700);
+}
+
+.guide-cta .cta-button,
+.guide-cta .cta-button.primary {
+  background: #FFFFFF;
+  color: var(--brand-900);
+}
+
+.guide-cta .cta-button:hover,
+.guide-cta .cta-button.primary:hover {
+  background: var(--brand-100);
+  color: var(--brand-900);
 }
 
 .guide-footer {
-  background: #f8f9fa;
-  border-radius: 12px;
+  background: var(--paper-soft);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
   padding: 2rem;
   text-align: center;
-  margin-top: 3rem;
-}
-
-.tips-section {
-  background: #fff9c4;
-  border-left: 4px solid #fbc02d;
-}
-
-.cta-section {
-  background: #e3f2fd;
-  border: 2px solid var(--accent-700);
+  margin-top: 2.5rem;
 }
 
 /* FAQ specific styles */
 .faq-toc {
-  background: #f8f9fa;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 3rem;
+  background: var(--paper-soft);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .faq-toc h2 {
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-  color: #1a237e;
+  font-size: 1.0625rem;
+  margin: 0 0 0.875rem;
+  color: var(--ink-900);
 }
 
 .faq-toc ul {
-  list-style: none;
-  padding: 0;
+  list-style: none !important;
+  padding: 0 !important;
   margin: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.75rem;
+  gap: 0.625rem;
 }
 
 .faq-toc a {
   color: var(--accent-700);
   text-decoration: none;
   font-weight: 500;
+  font-size: 0.9375rem;
 }
 
 .faq-toc a:hover {
@@ -926,311 +807,117 @@ section strong {
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .faq-item h3 {
-  font-size: 1.125rem;
-  color: #1a237e;
-  margin-bottom: 0.75rem;
+  font-size: 1.0625rem;
+  color: var(--ink-900);
+  margin: 0 0 0.5rem;
   font-weight: 600;
 }
 
 .faq-item p {
-  color: #495057;
-  line-height: 1.7;
-}
-
-.faq-contact {
-  background: #e3f2fd;
-  border: 2px solid var(--accent-700);
-  text-align: center;
+  color: var(--ink-700);
+  line-height: 1.65;
+  margin: 0;
 }
 
 .cta-buttons {
   display: flex;
-  gap: 1rem;
+  gap: 0.875rem;
   justify-content: center;
   flex-wrap: wrap;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .related-resources {
-  background: #f8f9fa;
+  background: var(--paper-soft);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
 }
 
 .related-resources ul {
-  list-style: none;
-  padding: 0;
+  list-style: none !important;
+  padding: 0 !important;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .related-resources li a {
   color: var(--accent-700);
   text-decoration: none;
   font-weight: 500;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-}
-
-.related-resources li a:before {
-  content: '→';
-  font-size: 1.25rem;
 }
 
 .related-resources li a:hover {
   text-decoration: underline;
 }
 
-/* Mobile responsiveness */
-@media (max-width: 1024px) {
-  .guide-layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .guide-sidebar {
-    position: static;
-    padding-right: 0;
-    border-right: none;
-  }
-
-  .guide-nav {
-    position: sticky;
-    top: 1rem;
-    z-index: 10;
-  }
-
-  .guide-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .guide-nav a {
-    white-space: nowrap;
-  }
-}
-
 @media (max-width: 768px) {
   .guide-container {
-    padding: 1rem;
+    padding: 20px 16px 40px;
   }
 
-  article {
-    padding: 1.25rem;
-    border-radius: 12px;
-  }
-
-  article h1 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-  }
-
-  article .lead {
-    font-size: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  section {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-  }
-
-  section h2 {
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-  }
-
-  section h3 {
-    font-size: 1.125rem;
-    margin: 1.5rem 0 0.75rem;
-  }
-
-  section p {
-    font-size: 1rem; /* 16px minimum */
-    margin-bottom: 1rem;
-    line-height: 1.6;
-  }
-
-  section ul, section ol {
-    margin: 1rem 0;
-    padding-left: 1rem;
-  }
-
-  section li {
-    font-size: 1rem; /* 16px minimum */
-    margin-bottom: 0.5rem;
-    line-height: 1.6;
-  }
-
-  .feature-list {
-    margin: 1rem 0;
-    gap: 0.75rem;
-  }
-
-  .feature-list li {
-    padding: 0.75rem;
-  }
-
-  .feature-icon {
-    width: 2rem;
-    height: 2rem;
-    font-size: 1rem;
-  }
-
-  .feature-content strong {
-    font-size: 1rem; /* 16px for better readability */
-    margin-bottom: 0.25rem;
-  }
-
-  .feature-content p {
-    font-size: 1rem; /* 16px for better readability */ /* 15px minimum for secondary content */
-  }
-
-  .stadium-grid {
-    margin: 1rem 0;
-  }
-
-  .stadium-shade-card {
-    border-radius: 6px;
-  }
-
-  .stadium-shade-header {
-    padding: 0.75rem;
-  }
-
-  .stadium-shade-header h3 {
-    font-size: 1rem;
-  }
-
-  .team-name {
-    font-size: 1rem; /* 16px for better readability */ /* 15px minimum */
-  }
-
-  .stadium-shade-content {
-    padding: 0.75rem;
-  }
-
-  .sections-wrapper {
-    gap: 0.25rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .section-tag {
-    font-size: 1rem; /* 16px for better readability */ /* 14px minimum on mobile */
-    padding: 0.25rem 0.375rem;
-  }
-
-  .shade-tip {
-    padding: 0.625rem;
-    font-size: 0.8125rem;
-    border-radius: 4px;
-  }
-
-  .breadcrumb {
-    margin-bottom: 1.25rem;
-    font-size: 1rem; /* 16px for better readability */ /* 14px minimum */
+  .guide-page article {
+    padding: 20px;
+    border-radius: var(--radius-lg);
   }
 }
 
-/* Small mobile devices */
-@media (max-width: 480px) {
-  .guide-container {
-    padding: 0.75rem;
-  }
+/* =================================================================
+   UNIFIED CARD & CONTAINER PRIMITIVES
+   ================================================================= */
 
-  article {
-    padding: 1rem;
-  }
-
-  article h1 {
-    font-size: 1.375rem;
-  }
-
-  article .lead {
-    font-size: 1rem; /* 16px minimum */
-    line-height: 1.6;
-  }
-
-  section {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-  }
-
-  .feature-list li {
-    padding: 0.625rem;
-  }
-
-  .feature-icon {
-    width: 1.75rem;
-    height: 1.75rem;
-  }
-
-  .stadium-shade-header {
-    padding: 0.625rem;
-  }
-
-  .stadium-shade-content {
-    padding: 0.625rem;
-  }
-
-  .shade-tip {
-    padding: 0.5rem;
-    font-size: 1rem; /* 16px for better readability */ /* 14px minimum for readability */
-  }
-}
-
-/* Unified Card Design System */
 .card {
-  background: #ffffff;
-  border-radius: 8px;
-  padding: 16px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: var(--paper);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
   width: 100%;
   box-sizing: border-box;
 }
 
 .card-no-shadow {
-  background: #ffffff;
-  border-radius: 8px;
-  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* Consistent card spacing */
 .card + .card,
 .card-no-shadow + .card,
 .card + .card-no-shadow {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
 }
 
-/* Container padding to prevent edge touching on mobile */
 .page-container {
   padding: 0 16px;
   max-width: 1280px;
   margin: 0 auto;
 }
 
-/* Content container for optimal reading width */
 .content {
   max-width: 800px;
   margin: 0 auto;
   padding: 0 16px;
 }
 
-/* Stadium guide text content constraints for readability */
 .stadium-guide p,
 .stadium-guide li {
-  max-width: 65ch; /* Optimal ~60-75 characters per line */
+  max-width: 68ch;
 }
 
 .content-wide {
-  max-width: 1000px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -1240,94 +927,91 @@ section strong {
   .card-no-shadow {
     padding: 24px;
   }
-  
+
   .page-container {
     padding: 0 24px;
   }
 }
 
-/* Call-to-Action Button Styles */
+/* =================================================================
+   UNIFIED CTA BUTTONS (Brand Shade Navy — 9.86:1 AAA Contrast)
+   ================================================================= */
+
 .cta-btn {
-  background: #b35900; /* Changed from #ff8800 for WCAG AA compliance (4.83:1 contrast) */
-  color: #ffffff;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 6px;
+  background: var(--brand-700);
+  color: #FFFFFF;
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 0.9375rem;
   text-decoration: none;
-  display: inline-block;
-  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
   cursor: pointer;
   min-height: 44px;
   line-height: 1.2;
   text-align: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-xs);
   -webkit-tap-highlight-color: transparent;
 }
 
 .cta-btn:hover {
-  background: #ff7700;
-  color: #ffffff;
+  background: var(--brand-800);
+  color: #FFFFFF;
   text-decoration: none;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(255, 136, 0, 0.3);
+  box-shadow: var(--shadow-sm);
 }
 
-.cta-btn:focus {
-  outline: 2px solid #b35900; /* Changed from #ff8800 for consistency */
+.cta-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-.cta-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-/* Secondary CTA Button */
 .cta-btn-secondary {
-  background: #2196f3;
-  color: #ffffff;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 6px;
+  background: var(--paper);
+  color: var(--brand-700);
+  padding: 11px 22px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 0.9375rem;
   text-decoration: none;
-  display: inline-block;
-  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
   cursor: pointer;
   min-height: 44px;
   line-height: 1.2;
   text-align: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .cta-btn-secondary:hover {
-  background: #1976d2;
-  color: #ffffff;
+  background: var(--brand-50);
+  border-color: var(--brand-600);
+  color: var(--brand-800);
   text-decoration: none;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
 }
 
-.cta-btn-secondary:focus {
-  outline: 2px solid #2196f3;
-  outline-offset: 2px;
-}
-
-/* Outline/Ghost CTA Button */
 .cta-btn-outline {
   background: transparent;
-  color: #b35900; /* Changed from #ff8800 for WCAG AA compliance */
-  padding: 12px 24px;
-  border: 2px solid #b35900; /* Changed from #ff8800 for consistency */
-  border-radius: 6px;
+  color: var(--brand-700);
+  padding: 11px 22px;
+  border: 1.5px solid var(--brand-700);
+  border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 0.9375rem;
   text-decoration: none;
-  display: inline-block;
-  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
   cursor: pointer;
   min-height: 44px;
   line-height: 1.2;
@@ -1335,211 +1019,84 @@ section strong {
 }
 
 .cta-btn-outline:hover {
-  background: #b35900; /* Changed from #ff8800 for WCAG AA compliance (4.83:1 contrast) */
-  color: #ffffff;
+  background: var(--brand-700);
+  color: #FFFFFF;
   text-decoration: none;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(255, 136, 0, 0.2);
 }
 
-.cta-btn-outline:focus {
-  outline: 2px solid #b35900; /* Changed from #ff8800 for consistency */
-  outline-offset: 2px;
-}
-
-/* Small CTA Button Variant */
 .cta-btn-sm {
-  padding: 8px 16px;
-  font-size: 14px;
+  padding: 8px 14px;
+  font-size: 0.875rem;
   min-height: 36px;
 }
 
-/* Large CTA Button Variant */
 .cta-btn-lg {
-  padding: 16px 32px;
-  font-size: 18px;
-  min-height: 52px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  min-height: 50px;
 }
 
-/* Full Width CTA Button (mobile) */
 .cta-btn-block {
-  display: block;
+  display: flex;
   width: 100%;
 }
 
-/* Disabled State */
 .cta-btn:disabled,
 .cta-btn-secondary:disabled,
 .cta-btn-outline:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
-}
-
-.cta-btn:disabled:hover,
-.cta-btn-secondary:disabled:hover,
-.cta-btn-outline:disabled:hover {
-  transform: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* Mobile Responsive Adjustments */
-@media (max-width: 768px) {
-  .cta-btn,
-  .cta-btn-secondary,
-  .cta-btn-outline {
-    padding: 14px 24px;
-    font-size: 16px;
-    min-height: 48px;
-  }
-  
-  .cta-btn-sm {
-    padding: 10px 16px;
-    font-size: 14px;
-    min-height: 40px;
-  }
-  
-  .cta-btn-lg {
-    padding: 18px 32px;
-    font-size: 18px;
-    min-height: 56px;
-  }
 }
 
 /* Breadcrumb Navigation Styles */
 .breadcrumb-nav {
-  font-size: 0.875rem; /* 14px */
-  color: #6B7280; /* gray-500 */
+  font-size: 0.875rem;
+  color: var(--ink-600);
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
 .breadcrumb-nav a {
-  color: #3B82F6; /* blue-500 */
+  color: var(--ink-600);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease;
   padding: 2px 4px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .breadcrumb-nav a:hover {
-  color: #2563EB; /* blue-600 */
+  color: var(--accent-700);
   text-decoration: underline;
-  background-color: rgba(59, 130, 246, 0.05);
-}
-
-.breadcrumb-nav a:focus {
-  outline: 2px solid #3B82F6;
-  outline-offset: 2px;
 }
 
 .breadcrumb-separator {
-  margin: 0 0.5rem;
-  color: #9CA3AF; /* gray-400 */
+  margin: 0 0.25rem;
+  color: var(--border-strong);
   user-select: none;
 }
 
 .breadcrumb-current {
-  color: #1F2937; /* gray-800 */
-  font-weight: 500;
+  color: var(--ink-900);
+  font-weight: 600;
 }
 
-/* Mobile adjustments for breadcrumbs */
-@media (max-width: 768px) {
-  .breadcrumb-nav {
-    font-size: 0.8125rem; /* 13px */
-    margin-bottom: 0.75rem;
-  }
-  
-  .breadcrumb-separator {
-    margin: 0 0.375rem;
-  }
-}
-
-/* Mobile-specific typography improvements for readability */
-@media (max-width: 600px) {
-  /* Ensure base font size stays at 16px on mobile for accessibility */
-  html {
-    font-size: 16px !important;
-  }
-  
-  /* Ensure body text is at least 16px on mobile */
-  body {
-    font-size: 1rem !important; /* 16px minimum */
-    line-height: 1.6 !important; /* Slightly increased for mobile readability */
-  }
-  
-  /* Ensure paragraph and list text is readable */
-  p, li {
-    font-size: 1rem !important; /* 16px minimum */
-    line-height: 1.6 !important;
-  }
-  
-  /* Fix small text sizes that harm readability */
-  .stadium-info p,
-  .sun-position,
-  section p,
-  section li,
-  article p,
-  article li {
-    font-size: 1rem !important; /* 16px minimum */
-    line-height: 1.6 !important;
-  }
-  
-  /* Secondary text can be slightly smaller but still readable */
-  .feature-content p,
-  .meta-info,
-  .timestamp {
-    font-size: 0.9375rem !important; /* 15px minimum */
-    line-height: 1.5 !important;
-  }
-  
-  /* Keep smaller sizes only for tags and badges */
-  .section-tag,
-  .badge,
-  .chip {
-    font-size: 0.875rem !important; /* 14px for decorative elements */
-  }
-}
-
-@media (max-width: 600px) {
-  /* General h1 styles - stadium headers use their own module styles */
-  h1:not([data-test="stadium-h1"]) {
-    font-size: 2.2rem !important; /* ~35px */
-    line-height: 1.3 !important;
-    margin-top: 0.5em !important; /* Add space from breadcrumb */
-    text-align: left !important; /* Ensure left-aligned */
-  }
-  
-  /* Reduce section heading sizes on mobile */
-  section h2 {
-    font-size: 1.25rem !important; /* 20px */
-    margin-top: 1.5em !important;
-    margin-bottom: 1rem !important;
-  }
-  
-  section h3 {
-    font-size: 1.1rem !important; /* ~17.6px */
-    margin-top: 1.75rem !important;
-    margin-bottom: 0.75rem !important;
-  }
-}
-/* Homepage intro — previously `sr-only`, so the venue counts, methodology and
-   popular-venue links reached crawlers and screen readers but never sighted
-   users (audit H24). Now a visible section. */
+/* Homepage intro (preserved for backward compatibility while Wave 2 upgrades HomePage) */
 .home-intro {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 1rem;
+  padding: 2.5rem 1.25rem 1.5rem;
 }
 
 .home-intro__title {
-  font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+  font-family: var(--font-family-display);
+  font-size: clamp(1.35rem, 3vw, 1.875rem);
   font-weight: 700;
-  line-height: 1.25;
+  color: var(--ink-900);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   margin: 0 0 0.75rem;
 }
 
@@ -1547,7 +1104,7 @@ section strong {
   max-width: 68ch;
   margin: 0 0 2rem;
   line-height: 1.65;
-  color: #334155;
+  color: var(--ink-600);
 }
 
 .home-intro__grid {
@@ -1557,15 +1114,17 @@ section strong {
 }
 
 .home-intro__subtitle {
-  font-size: 1.05rem;
-  font-weight: 650;
-  margin: 0 0 0.6rem;
+  font-family: var(--font-family-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  margin: 0 0 0.65rem;
 }
 
 .home-intro__col p {
   margin: 0;
   line-height: 1.65;
-  color: #334155;
+  color: var(--ink-700);
 }
 
 .home-intro__links {
@@ -1580,24 +1139,23 @@ section strong {
 
 .home-intro__links a,
 .home-intro__col p a {
-  color: #1d4ed8;
+  color: var(--accent-600);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .home-intro__links a:hover,
 .home-intro__col p a:hover {
-  color: #1e3a8a;
+  color: var(--accent-700);
 }
 
-/* Homepage feature highlights — what the tool actually accounts for (audit M-4). */
 .home-features {
   list-style: none;
   margin: 0 0 2.25rem;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem 1.75rem;
 }
 
 .home-features__item {
@@ -1605,16 +1163,17 @@ section strong {
   gap: 0.75rem;
   align-items: flex-start;
   line-height: 1.6;
-  color: #334155;
+  color: var(--ink-700);
 }
 
 .home-features__icon {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   line-height: 1.2;
   flex-shrink: 0;
+  color: var(--brand-700);
 }
 
 .home-features__item strong {
-  color: #0f172a;
-  font-weight: 650;
+  color: var(--ink-900);
+  font-weight: 600;
 }

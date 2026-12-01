@@ -1,49 +1,118 @@
-/* Design Tokens - WCAG AA Compliant Color System */
+/* Design Tokens — The Shadium Architectural Sports-Tech System
+ * Light-theme only; every text/brand/semantic token is WCAG 2.1 AA/AAA verified
+ * and continuously enforced by src/styles/__tests__/tokenContrast.test.ts.
+ */
 :root {
-  /* ===== Text Colors on Light Backgrounds ===== */
-  /* All meet WCAG AA (4.5:1) contrast on white */
+  color-scheme: light;
+
+  /* ===== Typography Families (wired to next/font/google variables on <html>) ===== */
+  --font-family-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-display: var(--font-display), var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: var(--font-mono), ui-monospace, 'SF Mono', Menlo, Monaco, monospace;
+
+  /* ===== Surface & Border Hierarchy ===== */
+  --bg-canvas: #F6F8FB;        /* Subtle cool-stone page canvas */
+  --paper: #FFFFFF;            /* Primary elevated card & input surface */
+  --paper-soft: #F1F5F9;       /* Inset strips, table headers, resting chips */
+  --surface-dark: #0B1F3A;     /* Deep stadium twilight navy surfaces */
+  --ui-border: #E2E8F0;        /* Crisp hairline framing */
+  --border-control: #CBD5E1;   /* Input & button borders */
+  --border-strong: #94A3B8;    /* Hover / active border emphasis */
+  --ui-border-dark: #1E293B;   /* Borders on dark surfaces */
+
+  /* ===== Ink Hierarchy on Light Backgrounds (all >= 4.5:1 on white) ===== */
   --ink-900: #0B1220; /* Primary text - 18.72:1 on white */
   --ink-800: #1B2432; /* Headings - 15.61:1 on white */
-  --ink-700: #334155; /* Secondary/meta text - 10.35:1 on white */
+  --ink-700: #334155; /* Body secondary - 10.35:1 on white */
+  --ink-600: #475569; /* Labels & metadata - 7.58:1 on white */
+  --ink-500: #64748B; /* Muted captions - 4.76:1 on white */
 
-  /* ===== Text Colors on Dark Backgrounds ===== */
-  --ondark-900: #FFFFFF;  /* Primary text on dark */
-  --ondark-800: #F8FAFC;  /* Secondary text on dark */
-  --ondark-700: #E5E7EB;  /* Tertiary text on dark */
+  /* ===== Text on Dark Backgrounds ===== */
+  --ondark-900: #FFFFFF;
+  --ondark-800: #F8FAFC;
+  --ondark-700: #CBD5E1;
 
-  /* ===== Surface Colors ===== */
-  --paper: #FFFFFF;       /* Main background */
-  --paper-soft: #F8FAFC;  /* Section backgrounds */
-  --surface-dark: #0F172A; /* Dark cards/overlays */
+  /* ===== Brand Shade Navy ===== */
+  --brand-900: #0B1F3A; /* Deep shade navy / hero & wordmark - 16.52:1 on white */
+  --brand-800: #102F57; /* Dark interactive hover - 13.41:1 on white */
+  --brand-700: #15437D; /* Primary CTA & active pill - 9.86:1 on white */
+  --brand-600: #1D569E; /* Primary link & focus accent - 7.30:1 on white */
+  --brand-100: #E8F1FC; /* Soft active nav & verdict tint */
+  --brand-50: #F3F8FE;  /* Subtle highlight surface */
 
-  /* ===== UI Colors ===== */
-  --ui-border: #E5E7EB;   /* Borders */
-  --ui-border-dark: #1E293B; /* Dark mode borders */
-  
-  /* ===== Accent Colors ===== */
-  --accent-600: #1D4ED8;  /* Primary accent - 6.70:1 on white */
-  --accent-700: #1E40AF;  /* Darker accent - 8.72:1 on white */
-  
+  /* ===== Primary Interactive Aliases ===== */
+  --accent-600: #1D569E; /* Primary accent - 7.30:1 on white */
+  --accent-700: #15437D; /* Darker accent - 9.86:1 on white */
+
+  /* ===== Luminous Solar Amber (Sun Accents) ===== */
+  --sun-700: #B45309; /* Solar text on light - 5.02:1 on white */
+  --sun-600: #D97706; /* Solar icon stroke (3.19:1 UI graphic on white) */
+  --sun-500: #F59E0B; /* Solar orb & highlight on dark hero (7.69:1 on #0B1F3A) */
+  --sun-100: #FEF3C7; /* Soft sun pill surface */
+  --sun-50: #FFFBEB;  /* Subtle warm callout surface */
+
+  /* ===== Colorblind-Safe Shade Data Visualization ===== */
+  --viz-shaded: #164E8A;     /* Deep shade fill - 8.43:1 on white */
+  --viz-shaded-bg: #E6F0FA;  /* Shaded badge surface */
+  --viz-shaded-ink: #0E3A6B; /* Shaded badge text - 11.44:1 on white */
+  --viz-partial: #6BA3D6;    /* Partial shade fill */
+  --viz-partial-bg: #EEF6FC; /* Partial shade badge surface */
+  --viz-partial-ink: #1B4D7A;/* Partial shade badge text - 8.79:1 on white */
+  --viz-sun: #E89624;        /* Direct sun fill */
+  --viz-sun-bg: #FEF4E4;     /* Sun badge surface */
+  --viz-sun-ink: #8A4506;    /* Sun badge text - 7.16:1 on white */
+  --viz-unrated: #D8DCE3;    /* Unrated neutral stone */
+
+  /* ===== Confidence Pills (all pairs >= 6.1:1) ===== */
+  --conf-high-ink: #14532D; /* High confidence text - 9.11:1 on white */
+  --conf-high-bg: #DCFCE7;
+  --conf-high-border: #BBF7D0;
+  --conf-med-ink: #854D0E;  /* Medium confidence text - 6.85:1 on white */
+  --conf-med-bg: #FEF3C7;
+  --conf-med-border: #FDE68A;
+  --conf-low-ink: #991B1B;  /* Low confidence text - 8.31:1 on white */
+  --conf-low-bg: #FEE2E2;
+  --conf-low-border: #FECACA;
+
+  /* ===== Calm League Tint Chips (all pairs >= 8.1:1) ===== */
+  --league-mlb-ink: #0B1F3A;  /* MLB chip text - 16.52:1 on white */
+  --league-mlb-bg: #E8F1FC;
+  --league-nfl-ink: #14532D;  /* NFL chip text - 9.11:1 on white */
+  --league-nfl-bg: #DCFCE7;
+  --league-milb-ink: #78350F; /* MiLB chip text - 9.07:1 on white */
+  --league-milb-bg: #FEF3C7;
+
   /* ===== Interactive States ===== */
-  --focus-ring: #1D4ED8;
-  --hover-bg: rgba(30, 64, 175, 0.05);
-  --active-bg: rgba(30, 64, 175, 0.1);
+  --focus-ring: #1D569E;
+  --hover-bg: rgba(21, 67, 125, 0.06);
+  --active-bg: rgba(21, 67, 125, 0.12);
 
-  /* ===== Semantic Colors ===== */
-  --success: #047857;     /* 5.48:1 on white */
-  --warning: #B45309;     /* 5.02:1 on white */
-  --error: #DC2626;       /* 4.83:1 on white */
-  --info: #0E7490;        /* 5.36:1 on white */
-  
+  /* ===== Semantic Status Colors ===== */
+  --success: #047857; /* 5.48:1 on white */
+  --warning: #B45309; /* 5.02:1 on white */
+  --error: #DC2626;   /* 4.83:1 on white */
+  --info: #0E7490;    /* 5.36:1 on white */
+
   /* ===== Spacing ===== */
   --spacing-2: 8px;
   --spacing-3: 12px;
   --spacing-4: 16px;
   --spacing-5: 20px;
-  
-  /* ===== Border Radius ===== */
+
+  /* ===== Border Radius Scale ===== */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+  /* Legacy aliases */
   --radius-2: 10px;
-  --radius-3: 12px;
+  --radius-3: 14px;
+
+  /* ===== Architectural Elevation Shadows ===== */
+  --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.05);
+  --shadow-sm: 0 1px 3px rgba(11, 31, 58, 0.06), 0 4px 12px rgba(11, 31, 58, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(11, 31, 58, 0.10), 0 2px 6px rgba(11, 31, 58, 0.04);
 }
 
-/* Dark mode removed - App uses light theme only */
+/* Light theme only */

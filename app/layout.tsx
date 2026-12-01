@@ -5,7 +5,7 @@ import './globals.css';
 import '../src/styles/app-utilities.css';
 import type { Metadata } from 'next';
 import { MLB_COUNT } from '../src/data/venueCount';
-import { Inter } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import GoogleAnalyticsLazy from '../components/GoogleAnalyticsLazy';
 import { CriticalStylesInline } from './critical-styles-inline';
 import StickyTopNav from '../components/StickyTopNav';
@@ -15,11 +15,31 @@ import DataRetentionInitializer from '../components/DataRetentionInitializer';
 import SkipLinks from '../components/SkipLinks';
 import ServiceWorkerRegistration from '../components/ServiceWorkerRegistration';
 
-const inter = Inter({ 
+const inter = Inter({
   subsets: ['latin'],
-  display: 'swap', // Improve font loading - prevents invisible text during font load
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
   preload: true,
-  adjustFontFallback: true, // Reduces layout shift
+  adjustFontFallback: true,
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+  preload: true,
+  adjustFontFallback: true,
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  variable: '--font-mono',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: true,
 });
 
 // Build identifier stamped on every page (audit follow-up). Lets any bare-URL
@@ -86,7 +106,7 @@ export function generateViewport() {
     initialScale: 1,
     maximumScale: 5,
     userScalable: true,
-    themeColor: '#1e40af',
+    themeColor: '#0B1F3A',
     viewportFit: 'cover',
   };
 }
@@ -97,7 +117,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <CriticalStylesInline />
         <link rel="icon" href="/favicon.ico" />
@@ -111,7 +134,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://api.open-meteo.com" />
         <link rel="dns-prefetch" href="https://statsapi.mlb.com" />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} font-sans antialiased bg-canvas text-ink-900`}>
         <SkipLinks />
         <GoogleAnalyticsLazy />
         <ServiceWorkerRegistration />
