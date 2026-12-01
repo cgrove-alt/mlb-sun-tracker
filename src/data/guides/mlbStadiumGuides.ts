@@ -540,7 +540,7 @@ export const mlbStadiumGuides: Record<string, StadiumGuide> = {
         afternoon: ['Third base side sections', 'Club Level', 'Sections 320-340'],
         evening: ['Most sections shaded after 5 PM', 'First base side']
       },
-      coveredSeating: ['Club Level sections', 'SunTrust Club', 'Delta Sky360 Club'],
+      coveredSeating: ['Club Level sections', 'Truist Club', 'Delta Sky360 Club'],
       shadeTips: [
         'Third base side best for afternoon games',
         'Upper deck provides shade for lower sections',
@@ -566,7 +566,7 @@ export const mlbStadiumGuides: Record<string, StadiumGuide> = {
       premiumSeating: {
         clubs: [
           { name: 'Delta Sky360 Club', perks: ['All-inclusive dining', 'Premium bar', 'Climate controlled'], access: 'Behind home plate' },
-          { name: 'SunTrust Club', perks: ['Upscale dining', 'Full bar', 'Exclusive access'], access: 'Club Level' },
+          { name: 'Truist Club', perks: ['Upscale dining', 'Full bar', 'Exclusive access'], access: 'Club Level' },
           { name: 'Chophouse', perks: ['Restaurant seating', 'Full menu', 'Field views'], access: 'Right field' }
         ],
         suites: {

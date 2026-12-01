@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { SafeSchema } from '../../../components/SafeSchema';
+import { buildPageMetadata, SITE_URL } from '../../../src/utils/pageMetadata';
 
 const howToJsonLd = {
   '@context': 'https://schema.org',
@@ -12,37 +14,37 @@ const howToJsonLd = {
       '@type': 'HowToStep',
       position: 1,
       name: 'Choose Your Game Time Wisely',
-      text: 'Evening games (7 PM) have minimal sun exposure. Late afternoon starts (4 PM) see the sun set during the game. Day games (1 PM) require the most planning — sun is at peak intensity from the first pitch through the 5th or 6th inning.',
+      text: 'Evening games (7 PM) have minimal sun exposure. Late afternoon starts (4 PM) see shade spread across the stands as the sun drops. Day games (1 PM) have the highest sun angle and require the most planning.',
     },
     {
       '@type': 'HowToStep',
       position: 2,
-      name: 'Select Shaded Seats Before You Buy',
-      text: 'Use The Shadium to find sections with shade coverage for your specific stadium, date, and game time. Look for upper deck sections with overhead coverage, club level seats, sections behind home plate, and the third-base side for afternoon shade at most parks.',
+      name: 'Pick a Shaded Section for Your Park and Game',
+      text: 'Use The Shadium\'s map for your exact stadium, date, and start time. Rows under a deck or roof stay shaded all game, and each park\'s orientation determines which stands shade first as the afternoon sun moves west.',
     },
     {
       '@type': 'HowToStep',
       position: 3,
       name: 'Check the UV Index and Weather Forecast',
-      text: 'A UV index above 3 requires sun protection. Cloud cover can provide significant shade even without covered seating. Check the forecast the morning of the game and adjust your protection plan accordingly.',
+      text: 'A UV index above 3 requires sun protection. Cloud cover can provide natural relief, while high heat and humidity raise heat-illness risk even in partial shade.',
     },
     {
       '@type': 'HowToStep',
       position: 4,
       name: 'Pack Essential Sun Protection Gear',
-      text: 'Bring SPF 30+ broad-spectrum sunscreen, a wide-brimmed hat, UV-blocking sunglasses, light long-sleeve clothing in breathable fabric, and a refillable water bottle. Apply sunscreen 30 minutes before first pitch.',
+      text: 'Bring SPF 30+ broad-spectrum sunscreen, a wide-brimmed hat, UV-blocking sunglasses, breathable light clothing, and a stadium-approved water bottle. Apply sunscreen 30 minutes before first pitch.',
     },
     {
       '@type': 'HowToStep',
       position: 5,
-      name: 'Reapply Sunscreen Every Two Innings',
-      text: 'Sunscreen wears off with sweat and time. Reapply every 2 hours — roughly every 2 innings. Use this as a reminder to also hydrate with water. Reapplication is the most commonly skipped but most effective protection step.',
+      name: 'Reapply Sunscreen Every 2 Hours',
+      text: 'Sunscreen wears off with sweat and time. Reapply every 2 hours — roughly once around the middle innings of a 2.5-to-3-hour baseball game — and drink water consistently.',
     },
     {
       '@type': 'HowToStep',
       position: 6,
       name: 'Take Shade Breaks on the Concourse',
-      text: 'Between innings, the covered concourse provides full shade. Use these breaks to cool down, reapply sunscreen, and rehydrate. Most stadiums have standing areas and food concessions in the shade.',
+      text: 'Between innings, covered concourses and indoor team stores offer full shade and airflow. Use these breaks to cool down, reapply sunscreen, and rehydrate.',
     },
   ],
 };
@@ -51,76 +53,69 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://theshadium.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://theshadium.com/guide' },
-    { '@type': 'ListItem', position: 3, name: 'Avoid Sun at Baseball Games', item: 'https://theshadium.com/guide/avoid-sun-baseball-games' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_URL}/guide` },
+    { '@type': 'ListItem', position: 3, name: 'Avoid Sun at Baseball Games', item: `${SITE_URL}/guide/avoid-sun-baseball-games` },
   ],
 };
 
-export const metadata: Metadata = {
-  title: 'How to Avoid Sun at Baseball Games | Sun Protection Guide',
-  description: 'Essential tips for avoiding sun exposure at baseball stadiums. Learn how to stay cool, find shade, and protect yourself during MLB games.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'How to Avoid Sun at Baseball Games | The Shadium',
+  description: 'Essential tips for avoiding sun exposure at baseball stadiums. Learn how to stay cool, pick shaded seats for your game, and protect yourself at MLB ballparks.',
+  path: '/guide/avoid-sun-baseball-games',
+  ogType: 'article',
   keywords: ['avoid sun baseball', 'sun protection stadium', 'baseball game shade tips', 'stay cool baseball game', 'MLB sun exposure'],
-  alternates: {
-    canonical: 'https://theshadium.com/guide/avoid-sun-baseball-games',
-  },
-  openGraph: {
-    title: 'How to Avoid Sun at Baseball Games',
-    description: 'Complete guide to sun protection and finding shade at MLB stadiums',
-    type: 'article',
-  },
-};
+});
 
 export default function AvoidSunBaseballGamesPage() {
   return (
     <div className="guide-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <SafeSchema schema={howToJsonLd} />
+      <SafeSchema schema={breadcrumbJsonLd} />
       <div className="guide-container">
         <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
           <Link href="/" className="hover:underline">Home</Link>
           <span aria-hidden="true">/</span>
           <Link href="/guide" className="hover:underline">Guides</Link>
           <span aria-hidden="true">/</span>
-          <span className="truncate">Avoid Sun at Baseball Games</span>
+          <span>Avoid Sun at Baseball Games</span>
         </nav>
 
         <div className="flex min-w-0 items-center justify-between py-4 mb-6">
           <div className="min-w-0">
-            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] truncate md:whitespace-normal">
+            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] break-words">
               How to Avoid Sun at Baseball Games
             </h1>
             <p className="text-base text-ink-700 mt-2 max-w-prose">
-              Spending 3-4 hours in direct sunlight at a baseball game can lead to sunburn, dehydration, 
-              and heat exhaustion. Here's your complete guide to staying safe and comfortable.
+              Spending 2.5 to 3 hours in direct sunlight at a summer day game can lead to sunburn, dehydration,
+              and heat exhaustion. Here&apos;s your complete guide to staying safe and comfortable.
             </p>
           </div>
         </div>
 
         <article className="prose prose-slate max-w-prose stack">
-
           <section>
             <h2>The Sun Exposure Challenge</h2>
             <p>
               Baseball games are uniquely challenging for sun protection:
             </p>
             <ul>
-              <li>Games last 3-4 hours on average</li>
-              <li>Most stadiums have limited covered seating</li>
-              <li>Peak UV hours (10 AM - 4 PM) overlap with day games</li>
-              <li>Concrete and metal surfaces reflect UV rays</li>
-              <li>Limited mobility once seated</li>
+              <li>MLB games average about 2 hours 38 minutes, plus pregame arrival and batting practice</li>
+              <li>Most open-air stadiums have limited overhead roof coverage</li>
+              <li>Peak UV hours (10 AM – 4 PM) overlap directly with afternoon games</li>
+              <li>Concrete concourses and seats reflect heat and UV rays</li>
+              <li>Limited shade movement once seated in open rows</li>
             </ul>
           </section>
 
           <section>
             <h2>Pre-Game Planning</h2>
-            
+
             <h3>1. Choose Your Game Time Wisely</h3>
             <ul>
-              <li><strong>Evening games (7 PM):</strong> Minimal sun exposure</li>
-              <li><strong>Late afternoon (4 PM):</strong> Shade spreads as the sun drops</li>
-              <li><strong>Day games (1 PM):</strong> Maximum exposure - plan carefully</li>
+              <li><strong>Evening games (7 PM):</strong> Minimal sun exposure as sunset arrives early</li>
+              <li><strong>Late afternoon (4 PM):</strong> Shade spreads across the stands as the sun drops west</li>
+              <li><strong>Day games (1 PM):</strong> Highest sun angle — check your section before buying tickets</li>
             </ul>
 
             <h3>2. Pick a Shaded Section</h3>
@@ -133,112 +128,109 @@ export default function AvoidSunBaseballGamesPage() {
 
             <h3>3. Check the Weather</h3>
             <ul>
-              <li>Cloud cover can provide natural shade</li>
-              <li>High temperatures increase sun impact</li>
-              <li>UV index above 3 requires protection</li>
+              <li>Cloud cover can provide natural relief from direct rays</li>
+              <li>High temperatures and humidity increase heat stress even in partial shade</li>
+              <li>UV index above 3 requires sunscreen and eye protection</li>
             </ul>
           </section>
 
           <section>
             <h2>Essential Sun Protection Gear</h2>
-            
+
             <h3>Must-Have Items</h3>
             <ul>
-              <li><strong>Sunscreen:</strong> SPF 30+ broad spectrum, reapply every 2 hours</li>
-              <li><strong>Hat:</strong> Wide-brimmed or baseball cap with neck protection</li>
+              <li><strong>Sunscreen:</strong> SPF 30+ broad spectrum, reapplied every 2 hours</li>
+              <li><strong>Hat:</strong> Wide-brimmed hat or cap with neck protection</li>
               <li><strong>Sunglasses:</strong> UV-blocking lenses</li>
-              <li><strong>Light clothing:</strong> Long sleeves in breathable fabric</li>
-              <li><strong>Water:</strong> Stay hydrated (check stadium policies on bottles)</li>
+              <li><strong>Light clothing:</strong> Breathable, light-colored UPF or cotton fabric</li>
+              <li><strong>Water:</strong> Stay hydrated (check stadium policy on factory-sealed or refillable bottles)</li>
             </ul>
 
-            <h3>Advanced Protection</h3>
+            <h3>Extra Cooling Gear</h3>
             <ul>
-              <li><strong>Cooling towel:</strong> Helps regulate body temperature</li>
-              <li><strong>Portable fan:</strong> Battery-operated for personal cooling</li>
-              <li><strong>Sun umbrella:</strong> If allowed by stadium</li>
-              <li><strong>Zinc oxide:</strong> For nose and ears</li>
+              <li><strong>Cooling towel:</strong> Wet and drape around your neck on hot summer days</li>
+              <li><strong>Portable handheld fan:</strong> Battery-operated airflow in still seats</li>
+              <li><strong>Lip balm with SPF:</strong> Easy to forget during long day games</li>
+              <li><strong>Zinc oxide:</strong> Extra protection for nose, ears, and cheekbones</li>
             </ul>
           </section>
 
           <section>
             <h2>Stadium Strategies</h2>
-            
+
             <h3>Finding Shade at Any Stadium</h3>
             <ol>
-              <li><strong>Arrive early:</strong> Scout shaded standing areas</li>
-              <li><strong>Concourse breaks:</strong> Take shade breaks between innings</li>
-              <li><strong>Covered concessions:</strong> Eat in shaded areas</li>
-              <li><strong>Suite level access:</strong> Often has indoor viewing areas</li>
+              <li><strong>Arrive early:</strong> Scout covered concourse viewing spots near your section</li>
+              <li><strong>Concourse breaks:</strong> Take brief cooling breaks between innings</li>
+              <li><strong>Covered concessions:</strong> Eat and cool down in shaded concourse or indoor club areas</li>
+              <li><strong>Cooling stations:</strong> Many parks offer misting fans or air-conditioned first-aid lounges</li>
             </ol>
 
             <h3>Seat Selection Tips</h3>
             <ul>
-              <li>Aisle seats allow easier movement to shade</li>
-              <li>Higher rows get shade from upper deck first</li>
-              <li>Avoid outfield bleachers (usually no coverage)</li>
-              <li>Consider dugout boxes for periodic shade</li>
+              <li>Aisle seats allow easier movement to covered concourses</li>
+              <li>Back rows of lower and club decks sit under the deck above and shade earliest</li>
+              <li>Outfield bleachers usually have zero overhead cover during day games</li>
+              <li>Compare all 30 MLB parks in our <Link href="/guide/best-shaded-seats-mlb">MLB Shaded Seats Comparison Table</Link></li>
             </ul>
           </section>
 
           <section>
             <h2>During the Game</h2>
-            
+
             <h3>Sun Safety Timeline</h3>
             <ul>
-              <li><strong>Pre-game:</strong> Apply sunscreen 30 minutes before</li>
-              <li><strong>Every 2 innings:</strong> Reapply sunscreen</li>
-              <li><strong>3rd inning:</strong> Hydration check</li>
-              <li><strong>5th inning:</strong> Consider a shade break</li>
-              <li><strong>7th inning:</strong> Final sunscreen application</li>
+              <li><strong>30 minutes before first pitch:</strong> Apply SPF 30+ broad-spectrum sunscreen thoroughly</li>
+              <li><strong>3rd inning:</strong> Hydration check and hat/sunglasses check</li>
+              <li><strong>5th–6th inning (~2 hours in):</strong> Reapply sunscreen and take a brief concourse shade break</li>
+              <li><strong>7th inning stretch:</strong> Refill water and check kids or older fans for heat fatigue</li>
             </ul>
 
             <h3>Warning Signs</h3>
-            <p>Move to shade immediately if experiencing:</p>
+            <p>Move to air-conditioned shade or first aid immediately if experiencing:</p>
             <ul>
               <li>Dizziness or lightheadedness</li>
-              <li>Excessive sweating or stopped sweating</li>
-              <li>Nausea</li>
+              <li>Excessive sweating or suddenly stopped sweating</li>
+              <li>Nausea or headache</li>
               <li>Rapid heartbeat</li>
-              <li>Skin feeling hot and dry</li>
+              <li>Skin feeling hot, red, and dry</li>
             </ul>
           </section>
 
           <section>
             <h2>Family Considerations</h2>
-            
+
             <h3>Children</h3>
             <ul>
-              <li>Need shade more than adults</li>
-              <li>Reapply sunscreen more frequently</li>
-              <li>Bring spray bottles for cooling</li>
-              <li>Consider shorter games or leaving early</li>
+              <li>Overheat faster than adults — prioritize covered rows for summer day games</li>
+              <li>Reapply sunscreen every 2 hours or after heavy sweating</li>
+              <li>Bring a wet cooling towel and plenty of water</li>
+              <li>Take shaded concourse walks around the middle innings</li>
             </ul>
 
-            <h3>Elderly Fans</h3>
+            <h3>Older Fans</h3>
             <ul>
-              <li>Higher risk of heat-related illness</li>
-              <li>Prioritize covered seating</li>
-              <li>Plan regular shade breaks</li>
-              <li>Ensure adequate hydration</li>
+              <li>Higher risk of heat-related illness in humid afternoon heat</li>
+              <li>Prioritize covered seating or evening start times</li>
+              <li>Locate the nearest elevator, water fountain, and indoor club/first-aid room on arrival</li>
             </ul>
           </section>
 
           <section className="tips-section">
-            <h2>Pro Tips from Season Ticket Holders</h2>
+            <h2>Practical Tips from Regular Ballpark Fans</h2>
             <ul>
-              <li>"Freeze water bottles the night before - they'll melt throughout the game"</li>
-              <li>"Bring a white towel to drape over your legs"</li>
-              <li>"Stadium apps often show less crowded shaded concourses"</li>
-              <li>"Some stadiums sell shade passes for standing areas"</li>
-              <li>"Check if your team offers shaded group seating areas"</li>
+              <li>Check whether your ballpark permits factory-sealed or frozen water bottles — they stay cold into the late innings</li>
+              <li>Bring a light towel to sit on if plastic or metal seats have been baking in direct sun</li>
+              <li>Use The Shadium&apos;s inning slider before buying resale tickets so you know when shade reaches your exact section</li>
+              <li>Pick aisle seats near covered walkways if you&apos;re attending with young kids</li>
             </ul>
           </section>
 
           <div className="cta-section">
             <h2>Plan Your Shaded Experience</h2>
             <p>
-              Don't let sun exposure ruin your baseball experience. Use The Shadium to find the perfect 
-              shaded seats for any MLB game.
+              Don&apos;t let sun exposure ruin your baseball experience. Use The Shadium to find shaded
+              seats for any MLB game.
             </p>
             <Link href="/" className="cta-btn">
               Find Shaded Seats Now →

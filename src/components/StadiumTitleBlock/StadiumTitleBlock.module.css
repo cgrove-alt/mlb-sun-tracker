@@ -191,6 +191,26 @@
   background: #f3f4f6;
 }
 
+.copyToast {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f5132;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.detailCardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 /* Expandable Section */
 .expandedSection {
   margin-top: 20px;
@@ -543,21 +563,29 @@
     font-size: 11px;
   }
 
-  /* Title Row - Stack on mobile */
+  /* Title Row - keep controls inline and wrap gracefully on mobile */
   .titleRow {
-    flex-direction: column;
-    gap: 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
   }
 
   /* Stadium Name - Responsive */
   .stadiumName {
     font-size: 28px;
     line-height: 1.15;
+    min-width: 0;
   }
 
-  /* Controls - Right align on mobile */
+  /* Controls - keep compact beside title */
   .controls {
-    align-self: flex-end;
+    flex-shrink: 0;
+  }
+
+  .controlButton {
+    width: 40px;
+    height: 40px;
   }
 
   /* Team Info - Stack on very small screens */
@@ -633,48 +661,7 @@
 
 }
 
-/* Dark Mode Support (if implemented) */
-@media (prefers-color-scheme: dark) {
-  .titleBlock {
-    background: #1f2937;
-    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3);
-  }
-
-  .stadiumName {
-    color: #f9fafb;
-  }
-
-  .teamName {
-    color: #e5e7eb;
-  }
-
-  .teamInfo {
-    color: #9ca3af;
-  }
-
-  .league {
-    background: #374151;
-    color: #d1d5db;
-  }
-
-  .factPill {
-    background: #374151;
-    border-color: #4b5563;
-  }
-
-  .factPill:hover {
-    background: #4b5563;
-    border-color: #6b7280;
-  }
-
-  .factText {
-    color: #e5e7eb;
-  }
-
-  .separator {
-    color: #4b5563;
-  }
-}
+/* Light theme only — stale prefers-color-scheme: dark block removed so OS dark mode stays readable. */
 
 /* Print Styles */
 @media print {

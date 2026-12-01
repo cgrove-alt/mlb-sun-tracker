@@ -1,4 +1,3 @@
-import '../src/styles/base.css'; // Import tokens and base styles first
 import './globals.css';
 // Perf: the five small global stylesheets (typography, heading-safety,
 // vertical-rhythm, mobile-optimizations, accessibility-fixes) are consolidated
@@ -10,7 +9,6 @@ import { Inter } from 'next/font/google';
 import GoogleAnalyticsLazy from '../components/GoogleAnalyticsLazy';
 import { CriticalStylesInline } from './critical-styles-inline';
 import StickyTopNav from '../components/StickyTopNav';
-import { WebApplicationSchema } from '../components/SafeSchema';
 import FooterModern from '../components/FooterModern';
 import CookieBannerLazy from '../components/CookieBannerLazy';
 import DataRetentionInitializer from '../components/DataRetentionInitializer';
@@ -33,8 +31,8 @@ const inter = Inter({
 const BUILD_ID = (process.env.VERCEL_GIT_COMMIT_SHA || process.env.NEXT_PUBLIC_BUILD_ID || 'dev').slice(0, 12);
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://theshadium.com/'),
-  title: 'The Shadium - Find Seats in the Shade at MLB, MiLB & NFL Stadiums | Avoid Sun Exposure',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://theshadium.com'),
+  title: 'The Shadium | Find Shaded Seats at MLB, NFL & MiLB Games',
   description: `See which seats are in the shade for your game: every section at all ${MLB_COUNT} MLB ballparks, inning by inning, plus sun and shade guides for MiLB and NFL venues.`,
   authors: [{ name: 'The Shadium Team' }],
   creator: 'The Shadium',
@@ -53,8 +51,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://theshadium.com/',
-    title: 'The Shadium - Find Seats in the Shade at MLB, MiLB & NFL Stadiums',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://theshadium.com',
+    title: 'The Shadium | Find Shaded Seats at MLB, NFL & MiLB Games',
     description: `Sun and shade for every section at all ${MLB_COUNT} MLB ballparks, for any game, plus guides for MiLB and NFL venues.`,
     siteName: 'The Shadium',
     // OG image comes from the opengraph-image.tsx file convention (root default
@@ -62,7 +60,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'The Shadium - Find Seats in the Shade at MLB, MiLB & NFL Stadiums',
+    title: 'The Shadium | Find Shaded Seats at MLB, NFL & MiLB Games',
     description: `Sun and shade for every section at all ${MLB_COUNT} MLB ballparks, for any game, plus guides for MiLB and NFL venues.`,
     creator: '@theshadium',
     site: '@theshadium',
@@ -80,10 +78,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  // Uncomment and add your Google Search Console verification code when ready
-  // verification: {
-  //   google: 'your-verification-code-here',
-  // },
 };
 
 export function generateViewport() {
@@ -92,7 +86,7 @@ export function generateViewport() {
     initialScale: 1,
     maximumScale: 5,
     userScalable: true,
-    themeColor: '#2196f3',
+    themeColor: '#1e40af',
     viewportFit: 'cover',
   };
 }
@@ -108,19 +102,14 @@ export default function RootLayout({
         <CriticalStylesInline />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/logo192.png" />
-        <meta name="theme-color" content="#1e40af" />
 
         {/* Build/deploy identity — for stale-cache detection on bare URLs */}
         <meta name="x-build-id" content={BUILD_ID} />
-
-        {/* Google AdSense Verification */}
-        <meta name="google-adsense-account" content="ca-pub-3681192675377295" />
 
         {/* Resource hints for performance */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://api.open-meteo.com" />
         <link rel="dns-prefetch" href="https://statsapi.mlb.com" />
-        <WebApplicationSchema />
       </head>
       <body className={inter.className}>
         <SkipLinks />

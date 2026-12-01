@@ -1,8 +1,8 @@
 {
-  "name": "The Shadium - MLB Stadium Sun Tracker",
+  "name": "The Shadium - MLB, NFL & MiLB Stadium Shade Finder",
   "short_name": "The Shadium",
-  "description": "Find the best shaded seats at MLB, MiLB and NFL venues. Avoid the sun, enjoy the game!",
-  "theme_color": "#1a237e",
+  "description": "Find seats in the shade at MLB, MiLB and NFL venues for any game.",
+  "theme_color": "#1e40af",
   "background_color": "#ffffff",
   "display": "standalone",
   "orientation": "portrait",

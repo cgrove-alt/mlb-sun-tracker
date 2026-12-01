@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { SafeSchema } from '../../../components/SafeSchema';
+import { buildPageMetadata, SITE_URL } from '../../../src/utils/pageMetadata';
 
 const howToJsonLd = {
   '@context': 'https://schema.org',
@@ -51,61 +53,54 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://theshadium.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://theshadium.com/guide' },
-    { '@type': 'ListItem', position: 3, name: 'How to Find Shaded Seats', item: 'https://theshadium.com/guide/how-to-find-shaded-seats' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_URL}/guide` },
+    { '@type': 'ListItem', position: 3, name: 'How to Find Shaded Seats', item: `${SITE_URL}/guide/how-to-find-shaded-seats` },
   ],
 };
 
-export const metadata: Metadata = {
-  title: 'How to Find Shaded Seats at Baseball Games | The Shadium Guide',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'How to Find Shaded Seats at Baseball Games | The Shadium',
   description: 'Complete guide to finding seats in the shade at MLB stadiums. Learn how to avoid sun exposure, pick the best shaded sections, and stay cool during baseball games.',
+  path: '/guide/how-to-find-shaded-seats',
+  ogType: 'article',
   keywords: ['seats in the shade', 'shaded seats baseball', 'how to find shade at stadium', 'MLB shade guide', 'avoid sun at baseball game'],
-  alternates: {
-    canonical: 'https://theshadium.com/guide/how-to-find-shaded-seats',
-  },
-  openGraph: {
-    title: 'How to Find Shaded Seats at Baseball Games',
-    description: 'Your complete guide to finding cool, shaded seats at any MLB stadium',
-    type: 'article',
-  },
-};
+});
 
 export default function HowToFindShadedSeatsPage() {
   return (
     <div className="guide-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <SafeSchema schema={howToJsonLd} />
+      <SafeSchema schema={breadcrumbJsonLd} />
       <div className="guide-container">
         <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
           <Link href="/" className="hover:underline">Home</Link>
           <span aria-hidden="true">/</span>
           <Link href="/guide" className="hover:underline">Guides</Link>
           <span aria-hidden="true">/</span>
-          <span className="truncate">How to Find Shaded Seats</span>
+          <span>How to Find Shaded Seats</span>
         </nav>
 
         <div className="flex min-w-0 items-center justify-between py-4 mb-6">
           <div className="min-w-0">
-            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] truncate md:whitespace-normal">
+            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] break-words">
               How to Find Shaded Seats at Baseball Games
             </h1>
             <p className="text-base text-ink-700 mt-2 max-w-prose">
-              Sitting in direct sunlight during a baseball game can turn an enjoyable experience into an uncomfortable one. 
-              Here's your comprehensive guide to finding seats in the shade at MLB stadiums.
+              Sitting in direct sunlight during a baseball game can turn an enjoyable experience into an uncomfortable one.
+              Here&apos;s your comprehensive guide to finding seats in the shade at MLB stadiums.
             </p>
           </div>
         </div>
 
         <article className="prose prose-slate max-w-prose stack">
-
           <section>
             <h2>Why Finding Shaded Seats Matters</h2>
             <ul>
-              <li><strong>Health Protection:</strong> Avoid harmful UV exposure during 3-4 hour games</li>
+              <li><strong>Health Protection:</strong> Avoid harmful UV exposure during 2.5–3 hour games</li>
               <li><strong>Comfort:</strong> Stay cool and enjoy the game without overheating</li>
               <li><strong>Better Views:</strong> No sun glare affecting your view of the action</li>
-              <li><strong>Family-Friendly:</strong> Essential for bringing children or elderly fans</li>
+              <li><strong>Family-Friendly:</strong> Essential for bringing children or older fans</li>
             </ul>
           </section>
 
@@ -153,7 +148,7 @@ export default function HowToFindShadedSeatsPage() {
               Every MLB stadium faces a different way, and its decks and roofs decide how far the shade
               reaches. The Shadium&apos;s map for each park shows every section in sun or shade for your game.
             </p>
-            
+
             <div className="cta-box">
               <h3>Find Your Stadium&apos;s Shade</h3>
               <p>Pick your park and game to see which sections are in the shade, inning by inning.</p>
@@ -176,17 +171,17 @@ export default function HowToFindShadedSeatsPage() {
 
           <section>
             <h2>Frequently Asked Questions</h2>
-            
+
             <h3>Do shaded seats cost more?</h3>
             <p>
-              Not necessarily. Shade depends on time of day and stadium orientation, not ticket pricing. 
+              Not necessarily. Shade depends on time of day and stadium orientation, not ticket pricing.
               An expensive field-level seat can be in the sun all game while a cheaper one under a deck is shaded.
             </p>
 
             <h3>How accurate are shade predictions?</h3>
             <p>
-              The sun&apos;s position is calculated precisely. At most MLB parks the stands, decks and roofs are measured
-              from lidar scans, and each section&apos;s answer carries a High, Medium or Low confidence label.
+              The sun&apos;s position is calculated with NREL&apos;s Solar Position Algorithm. At 24 MLB parks the stands, decks and roofs are measured
+              from USGS lidar scans, and each section&apos;s answer carries a High, Medium or Low confidence label.
               See <Link href="/how-it-works">how it works</Link>.
             </p>
 

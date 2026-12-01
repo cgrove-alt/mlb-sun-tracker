@@ -2036,7 +2036,7 @@ export const aaaStadiumGuides: Record<string, StadiumGuide> = {
       seatingGuide: {
         premiumSeating: {
           clubs: [
-            { name: 'SunTrust Club', perks: ['All-inclusive food/drinks', 'Climate controlled', 'Premium seating'], access: 'Behind home plate' }
+            { name: 'Truist Club', perks: ['All-inclusive food/drinks', 'Climate controlled', 'Premium seating'], access: 'Behind home plate' }
           ],
           suites: {
             levels: ['Suite level'],
