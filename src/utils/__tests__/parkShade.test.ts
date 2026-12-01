@@ -34,10 +34,13 @@ describe('every MLB park has a shade answer', () => {
 
   it('marks which parks have their own profile', async () => {
     const yankees = MLB_STADIUMS.find((s) => s.id === 'yankees')!;
-    // Rogers Centre has no profile yet (batch 5, the last of the 28-park plan).
     const bluejays = MLB_STADIUMS.find((s) => s.id === 'bluejays')!;
-    const at = (s: typeof yankees) => stadiumLocalToUTC('2025-07-15', '13:05', s.timezone);
+    const rangers = MLB_STADIUMS.find((s) => s.id === 'rangers')!;
+    const rays = MLB_STADIUMS.find((s) => s.roof === 'fixed')!;
+    const at = (s: typeof yankees) => stadiumLocalToUTC('2026-07-15', '13:05', s.timezone);
     expect(parkGameShade(yankees, await getStadiumSections('yankees', 'MLB'), at(yankees), 1).profiled).toBe(true);
-    expect(parkGameShade(bluejays, await getStadiumSections('bluejays', 'MLB'), at(bluejays), 12).profiled).toBe(false);
+    expect(parkGameShade(bluejays, await getStadiumSections('bluejays', 'MLB'), at(bluejays), 2).profiled).toBe(true);
+    expect(parkGameShade(rangers, await getStadiumSections('rangers', 'MLB'), at(rangers), 18).profiled).toBe(true);
+    expect(parkGameShade(rays, await getStadiumSections('rays', 'MLB'), at(rays), 12).profiled).toBe(false);
   });
 });

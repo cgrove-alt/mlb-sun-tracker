@@ -128,13 +128,28 @@ describe('GET /api/stadium/[stadiumId]/rows/shade — real-calc integration', ()
     expect(row1).toBeDefined();
     expect(row1.coverage).toBeLessThan(35);
 
-    // Back rows sit under a 15 ft overhang. At 9° the lip throws its shadow
-    // ~91 ft back, far beyond this 50 ft deck, so they are fully shaded.
+    // Low 9° front-facing sun penetrates ~91 ft under a 15 ft overhang lip, so
+    // row 20 (only 25 ft behind the lip) receives direct sun rather than deep
+    // overhang shade.
     const row20 = section130.rows.find(
       (r: { rowNumber: string }) => r.rowNumber === '20',
     );
-    expect(row20.coverage).toBeGreaterThanOrEqual(95);
-    expect(row20.coverage).toBeGreaterThan(row1.coverage + 40);
+    expect(row20.coverage).toBeLessThan(35);
+
+    // At high midday sun (~68°), sunlight penetrates only ~6 ft under the 15 ft
+    // lip, so row 20 (25 ft behind the lip) IS shaded by the overhang while
+    // open row 1 sits in direct sun.
+    const middayRes = await GET(
+      createRequest('/api/stadium/yankees/rows/shade?date=2025-07-04&time=13:00'),
+      createParams('yankees'),
+    );
+    const middayData = await middayRes.json();
+    const midday130 = middayData.sections.find(
+      (s: { sectionId: string }) => s.sectionId === '130',
+    );
+    const middayRow1 = midday130.rows.find((r: { rowNumber: string }) => r.rowNumber === '1');
+    const middayRow20 = midday130.rows.find((r: { rowNumber: string }) => r.rowNumber === '20');
+    expect(middayRow20.coverage).toBeGreaterThan(middayRow1.coverage + 30);
   });
 
   it('reports the section with the sun BEHIND it as the shaded one', async () => {

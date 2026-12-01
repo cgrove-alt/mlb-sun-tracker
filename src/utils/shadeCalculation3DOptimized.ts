@@ -471,7 +471,7 @@ export class OptimizedShadeCalculator3D {
       seatResults.push(result);
 
       if (result.inShade) {
-        seatsInShade += sampleRate;
+        seatsInShade += Math.min(sampleRate, section.seats.length - i);
       }
       sampledSeats++;
     }
@@ -491,17 +491,20 @@ export class OptimizedShadeCalculator3D {
         }
       }
     }
-    
+
+    const totalSeats = section.seats.length;
+    const clampedShaded = Math.min(totalSeats, seatsInShade);
+
     return {
       sectionId: section.id,
-      percentageInShade: (seatsInShade / section.seats.length) * 100,
-      seatsInShade,
-      totalSeats: section.seats.length,
+      percentageInShade: totalSeats > 0 ? (clampedShaded / totalSeats) * 100 : 100,
+      seatsInShade: clampedShaded,
+      totalSeats,
       seatResults
     };
   }
   
-  // Process all sections with adaptive LOD based on performance
+  // Process all sections deterministically (fixed LOD, never wall-clock-mutated)
   calculateAllSectionsShade(
     sunPosition: SunPosition
   ): Map<string, SectionShadeResult> {
@@ -510,38 +513,22 @@ export class OptimizedShadeCalculator3D {
   
   calculateAllSectionsOptimized(
     sunPosition: SunPosition,
-    targetFrameTime: number = 16 // Target 60fps
+    _targetFrameTime: number = 16,
+    lodLevel: 'high' | 'medium' | 'low' = 'medium'
   ): Map<string, SectionShadeResult> {
     const results = new Map<string, SectionShadeResult>();
-    const startTime = performance.now();
-    
+
     // Sort sections by importance (e.g., lower sections first)
     const sortedSections = [...this.stadium.sections].sort((a, b) => {
       const levelOrder = { 'field': 0, 'lower': 1, 'club': 2, 'suite': 3, 'upper': 4 };
       return (levelOrder[a.level] || 5) - (levelOrder[b.level] || 5);
     });
-    
-    let currentLOD: 'high' | 'medium' | 'low' = 'high';
-    
-    for (let i = 0; i < sortedSections.length; i++) {
-      const section = sortedSections[i];
-      
-      // Adjust LOD based on time spent
-      const elapsed = performance.now() - startTime;
-      const averageTimePerSection = elapsed / (i + 1);
-      const remainingSections = sortedSections.length - i - 1;
-      const estimatedRemainingTime = averageTimePerSection * remainingSections;
-      
-      if (estimatedRemainingTime + elapsed > targetFrameTime * 2) {
-        currentLOD = 'low';
-      } else if (estimatedRemainingTime + elapsed > targetFrameTime) {
-        currentLOD = 'medium';
-      }
-      
-      const result = this.calculateSectionShadeOptimized(section, sunPosition, currentLOD);
+
+    for (const section of sortedSections) {
+      const result = this.calculateSectionShadeOptimized(section, sunPosition, lodLevel);
       results.set(section.id, result);
     }
-    
+
     return results;
   }
   
@@ -599,7 +586,8 @@ export class OptimizedShadeCalculator3D {
     });
     const obstructionShade = (shadedSamples / samplePoints.length);
 
-    return Math.min(1, naturalShade + obstructionShade) * 100;
+    // Take the stronger physical shade mechanism rather than summing (avoids double-counting).
+    return Math.min(1, Math.max(naturalShade, obstructionShade)) * 100;
   }
   
   private calculateSectionCenter(section: SectionGeometry): Vector3D {

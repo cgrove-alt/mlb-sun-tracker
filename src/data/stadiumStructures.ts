@@ -1691,7 +1691,7 @@ const RYS_CITI = rysCiti('shaded-covered-seats');
 /** Seating ring of a Citi Field chart section. */
 export function citiTier(id: string): string | null {
   if (/^(?:[A-H]|AA|HH|\d{1,2}|\dA)$/.test(id)) return 'fieldBox';
-  if (/^(?:CADI|ECLUB|STBX\d)$/.test(id)) return 'suite';
+  if (/^(?:CADI|ECLUB|STBX\d|COORS[A-F])$/.test(id)) return 'suite';
   const n = Number(id.replace(/\D+$/, ''));
   if (!Number.isInteger(n) || n < 100) return null;
   if (n >= 134 && n <= 139) return 'leftOutfield';
@@ -2510,7 +2510,8 @@ const truistSections = (...ids: string[]) => ids.map((n) => rysTruist(`sections/
 
 /** Seating ring of a Truist Park chart section. */
 export function truistTier(id: string): string | null {
-  // Club tables (T) and Lexus Premium Boxes (B): no source says what covers them.
+  // Lexus Premium Boxes (214B3, 216B1–239B2): covered club-level suites.
+  if (/^2\d\dB\d+$/.test(id)) return 'suite';
   if (!/^\d+$/.test(id)) return null;
   const n = Number(id);
   if (n <= 9) return 'clubBoxes';
@@ -2949,6 +2950,13 @@ const TRUIST: StadiumStructure = {
       coverSourced: true,
       sources: [RYS_TRUIST, ...truistSections('413', '420', '426', '433', '437', '444'), TRUIST_LIDAR],
     },
+    suite: {
+      label: 'Premium boxes & suites',
+      stand: { rows: 2, frontRowHeightFt: 42, rakeDeg: 0, backHeightFt: 68, overhang: { coveredFromRow: 1, soffitHeightFt: 52, reachFt: SUITE_DECK_REACH_FT } },
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [RYS_TRUIST],
+    },
   },
   reviewedOn: '2026-11-12',
 };
@@ -2962,9 +2970,9 @@ const BUSCH_CLUB_MAP = 'https://vw-sitesbuilder.eu-west-1.staticresources.3ddvfa
 export function buschTier(id: string): string | null {
   if (/^[1-8]$/.test(id)) return 'cardinalsClub';
   if (/^\d{3}D$/.test(id)) return 'fieldBoxes';
-  if (/^S\d+$|^703[A-F]$/.test(id)) return 'suite';
-  // Party-suite patios (O), boxes (B) and the named clubs: no source says
-  // what covers them.
+  if (/^\d{3}B$/.test(id)) return buschTier(id.slice(0, -1));
+  if (/^S\d+$|^703[A-F]$|^[23]\d\dO$/.test(id)) return 'suite';
+  if (/^(?:CCD|CH\d+|COM|MVP\d+|BET|VIPO|HOFO|CLKO|RST)$/.test(id)) return 'clubLevel';
   if (!/^\d+$/.test(id)) return null;
   const n = Number(id);
   if (n <= 111 || (n >= 189 && n <= 197)) return 'bleachers';
@@ -3326,10 +3334,9 @@ const natsSections = (...ids: string[]) => ids.map((n) => rysNats(`sections/${n}
 /** Seating ring of a Nationals Park chart section. */
 export function natsTier(id: string): string | null {
   if (/^[A-E]$/.test(id)) return 'terraClub';
-  if (/^(DC|HP)\d+$/.test(id)) return 'diamondClub';
-  if (/^SUITE\d+$/.test(id)) return 'suite';
-  // Party suites, the named clubs and center field's lettered blocks: no
-  // source says what covers them.
+  if (/^(?:DC|HP)\d+$|^C247\d[AB]$|^CB3[A-C]$|^DCT1$|^DCPATIO$/.test(id)) return 'diamondClub';
+  if (/^SUITE\d+$|^GGC[A-C]$|^SSS[A-C]$|^WASH\d+$|^KST7\d[AB]$/.test(id)) return 'suite';
+  if (/^100[K-Q]$/.test(id)) return 'outfield';
   if (!/^\d+$/.test(id)) return null;
   const n = Number(id);
   if (n <= 107) return 'outfield';
@@ -3703,9 +3710,7 @@ const OPACY_300_SKIPPING = ['306', '312', '318', '322', '326', '328', '334', '33
 /** Seating ring of a Camden Yards chart section. */
 export function opacyTier(id: string): string | null {
   if (/^STE\d+$|^S\d{4}$/.test(id)) return 'suite';
-  // The Terrace behind home is drawn as C31–C43 on the club's map; Rate Your
-  // Seats numbers it 31–43 (41 has no page, so it stays unrated).
-  if (id === 'C41') return null;
+  // The Terrace behind home is drawn as C31–C43 on the club's map (incl. C41).
   if (/^C\d+$/.test(id)) return opacyTier(id.slice(1));
   // The center-field deck and standing room: no source says what covers them.
   if (!/^\d+$/.test(id)) return null;
@@ -4011,10 +4016,9 @@ const petcoCover = (ids: readonly string[], soffitHeightFt: number) =>
 /** Seating ring of a Petco Park section. */
 export function petcoTier(id: string): string | null {
   if (/^[A-L]$/.test(id)) return 'lexusClub';
-  if (/^(PCS|TI|TR|TP|TL|GLS|WMS-)/.test(id)) return 'suite';
-  // Group areas, named suites, the wheelchair platform 225 and 222 (not on
-  // the club's 2026 drawing): no source places them or gives what covers them.
-  if (!/^\d+$/.test(id) || id === '225' || id === '222') return null;
+  if (/^(?:PCS|TI|TR|TP|TL|GLS|WMS-|VIP-PATIO|ENTERTAINMENT-SUITE|SOUTHWEST-ON-DECK-SUITE|FOUL-POLE-SUITE|TERRACE-LUXURY-BOX)/.test(id)) return 'suite';
+  if (id === '225') return 'wheelchair';
+  if (!/^\d+$/.test(id)) return null;
   const n = Number(id);
   if (n <= 106) return 'fieldVip';
   if (n === 111 || n === 125 || n === 127) return 'hundredCoverUnsourced';
@@ -4388,6 +4392,13 @@ const PETCO: StadiumStructure = {
       coverSourced: true,
       sources: ['https://mktg.mlbstatic.com/padres/documents/y2026/suites_map.pdf'],
     },
+    wheelchair: {
+      label: 'Accessible seating (Terrace 225)',
+      stand: { rows: 2, frontRowHeightFt: 42, rakeDeg: 0, backHeightFt: 134, backSetbackFt: 20 },
+      heightsSourced: false,
+      coverSourced: false,
+      sources: ['https://mktg.mlbstatic.com/padres/documents/y2026/suites_map.pdf'],
+    },
   },
   reviewedOn: '2026-11-11',
 };
@@ -4399,7 +4410,7 @@ const angelSections = (...ids: string[]) => ids.map((n) => rysAngel(`sections/${
 /** Seating ring of an Angel Stadium chart section. */
 export function angelTier(id: string): string | null {
   if (/^STE\d+$/.test(id)) return 'suite';
-  // The Legends boxes: no source gives their seats or what covers them.
+  if (/^LGNDS\d+$/.test(id)) return 'club';
   if (!/^\d{3}$/.test(id)) return null;
   const n = Number(id);
   if (n <= 135) return 'field';
@@ -4668,10 +4679,11 @@ const cover = (coveredFromRow: number, soffitHeightFt: number) => ({ overhang: {
 
 /** Seating ring of a Coors Field chart section. */
 export function coorsTier(id: string): string | null {
-  if (/^\d{1,2}$/.test(id)) return 'suite';
+  if (/^\d{1,2}$|^6[0-2][AB]$|^[24],\s*[35]/.test(id)) return 'suite';
+  if (/Picnic|Loft|Cabana|Pre-Game Deck|Warning Track|Mezzanine Deck/i.test(id)) return 'suite';
+  if (/Press Club|Clubhouse|Club Level Indoor|Mountain Ranch|Legacy Club/i.test(id)) return 'club';
   if (/^L\d{3}$/.test(id)) return 'upperFront';
   if (/^U\d{3}$/.test(id)) return 'upperBack';
-  // Clubs, decks and picnic areas: no source gives their seats or cover.
   if (!/^\d{3}$/.test(id)) return null;
   const n = Number(id);
   if (n <= 109) return 'rightBleachers';
@@ -5000,9 +5012,8 @@ const kauffmanSections = (...ids: string[]) => ids.map((n) => rysKauffman(`secti
 
 /** Seating ring of a Kauffman Stadium chart section. */
 export function kauffmanTier(id: string): string | null {
-  if (/^STE\d+[A-D]?$/.test(id)) return 'suite';
-  // Clubs, crown seats, dugout suites, tables and standing areas: no source
-  // gives their seats or cover.
+  if (/^STE\d+[A-D]?$|^DUGST[A-D]$|^HOFST\d+$|^DCBOX[A-F]$|^DCMVP\d+$|^DCTBLS$|^2\d\dTBLS$/.test(id)) return 'suite';
+  if (/^CROWN\d+$/.test(id)) return 'field';
   if (!/^\d{3}R?$/.test(id)) return null;
   const n = Number(id.slice(0, 3));
   if (n <= 106 || (n >= 150 && n < 200)) return 'outfield';
@@ -5308,8 +5319,8 @@ const gabpIds = (from: number, to: number) => Array.from({ length: to - from + 1
 /** Seating ring of a Great American Ball Park chart section. */
 export function gabpTier(id: string): string | null {
   if (/^\d{1,2}$/.test(id)) return 'diamond';
-  if (/^STE\d+$/.test(id)) return 'suite';
-  // Party areas, clubs, decks and the boxes: no source gives their seats or cover.
+  if (/^STE\d+$|^HRSUITE$/.test(id)) return 'suite';
+  if (/^(?:306BOX|307BOX|CAMBRIA|PRESSCLUB)$/.test(id)) return 'club';
   if (!/^\d{3}$/.test(id)) return null;
   const n = Number(id);
   if (n <= 106) return 'leftField';
@@ -5713,8 +5724,8 @@ const pncCover = (ids: readonly string[], soffitHeightFt: number) =>
 export function pncTier(id: string): string | null {
   if (/^\d{1,2}$/.test(id)) return 'field';
   if (/^(LUX|PS19)/.test(id)) return 'suite';
-  // Wheelchair platforms (WC), the VIP club, skull bar, porch and boxes: no
-  // source gives their seats or cover.
+  if (/WC$/.test(id)) return 'wheelchair';
+  if (id === 'VIP') return 'club';
   if (!/^\d{3}$/.test(id)) return null;
   const n = Number(id);
   if (n <= 132) return 'hundred';
@@ -5993,6 +6004,23 @@ const PNC: StadiumStructure = {
       coverSourced: true,
       sources: ['https://www.mlb.com/pirates/ballpark/seating-map/3d'],
     },
+    wheelchair: {
+      label: 'Accessible wheelchair seating (WC)',
+      // Platforms along the top of the 100s (under the club deck), 200s and
+      // 300s (under the upper roof). Field-level 1BWC/3BWC/14WC/OFWC are open.
+      stand: { rows: 1, frontRowHeightFt: 24, rakeDeg: 0, backHeightFt: 120, backSetbackFt: 8, overhang: { coveredFromRow: 1, soffitHeightFt: 38 } },
+      sections: {
+        '1BWC': { frontRowHeightFt: 2, backSetbackFt: 100, noCover: true },
+        '3BWC': { frontRowHeightFt: 2, backSetbackFt: 100, noCover: true },
+        '14WC': { frontRowHeightFt: 2, backSetbackFt: 100, noCover: true },
+        'OFWC': { frontRowHeightFt: 14, backHeightFt: 30, backSetbackFt: 40, noCover: true },
+        '132WC': { backSetbackFt: 20, noCover: true },
+        '134WC': { backSetbackFt: 20, noCover: true },
+      },
+      heightsSourced: false,
+      coverSourced: false,
+      sources: ['https://www.mlb.com/pirates/ballpark/seating-map/3d'],
+    },
   },
   reviewedOn: '2026-11-12',
 };
@@ -6018,9 +6046,9 @@ export function comericaTier(id: string): string | null {
   if (/^ST\d/.test(id)) return 'suite';
   if (/^TD\d/.test(id)) return 'tigerDen';
   if (/^1(1[67]|3[6-9]|4[01])[A-C]$/.test(id)) return 'terrace';
-  // The boxes in front of home (P, HPC), the lounges (L), the tables behind
-  // 112–114 (T), the right-field balconies and standing room: no source
-  // gives their seats or cover.
+  if (id === 'HPCADA') return 'wheelchair';
+  if (/^(?:HPC\d+|P12[5-9]|P130)$/.test(id)) return 'homePlateClub';
+  if (/^L\d{3}$/.test(id)) return comericaTier(id.slice(1));
   if (!/^\d{3}$/.test(id)) return null;
   const n = Number(id);
   if (n <= 106) return 'rightField';
@@ -6373,6 +6401,22 @@ const COMERICA: StadiumStructure = {
       coverSourced: true,
       sources: ['https://www.mlb.com/tigers/ballpark/seating-map'],
     },
+    homePlateClub: {
+      label: 'Home Plate Club & Premium Boxes (HPC, P125–P130)',
+      // Uncovered field-level seats directly behind home plate, in front of the
+      // lower bowl (front ~1 ft, 10° rake, upper roof 118 ft up ~110 ft back).
+      stand: { rows: 6, frontRowHeightFt: 1, rakeDeg: 10, backHeightFt: 118, backSetbackFt: 110 },
+      heightsSourced: false,
+      coverSourced: true,
+      sources: ['https://www.mlb.com/tigers/ballpark/seating-map'],
+    },
+    wheelchair: {
+      label: 'Accessible seating (HPCADA)',
+      stand: { rows: 1, frontRowHeightFt: 5, rakeDeg: 0, backHeightFt: 118, backSetbackFt: 100 },
+      heightsSourced: false,
+      coverSourced: true,
+      sources: ['https://www.mlb.com/tigers/ballpark/seating-map'],
+    },
   },
   reviewedOn: '2026-11-13',
 };
@@ -6393,10 +6437,8 @@ const progressiveCover = (ids: readonly string[], soffitHeightFt: number) =>
 
 /** Seating ring of a Progressive Field chart section. */
 export function progressiveTier(id: string): string | null {
-  if (/^STE\d/.test(id)) return 'suite';
-  // The boxes and clubs behind home (HPBOX, CC, CLNG, PC), the center-field
-  // boxes (1011–1014), the named suites and the standing areas: no source
-  // gives their seats or cover.
+  if (/^STE\d|^S\d{4}$|^\d{4}SUITE$/.test(id)) return 'suite';
+  if (/^(?:HPBOX|CC|CLNG|PC)\d+$/.test(id)) return 'club';
   if (!/^\d{3}$/.test(id)) return null;
   const n = Number(id);
   if (n <= 113) return 'rightField';
@@ -7036,8 +7078,7 @@ const RATE_EDGE_ROW: Record<string, number> = {
 
 /** Seating ring of a Rate Field chart section. */
 export function rateTier(id: string): string | null {
-  // The named clubs, decks and standing areas: no source gives their seats
-  // or cover.
+  if (/^(?:CIBC-SCOUT-CLUB|LEINENKUGELS-CRAFT-LODGE|RATE-CLUB|STADIUM-CLUB)$/.test(id)) return 'club';
   if (!/^\d{3}A?$/.test(id)) return null;
   const n = Number(id.slice(0, 3));
   if (n <= 105) return 'rightField';
@@ -7439,7 +7480,7 @@ export function chaseTier(id: string): string | null {
   if (/^1\d\d$/.test(id)) return 'lower';
   if (/^2\d\d$|^210[A-I]$/.test(id)) return 'club';
   if (/^3\d\d$/.test(id)) return 'upper';
-  // Wheelchair platforms (…W): no rows or cover listed.
+  if (/W$/.test(id)) return 'wheelchair';
   return null;
 }
 
@@ -7515,6 +7556,14 @@ const CHASE: StadiumStructure = {
       coverSourced: true,
       sources: [CHASE_RYS, CHASE_SHADE, CHASE_HEIGHT, CHASE_PHOTO, ...['300', '316', '323', '330'].map(chaseSection)],
     },
+    wheelchair: {
+      label: 'Accessible wheelchair seating (W)',
+      // Concourse-level accessible platforms along the 100s, 200s and 300s.
+      stand: { rows: 1, frontRowHeightFt: 35, rakeDeg: 0, backHeightFt: CHASE_ROOF_TOP, backSetbackFt: 10 },
+      heightsSourced: false,
+      coverSourced: false,
+      sources: [CHASE_RYS, CHASE_PHOTO],
+    },
   },
   reviewedOn: '2026-11-12',
 };
@@ -7569,7 +7618,9 @@ const daikinRange = (from: number, to: number) => Array.from({ length: to - from
 
 /** Seating ring of a Daikin Park chart section. */
 export function daikinTier(id: string): string | null {
-  if (/^([A-F]|AA|7[0-5])$/.test(id)) return 'box';
+  if (/^([A-F]|AA|7[0-5]|BATEBX)$/.test(id)) return 'box';
+  if (/^STE\d+$/.test(id)) return 'suite';
+  if (/^(?:UCP|GALCLB|205CLB)$/.test(id)) return 'club';
   if (/^10[0-4]$/.test(id)) return 'crawford';
   if (/^15\d$/.test(id)) return 'rightField';
   if (/^25\d$/.test(id)) return 'rightFieldUpper';
@@ -7776,6 +7827,13 @@ const DAIKIN: StadiumStructure = {
       coverSourced: true,
       sources: [DAIKIN_RYS, DAIKIN_HEIGHT, DAIKIN_PHOTO, ...['405', '410', '415', '420', '428', '434'].map(daikinSection), DAIKIN_LIDAR],
     },
+    suite: {
+      label: 'Suites (STE1–STE55)',
+      stand: { rows: 2, frontRowHeightFt: 52, rakeDeg: 0, backHeightFt: DAIKIN_ROOF_TOP, overhang: { coveredFromRow: 1, soffitHeightFt: 62, reachFt: SUITE_DECK_REACH_FT } },
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [DAIKIN_RYS, DAIKIN_PHOTO],
+    },
   },
   reviewedOn: '2026-11-12',
 };
@@ -7832,7 +7890,7 @@ export function loanDepotTier(id: string): string | null {
   }
   if (/^FL\d+$/.test(id)) return 'box';
   if (/^FS20\d[AB]$/.test(id)) return 'club';
-  // Suites, bars, standing areas: no rows or cover listed.
+  if (/^SUITE\d+$/.test(id)) return 'suite';
   return null;
 }
 
@@ -7908,6 +7966,13 @@ const LOANDEPOT: StadiumStructure = {
       coverSourced: true,
       sources: [LOANDEPOT_RYS, LOANDEPOT_SHADE, LOANDEPOT_PHOTO, ...['304', '309', '315', '320', '327'].map(loanDepotSection)],
     },
+    suite: {
+      label: 'Suites (SUITE1–SUITE42)',
+      stand: { rows: 2, frontRowHeightFt: 52, rakeDeg: 0, backHeightFt: LOANDEPOT_ROOF_TOP, overhang: { coveredFromRow: 1, soffitHeightFt: 62, reachFt: SUITE_DECK_REACH_FT } },
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [LOANDEPOT_RYS, LOANDEPOT_PHOTO],
+    },
   },
   reviewedOn: '2026-11-12',
 };
@@ -7971,6 +8036,7 @@ const amfamSections = (re: RegExp, deck: (id: string, rows: number) => number = 
 
 /** Seating ring of an American Family Field chart section. */
 export function amfamTier(id: string): string | null {
+  if (id === 'NMLC') return 'club';
   if (/^10[1-4]$/.test(id)) return 'bleachers';
   if (/^1\d\d$/.test(id)) return 'field';
   if (/^2\d\d$/.test(id)) return 'loge';
@@ -8120,11 +8186,11 @@ const tmobileIds = (from: number, to: number) => Array.from({ length: to - from 
 
 /** Seating ring of a T-Mobile Park chart section. */
 export function tmobileTier(id: string): string | null {
+  if (/^(?:25|27|33|35|36)$/.test(id)) return 'field';
   if (/^1[89]\d$/.test(id)) return 'bleachers';
   if (/^1\d\d$/.test(id)) return 'main';
-  if (/^2\d\d$/.test(id)) return 'club';
+  if (/^2\d\d(?:TB\d+|LG\d+)?$|^PL\d+$/.test(id)) return 'club';
   if (/^3\d\d$/.test(id)) return 'view';
-  // Field-level boxes, suites, decks and standing areas: no rows or cover listed.
   return null;
 }
 
@@ -8259,8 +8325,305 @@ const TMOBILE: StadiumStructure = {
       coverSourced: true,
       sources: [TMOBILE_RYS, TMOBILE_HEIGHT, TMOBILE_PHOTO, ...['306', '320', '330', '340', '344'].map(tmobileSection), TMOBILE_LIDAR],
     },
+    field: {
+      label: 'Field boxes (25–36)',
+      // Front-row field-level dugout boxes in front of the main bowl (uncovered).
+      stand: { rows: 6, frontRowHeightFt: 1, rakeDeg: 10, backHeightFt: 142, backSetbackFt: 110 },
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [TMOBILE_RYS, TMOBILE_PHOTO],
+    },
   },
   reviewedOn: '2026-11-12',
+};
+
+const ROGERS_RYS = 'https://www.rateyourseats.com/rogers-centre/seating/shaded-covered-seats';
+const ROGERS_SHADE = 'https://www.shadedseats.com/rogers-centre-shaded-seats/';
+const ROGERS_ROOF_TOP = 240;
+
+/** Seating ring of a Rogers Centre chart section. */
+export function rogersTier(id: string): string | null {
+  if (!/^\d+$/.test(id)) return null;
+  const n = Number(id);
+  if (n <= 32) return 'field';
+  if (n <= 103 || (n >= 146 && n <= 148)) return 'outfieldLower';
+  if (n <= 145) return 'lower';
+  if (n <= 207 || (n >= 241 && n <= 244)) return 'clubCorner';
+  if (n <= 240) return 'club';
+  if (n <= 498) return 'suite';
+  if (n >= 518 && n <= 530) return 'upperHome';
+  return 'upper';
+}
+
+/**
+ * Rogers Centre (1989; 100-level bowl rebuilt 2024), with the retractable roof
+ * open. Field-level boxes (1–5, 16–32), 100-level lower bowl (101–148; back
+ * rows of infield/foul sections 108–145 sit beneath the 200-level overhang),
+ * 200-level club/mezzanine (204–244; back rows from ~row 8 under the 300/400
+ * suite & 500-level overhang), 300/400-level enclosed suites (300–498), and
+ * steep 500-level upper deck (508–540) framed by the fixed dome shell (~240 ft
+ * top behind home). Heights are architectural estimates; row cover follows
+ * Rate Your Seats and ShadedSeats.
+ */
+const ROGERS: StadiumStructure = {
+  stadiumId: 'bluejays',
+  park: { roof: 'retractable', farRimHeightFt: ROGERS_ROOF_TOP, fieldCrossingFt: 480 },
+  tierOf: rogersTier,
+  tiers: {
+    field: {
+      label: 'Field boxes & TD Lounge (1–32)',
+      stand: { rows: 12, frontRowHeightFt: 3, rakeDeg: 14, backHeightFt: ROGERS_ROOF_TOP, backSetbackFt: 85 },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [ROGERS_RYS, ROGERS_SHADE],
+    },
+    lower: {
+      label: '100 level infield & lines (108–145)',
+      // Back rows (from ~row 17 of 24) sit beneath the 200-level overhang
+      // (floor at row 17 ≈ 21.2 ft; 200-level underside ≈ 33 ft, front ≈ 38 ft).
+      stand: {
+        rows: 24,
+        frontRowHeightFt: 6,
+        rakeDeg: 19,
+        deckFrontFt: 38,
+        backHeightFt: ROGERS_ROOF_TOP,
+        backSetbackFt: 25,
+        overhang: { coveredFromRow: 17, soffitHeightFt: 33 },
+      },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [ROGERS_RYS, ROGERS_SHADE],
+    },
+    outfieldLower: {
+      label: '100 level outfield (101–103, 146–148)',
+      stand: { rows: 24, frontRowHeightFt: 10, rakeDeg: 19, backHeightFt: 75, backSetbackFt: 15 },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [ROGERS_RYS, ROGERS_SHADE],
+    },
+    club: {
+      label: '200 level club & mezzanine (210–240)',
+      // Back rows from ~row 8 of 14 sit beneath the 300/400 suite overhang
+      // (floor at row 8 ≈ 45.8 ft; underside ≈ 58 ft, front ≈ 64 ft).
+      stand: {
+        rows: 14,
+        frontRowHeightFt: 38,
+        rakeDeg: 22,
+        deckFrontFt: 64,
+        backHeightFt: ROGERS_ROOF_TOP,
+        backSetbackFt: 12,
+        overhang: { coveredFromRow: 8, soffitHeightFt: 58 },
+      },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [ROGERS_RYS, ROGERS_SHADE],
+    },
+    clubCorner: {
+      label: '200 level outfield corners (204–207, 241–244)',
+      stand: {
+        rows: 14,
+        frontRowHeightFt: 38,
+        rakeDeg: 22,
+        deckFrontFt: 64,
+        backHeightFt: 180,
+        backSetbackFt: 15,
+        overhang: { coveredFromRow: 10, soffitHeightFt: 60 },
+      },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [ROGERS_RYS, ROGERS_SHADE],
+    },
+    suite: {
+      label: '300 & 400 level suites',
+      stand: {
+        rows: 4,
+        frontRowHeightFt: 62,
+        rakeDeg: 10,
+        backHeightFt: ROGERS_ROOF_TOP,
+        overhang: { coveredFromRow: 1, soffitHeightFt: 76, reachFt: SUITE_DECK_REACH_FT },
+      },
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [ROGERS_RYS],
+    },
+    upperHome: {
+      label: '500 level behind home (518–530)',
+      // Steep upper deck behind home plate; back rows sit under the fixed
+      // dome shell edge (floor at row 15 ≈ 110.7 ft; arch underside ≈ 145 ft).
+      stand: {
+        rows: 20,
+        frontRowHeightFt: 88,
+        rakeDeg: 32,
+        treadFt: 2.6,
+        backHeightFt: ROGERS_ROOF_TOP,
+        backSetbackFt: 0,
+        overhang: { coveredFromRow: 15, soffitHeightFt: 145 },
+      },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [ROGERS_RYS, ROGERS_SHADE],
+    },
+    upper: {
+      label: '500 level upper deck (508–517, 531–540)',
+      stand: {
+        rows: 20,
+        frontRowHeightFt: 88,
+        rakeDeg: 32,
+        treadFt: 2.6,
+        backHeightFt: ROGERS_ROOF_TOP,
+        backSetbackFt: 10,
+      },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [ROGERS_RYS, ROGERS_SHADE],
+    },
+  },
+  reviewedOn: '2026-12-01',
+};
+
+const GLOBE_LIFE_RYS = 'https://www.rateyourseats.com/globe-life-field/seating/shaded-covered-seats';
+const GLOBE_LIFE_SHADE = 'https://www.shadedseats.com/globe-life-field-shaded-seats/';
+const GLOBE_LIFE_ROOF_TOP = 210;
+
+/** Seating ring of a Globe Life Field chart section. */
+export function globeLifeTier(id: string): string | null {
+  if (/^(?:HFS|LS|HOFS|PS|SB|FS|CS)\d/.test(id)) return 'suite';
+  if (/^DCLUB\d+$/.test(id)) return 'clubSuite';
+  if (!/^\d+$/.test(id)) return null;
+  const n = Number(id);
+  if (n <= 33) return 'field';
+  if (n <= 128) return 'lower';
+  if (n <= 142) return 'outfieldLower';
+  if (n <= 244) return 'club';
+  return 'upper';
+}
+
+/**
+ * Globe Life Field (2020), with the retractable roof open (most summer games
+ * are played roof-closed). Field boxes (1–33), main concourse lower bowl
+ * (101–142; back rows of 101–128 under the 200-level mezzanine overhang),
+ * 200-level mezzanine/club (201–244; back rows from ~row 8 under the upper
+ * concourse overhang), concourse/field/luxury suites (FS*, CS*, DCLUB*, HFS*,
+ * LS*, HOFS*, PS*, SB*), and 300-level upper concourse (301–326) under the
+ * permanent roof truss canopy (~210 ft high). Heights are architectural
+ * estimates; cover follows Rate Your Seats and ShadedSeats.
+ */
+const GLOBE_LIFE: StadiumStructure = {
+  stadiumId: 'rangers',
+  park: { roof: 'retractable', farRimHeightFt: GLOBE_LIFE_ROOF_TOP, fieldCrossingFt: 470 },
+  tierOf: globeLifeTier,
+  tiers: {
+    field: {
+      label: 'Field boxes (1–33)',
+      stand: { rows: 12, frontRowHeightFt: 3, rakeDeg: 14, backHeightFt: GLOBE_LIFE_ROOF_TOP, backSetbackFt: 65 },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [GLOBE_LIFE_RYS, GLOBE_LIFE_SHADE],
+    },
+    lower: {
+      label: 'Main concourse infield & lines (101–128)',
+      // Back rows from ~row 16 of 24 sit under the 200-level mezzanine overhang
+      // (floor at row 16 ≈ 24.2 ft; underside ≈ 36 ft, front ≈ 42 ft).
+      stand: {
+        rows: 24,
+        frontRowHeightFt: 10,
+        rakeDeg: 19,
+        deckFrontFt: 42,
+        backHeightFt: GLOBE_LIFE_ROOF_TOP,
+        backSetbackFt: 20,
+        overhang: { coveredFromRow: 16, soffitHeightFt: 36 },
+      },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [GLOBE_LIFE_RYS, GLOBE_LIFE_SHADE],
+    },
+    outfieldLower: {
+      label: 'Main concourse outfield (129–142)',
+      stand: { rows: 24, frontRowHeightFt: 10, rakeDeg: 19, backHeightFt: 120, backSetbackFt: 25 },
+      sections: Object.fromEntries(
+        ['129', '130', '131', '132', '133', '134'].map((id) => [
+          id,
+          { overhang: { coveredFromRow: 18, soffitHeightFt: 38 } },
+        ]),
+      ),
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [GLOBE_LIFE_RYS, GLOBE_LIFE_SHADE],
+    },
+    club: {
+      label: '200 level mezzanine & club (201–244)',
+      // Back rows from ~row 8 of 14 sit under the upper concourse overhang
+      // (floor at row 8 ≈ 50.6 ft; underside ≈ 64 ft, front ≈ 70 ft).
+      stand: {
+        rows: 14,
+        frontRowHeightFt: 42,
+        rakeDeg: 24,
+        deckFrontFt: 70,
+        backHeightFt: GLOBE_LIFE_ROOF_TOP,
+        backSetbackFt: 10,
+        overhang: { coveredFromRow: 8, soffitHeightFt: 64 },
+      },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [GLOBE_LIFE_RYS, GLOBE_LIFE_SHADE],
+    },
+    clubSuite: {
+      label: 'Concourse & dugout clubs (CS201–CS243, DCLUB)',
+      stand: {
+        rows: 6,
+        frontRowHeightFt: 40,
+        rakeDeg: 12,
+        backHeightFt: GLOBE_LIFE_ROOF_TOP,
+        overhang: { coveredFromRow: 1, soffitHeightFt: 54, reachFt: SUITE_DECK_REACH_FT },
+      },
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [GLOBE_LIFE_RYS],
+    },
+    upper: {
+      label: '300 level upper concourse (301–326)',
+      // Upper bowl under the permanent retractable roof truss frame
+      // (floor at row 11 ≈ 93.6 ft; roof truss underside ≈ 140 ft).
+      stand: {
+        rows: 20,
+        frontRowHeightFt: 78,
+        rakeDeg: 31,
+        treadFt: 2.6,
+        backHeightFt: GLOBE_LIFE_ROOF_TOP,
+        backSetbackFt: 0,
+        overhang: { coveredFromRow: 11, soffitHeightFt: 140 },
+      },
+      rowsFromMap: true,
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [GLOBE_LIFE_RYS, GLOBE_LIFE_SHADE],
+    },
+    suite: {
+      label: 'Suites',
+      stand: {
+        rows: 4,
+        frontRowHeightFt: 52,
+        rakeDeg: 8,
+        backHeightFt: GLOBE_LIFE_ROOF_TOP,
+        overhang: { coveredFromRow: 1, soffitHeightFt: 65, reachFt: SUITE_DECK_REACH_FT },
+      },
+      heightsSourced: false,
+      coverSourced: true,
+      sources: [GLOBE_LIFE_RYS],
+    },
+  },
+  reviewedOn: '2026-12-01',
 };
 
 export const STADIUM_STRUCTURES: Readonly<Record<string, StadiumStructure>> = {
@@ -8291,6 +8654,8 @@ export const STADIUM_STRUCTURES: Readonly<Record<string, StadiumStructure>> = {
   marlins: LOANDEPOT,
   brewers: AMFAM,
   mariners: TMOBILE,
+  bluejays: ROGERS,
+  rangers: GLOBE_LIFE,
 };
 
 export function getStadiumStructure(stadiumId: string): StadiumStructure | undefined {

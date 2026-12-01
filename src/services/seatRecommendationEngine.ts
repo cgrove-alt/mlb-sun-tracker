@@ -4,10 +4,13 @@
  */
 
 import { Stadium } from '../data/stadiums';
+import { getStadiumStructure } from '../data/stadiumStructures';
 import { DetailedSection, Obstruction3D } from '../types/stadium-complete';
 import { WeatherData } from './weatherApi';
-import { calculateSectionShadow } from '../utils/advancedShadowCalculator';
-import { getSunPosition } from '../utils/sunCalculations';
+import { directSunPercent, sectionCompassAngle, type SeatingLevel } from '../utils/bowlGeometry';
+import { sampleOffsets, standFor } from '../utils/gameShade';
+import { rowLight, shadedFraction } from '../utils/shadeEngine';
+import { getSolarPosition } from '../utils/solarPosition';
 import { stadiumLocalDateAndTimeToUTC } from '../utils/stadiumTime';
 
 export interface UserPreferences {
@@ -81,17 +84,20 @@ export class SeatRecommendationEngine {
       minutes,
       stadium.timezone || 'UTC',
     );
-    const sunPosition = getSunPosition(gameDateTime, stadium.latitude, stadium.longitude);
+    const gameSunSamples = sampleOffsets().map((m) =>
+      getSolarPosition(new Date(gameDateTime.getTime() + m * 60_000), stadium.latitude, stadium.longitude),
+    );
     
     // Score each section
     sections.forEach(section => {
-      const score = this.scoreSection(section, preferences, context, sunPosition);
+      const shadeSummary = this.computeSectionShade(section, stadium, gameSunSamples);
+      const score = this.scoreSection(section, preferences, context, shadeSummary);
       const recommendation = this.buildRecommendation(
         section,
         score,
         preferences,
         context,
-        sunPosition
+        shadeSummary
       );
       recommendations.push(recommendation);
     });
@@ -110,22 +116,75 @@ export class SeatRecommendationEngine {
   }
 
   /**
+   * Compute canonical game-window shade (0–100% shaded / 0–100% sun exposure)
+   * using `shadeEngine.ts` + `stadiumStructures.ts` when profiled, falling back
+   * to `bowlGeometry.ts` `directSunPercent` otherwise. Always honors fixed roofs.
+   */
+  private computeSectionShade(
+    section: DetailedSection,
+    stadium: Stadium,
+    sunSamples: readonly { azimuthDegrees: number; altitudeDegrees: number }[],
+  ): { shadowPercentage: number; sunExposure: number } {
+    if (stadium.roof === 'fixed' || sunSamples.every((s) => s.altitudeDegrees <= 0)) {
+      return { shadowPercentage: 100, sunExposure: 0 };
+    }
+
+    const structure = getStadiumStructure(stadium.id);
+    const resolved = structure ? standFor(structure, section.id, section.rows?.length) : null;
+    if (structure && resolved) {
+      const facing = section.standCompass ?? sectionCompassAngle(section, stadium.orientation);
+      const faces = section.standFaces?.length ? section.standFaces : [facing];
+      const park = { ...structure.park, roof: stadium.roof };
+      let shadeSum = 0;
+      for (const s of sunSamples) {
+        const frac =
+          faces.reduce(
+            (acc, face) =>
+              acc +
+              shadedFraction(
+                rowLight(resolved.stand, face, park, {
+                  azimuthDeg: s.azimuthDegrees,
+                  altitudeDeg: s.altitudeDegrees,
+                }),
+              ),
+            0,
+          ) / faces.length;
+        shadeSum += frac;
+      }
+      const shadowPercentage = Math.round((shadeSum / sunSamples.length) * 100);
+      return { shadowPercentage, sunExposure: 100 - shadowPercentage };
+    }
+
+    // Unprofiled fallback: average geometric direct-sun exposure across the game.
+    const compass = section.standCompass ?? sectionCompassAngle(section, stadium.orientation);
+    const sunAvg =
+      sunSamples.reduce(
+        (acc, s) =>
+          acc +
+          directSunPercent({
+            sunAltitudeDeg: s.altitudeDegrees,
+            sunAzimuthDeg: s.azimuthDegrees,
+            sectionCompassDeg: compass,
+            level: section.level as SeatingLevel,
+          }),
+        0,
+      ) / sunSamples.length;
+    const sunExposure = Math.round(Math.max(0, Math.min(100, sunAvg)));
+    return { shadowPercentage: 100 - sunExposure, sunExposure };
+  }
+
+  /**
    * Score a section based on preferences
    */
   private scoreSection(
     section: DetailedSection,
     preferences: UserPreferences,
     context: RecommendationContext,
-    sunPosition: any
+    shadowResult: { shadowPercentage: number; sunExposure: number }
   ): number {
     let score = 50; // Base score
     
-    // Sun exposure scoring
-    const shadowResult = calculateSectionShadow(
-      section,
-      sunPosition,
-      context.obstructions
-    );
+    // Sun exposure scoring (pure geometry; cloud cover does not move shadow lines)
     const sunExposureScore = this.scoreSunExposure(
       shadowResult.sunExposure,
       preferences.sunPreference,
@@ -178,10 +237,11 @@ export class SeatRecommendationEngine {
   private scoreSunExposure(
     exposure: number,
     preference: UserPreferences['sunPreference'],
-    weather: WeatherData
+    _weather: WeatherData
   ): number {
-    // Adjust for weather conditions
-    const effectiveExposure = exposure * (1 - weather.cloudCover / 100);
+    // Score against geometric sun exposure directly so cloudy forecasts never
+    // mask sun-baked seats as shaded.
+    const effectiveExposure = exposure;
     
     switch (preference) {
       case 'love-sun':
@@ -234,41 +294,38 @@ export class SeatRecommendationEngine {
   ): number {
     if (preference === 'any') return 75;
     
-    const angle = section.baseAngle;
+    // Stadium-local baseAngle convention (matches bowlGeometry.ts & all MLB section files):
+    //   0° = first base line, 90° = center field, 180° = third base line, 270° = behind home plate.
+    const angle = ((section.baseAngle % 360) + 360) % 360;
     let viewScore = 0;
     
     switch (preference) {
       case 'home-plate':
-        // Behind home plate: 160-200 degrees
-        if (angle >= 160 && angle <= 200) viewScore = 100;
-        else if (angle >= 140 && angle <= 220) viewScore = 70;
+        // Behind home plate: 245°–295° core, 225°–315° wide.
+        if (angle >= 245 && angle <= 295) viewScore = 100;
+        else if (angle >= 225 && angle <= 315) viewScore = 70;
         else viewScore = 30;
         break;
       
       case 'first-base':
-        // First base side: 0-90 degrees
-        if (angle >= 0 && angle <= 90) viewScore = 100;
-        else if (angle >= 315 || angle <= 120) viewScore = 70;
+        // First base line: wraps across 0° (315°–45° core, 295°–65° wide).
+        if (angle >= 315 || angle <= 45) viewScore = 100;
+        else if (angle >= 295 || angle <= 65) viewScore = 70;
         else viewScore = 30;
         break;
       
       case 'third-base':
-        // Third base side: 270-360 degrees
-        if (angle >= 270 && angle <= 360) viewScore = 100;
-        // Wider band 240°–30°, which wraps through 0°/360°. This needs `||`:
-        // with `&&` no angle can satisfy both bounds, so this branch was dead
-        // and every near-third-base section fell through to the 30 fallback.
-        else if (angle >= 240 || angle <= 30) viewScore = 70;
+        // Third base line: 135°–225° core, 115°–245° wide.
+        if (angle >= 135 && angle <= 225) viewScore = 100;
+        else if (angle >= 115 && angle <= 245) viewScore = 70;
         else viewScore = 30;
         break;
       
       case 'outfield':
-        // Outfield: 30-150 or 210-330 degrees
-        if ((angle >= 30 && angle <= 150) || (angle >= 210 && angle <= 330)) {
-          viewScore = 100;
-        } else {
-          viewScore = 50;
-        }
+        // Outfield (RF → CF → LF): 45°–135° core, 30°–150° wide.
+        if (angle >= 45 && angle <= 135) viewScore = 100;
+        else if (angle >= 30 && angle <= 150) viewScore = 70;
+        else viewScore = 50;
         break;
     }
     
@@ -385,8 +442,9 @@ export class SeatRecommendationEngine {
     // Covered sections protect from sun/rain
     if (section.covered) score += 10;
     
-    // Sections behind protective netting
-    if (section.baseAngle >= 160 && section.baseAngle <= 200) score += 5;
+    // Sections behind protective netting (behind home plate: 240°–300°)
+    const normAngle = ((section.baseAngle % 360) + 360) % 360;
+    if (normAngle >= 240 && normAngle <= 300) score += 5;
     
     return score;
   }
@@ -418,13 +476,8 @@ export class SeatRecommendationEngine {
     score: number,
     preferences: UserPreferences,
     context: RecommendationContext,
-    sunPosition: any
+    shadowResult: { shadowPercentage: number; sunExposure: number }
   ): SeatRecommendation {
-    const shadowResult = calculateSectionShadow(
-      section,
-      sunPosition,
-      context.obstructions
-    );
     
     const reasoning: string[] = [];
     const pros: string[] = [];
@@ -528,14 +581,14 @@ export class SeatRecommendationEngine {
   }
 
   private getViewDescription(section: DetailedSection): string {
-    const angle = section.baseAngle;
+    const angle = ((section.baseAngle % 360) + 360) % 360;
     
-    if (angle >= 160 && angle <= 200) return 'Behind home plate view';
-    if (angle >= 0 && angle <= 90) return 'First base line view';
-    if (angle >= 270 && angle <= 360) return 'Third base line view';
-    if (angle >= 90 && angle <= 160) return 'Right field view';
-    if (angle >= 200 && angle <= 270) return 'Left field view';
-    return 'Outfield view';
+    if (angle >= 245 && angle <= 295) return 'Behind home plate view';
+    if (angle >= 295 || angle <= 45) return 'First base line view';
+    if (angle > 45 && angle <= 75) return 'Right field view';
+    if (angle > 75 && angle <= 105) return 'Center field view';
+    if (angle > 105 && angle < 135) return 'Left field view';
+    return 'Third base line view';
   }
 
   private estimateTemperature(

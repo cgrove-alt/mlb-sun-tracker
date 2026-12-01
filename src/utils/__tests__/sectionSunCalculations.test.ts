@@ -92,10 +92,15 @@ describe('isSectionInSun', () => {
     expect(isSectionInSun(sec, 290, 0, RATE_FIELD_ORIENTATION)).toBe(false);
   });
 
-  it('is false for covered sections at moderate sun', () => {
-    const sec = coveredUpper('cov', FIRST_BASE_SIDE);
-    expect(isSectionInSun(sec, 180, 45, RATE_FIELD_ORIENTATION)).toBe(false);
-    expect(isSectionInSun(sec, 180, 60, RATE_FIELD_ORIENTATION)).toBe(false);
+  it('is false for covered sections at high overhead sun or sun behind the stand', () => {
+    const sec = coveredUpper('cov', FIRST_BASE_SIDE); // Rate Field 1B = compass 210°
+    // High overhead sun is blocked by the roof above the seats.
+    expect(isSectionInSun(sec, 30, 60, RATE_FIELD_ORIENTATION)).toBe(false);
+    expect(isSectionInSun(sec, 30, 75, RATE_FIELD_ORIENTATION)).toBe(false);
+    // Low sun behind the stand (az 210°) is blocked by the stand and roof.
+    expect(isSectionInSun(sec, 210, 20, RATE_FIELD_ORIENTATION)).toBe(false);
+    // Low front-facing sun (az 30°, directly across the bowl) can sneak under the lip.
+    expect(isSectionInSun(sec, 30, 15, RATE_FIELD_ORIENTATION)).toBe(true);
   });
 
   it('is true for any uncovered section above the horizon', () => {
@@ -116,10 +121,14 @@ describe('getSectionSunExposure', () => {
     expect(getSectionSunExposure(sec, -5, 290, RATE_FIELD_ORIENTATION)).toBe(0);
   });
 
-  it('returns 0 for covered sections at moderate sun', () => {
-    expect(
-      getSectionSunExposure(coveredUpper('c', FIRST_BASE_SIDE), 45, 180, RATE_FIELD_ORIENTATION),
-    ).toBe(0);
+  it('blocks high overhead sun and sun-behind on covered sections, admitting only low front-facing sun', () => {
+    const cov = coveredUpper('c', FIRST_BASE_SIDE); // Rate Field 1B = compass 210°
+    // High sun (60°) or sun behind (210°) → fully shaded under roof.
+    expect(getSectionSunExposure(cov, 60, 30, RATE_FIELD_ORIENTATION)).toBe(0);
+    expect(getSectionSunExposure(cov, 45, 210, RATE_FIELD_ORIENTATION)).toBe(0);
+    expect(getSectionSunExposure(cov, 20, 210, RATE_FIELD_ORIENTATION)).toBe(0);
+    // Low front-facing sun (15° from opposite side, az 30°) sneaks under the overhang lip.
+    expect(getSectionSunExposure(cov, 15, 30, RATE_FIELD_ORIENTATION)).toBeGreaterThan(0);
   });
 
   // PRIMARY REGRESSION — the user-reported case.

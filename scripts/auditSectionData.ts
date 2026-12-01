@@ -21,6 +21,13 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as crypto from 'crypto';
 import { MLB_STADIUMS, Stadium } from '../src/data/stadiums';
+import { NFL_STADIUMS } from '../src/data/nflStadiums';
+import { ALL_MILB_STADIUMS } from '../src/data/milbStadiums';
+import { ALL_UNIFIED_VENUES } from '../src/data/unifiedVenues';
+import { getMiLBTeamMapping } from '../src/data/milbTeamMapping';
+import { MILB_FIELD_DIRECTIONS } from '../src/data/milbOrientationMeasurements';
+import { STADIUM_STRUCTURES, getStadiumStructure } from '../src/data/stadiumStructures';
+import { standFor } from '../src/utils/gameShade';
 import {
   getStadiumSections,
   hasSpecificData,
@@ -356,6 +363,109 @@ async function main(): Promise<void> {
   const geometryEvidenceErrors = auditStadiumGeometryEvidenceRegistry();
   console.log(`  Geometry evidence:  ${Object.keys(STADIUM_GEOMETRY_EVIDENCE).length} registered candidate park(s), ${geometryEvidenceErrors.length} integrity error(s)`);
 
+  // ---- Cross-league data integrity, MLB structure coverage & MiLB mapping ----
+  const structureErrors: string[] = [];
+  for (const stadium of MLB_STADIUMS) {
+    const struct = getStadiumStructure(stadium.id);
+    if (stadium.roof !== 'fixed' && !(stadium.id in STADIUM_STRUCTURES)) {
+      structureErrors.push(`${stadium.id}: missing explicit StadiumStructure profile`);
+    }
+    const sections = await getStadiumSections(stadium.id, 'MLB');
+    for (const s of sections) {
+      if (struct) {
+        if (s.level !== 'standing' && struct.tierOf(s.id) === null) {
+          structureErrors.push(`${stadium.id}/${s.id}: non-standing section unmapped in stadiumStructures`);
+        }
+        const res = standFor(struct, s.id, s.rows?.length);
+        if (res?.stand.overhang && res.stand.overhang.coveredFromRow > res.stand.rows) {
+          structureErrors.push(`${stadium.id}/${s.id}: coveredFromRow (${res.stand.overhang.coveredFromRow}) > rows (${res.stand.rows})`);
+        }
+      }
+      if (s.standCompass !== undefined) {
+        const center = s.baseAngle + s.angleSpan / 2;
+        const radialCompass = normalize360(stadium.orientation + (90 - center));
+        const diff = Math.abs(smallestSignedAngleDiff(s.standCompass, radialCompass));
+        if (diff > 135) {
+          structureErrors.push(`${stadium.id}/${s.id}: inverted standCompass (${s.standCompass.toFixed(1)}° vs outward radial ${radialCompass.toFixed(1)}°, diff=${diff.toFixed(1)}°)`);
+        }
+      }
+    }
+  }
+
+  const unifiedErrors: string[] = [];
+  const expectedTotal = MLB_STADIUMS.length + NFL_STADIUMS.length + ALL_MILB_STADIUMS.length;
+  if (ALL_UNIFIED_VENUES.length !== expectedTotal) {
+    unifiedErrors.push(`ALL_UNIFIED_VENUES has ${ALL_UNIFIED_VENUES.length} entries, expected ${expectedTotal}`);
+  }
+  const unifiedById = new Map(ALL_UNIFIED_VENUES.map((v) => [v.id, v]));
+  for (const s of MLB_STADIUMS) {
+    const u = unifiedById.get(s.id);
+    if (!u) { unifiedErrors.push(`MLB ${s.id}: missing from unifiedVenues`); continue; }
+    if (Math.abs(u.latitude - s.latitude) > 0.0005 || Math.abs(u.longitude - s.longitude) > 0.0005) {
+      unifiedErrors.push(`MLB ${s.id}: coord drift in unifiedVenues`);
+    }
+    if (u.orientation !== s.orientation || u.seatingGeometry?.primarySeatingAngle !== s.orientation) {
+      unifiedErrors.push(`MLB ${s.id}: orientation drift in unifiedVenues`);
+    }
+    if (u.timezone !== s.timezone || u.name !== s.name || u.team !== s.team || u.city !== s.city || u.state !== s.state || u.roof !== s.roof) {
+      unifiedErrors.push(`MLB ${s.id}: metadata drift in unifiedVenues`);
+    }
+  }
+  for (const s of NFL_STADIUMS) {
+    const u = unifiedById.get(s.id);
+    if (!u) { unifiedErrors.push(`NFL ${s.id}: missing from unifiedVenues`); continue; }
+    if (Math.abs(u.latitude - s.latitude) > 0.0005 || Math.abs(u.longitude - s.longitude) > 0.0005) {
+      unifiedErrors.push(`NFL ${s.id}: coord drift in unifiedVenues`);
+    }
+    if (u.orientation !== s.orientation || u.seatingGeometry?.primarySeatingAngle !== s.orientation) {
+      unifiedErrors.push(`NFL ${s.id}: orientation drift in unifiedVenues`);
+    }
+    if (
+      u.timezone !== s.timezone || u.name !== s.name || u.team !== s.team ||
+      u.city !== s.city || u.state !== s.state || u.roof !== s.roof ||
+      u.roofTranslucency !== s.roofTranslucency || u.sunGlareNote !== s.sunGlareNote ||
+      u.canopyCoveragePct !== s.canopyCoveragePct
+    ) {
+      unifiedErrors.push(`NFL ${s.id}: metadata/roof drift in unifiedVenues`);
+    }
+  }
+  const milbMappingErrors: string[] = [];
+  for (const s of ALL_MILB_STADIUMS) {
+    const u = unifiedById.get(s.id);
+    if (!u) { unifiedErrors.push(`MiLB ${s.id}: missing from unifiedVenues`); }
+    else {
+      if (Math.abs(u.latitude - s.latitude) > 0.0005 || Math.abs(u.longitude - s.longitude) > 0.0005) {
+        unifiedErrors.push(`MiLB ${s.id}: coord drift in unifiedVenues`);
+      }
+      if (u.orientation !== s.orientation || u.seatingGeometry?.primarySeatingAngle !== s.orientation) {
+        unifiedErrors.push(`MiLB ${s.id}: orientation drift in unifiedVenues`);
+      }
+      if (u.timezone !== s.timezone || u.name !== s.name || u.team !== s.team || u.city !== s.city || u.state !== s.state || u.level !== s.level) {
+        unifiedErrors.push(`MiLB ${s.id}: metadata drift in unifiedVenues`);
+      }
+    }
+    const mapping = getMiLBTeamMapping(s.id);
+    if (!mapping) {
+      milbMappingErrors.push(`MiLB ${s.id}: missing from milbTeamMapping`);
+    } else if (mapping.venueId !== s.venueId || mapping.teamId <= 0) {
+      milbMappingErrors.push(`MiLB ${s.id}: mapping venueId=${mapping.venueId}/teamId=${mapping.teamId} vs stadium venueId=${s.venueId}`);
+    }
+    const dir = MILB_FIELD_DIRECTIONS[s.id];
+    if (!dir) {
+      milbMappingErrors.push(`MiLB ${s.id}: missing from MILB_FIELD_DIRECTIONS`);
+    } else if (dir.orientation !== s.orientation || Math.abs(dir.mound[0] - s.latitude) > 0.001 || Math.abs(dir.mound[1] - s.longitude) > 0.001) {
+      milbMappingErrors.push(`MiLB ${s.id}: milbStadiums disagrees with MILB_FIELD_DIRECTIONS`);
+    }
+  }
+  const pb = getMiLBTeamMapping('palm-beach-cardinals');
+  const jup = getMiLBTeamMapping('jupiter-hammerheads');
+  if (!pb || !jup || pb.venueId !== 2520 || jup.venueId !== 2520 || pb.teamId === jup.teamId) {
+    milbMappingErrors.push('MiLB shared venue Roger Dean (palm-beach-cardinals / jupiter-hammerheads) mapping invalid');
+  }
+  console.log(`  MLB structure prof.: ${Object.keys(STADIUM_STRUCTURES).length}/30 profiled, ${structureErrors.length} integrity error(s)`);
+  console.log(`  Unified venues sync: ${ALL_UNIFIED_VENUES.length}/${expectedTotal} venues, ${unifiedErrors.length} drift error(s)`);
+  console.log(`  MiLB team mapping:   ${ALL_MILB_STADIUMS.length} teams, ${milbMappingErrors.length} mapping/measurement error(s)`);
+
   // ---- hard errors vs warnings; strict exit ----
   const hardErrors: string[] = [];
   for (const a of audits) {
@@ -368,6 +478,15 @@ async function main(): Promise<void> {
   }
   for (const error of geometryEvidenceErrors) {
     hardErrors.push(`geometry evidence: ${error}`);
+  }
+  for (const error of structureErrors) {
+    hardErrors.push(`structure: ${error}`);
+  }
+  for (const error of unifiedErrors) {
+    hardErrors.push(`unifiedVenues: ${error}`);
+  }
+  for (const error of milbMappingErrors) {
+    hardErrors.push(`milbMapping: ${error}`);
   }
 
   console.log('');

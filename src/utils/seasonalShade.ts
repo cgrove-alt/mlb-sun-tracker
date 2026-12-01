@@ -40,7 +40,7 @@ export function peakSunAltitude(
   latitude: number,
   longitude: number,
   month: number,
-  year = 2025,
+  year = 2026,
 ): number {
   let peak = -90;
   // Every 10 minutes across the day, in UTC — enough resolution that the
@@ -58,7 +58,7 @@ export function seasonalSunFacts(
   latitude: number,
   longitude: number,
   months: readonly number[],
-  year = 2025,
+  year = 2026,
 ): SeasonalSunFacts[] {
   const peaks = months.map(m => ({ month: m, peakAltitudeDeg: peakSunAltitude(latitude, longitude, m, year) }));
   const highest = Math.max(...peaks.map(p => p.peakAltitudeDeg));
@@ -116,7 +116,7 @@ export function buildSeasonalShadeCopy(
   longitude: number,
   stadiumName: string,
   months: readonly number[],
-  year = 2025,
+  year = 2026,
 ): Array<{ month: number; name: string; peakAltitudeDeg: number; note: string }> {
   const facts = seasonalSunFacts(latitude, longitude, months, year);
   return facts.map(f => ({

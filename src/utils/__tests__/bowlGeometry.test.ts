@@ -199,8 +199,23 @@ describe('backStructureShadeFraction — the deep-shade mechanism', () => {
 });
 
 describe('overhangShadeFraction — the back-rows-under-the-lip mechanism', () => {
-  it('reaches further back as the sun drops', () => {
-    expect(overhangShadeFraction(20, 20, 40)).toBeGreaterThan(overhangShadeFraction(60, 20, 40));
+  it('blocks high overhead sun while letting low front-facing sun shine under the lip', () => {
+    // At 60° sun, a 20 ft overhang lets sun penetrate ~11.5 ft under the lip, so
+    // a seat 20 ft back is shaded (1.0). At 20° sun, sunlight penetrates ~55 ft
+    // under the lip, hitting a seat 20 ft back directly (0.0).
+    expect(overhangShadeFraction(60, 20, 20)).toBeGreaterThan(overhangShadeFraction(20, 20, 20));
+    expect(overhangShadeFraction(75, 20, 30)).toBe(1);
+    expect(overhangShadeFraction(15, 20, 5)).toBe(0);
+  });
+
+  it('increases shade monotonically as seats move deeper under the overhang', () => {
+    // At 60° sun and 20 ft lip height, penetration is ~11.5 ft.
+    const shallow = overhangShadeFraction(60, 20, 5);
+    const edge = overhangShadeFraction(60, 20, 11.55);
+    const deep = overhangShadeFraction(60, 20, 25);
+    expect(shallow).toBeLessThan(edge);
+    expect(edge).toBeLessThan(deep);
+    expect(deep).toBe(1);
   });
 
   it('reports no shade rather than fabricating it when depth data is missing', () => {

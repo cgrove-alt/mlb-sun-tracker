@@ -33,6 +33,11 @@ describe('MiLB park directions', () => {
   // Two values once came from satellite images under `method: 'photo'`, so a
   // re-run of the script measured something else.
   it.each(Object.entries(MILB_FIELD_DIRECTIONS))('%s: the value is the one its method gives', (_id, park) => {
+    if (park.method === 'unverified') {
+      expect(park.precisionDeg).toBeGreaterThanOrEqual(20);
+      expect(park.source.toLowerCase()).toContain('pending');
+      return;
+    }
     if (park.method === 'photo') {
       const [naip, usgs] = [...park.source.matchAll(/(?:NAIP|USGS) (\d+)° \(([\d.]+)\)/g)]
         .map(([, direction, score]) => ({ direction: Number(direction), score: Number(score) }));

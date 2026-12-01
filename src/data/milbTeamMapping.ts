@@ -1,278 +1,178 @@
-// MiLB Team ID Mapping
-// Maps venue IDs to team IDs for fetching schedules from MLB Stats API
-// Generated from MLB Stats API on 2025
+// MiLB Team & Venue ID Mapping
+// Canonical stringId -> { venueId, teamId } mapping for fetching schedules
+// from the MLB Stats API. Keying by stringId supports shared venues cleanly
+// (e.g. Roger Dean Chevrolet Stadium hosts both Jupiter Hammerheads and
+// Palm Beach Cardinals at venueId 2520).
 
-export const MILB_VENUE_TO_TEAM_MAP: Record<number, number> = {
-  // AAA Teams
-  2542: 235,  // AutoZone Park -> Memphis Redbirds
-  2745: 529,  // Cheney Stadium -> Tacoma Rainiers
-  2843: 238,  // Chickasaw Bricktown Ballpark -> Oklahoma City Comets
-  5472: 1960,  // CHS Field -> St. Paul Saints
-  3230: 1410,  // Coca-Cola Park -> Lehigh Valley IronPigs
-  5421: 5434,  // Constellation Field -> Sugar Land Space Cowboys
-  3810: 431,  // Coolray Field -> Gwinnett Stripers
-  2528: 102,  // Dell Diamond -> Round Rock Express
-  2541: 234,  // Durham Bulls Athletic Park -> Durham Bulls
-  2767: 512,  // Fifth Third Field -> Toledo Mud Hens
-  4715: 556,  // First Horizon Park -> Nashville Sounds
-  3789: 2310,  // Greater Nevada Field -> Reno Aces
-  2781: 568,  // Harbor Park -> Norfolk Tides
-  3970: 445,  // Huntington Park -> Columbus Clippers
-  2773: 534,  // Innovative Field -> Rochester Red Wings
-  2683: 342,  // Isotopes Park -> Albuquerque Isotopes
-  5355: 400,  // Las Vegas Ballpark -> Las Vegas Aviators
-  2724: 416,  // Louisville Slugger Field -> Louisville Bats
-  2823: 552,  // NBT Bank Stadium -> Syracuse Mets
-  2797: 531,  // PNC Field -> Scranton/Wilkes-Barre RailRiders
-  5410: 533,  // Polar Park -> Worcester Red Sox
-  2844: 451,  // Principal Park -> Iowa Cubs
-  2756: 422,  // Sahlen Field -> Buffalo Bisons
-  4669: 4904,  // Southwest University Park -> El Paso Chihuahuas
-  2529: 105,  // Sutter Health Park -> Sacramento River Cats
-  6135: 561,  // The Ballpark at America First Square -> Salt Lake Bees
-  4670: 494,  // Truist Field -> Charlotte Knights
-  2858: 484,  // Victory Field -> Indianapolis Indians
-  2852: 564,  // Vystar Ballpark -> Jacksonville Jumbo Shrimp
-  4271: 541,  // Werner Park -> Omaha Storm Chasers
-  
-  // AA Teams
-  3329: 1350,  // Arvest Ballpark -> Northwest Arkansas Naturals
-  2682: 498,  // AT&T Field -> Chattanooga Lookouts
-  4329: 4124,  // Blue Wahoos Stadium -> Pensacola Blue Wahoos
-  2740: 402,  // Canal Park -> Akron RubberDucks
-  6136: 553,  // Covenant Health Park -> Knoxville Smokies
-  2779: 546,  // Delta Dental Park -> Portland Sea Dogs
-  2868: 463,  // Delta Dental Stadium -> New Hampshire Fisher Cats
-  3389: 574,  // Dickey-Stephens Park -> Arkansas Travelers
-  4985: 538,  // Dunkin' Park -> Hartford Yard Goats
-  5450: 3898,  // Equity Bank Park -> Wichita Wind Surge
-  2769: 522,  // FirstEnergy Stadium -> Reading Fightin Phils
-  2749: 547,  // FNB Field -> Harrisburg Senators
-  2722: 440,  // Hammons Field -> Springfield Cardinals
-  5415: 5368,  // Hodgetown -> Amarillo Sod Poodles
-  4960: 5015,  // Keesler Federal Park -> Biloxi Shuckers
-  2820: 505,  // Mirabito Stadium -> Binghamton Rumble Ponies
-  2768: 237,  // Momentum Bank Ballpark -> Midland RockHounds
-  2814: 421,  // Montgomery Riverwalk Stadium -> Montgomery Biscuits
-  2818: 510,  // Nelson Wolff Stadium -> San Antonio Missions
-  4149: 260,  // ONEOK Field -> Tulsa Drillers
-  2733: 452,  // Peoples Natural Gas Field -> Altoona Curve
-  2832: 418,  // Prince George's Stadium -> Chesapeake Baysox
-  4529: 247,  // Regions Field -> Birmingham Barons
-  2755: 540,  // Riders Field -> Frisco RoughRiders
-  2776: 6325,  // Synovus Park -> Columbus Clingstones
-  5418: 1956,  // TD Bank Ballpark -> Somerset Patriots
-  2853: 3410,  // The Diamond -> Richmond Flying Squirrels
-  5455: 559,  // Toyota Field -> Rocket City Trash Pandas
-  2512: 106,  // UPMC Park -> Erie SeaWolves
-  2861: 482,  // Whataburger Field -> Corpus Christi Hooks
-  
-  // A+ Teams
-  5525: 554,  // ABC Supply Stadium -> Beloit Sky Carp
-  2851: 432,  // AdventHealth Stadium -> Rome Emperors
-  2730: 486,  // Avista Stadium -> Spokane Indians
-  3569: 2498,  // Bowling Green Ballpark -> Bowling Green Hot Rods
-  2759: 437,  // Classic Auto Group Park -> Lake County Captains
-  2766: 459,  // Day Air Ballpark -> Dayton Dragons
-  3189: 456,  // Dow Diamond -> Great Lakes Loons
-  2821: 443,  // Dozer Park -> Peoria Chiefs
-  6134: 6324,  // Fifth Third Park -> Hub City Spartanburgers
-  2723: 477,  // First National Bank Field -> Greensboro Grasshoppers
-  3429: 428,  // Fluor Field at the West End -> Greenville Drive
-  2850: 550,  // Four Winds Field -> South Bend Cubs
-  2793: 426,  // Frawley Stadium -> Wilmington Blue Rocks
-  2762: 403,  // Funko Field -> Everett AquaSox
-  2826: 460,  // Gesa Stadium -> Tri-City Dust Devils
-  2757: 537,  // Heritage Financial Park -> Hudson Valley Renegades
-  4429: 419,  // Hillsboro Ballpark -> Hillsboro Hops
-  2822: 499,  // Jackson Field -> Lansing Lugnuts
-  2765: 582,  // LMCU Ballpark -> West Michigan Whitecaps
-  2795: 453,  // Maimonides Park -> Brooklyn Cyclones
-  2807: 573,  // McCormick Field -> Asheville Tourists
-  2790: 565,  // Modern Woodmen Park -> Quad Cities River Bandits
-  2771: 572,  // Neuroscience Group Field -> Wisconsin Timber Rattlers
-  3790: 584,  // Parkview Field -> Fort Wayne TinCaps
-  4109: 461,  // PK Park -> Eugene Emeralds
-  2837: 488,  // Ripken Stadium -> Aberdeen IronBirds
-  2817: 435,  // Rogers Field at Nat Bailey Stadium -> Vancouver Canadians
-  2866: 427,  // ShoreTown Ballpark -> Jersey Shore BlueClaws
-  4089: 580,  // Truist Stadium -> Winston-Salem Dash
-  2857: 492,  // Veterans Memorial Stadium -> Cedar Rapids Kernels
-  
-  // A Teams
-  2729: 548,  // Arthur W. Perdue Stadium -> Delmarva Shorebirds
-  2764: 487,  // Atrium Health Ballpark -> Kannapolis Cannon Ballers
-  2803: 481,  // Bank of the James Stadium -> Lynchburg Hillcats
-  2731: 524,  // Banner Island Ballpark -> Stockton Ports
-  2700: 566,  // BayCare Ballpark -> Clearwater Threshers
-  2840: 414,  // Carilion Clinic Field -> Salem Red Sox
-  2640: 259,  // Chukchansi Park -> Fresno Grizzlies
-  2856: 507,  // Clover Park -> St. Lucie Mets
-  2815: 476,  // Excite Ballpark -> San Jose Giants
-  2625: 249,  // Five County Stadium -> Carolina Mudcats
-  2787: 450,  // Jackie Robinson Ballpark -> Daytona Tortugas
-  2791: 515,  // John Thurman Field -> Modesto Nuts
-  2540: 233,  // Joseph P. Riley, Jr. Ballpark -> Charleston RiverDogs
-  2796: 448,  // L.P. Frans Stadium -> Hickory Crawdads
-  2526: 3390,  // LECOM Park -> Bradenton Marauders
-  2862: 509,  // Lee Health Sports Complex -> Fort Myers Mighty Mussels
-  2854: 526,  // LoanMart Field -> Rancho Cucamonga Quakes
-  2747: 521,  // Pelicans Ballpark -> Myrtle Beach Pelicans
-  2511: 570,  // Publix Field at Joker Marchant Stadium -> Lakeland Flying Tigers
-  2520: 479,  // Roger Dean Chevrolet Stadium -> Jupiter Hammerheads
-  2728: 401,  // San Manuel Stadium -> Inland Empire 66ers
-  4980: 3705,  // Segra Park -> Columbia Fireflies
-  5400: 3712,  // SEGRA Stadium -> Fayetteville Woodpeckers
-  5345: 478,  // SRP Park -> Augusta GreenJackets
-  2536: 424,  // TD Ballpark -> Dunedin Blue Jays
-  2516: 103,  // The Diamond -> Lake Elsinore Storm
-  2835: 516,  // Valley Strong Ballpark -> Visalia Rawhide
-  5520: 436,  // Virginia Credit Union Stadium -> Fredericksburg Nationals
-  7250: 587,  // Yankee Complex Field 2 -> Tampa Tarpons
-};
-
-// Helper function to get team ID from venue ID
-export function getTeamIdFromVenueId(venueId: number): number | null {
-  return MILB_VENUE_TO_TEAM_MAP[venueId] || null;
+export interface MiLBTeamVenueMapping {
+  venueId: number;
+  teamId: number;
 }
 
-// Reverse mapping: Team ID to Venue ID
-export const MILB_TEAM_TO_VENUE_MAP: Record<number, number> = {};
-Object.entries(MILB_VENUE_TO_TEAM_MAP).forEach(([venueId, teamId]) => {
-  MILB_TEAM_TO_VENUE_MAP[teamId] = parseInt(venueId);
-});
-
-// String ID to Venue ID mapping for MiLB stadiums
-export const MILB_STRING_ID_TO_VENUE_ID_MAP: Record<string, number> = {
+export const MILB_TEAM_MAPPING: Record<string, MiLBTeamVenueMapping> = {
   // AAA Teams
-  'buffalo-bisons': 2756,
-  'charlotte-knights': 4670,
-  'columbus-clippers': 3970,
-  'durham-bulls': 2541,
-  'gwinnett-stripers': 3810,
-  'indianapolis-indians': 2858,
-  'iowa-cubs': 2844,
-  'jacksonville-jumbo-shrimp': 2852,
-  'lehigh-valley-ironpigs': 3230,
-  'louisville-bats': 2724,
-  'memphis-redbirds': 2542,
-  'nashville-sounds': 4715,
-  'norfolk-tides': 2781,
-  'omaha-storm-chasers': 4271,
-  'rochester-red-wings': 2773,
-  'scranton-railriders': 2797,
-  'st-paul-saints': 5472,
-  'sugar-land-space-cowboys': 5421,
-  'syracuse-mets': 2823,
-  'tacoma-rainiers': 2745,
-  'toledo-mud-hens': 2767,
-  'worcester-red-sox': 5410,
-  'albuquerque-isotopes': 2683,
-  'el-paso-chihuahuas': 4669,
-  'las-vegas-aviators': 5355,
-  'oklahoma-city-dodgers': 2843,
-  'reno-aces': 3789,
-  'round-rock-express': 2528,
-  'sacramento-river-cats': 2529,
-  'salt-lake-bees': 6135,
-  
+  'buffalo-bisons': { venueId: 2756, teamId: 422 },
+  'charlotte-knights': { venueId: 4670, teamId: 494 },
+  'columbus-clippers': { venueId: 3970, teamId: 445 },
+  'durham-bulls': { venueId: 2541, teamId: 234 },
+  'gwinnett-stripers': { venueId: 3810, teamId: 431 },
+  'indianapolis-indians': { venueId: 2858, teamId: 484 },
+  'iowa-cubs': { venueId: 2844, teamId: 451 },
+  'jacksonville-jumbo-shrimp': { venueId: 2852, teamId: 564 },
+  'lehigh-valley-ironpigs': { venueId: 3230, teamId: 1410 },
+  'louisville-bats': { venueId: 2724, teamId: 416 },
+  'memphis-redbirds': { venueId: 2542, teamId: 235 },
+  'nashville-sounds': { venueId: 4715, teamId: 556 },
+  'norfolk-tides': { venueId: 2781, teamId: 568 },
+  'omaha-storm-chasers': { venueId: 4271, teamId: 541 },
+  'rochester-red-wings': { venueId: 2773, teamId: 534 },
+  'scranton-railriders': { venueId: 2797, teamId: 531 },
+  'st-paul-saints': { venueId: 5472, teamId: 1960 },
+  'sugar-land-space-cowboys': { venueId: 5421, teamId: 5434 },
+  'syracuse-mets': { venueId: 2823, teamId: 552 },
+  'tacoma-rainiers': { venueId: 2745, teamId: 529 },
+  'toledo-mud-hens': { venueId: 2767, teamId: 512 },
+  'worcester-red-sox': { venueId: 5410, teamId: 533 },
+  'albuquerque-isotopes': { venueId: 2683, teamId: 342 },
+  'el-paso-chihuahuas': { venueId: 4669, teamId: 4904 },
+  'las-vegas-aviators': { venueId: 5355, teamId: 400 },
+  'oklahoma-city-dodgers': { venueId: 2843, teamId: 238 }, // Oklahoma City Comets
+  'reno-aces': { venueId: 3789, teamId: 2310 },
+  'round-rock-express': { venueId: 2528, teamId: 102 },
+  'sacramento-river-cats': { venueId: 2529, teamId: 105 },
+  'salt-lake-bees': { venueId: 6135, teamId: 561 },
+
   // AA Teams
-  'akron-rubberducks': 2740,
-  'altoona-curve': 2733,
-  'biloxi-shuckers': 4960,
-  'binghamton-rumble-ponies': 2820,
-  'birmingham-barons': 4529,
-  'bowie-baysox': 2832,
-  'chattanooga-lookouts': 2682,
-  'corpus-christi-hooks': 2861,
-  'erie-seawolves': 2512,
-  'frisco-roughriders': 2755,
-  'harrisburg-senators': 2749,
-  'hartford-yard-goats': 4985,
-  'midland-rockhounds': 2768,
-  'montgomery-biscuits': 2814,
-  'new-hampshire-fisher-cats': 2868,
-  'northwest-arkansas-naturals': 3329,
-  'pensacola-blue-wahoos': 4329,
-  'portland-sea-dogs': 2779,
-  'reading-fightin-phils': 2769,
-  'richmond-flying-squirrels': 2853,
-  'rocket-city-trash-pandas': 5455,
-  'san-antonio-missions': 2818,
-  'springfield-cardinals': 2722,
-  'tulsa-drillers': 4149,
-  'wichita-wind-surge': 5450,
-  'somerset-patriots': 5418,
-  'arkansas-travelers': 3389,
-  'amarillo-sod-poodles': 5415,
-  'knoxville-smokies': 6136,
-  'columbus-clingstones': 2776,
-  
+  'akron-rubberducks': { venueId: 2740, teamId: 402 },
+  'altoona-curve': { venueId: 2733, teamId: 452 },
+  'amarillo-sod-poodles': { venueId: 5415, teamId: 5368 },
+  'arkansas-travelers': { venueId: 3389, teamId: 574 },
+  'biloxi-shuckers': { venueId: 4960, teamId: 5015 },
+  'binghamton-rumble-ponies': { venueId: 2820, teamId: 505 },
+  'birmingham-barons': { venueId: 4529, teamId: 247 },
+  'bowie-baysox': { venueId: 2832, teamId: 418 }, // Chesapeake Baysox
+  'chattanooga-lookouts': { venueId: 2682, teamId: 498 },
+  'columbus-clingstones': { venueId: 2776, teamId: 6325 },
+  'corpus-christi-hooks': { venueId: 2861, teamId: 482 },
+  'erie-seawolves': { venueId: 2512, teamId: 106 },
+  'frisco-roughriders': { venueId: 2755, teamId: 540 },
+  'harrisburg-senators': { venueId: 2749, teamId: 547 },
+  'hartford-yard-goats': { venueId: 4985, teamId: 538 },
+  'knoxville-smokies': { venueId: 6136, teamId: 553 },
+  'midland-rockhounds': { venueId: 2768, teamId: 237 },
+  'montgomery-biscuits': { venueId: 2814, teamId: 421 },
+  'new-hampshire-fisher-cats': { venueId: 2868, teamId: 463 },
+  'northwest-arkansas-naturals': { venueId: 3329, teamId: 1350 },
+  'pensacola-blue-wahoos': { venueId: 4329, teamId: 4124 },
+  'portland-sea-dogs': { venueId: 2779, teamId: 546 },
+  'reading-fightin-phils': { venueId: 2769, teamId: 522 },
+  'richmond-flying-squirrels': { venueId: 2853, teamId: 3410 },
+  'rocket-city-trash-pandas': { venueId: 5455, teamId: 559 },
+  'san-antonio-missions': { venueId: 2818, teamId: 510 },
+  'somerset-patriots': { venueId: 5418, teamId: 1956 },
+  'springfield-cardinals': { venueId: 2722, teamId: 440 },
+  'tulsa-drillers': { venueId: 4149, teamId: 260 },
+  'wichita-wind-surge': { venueId: 5450, teamId: 3898 },
+
   // A+ Teams
-  'aberdeen-ironbirds': 2837,
-  'asheville-tourists': 2807,
-  'beloit-sky-carp': 5525,
-  'bowling-green-hot-rods': 3569,
-  'brooklyn-cyclones': 2795,
-  'cedar-rapids-kernels': 2857,
-  'dayton-dragons': 2766,
-  'everett-aquasox': 2762,
-  'fort-wayne-tincaps': 3790,
-  'great-lakes-loons': 3189,
-  'greensboro-grasshoppers': 2723,
-  'greenville-drive': 3429,
-  'hillsboro-hops': 4429,
-  'hudson-valley-renegades': 2757,
-  'jersey-shore-blueclaws': 2866,
-  'lake-county-captains': 2759,
-  'lansing-lugnuts': 2822,
-  'peoria-chiefs': 2821,
-  'quad-cities-river-bandits': 2790,
-  'rome-braves': 2851,
-  'south-bend-cubs': 2850,
-  'spokane-indians': 2730,
-  'tri-city-dust-devils': 2826,
-  'vancouver-canadians': 2817,
-  'west-michigan-whitecaps': 2765,
-  'wilmington-blue-rocks': 2793,
-  'winston-salem-dash': 4089,
-  'wisconsin-timber-rattlers': 2771,
-  'eugene-emeralds': 4109,
-  'hub-city-spartanburgers': 6134,
-  
+  'aberdeen-ironbirds': { venueId: 2837, teamId: 488 },
+  'asheville-tourists': { venueId: 2807, teamId: 573 },
+  'beloit-sky-carp': { venueId: 5525, teamId: 554 },
+  'bowling-green-hot-rods': { venueId: 3569, teamId: 2498 },
+  'brooklyn-cyclones': { venueId: 2795, teamId: 453 },
+  'cedar-rapids-kernels': { venueId: 2857, teamId: 492 },
+  'dayton-dragons': { venueId: 2766, teamId: 459 },
+  'eugene-emeralds': { venueId: 4109, teamId: 461 },
+  'everett-aquasox': { venueId: 2762, teamId: 403 },
+  'fort-wayne-tincaps': { venueId: 3790, teamId: 584 },
+  'great-lakes-loons': { venueId: 3189, teamId: 456 },
+  'greensboro-grasshoppers': { venueId: 2723, teamId: 477 },
+  'greenville-drive': { venueId: 3429, teamId: 428 },
+  'hillsboro-hops': { venueId: 4429, teamId: 419 },
+  'hub-city-spartanburgers': { venueId: 6134, teamId: 6324 },
+  'hudson-valley-renegades': { venueId: 2757, teamId: 537 },
+  'jersey-shore-blueclaws': { venueId: 2866, teamId: 427 },
+  'lake-county-captains': { venueId: 2759, teamId: 437 },
+  'lansing-lugnuts': { venueId: 2822, teamId: 499 },
+  'peoria-chiefs': { venueId: 2821, teamId: 443 },
+  'quad-cities-river-bandits': { venueId: 2790, teamId: 565 },
+  'rome-braves': { venueId: 2851, teamId: 432 }, // Rome Emperors
+  'south-bend-cubs': { venueId: 2850, teamId: 550 },
+  'spokane-indians': { venueId: 2730, teamId: 486 },
+  'tri-city-dust-devils': { venueId: 2826, teamId: 460 },
+  'vancouver-canadians': { venueId: 2817, teamId: 435 },
+  'west-michigan-whitecaps': { venueId: 2765, teamId: 582 },
+  'wilmington-blue-rocks': { venueId: 2793, teamId: 426 },
+  'winston-salem-dash': { venueId: 4089, teamId: 580 },
+  'wisconsin-timber-rattlers': { venueId: 2771, teamId: 572 },
+
   // A Teams
-  'augusta-greenjackets': 5345,
-  'bradenton-marauders': 2526,
-  'carolina-mudcats': 2625,
-  'charleston-riverdogs': 2540,
-  'clearwater-threshers': 2700,
-  'columbia-fireflies': 4980,
-  'daytona-tortugas': 2787,
-  'delmarva-shorebirds': 2729,
-  'dunedin-blue-jays': 2536,
-  'fayetteville-woodpeckers': 5400,
-  'fort-myers-mighty-mussels': 2862,
-  'fredericksburg-nationals': 5520,
-  'fresno-grizzlies': 2640,
-  'hickory-crawdads': 2796,
-  'inland-empire-66ers': 2728,
-  'jupiter-hammerheads': 2520,
-  'kannapolis-cannon-ballers': 2764,
-  'lake-elsinore-storm': 2516,
-  'lakeland-flying-tigers': 2511,
-  'lynchburg-hillcats': 2803,
-  'modesto-nuts': 2791,
-  'myrtle-beach-pelicans': 2747,
-  'rancho-cucamonga-quakes': 2854,
-  'salem-red-sox': 2840,
-  'san-jose-giants': 2815,
-  'st-lucie-mets': 2856,
-  'stockton-ports': 2731,
-  'tampa-tarpons': 7250,
-  'visalia-rawhide': 2835,
+  'augusta-greenjackets': { venueId: 5345, teamId: 478 },
+  'bradenton-marauders': { venueId: 2526, teamId: 3390 },
+  'carolina-mudcats': { venueId: 2625, teamId: 249 }, // Wilson Warbirds (2026)
+  'charleston-riverdogs': { venueId: 2540, teamId: 233 },
+  'clearwater-threshers': { venueId: 2700, teamId: 566 },
+  'columbia-fireflies': { venueId: 4980, teamId: 3705 },
+  'daytona-tortugas': { venueId: 2787, teamId: 450 },
+  'delmarva-shorebirds': { venueId: 2729, teamId: 548 },
+  'dunedin-blue-jays': { venueId: 2536, teamId: 424 },
+  'fayetteville-woodpeckers': { venueId: 5400, teamId: 3712 },
+  'fort-myers-mighty-mussels': { venueId: 2862, teamId: 509 },
+  'fredericksburg-nationals': { venueId: 5520, teamId: 436 },
+  'fresno-grizzlies': { venueId: 2640, teamId: 259 },
+  'hickory-crawdads': { venueId: 2796, teamId: 448 },
+  'inland-empire-66ers': { venueId: 2728, teamId: 401 },
+  'jupiter-hammerheads': { venueId: 2520, teamId: 479 },
+  'kannapolis-cannon-ballers': { venueId: 2764, teamId: 487 },
+  'lake-elsinore-storm': { venueId: 2516, teamId: 103 },
+  'lakeland-flying-tigers': { venueId: 2511, teamId: 570 },
+  'lynchburg-hillcats': { venueId: 2803, teamId: 481 },
+  'modesto-nuts': { venueId: 2791, teamId: 515 }, // Ontario Tower Buzzers (2026)
+  'myrtle-beach-pelicans': { venueId: 2747, teamId: 521 },
+  'palm-beach-cardinals': { venueId: 2520, teamId: 279 }, // Shares Roger Dean Chevrolet Stadium
+  'rancho-cucamonga-quakes': { venueId: 2854, teamId: 526 },
+  'salem-red-sox': { venueId: 2840, teamId: 414 }, // Salem RidgeYaks
+  'san-jose-giants': { venueId: 2815, teamId: 476 },
+  'st-lucie-mets': { venueId: 2856, teamId: 507 },
+  'stockton-ports': { venueId: 2731, teamId: 524 },
+  'tampa-tarpons': { venueId: 2523, teamId: 587 }, // Back at George M. Steinbrenner Field in 2026
+  'visalia-rawhide': { venueId: 2835, teamId: 516 },
 };
 
-// Helper function to get venue ID from string ID
+/** Preferred lookup: resolves both venueId and teamId directly by slug (supports shared venues). */
+export function getMiLBTeamMapping(stringId: string): MiLBTeamVenueMapping | null {
+  return MILB_TEAM_MAPPING[stringId] ?? null;
+}
+
+/** Resolve MLB Stats API teamId directly from venue slug (disambiguates shared venues like Roger Dean). */
+export function getTeamIdFromStringId(stringId: string): number | null {
+  return MILB_TEAM_MAPPING[stringId]?.teamId ?? null;
+}
+
+/** Resolve MLB Stats API venueId from venue slug. */
 export function getVenueIdFromStringId(stringId: string): number | null {
-  return MILB_STRING_ID_TO_VENUE_ID_MAP[stringId] || null;
+  return MILB_TEAM_MAPPING[stringId]?.venueId ?? null;
+}
+
+// Derived backward-compatible maps
+export const MILB_STRING_ID_TO_VENUE_ID_MAP: Record<string, number> = Object.fromEntries(
+  Object.entries(MILB_TEAM_MAPPING).map(([id, m]) => [id, m.venueId]),
+);
+
+export const MILB_VENUE_TO_TEAM_MAP: Record<number, number> = {};
+export const MILB_TEAM_TO_VENUE_MAP: Record<number, number> = {};
+for (const { venueId, teamId } of Object.values(MILB_TEAM_MAPPING)) {
+  if (!(venueId in MILB_VENUE_TO_TEAM_MAP)) {
+    MILB_VENUE_TO_TEAM_MAP[venueId] = teamId;
+  }
+  MILB_TEAM_TO_VENUE_MAP[teamId] = venueId;
+}
+
+/**
+ * Legacy helper: get teamId from venueId.
+ * Prefer `getTeamIdFromStringId(stringId)` so shared venues (e.g. Roger Dean
+ * 2520: Jupiter Hammerheads vs Palm Beach Cardinals) resolve the exact team.
+ */
+export function getTeamIdFromVenueId(venueId: number): number | null {
+  return MILB_VENUE_TO_TEAM_MAP[venueId] ?? null;
 }
