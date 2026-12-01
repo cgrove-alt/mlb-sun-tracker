@@ -15,6 +15,14 @@ import { useHapticFeedback } from '../hooks/useHapticFeedback';
 import { useTranslation } from '../i18n/i18nContext';
 import { GameSelectorSkeleton } from './SkeletonScreens';
 import { useLoadingState } from '../hooks/useLoadingState';
+import {
+  BaseballIcon,
+  CalendarIcon,
+  CheckIcon,
+  ClockIcon,
+  FootballIcon,
+  StadiumIcon,
+} from './Icons';
 import NFLCustomGameSelector from './NFLCustomGameSelector';
 import './GameSelector.css';
 
@@ -61,12 +69,18 @@ const scrollToChosen = (select: React.RefObject<SelectInstance<any, any, any>>) 
   requestAnimationFrame(() => select.current?.forceUpdate());
 };
 
+function LeagueOptionIcon({ league }: { league: string }) {
+  if (league === 'MLB' || league === 'MiLB') return <BaseballIcon size={15} />;
+  if (league === 'NFL') return <FootballIcon size={15} />;
+  return <StadiumIcon size={15} />;
+}
+
 export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
   selectedVenue,
   selectedGame,
   onGameSelect,
   onVenueChange,
-  onGamesLoaded
+  onGamesLoaded,
 }) => {
   const haptic = useHapticFeedback();
   const { t } = useTranslation();
@@ -96,21 +110,19 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
   const gameSelect = useRef<SelectInstance<any, any, any>>(null);
   const gamesTabRef = useRef<HTMLButtonElement>(null);
   const customTabRef = useRef<HTMLButtonElement>(null);
-  
+
   // Check if we're in mobile context
   useEffect(() => {
-    // Check if parent has mobile-app class
     const checkMobileContext = () => {
       const mobileApp = document.querySelector('.mobile-app');
       setIsMobileContext(!!mobileApp);
     };
-    
+
     checkMobileContext();
-    // Also check on resize
     window.addEventListener('resize', checkMobileContext);
     return () => window.removeEventListener('resize', checkMobileContext);
   }, []);
-  
+
   // Show the league of a park chosen elsewhere (a link). The saved league is
   // the fan's own choice, so it stays.
   useEffect(() => {
@@ -123,50 +135,57 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
   const leagues = getAllLeagues();
   const leagueInfo = getLeagueInfo(selectedLeague);
   const milbLevels = getMiLBLevels();
-  
+
   // Alphabetical. Built once: react-select loses its place in an open list whose
   // options are new objects.
   const venueOptions = React.useMemo(() => {
     const venues = selectedLeague === 'MiLB' ? getMiLBVenuesByLevel(selectedMiLBLevel) : getVenuesByLeague(selectedLeague);
-    return [...venues].sort((a, b) => a.name.localeCompare(b.name)).map(venue => ({
+    return [...venues].sort((a, b) => a.name.localeCompare(b.name)).map((venue) => ({
       value: venue.id,
       label: `${venue.name} - ${venue.team}`,
-      venue: venue
+      venue,
     }));
   }, [selectedLeague, selectedMiLBLevel]);
 
-  const leagueOptions = leagues.map(league => {
-    const info = getLeagueInfo(league);
-    const venues = getVenuesByLeague(league);
-    return {
-      value: league,
-      label: `${league === 'MLB' ? '⚾' : league === 'MiLB' ? '⚾' : league === 'NFL' ? '🏈' : '🏟️'} ${info?.name || league} (${venues.length})`,
-    };
-  });
+  const leagueOptions = React.useMemo(
+    () =>
+      leagues.map((league) => {
+        const info = getLeagueInfo(league);
+        const venues = getVenuesByLeague(league);
+        return {
+          value: league,
+          label: `${info?.name || league} (${venues.length})`,
+        };
+      }),
+    [leagues],
+  );
 
-  const milbLevelOptions = milbLevels.map(level => {
-    const venues = getMiLBVenuesByLevel(level);
-    // Use consistent abbreviation-based naming
-    let displayName = level;
-    switch (level) {
-      case 'AAA':
-        displayName = 'Triple-A (AAA)';
-        break;
-      case 'AA':
-        displayName = 'Double-A (AA)';
-        break;
-      case 'A+':
-        displayName = 'High-A (A+)';
-        break;
-      case 'A':
-        displayName = 'Single-A (A)';
-        break;
-    }
-    return {
-      value: level,
-      label: `${displayName} - ${venues.length} venues`
-    };
-  });
+  const milbLevelOptions = React.useMemo(
+    () =>
+      milbLevels.map((level) => {
+        const venues = getMiLBVenuesByLevel(level);
+        let displayName = level;
+        switch (level) {
+          case 'AAA':
+            displayName = 'Triple-A (AAA)';
+            break;
+          case 'AA':
+            displayName = 'Double-A (AA)';
+            break;
+          case 'A+':
+            displayName = 'High-A (A+)';
+            break;
+          case 'A':
+            displayName = 'Single-A (A)';
+            break;
+        }
+        return {
+          value: level,
+          label: `${displayName} - ${venues.length} venues`,
+        };
+      }),
+    [milbLevels],
+  );
 
   // Also true before a venue's first load, which starts a moment after it's picked.
   const stillLoading = gamesLoading.loading || gamesLoading.isInitialLoad;
@@ -188,7 +207,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
     try {
       setError(null);
       gamesLoading.setLoading(true);
-      
+
       const now = new Date();
 
       if (selectedVenue.league === 'MLB') {
@@ -200,15 +219,13 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
 
         setGames(homeGames);
         gamesLoading.setData(homeGames);
-        
+
         if (onGamesLoaded) {
           onGamesLoaded(homeGames);
         }
       } else if (selectedVenue.league === 'MiLB') {
-
-        // Get the numeric venue ID from the string ID
         const venueId = getVenueIdFromStringId(selectedVenue.id);
-        
+
         if (!venueId) {
           console.error('[GameSelector] MiLB venue ID not found for:', selectedVenue.id);
           setError('Venue configuration error - venue not recognized');
@@ -216,10 +233,9 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
           gamesLoading.setData([]);
           return;
         }
-        
-        // Get the team ID for this venue (uses stringId so shared venues like Roger Dean resolve the right co-tenant)
+
         const teamId = getTeamIdFromStringId(selectedVenue.id);
-        
+
         if (!teamId) {
           console.error('[GameSelector] No team ID found for venue:', venueId, 'in mapping');
           setError('Unable to find team information for this venue');
@@ -228,8 +244,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
           return;
         }
 
-        // Get the sport ID for this MiLB level
-        let sportId = 11; // Default to AAA
+        let sportId = 11;
         if (selectedVenue.level) {
           switch (selectedVenue.level) {
             case 'AAA':
@@ -256,7 +271,6 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
           }
         }
 
-        // 30 days, for the API's limit with multiple sport IDs
         const range = upcomingScheduleRange(now, 30);
         const schedule = await milbApi.getTeamScheduleByLevel(teamId, range.startDate, range.endDate, sportId);
         if (isStale()) return;
@@ -265,36 +279,33 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
 
         setGames(homeGames);
         gamesLoading.setData(homeGames);
-        
+
         if (onGamesLoaded) {
           onGamesLoaded(homeGames);
         }
       } else if (selectedVenue.league === 'NFL') {
-
         const nflGames = await nflApi.getUpcomingVenueGames(selectedVenue.id);
         if (isStale()) return;
 
         setGames(nflGames);
         gamesLoading.setData(nflGames);
-        
+
         if (onGamesLoaded) {
           onGamesLoaded(nflGames);
         }
       }
-      
-    } catch (error) {
+    } catch (err) {
       if (isStale()) return;
-      console.error('[GameSelector] Error loading games:', error);
-      
-      // Set specific error message based on league
+      console.error('[GameSelector] Error loading games:', err);
+
       if (selectedVenue?.league === 'NFL') {
         setError('NFL schedule data is currently unavailable. Please try again later.');
       } else {
         setError('Unable to load games. Please try again.');
       }
-      
+
       setGames([]);
-      gamesLoading.setError(error as Error);
+      gamesLoading.setError(err as Error);
     } finally {
       if (!isStale()) gamesLoading.setLoading(false);
     }
@@ -307,11 +318,11 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
       gamesLoading.reset();
       setGames([]);
       setError(null);
-      
+
       const timeoutId = setTimeout(() => {
         loadGames();
       }, 200);
-      
+
       return () => clearTimeout(timeoutId);
     }
   }, [selectedVenue, viewMode]);
@@ -320,8 +331,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
     haptic.light();
     setSelectedLeague(league);
     preferencesStorage.update('selectedLeague', league);
-    
-    // Clear selected venue when switching leagues
+
     if (selectedVenue && selectedVenue.league !== league) {
       onVenueChange(null);
     }
@@ -331,8 +341,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
     haptic.light();
     setSelectedMiLBLevel(level);
     preferencesStorage.update('selectedMiLBLevel', level);
-    
-    // Clear selected venue when switching levels
+
     if (selectedVenue && isMiLBVenue(selectedVenue) && selectedVenue.level !== level) {
       onVenueChange(null);
     }
@@ -349,36 +358,30 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
     }
   };
 
-  // Games grouped by month, so a full home schedule (78+ entries) is navigable
-  // instead of one flat list. react-select renders `{ label, options }` entries
-  // as group headings. GameSelector.tsx has always done this; this component —
-  // the one the app actually renders — did a flat `.map()`.
-  //
-  // Memoized: this used to rebuild every option object on every render (parent
-  // re-render, filter change, scroll), which also gave react-select a brand-new
-  // options array each time.
   const gameOptions = React.useMemo(() => {
     return groupOptionsByMonth(
       games,
-      game => utcToStadiumLocal(new Date(game.gameDate), selectedVenue?.timezone ?? 'America/New_York'),
-      game => gameOption(game, selectedVenue?.timezone),
+      (game) => utcToStadiumLocal(new Date(game.gameDate), selectedVenue?.timezone ?? 'America/New_York'),
+      (game) => gameOption(game, selectedVenue?.timezone),
     );
   }, [games, selectedVenue?.timezone]);
-  const listed = gameOptions.flatMap(month => month.options);
-  // False when no game is listed, and when none of them has a start time yet.
-  const canChoose = listed.some(option => !option.isDisabled);
+  const listed = gameOptions.flatMap((month) => month.options);
+  const canChoose = listed.some((option) => !option.isDisabled);
 
-  // The list's own entry for the chosen game: react-select opens the list on it
-  // only if it's the same object. One of its own when the list doesn't have the
-  // game as it was chosen, so the box still shows what the answer is for.
   const chosen = selectedGame && gameOption(selectedGame, selectedVenue?.timezone);
   const chosenOption = chosen && (listed
-    .find(option => option.value === chosen.value && option.label === chosen.label) ?? chosen);
+    .find((option) => option.value === chosen.value && option.label === chosen.label) ?? chosen);
 
-  // Inherit react-select option text color (white on dark navy when selected, dark ink otherwise).
   const formatOptionLabel = (option: any) => {
     return <span style={{ fontWeight: 600 }}>{option.label}</span>;
   };
+
+  const formatLeagueOptionLabel = (option: { value: string; label: string }) => (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600 }}>
+      <LeagueOptionIcon league={option.value} />
+      <span>{option.label}</span>
+    </span>
+  );
 
   const switchViewMode = (mode: 'games' | 'custom', moveFocus = false) => {
     haptic.light();
@@ -425,7 +428,8 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
               id="games-tab"
               tabIndex={viewMode === 'games' ? 0 : -1}
             >
-              📅 {t('gameSelector.realGames')}
+              <CalendarIcon size={16} />
+              <span>{t('gameSelector.realGames')}</span>
             </button>
             <button
               ref={customTabRef}
@@ -439,7 +443,8 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
               id="custom-tab"
               tabIndex={viewMode === 'custom' ? 0 : -1}
             >
-              🕐 {t('gameSelector.customTime')}
+              <ClockIcon size={16} />
+              <span>{t('gameSelector.customTime')}</span>
             </button>
           </div>
         </div>
@@ -451,7 +456,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
         <Select
           inputId="league-select"
           options={leagueOptions}
-          value={leagueOptions.find(opt => opt.value === selectedLeague)}
+          value={leagueOptions.find((opt) => opt.value === selectedLeague)}
           onChange={(option) => {
             if (option) {
               handleLeagueChange(option.value);
@@ -460,6 +465,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
           placeholder="Select a league"
           className="league-select"
           aria-label="Select league"
+          formatOptionLabel={formatLeagueOptionLabel}
           isSearchable={false}
           styles={customSelectStyles}
           menuPosition="fixed"
@@ -475,7 +481,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
           <Select
             inputId="milb-level-select"
             options={milbLevelOptions}
-            value={milbLevelOptions.find(opt => opt.value === selectedMiLBLevel)}
+            value={milbLevelOptions.find((opt) => opt.value === selectedMiLBLevel)}
             onChange={(option) => {
               if (option) {
                 handleMiLBLevelChange(option.value);
@@ -503,7 +509,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
           onMenuOpen={() => scrollToChosen(venueSelect)}
           inputId="venue-select"
           options={venueOptions}
-          value={venueOptions.find(opt => opt.venue.id === selectedVenue?.id) || null}
+          value={venueOptions.find((opt) => opt.venue.id === selectedVenue?.id) || null}
           onChange={(option) => onVenueChange(option?.venue || null)}
           placeholder={selectedLeague ? `Choose ${leagueInfo?.name || selectedLeague} venue` : 'Select a league first'}
           className="venue-select"
@@ -519,7 +525,6 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
       </div>
 
       {(selectedVenue?.league === 'MLB' || selectedVenue?.league === 'MiLB' || selectedVenue?.league === 'NFL') ? (
-        // MLB, MiLB, and NFL venues show games or custom time
         viewMode === 'games' ? (
           <div className="games-section" role="tabpanel" id="games-panel" aria-labelledby="games-tab">
             {selectedVenue ? (
@@ -539,7 +544,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
                       />
                     ) : (
                       <div className="error-message" role="alert">
-                        {error}
+                        <span>{error}</span>
                         <button onClick={loadGames} className="retry-button" aria-label="Retry loading games">
                           Retry
                         </button>
@@ -548,8 +553,9 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
                   ) : (
                     <>
                       {games.length > 0 && (
-                        <div style={{ fontSize: '12px', color: 'green', marginBottom: '8px' }}>
-                          ✓ {games.length} games loaded successfully
+                        <div className="games-loaded-badge">
+                          <CheckIcon size={14} />
+                          <span>{games.length} games loaded successfully</span>
                         </div>
                       )}
                       <Select
@@ -560,7 +566,7 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
                         isOptionSelected={(option) => option === chosenOption}
                         options={gameOptions}
                         onChange={(option) => {
-                          if (option === chosenOption) return; // kept, not chosen again
+                          if (option === chosenOption) return;
                           if (option?.game) {
                             const gameDate = new Date(option.game.gameDate);
                             onGameSelect(option.game, gameDate);
@@ -605,14 +611,18 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
                           preferencesStorage.update('viewMode', 'custom');
                         }}
                       >
-                        🕐 {t('gameSelector.customTime')}
+                        <ClockIcon size={15} />
+                        <span>{t('gameSelector.customTime')}</span>
                       </button>
                     </div>
                   )
                 )}
                 {games.length > 0 && (
                   <div className="games-info">
-                    <p className="games-count">📊 {t('gameSelector.foundGames', { count: games.length })}</p>
+                    <p className="games-count">
+                      <CalendarIcon size={15} />
+                      <span>{t('gameSelector.foundGames', { count: games.length })}</span>
+                    </p>
                   </div>
                 )}
               </>
@@ -623,7 +633,6 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
             )}
           </div>
         ) : (
-          // Custom time mode for MLB, MiLB, and NFL
           <div className="custom-section" role="tabpanel" id="custom-panel" aria-labelledby="custom-tab">
             <div className="custom-controls">
               <div className="control-group">
@@ -663,7 +672,6 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
           </div>
         )
       ) : (
-        // Non-MLB venues only show custom time
         selectedVenue && (
           <div className="custom-section">
             <p className="non-mlb-notice">
@@ -707,7 +715,6 @@ export const UnifiedGameSelector: React.FC<UnifiedGameSelectorProps> = ({
           </div>
         )
       )}
-
     </div>
   );
 };

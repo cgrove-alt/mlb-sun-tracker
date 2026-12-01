@@ -2,53 +2,71 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 200px;
-  padding: 40px 20px;
+  min-height: 184px;
+  padding: 2rem 1.25rem;
   text-align: center;
+  background: var(--paper, #ffffff);
+  border-radius: var(--radius-lg, 14px);
+  border: 1px dashed var(--border-control, #cbd5e1);
+  box-shadow: var(--shadow-xs);
 }
 
 .empty-state-content {
-  max-width: 400px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .empty-state-icon {
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  font-size: 3rem;
-  margin-bottom: 16px;
-  opacity: 0.8;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg, 14px);
+  background: var(--brand-50, #f3f8fe);
+  color: var(--brand-700, #15437d);
+  margin-bottom: 0.9rem;
+}
+
+.empty-state-no-game .empty-state-icon {
+  background: var(--sun-50, #fffbeb);
+  color: var(--sun-700, #b45309);
 }
 
 .empty-state-title {
-  margin: 0 0 12px 0;
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #333;
+  font-family: var(--font-family-display);
+  margin: 0 0 0.45rem 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--brand-900, #0b1f3a);
 }
 
 .empty-state-message {
-  margin: 0 0 20px 0;
-  color: #666;
-  line-height: 1.5;
-  font-size: 0.95rem;
+  margin: 0 0 0.85rem 0;
+  color: var(--ink-600, #475569);
+  line-height: 1.55;
+  font-size: 0.9375rem;
 }
 
 .empty-state-action {
-  margin-top: 16px;
+  margin-top: 0.25rem;
 }
 
 .loading-dots {
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 .loading-dots span {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #1a237e;
+  background-color: var(--brand-700, #15437d);
   animation: loading-dot 1.4s infinite both;
 }
 
@@ -71,45 +89,26 @@
   }
 }
 
-.empty-state-no-stadium {
-  background: linear-gradient(135deg, #f8f9ff 0%, #e8eaf6 100%);
-  border-radius: 12px;
-  border: 1px solid #e0e4f7;
-}
-
-.empty-state-no-game {
-  background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%);
-  border-radius: 12px;
-  border: 1px solid #ffcc02;
-}
-
-.empty-state-no-sections {
-  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
-  border-radius: 12px;
-  border: 1px solid #ba68c8;
-}
-
+.empty-state-no-stadium,
+.empty-state-no-game,
+.empty-state-no-sections,
 .empty-state-loading {
-  background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
-  border-radius: 12px;
-  border: 1px solid #4caf50;
+  background: var(--paper, #ffffff);
+  border-radius: var(--radius-lg, 14px);
+  border: 1px dashed var(--border-control, #cbd5e1);
 }
 
 @media (max-width: 768px) {
   .empty-state {
     min-height: 150px;
-    padding: 30px 15px;
-  }
-
-  .empty-state-icon {
-    font-size: 2.5rem;
+    padding: 1.5rem 1rem;
   }
 
   .empty-state-title {
-    font-size: 1.1rem;
+    font-size: 1.0625rem;
   }
 
   .empty-state-message {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
 }

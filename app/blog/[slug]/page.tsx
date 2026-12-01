@@ -10,6 +10,11 @@ import {
   SITE_ORG_ID,
   SITE_URL,
 } from '../../../src/utils/pageMetadata';
+import {
+  ArrowRightIcon,
+  ChevronRightIcon,
+  MapPinIcon,
+} from '../../../src/components/Icons';
 import { renderMarkdownWithToc } from './renderMarkdown';
 import '../blog-post.css';
 
@@ -117,12 +122,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <SafeSchema schema={breadcrumbJsonLd} />
       <article className="blog-post">
         <div className="post-container">
-          <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:underline">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/blog" className="hover:underline">Blog</Link>
-            <span aria-hidden="true">/</span>
-            <span>{post.title}</span>
+          <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
+            <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
+            <ChevronRightIcon size={14} className="text-ink-500" />
+            <Link href="/blog" className="font-medium hover:text-brand-700 hover:underline">Blog</Link>
+            <ChevronRightIcon size={14} className="text-ink-500" />
+            <span className="font-semibold text-ink-900">{post.title}</span>
           </nav>
 
           <header className="post-header">
@@ -153,21 +158,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           )}
 
           {matchedVenue && (
-            <aside
-              className="stadium-guide-callout"
-              style={{
-                margin: '1.5rem 0',
-                padding: '1rem 1.25rem',
-                borderRadius: '0.75rem',
-                border: '1px solid #bfdbfe',
-                background: '#eff6ff',
-              }}
-            >
-              <strong>📍 Going to a game?</strong> Pick it on our{' '}
-              <Link href={`/stadium/${matchedVenue.id}`} style={{ fontWeight: 600, textDecoration: 'underline' }}>
-                {matchedVenue.name} page
-              </Link>{' '}
-              to see the shade in every section, inning by inning.
+            <aside className="stadium-guide-callout">
+              <span className="stadium-guide-callout-icon">
+                <MapPinIcon size={16} />
+              </span>
+              <div>
+                <strong>Going to a game?</strong> Pick it on our{' '}
+                <Link href={`/stadium/${matchedVenue.id}`}>
+                  {matchedVenue.name} page
+                </Link>{' '}
+                to see the shade in every section, inning by inning.
+              </div>
             </aside>
           )}
 
@@ -249,7 +250,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       </h3>
                       <p>{relatedPost.excerpt || relatedPost.description}</p>
                       <Link href={`/blog/${relatedPost.slug}`} className="read-more">
-                        Read More →
+                        <span>Read More</span>
+                        <ArrowRightIcon size={15} />
                       </Link>
                     </div>
                   </article>
@@ -263,8 +265,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="post-cta">
             <h2>Find Your Perfect Shaded Seat</h2>
             <p>Ready to put these tips into action? Use The Shadium to see which sections are in the shade for your game, inning by inning.</p>
-            <Link href="/" className="cta-button primary">
-              Check Shade Coverage Now →
+            <Link href="/" className="cta-button">
+              <span>Check Shade Coverage Now</span>
+              <ArrowRightIcon size={16} />
             </Link>
           </div>
         </div>

@@ -11,7 +11,11 @@ import { ErrorBoundary } from '../../src/components/ErrorBoundary';
 
 const UnifiedApp = dynamic(() => import('../../src/UnifiedApp'), {
   ssr: false,
-  loading: () => <p className="text-ink-700">Loading the stadium finder…</p>,
+  loading: () => (
+    <div className="rounded-[14px] border border-slate-200 bg-white p-6 shadow-card text-sm text-ink-600">
+      Loading the stadium finder…
+    </div>
+  ),
 });
 
 export default function FullFinder() {

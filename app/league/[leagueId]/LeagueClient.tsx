@@ -1,8 +1,18 @@
-"use client";
+'use client';
 
-import React, { useMemo, useState } from "react";
-import Link from "next/link";
-import styles from "./LeagueClient.module.css";
+import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowRightIcon,
+  MapPinIcon,
+  RoofFixedIcon,
+  RoofOpenIcon,
+  RoofRetractableIcon,
+  SearchIcon,
+  StadiumIcon,
+  XIcon,
+} from '../../../src/components/Icons';
+import styles from './LeagueClient.module.css';
 
 interface VenueItem {
   id: string;
@@ -11,7 +21,7 @@ interface VenueItem {
   city: string;
   state: string;
   capacity: number;
-  roof: "open" | "retractable" | "fixed" | string;
+  roof: 'open' | 'retractable' | 'fixed' | string;
   level?: string;
 }
 
@@ -21,17 +31,17 @@ interface LeagueClientProps {
   showLevelFilter?: boolean;
 }
 
-const MILB_LEVEL_OPTIONS = ["all", "AAA", "AA", "A+", "A"] as const;
+const MILB_LEVEL_OPTIONS = ['all', 'AAA', 'AA', 'A+', 'A'] as const;
 
 export default function LeagueClient({
   leagueName,
   venues,
   showLevelFilter = false,
 }: LeagueClientProps) {
-  const [query, setQuery] = useState("");
-  const [roof, setRoof] = useState<string>("all");
-  const [level, setLevel] = useState<string>("all");
-  const [sort, setSort] = useState<string>("name-asc");
+  const [query, setQuery] = useState('');
+  const [roof, setRoof] = useState<string>('all');
+  const [level, setLevel] = useState<string>('all');
+  const [sort, setSort] = useState<string>('name-asc');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -44,25 +54,25 @@ export default function LeagueClient({
         : true
     );
 
-    if (roof !== "all") {
+    if (roof !== 'all') {
       list = list.filter((v) => v.roof === roof);
     }
 
-    if (showLevelFilter && level !== "all") {
+    if (showLevelFilter && level !== 'all') {
       list = list.filter((v) => v.level === level);
     }
 
     switch (sort) {
-      case "name-asc":
+      case 'name-asc':
         list.sort((a, b) => a.name.localeCompare(b.name));
         break;
-      case "name-desc":
+      case 'name-desc':
         list.sort((a, b) => b.name.localeCompare(a.name));
         break;
-      case "capacity-desc":
+      case 'capacity-desc':
         list.sort((a, b) => b.capacity - a.capacity);
         break;
-      case "capacity-asc":
+      case 'capacity-asc':
         list.sort((a, b) => a.capacity - b.capacity);
         break;
       default:
@@ -72,94 +82,167 @@ export default function LeagueClient({
     return list;
   }, [venues, query, roof, level, sort, showLevelFilter]);
 
+  const hasActiveFilters = query.trim().length > 0 || roof !== 'all' || level !== 'all';
+
   return (
     <div className={styles.leagueClient}>
-      <div className={styles.controls}>
-        <div className={styles.search}>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search venues, teams, cities…"
-            aria-label={`Search ${leagueName} venues`}
-            className={styles.searchInput}
-          />
-        </div>
-        <div className={styles.filters}>
-          {showLevelFilter && (
+      <div className={styles.filterBar}>
+        <div className={styles.controls}>
+          <div className={styles.searchWrap}>
+            <SearchIcon size={17} className={styles.searchIcon} />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search venues, teams, cities…"
+              aria-label={`Search ${leagueName} venues`}
+              className={styles.searchInput}
+            />
+            {query && (
+              <button
+                type="button"
+                className={styles.clearInlineBtn}
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+              >
+                <XIcon size={15} />
+              </button>
+            )}
+          </div>
+
+          <div className={styles.filters}>
             <label className={styles.filter}>
-              <span>Level</span>
+              <span className={styles.filterLabel}>Roof</span>
               <select
-                value={level}
-                onChange={(e) => setLevel(e.target.value)}
+                value={roof}
+                onChange={(e) => setRoof(e.target.value)}
                 className={styles.filterSelect}
               >
-                {MILB_LEVEL_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt === "all" ? "All Levels" : opt}
-                  </option>
-                ))}
+                <option value="all">All Roofs</option>
+                <option value="open">Open Air</option>
+                <option value="retractable">Retractable</option>
+                <option value="fixed">Fixed Roof</option>
               </select>
             </label>
+            <label className={styles.filter}>
+              <span className={styles.filterLabel}>Sort</span>
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="name-asc">Name (A→Z)</option>
+                <option value="name-desc">Name (Z→A)</option>
+                <option value="capacity-desc">Capacity (High→Low)</option>
+                <option value="capacity-asc">Capacity (Low→High)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        {showLevelFilter && (
+          <div className={styles.levelRow} role="group" aria-label="Filter by MiLB level">
+            <span className={styles.filterLabel}>Level</span>
+            <div className={styles.levelPills}>
+              {MILB_LEVEL_OPTIONS.map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  className={`${styles.levelPill} ${level === opt ? styles.levelPillActive : ''}`}
+                  aria-pressed={level === opt}
+                  onClick={() => setLevel(opt)}
+                >
+                  {opt === 'all' ? 'All Levels' : opt}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className={styles.filterMeta}>
+          <span className={styles.resultCount} aria-live="polite">
+            Showing {filtered.length} of {venues.length} venues
+          </span>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              className={styles.resetBtn}
+              onClick={() => {
+                setQuery('');
+                setRoof('all');
+                setLevel('all');
+              }}
+            >
+              Reset filters
+            </button>
           )}
-          <label className={styles.filter}>
-            <span>Roof</span>
-            <select value={roof} onChange={(e) => setRoof(e.target.value)} className={styles.filterSelect}>
-              <option value="all">All</option>
-              <option value="open">Open Air</option>
-              <option value="retractable">Retractable</option>
-              <option value="fixed">Covered</option>
-            </select>
-          </label>
-          <label className={styles.filter}>
-            <span>Sort</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)} className={styles.filterSelect}>
-              <option value="name-asc">Name (A→Z)</option>
-              <option value="name-desc">Name (Z→A)</option>
-              <option value="capacity-desc">Capacity (High→Low)</option>
-              <option value="capacity-asc">Capacity (Low→High)</option>
-            </select>
-          </label>
         </div>
       </div>
 
       <div className={styles.grid}>
         {filtered.map((venue) => (
-          <Link
-            key={venue.id}
-            href={`/stadium/${venue.id}`}
-            className={styles.card}
-          >
+          <Link key={venue.id} href={`/stadium/${venue.id}`} className={styles.card}>
             <div className={styles.cardHead}>
               <h3>{venue.name}</h3>
               <span
                 className={`${styles.badge} ${
-                  venue.roof === "fixed"
+                  venue.roof === 'fixed'
                     ? styles.badgeCovered
-                    : venue.roof === "retractable"
-                    ? styles.badgeRetractable
-                    : styles.badgeOpen
+                    : venue.roof === 'retractable'
+                      ? styles.badgeRetractable
+                      : styles.badgeOpen
                 }`}
               >
-                {venue.roof === "fixed"
-                  ? "🏢 Covered"
-                  : venue.roof === "retractable"
-                  ? "🏟️ Retractable"
-                  : "☀️ Open Air"}
+                {venue.roof === 'fixed' ? (
+                  <>
+                    <RoofFixedIcon size={13} />
+                    <span>Fixed Roof</span>
+                  </>
+                ) : venue.roof === 'retractable' ? (
+                  <>
+                    <RoofRetractableIcon size={13} />
+                    <span>Retractable</span>
+                  </>
+                ) : (
+                  <>
+                    <RoofOpenIcon size={13} />
+                    <span>Open Air</span>
+                  </>
+                )}
               </span>
             </div>
-            <p className={styles.muted}>
-              {venue.team}{venue.level ? ` · ${venue.level}` : ""}
+
+            <p className={styles.teamLine}>
+              <span>{venue.team}</span>
+              {venue.level && <span className={styles.levelTag}>{venue.level}</span>}
             </p>
-            <p className={styles.sub}>📍 {venue.city}, {venue.state}</p>
-            <div className={styles.meta}>
-              <span>🏟️ {venue.capacity.toLocaleString()} seats</span>
-              <span className={styles.cta}>View Shade Guide →</span>
+
+            <div className={styles.chipsRow}>
+              <span className={styles.metaChip}>
+                <MapPinIcon size={13} />
+                <span>{venue.city}, {venue.state}</span>
+              </span>
+              {venue.capacity > 0 && (
+                <span className={styles.metaChip}>
+                  <StadiumIcon size={13} />
+                  <span>{venue.capacity.toLocaleString()} seats</span>
+                </span>
+              )}
+            </div>
+
+            <div className={styles.cardFooter}>
+              <span className={styles.cta}>
+                <span>View Shade Guide</span>
+                <ArrowRightIcon size={15} />
+              </span>
             </div>
           </Link>
         ))}
         {filtered.length === 0 && (
-          <div className={styles.empty}>No venues match your filters.</div>
+          <div className={styles.empty}>
+            <p className={styles.emptyTitle}>No venues match your filters.</p>
+            <p className={styles.emptySub}>Try clearing your search or selecting another roof type.</p>
+          </div>
         )}
       </div>
     </div>

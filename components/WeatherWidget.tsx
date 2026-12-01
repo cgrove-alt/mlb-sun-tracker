@@ -2,6 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { WeatherData, WeatherForecast } from '../src/services/weatherApi';
+import {
+  AlertTriangleIcon,
+  CloudIcon,
+  CloudSunIcon,
+  RainIcon,
+  SunIcon,
+} from '../src/components/Icons';
 
 interface WeatherWidgetProps {
   latitude: number;
@@ -11,12 +18,30 @@ interface WeatherWidgetProps {
   onWeatherLoad?: (weather: WeatherData) => void;
 }
 
+function renderConditionIcon(condition: string, size: number) {
+  switch (condition) {
+    case 'Clear':
+      return <SunIcon size={size} />;
+    case 'Clouds':
+    case 'Mist':
+    case 'Fog':
+      return <CloudIcon size={size} />;
+    case 'Rain':
+    case 'Drizzle':
+    case 'Thunderstorm':
+    case 'Snow':
+      return <RainIcon size={size} />;
+    default:
+      return <CloudSunIcon size={size} />;
+  }
+}
+
 export default function WeatherWidget({
   latitude,
   longitude,
   stadiumName,
   gameTime,
-  onWeatherLoad
+  onWeatherLoad,
 }: WeatherWidgetProps) {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [forecast, setForecast] = useState<WeatherForecast | null>(null);
@@ -39,10 +64,7 @@ export default function WeatherWidget({
         const data = await response.json();
         setForecast(data);
 
-        // Get weather for specific game time or current
-        const weatherForTime = gameTime ?
-          getWeatherForGameTime(data, gameTime) :
-          data.current;
+        const weatherForTime = gameTime ? getWeatherForGameTime(data, gameTime) : data.current;
 
         setWeather(weatherForTime);
 
@@ -59,19 +81,17 @@ export default function WeatherWidget({
 
     fetchWeather();
 
-    // Refresh weather every 10 minutes
     const interval = setInterval(fetchWeather, 10 * 60 * 1000);
 
     return () => clearInterval(interval);
   }, [latitude, longitude, stadiumName, gameTime]);
 
-  const getWeatherForGameTime = (forecast: WeatherForecast, gameTime: Date): WeatherData => {
-    // Find the closest hourly forecast to game time
-    const gameHour = gameTime.getTime();
-    let closest = forecast.current;
+  const getWeatherForGameTime = (forecastData: WeatherForecast, targetTime: Date): WeatherData => {
+    const gameHour = targetTime.getTime();
+    let closest = forecastData.current;
     let minDiff = Infinity;
 
-    forecast.hourly.forEach(hour => {
+    forecastData.hourly.forEach((hour) => {
       const hourTime = new Date(hour.time).getTime();
       const diff = Math.abs(hourTime - gameHour);
       if (diff < minDiff) {
@@ -83,76 +103,62 @@ export default function WeatherWidget({
     return closest;
   };
 
-  const getWeatherIcon = (condition: string): string => {
-    const iconMap: Record<string, string> = {
-      'Clear': '☀️',
-      'Clouds': '☁️',
-      'Rain': '🌧️',
-      'Drizzle': '🌦️',
-      'Thunderstorm': '⛈️',
-      'Snow': '❄️',
-      'Mist': '🌫️',
-      'Fog': '🌫️',
-    };
-    return iconMap[condition] || '🌤️';
-  };
-
   const getUVIndexLevel = (uvIndex: number): { level: string; color: string; recommendation: string } => {
     if (uvIndex >= 11) {
       return {
         level: 'Extreme',
-        color: '#8b00ff',
-        recommendation: 'Avoid sun exposure. Maximum protection required.'
+        color: '#9f1239',
+        recommendation: 'Avoid sun exposure. Maximum protection required.',
       };
     }
     if (uvIndex >= 8) {
       return {
         level: 'Very High',
-        color: '#ff0000',
-        recommendation: 'Extra protection needed. Seek shade during midday.'
+        color: '#991b1b',
+        recommendation: 'Extra protection needed. Seek shade during midday.',
       };
     }
     if (uvIndex >= 6) {
       return {
         level: 'High',
-        color: '#ff8c00',
-        recommendation: 'Protection required. Use sunscreen SPF 30+.'
+        color: '#b45309',
+        recommendation: 'Protection required. Use sunscreen SPF 30+.',
       };
     }
     if (uvIndex >= 3) {
       return {
         level: 'Moderate',
-        color: '#ffd700',
-        recommendation: 'Consider protection for extended exposure.'
+        color: '#854d0e',
+        recommendation: 'Consider protection for extended exposure.',
       };
     }
     return {
       level: 'Low',
-      color: '#4caf50',
-      recommendation: 'Minimal protection needed.'
+      color: '#14532d',
+      recommendation: 'Minimal protection needed.',
     };
   };
 
   const getCloudCoverImpact = (cloudCover: number): { impact: string; color: string } => {
     if (cloudCover >= 80) {
-      return { impact: 'Overcast - Minimal sun', color: '#607d8b' };
+      return { impact: 'Overcast - Minimal sun', color: '#cbd5e1' };
     }
     if (cloudCover >= 60) {
-      return { impact: 'Mostly cloudy - Reduced sun', color: '#9e9e9e' };
+      return { impact: 'Mostly cloudy - Reduced sun', color: '#e2e8f0' };
     }
     if (cloudCover >= 40) {
-      return { impact: 'Partly cloudy - Intermittent shade', color: '#2196f3' };
+      return { impact: 'Partly cloudy - Intermittent shade', color: '#bae6fd' };
     }
     if (cloudCover >= 20) {
-      return { impact: 'Mostly sunny - Some clouds', color: '#ff9800' };
+      return { impact: 'Mostly sunny - Some clouds', color: '#fde68a' };
     }
-    return { impact: 'Clear skies - Full sun', color: '#ffc107' };
+    return { impact: 'Clear skies - Full sun', color: '#fcd34d' };
   };
 
   if (loading) {
     return (
       <div className="weather-widget loading">
-        <div className="spinner"></div>
+        <div className="spinner" />
         <span>Loading weather...</span>
       </div>
     );
@@ -161,7 +167,9 @@ export default function WeatherWidget({
   if (error || !weather) {
     return (
       <div className="weather-widget error">
-        <span className="error-icon">⚠️</span>
+        <span className="error-icon" aria-hidden="true">
+          <AlertTriangleIcon size={18} />
+        </span>
         <span>Weather data unavailable</span>
       </div>
     );
@@ -174,7 +182,8 @@ export default function WeatherWidget({
     <div className="weather-widget">
       <div className="weather-header">
         <h3 className="weather-title">
-          {getWeatherIcon(weather.conditions[0]?.main || 'Clear')} Current Conditions
+          <span className="title-icon">{renderConditionIcon(weather.conditions[0]?.main || 'Clear', 20)}</span>
+          <span>Current Conditions</span>
         </h3>
         {gameTime && (
           <span className="game-time-note">
@@ -211,9 +220,7 @@ export default function WeatherWidget({
 
           <div className="detail-item">
             <span className="detail-label">Wind</span>
-            <span className="detail-value">
-              {Math.round(weather.windSpeed)} mph
-            </span>
+            <span className="detail-value">{Math.round(weather.windSpeed)} mph</span>
           </div>
 
           <div className="detail-item">
@@ -248,6 +255,7 @@ export default function WeatherWidget({
 
       {forecast && (
         <button
+          type="button"
           className="hourly-toggle"
           onClick={() => setShowHourly(!showHourly)}
           aria-expanded={showHourly}
@@ -268,13 +276,14 @@ export default function WeatherWidget({
                     {time.toLocaleTimeString([], { hour: 'numeric' })}
                   </span>
                   <span className="hour-icon">
-                    {getWeatherIcon(hour.weather.conditions[0]?.main || 'Clear')}
+                    {renderConditionIcon(hour.weather.conditions[0]?.main || 'Clear', 20)}
                   </span>
                   <span className="hour-temp">
                     {Math.round(hour.weather.temperature)}°
                   </span>
                   <span className="hour-cloud">
-                    ☁️ {hour.weather.cloudCover}%
+                    <CloudIcon size={12} />
+                    <span>{hour.weather.cloudCover}%</span>
                   </span>
                 </div>
               );
@@ -285,11 +294,13 @@ export default function WeatherWidget({
 
       <style jsx>{`
         .weather-widget {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background:
+            radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%),
+            linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%);
           border-radius: 16px;
           padding: 1.5rem;
-          color: white;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+          color: #ffffff;
+          box-shadow: 0 8px 24px -4px rgba(11, 31, 58, 0.16), 0 2px 6px rgba(11, 31, 58, 0.08);
           margin: 1rem 0;
         }
 
@@ -298,15 +309,15 @@ export default function WeatherWidget({
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 0.5rem;
+          gap: 0.55rem;
           min-height: 100px;
         }
 
         .spinner {
-          width: 24px;
-          height: 24px;
-          border: 3px solid rgba(255, 255, 255, 0.3);
-          border-top-color: white;
+          width: 22px;
+          height: 22px;
+          border: 2.5px solid rgba(255, 255, 255, 0.28);
+          border-top-color: #ffffff;
           border-radius: 50%;
           animation: spin 1s linear infinite;
         }
@@ -319,25 +330,38 @@ export default function WeatherWidget({
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 1.5rem;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-bottom: 1.25rem;
         }
 
         .weather-title {
-          font-size: 1.25rem;
-          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-family: var(--font-family-display);
+          font-size: 1.1875rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
           margin: 0;
         }
 
+        .title-icon {
+          display: inline-flex;
+          color: #f59e0b;
+        }
+
         .game-time-note {
-          font-size: 0.9rem;
-          opacity: 0.9;
+          font-size: 0.84375rem;
+          font-variant-numeric: tabular-nums;
+          color: #cbd5e1;
         }
 
         .weather-main {
           display: grid;
           grid-template-columns: auto 1fr;
-          gap: 2rem;
-          margin-bottom: 1.5rem;
+          gap: 1.75rem;
+          margin-bottom: 1.25rem;
         }
 
         .temperature-display {
@@ -345,94 +369,108 @@ export default function WeatherWidget({
           flex-direction: column;
           align-items: center;
           justify-content: center;
+          padding: 0.75rem 1.25rem;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 12px;
         }
 
         .temp-value {
-          font-size: 3rem;
-          font-weight: 700;
+          font-family: var(--font-family-display);
+          font-size: 2.75rem;
+          font-weight: 800;
+          font-variant-numeric: tabular-nums;
+          letter-spacing: -0.03em;
           line-height: 1;
         }
 
         .feels-like {
-          font-size: 0.9rem;
-          opacity: 0.9;
-          margin-top: 0.5rem;
+          font-size: 0.84375rem;
+          font-variant-numeric: tabular-nums;
+          color: #cbd5e1;
+          margin-top: 0.45rem;
         }
 
         .weather-details {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-          gap: 1rem;
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+          gap: 0.85rem;
         }
 
         .detail-item {
           display: flex;
           flex-direction: column;
-          gap: 0.25rem;
+          gap: 0.2rem;
         }
 
         .detail-label {
-          font-size: 0.85rem;
-          opacity: 0.8;
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: #cbd5e1;
         }
 
         .detail-value {
-          font-size: 1rem;
-          font-weight: 500;
+          font-size: 0.9375rem;
+          font-variant-numeric: tabular-nums;
+          font-weight: 600;
         }
 
         .uv-index {
           display: inline-block;
-          padding: 0.2rem 0.5rem;
-          border-radius: 4px;
-          font-size: 0.9rem;
+          width: fit-content;
+          padding: 0.2rem 0.55rem;
+          border-radius: 6px;
+          font-size: 0.84375rem;
+          color: #ffffff;
         }
 
         .weather-recommendations {
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 8px;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 10px;
           padding: 1rem;
           margin-top: 1rem;
         }
 
         .weather-recommendations h4 {
-          margin: 0 0 0.75rem;
-          font-size: 1rem;
+          font-family: var(--font-family-display);
+          margin: 0 0 0.65rem;
+          font-size: 0.96875rem;
+          font-weight: 700;
         }
 
         .weather-recommendations ul {
           margin: 0;
-          padding-left: 1.5rem;
-          list-style: none;
+          padding-left: 1.25rem;
+          list-style: disc;
         }
 
         .weather-recommendations li {
-          position: relative;
-          margin-bottom: 0.5rem;
-          padding-left: 1rem;
-        }
-
-        .weather-recommendations li::before {
-          content: '→';
-          position: absolute;
-          left: 0;
+          margin-bottom: 0.4rem;
+          font-size: 0.875rem;
+          color: #f8fafc;
+          line-height: 1.5;
         }
 
         .hourly-toggle {
           width: 100%;
-          background: rgba(255, 255, 255, 0.2);
-          border: none;
-          color: white;
-          padding: 0.75rem;
-          border-radius: 8px;
+          min-height: 44px;
+          background: rgba(255, 255, 255, 0.14);
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          color: #ffffff;
+          padding: 0.65rem 1rem;
+          border-radius: 10px;
           cursor: pointer;
-          font-size: 1rem;
+          font-size: 0.9375rem;
+          font-weight: 600;
           margin-top: 1rem;
-          transition: background 0.2s;
+          transition: background 0.15s ease;
         }
 
         .hourly-toggle:hover {
-          background: rgba(255, 255, 255, 0.3);
+          background: rgba(255, 255, 255, 0.22);
         }
 
         .hourly-forecast {
@@ -440,12 +478,14 @@ export default function WeatherWidget({
         }
 
         .hourly-forecast h4 {
-          margin: 0 0 1rem;
+          font-family: var(--font-family-display);
+          margin: 0 0 0.75rem;
+          font-size: 0.96875rem;
         }
 
         .hourly-scroll {
           display: flex;
-          gap: 1rem;
+          gap: 0.75rem;
           overflow-x: auto;
           padding-bottom: 0.5rem;
         }
@@ -454,29 +494,37 @@ export default function WeatherWidget({
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 0.5rem;
-          min-width: 70px;
-          padding: 0.5rem;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 8px;
+          gap: 0.4rem;
+          min-width: 72px;
+          padding: 0.6rem 0.5rem;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 10px;
         }
 
         .hour-time {
-          font-size: 0.85rem;
-          opacity: 0.9;
+          font-size: 0.8125rem;
+          font-variant-numeric: tabular-nums;
+          color: #cbd5e1;
         }
 
         .hour-icon {
-          font-size: 1.5rem;
+          display: inline-flex;
+          color: #f59e0b;
         }
 
         .hour-temp {
-          font-weight: 600;
+          font-weight: 700;
+          font-variant-numeric: tabular-nums;
         }
 
         .hour-cloud {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.2rem;
           font-size: 0.75rem;
-          opacity: 0.8;
+          font-variant-numeric: tabular-nums;
+          color: #cbd5e1;
         }
 
         @media (max-width: 640px) {

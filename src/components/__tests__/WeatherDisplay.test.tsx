@@ -60,7 +60,7 @@ describe('WeatherDisplay & WeatherApiService UTC handling', () => {
     expect(screen.getByText(/up to 7 days in advance/i)).toBeInTheDocument();
   });
 
-  it('uses football emoji for NFL games and WCAG AA UV colors', () => {
+  it('uses football SVG icon for NFL games and WCAG AA UV colors', () => {
     const now = Date.now();
     const forecast = makeForecast(now, 12, 4);
     const gameTime = new Date(now + 3 * 3600 * 1000);
@@ -70,8 +70,10 @@ describe('WeatherDisplay & WeatherApiService UTC handling', () => {
     );
 
     const gameIndicator = container.querySelector('.game-indicator');
-    expect(gameIndicator?.textContent).toBe('🏈');
+    expect(gameIndicator?.getAttribute('data-league')).toBe('NFL');
+    expect(gameIndicator?.querySelector('svg')).not.toBeNull();
     expect(container.textContent).not.toContain('⚾');
+    expect(container.textContent).not.toContain('🏈');
 
     const uvValue = screen.getByText(/4 \(Moderate\)/i);
     // jsdom serializes hex colors to rgb()

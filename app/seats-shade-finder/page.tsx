@@ -4,6 +4,15 @@ import Link from 'next/link';
 import { MLB_STADIUMS } from '../../src/data/stadiums';
 import { SafeSchema } from '../../components/SafeSchema';
 import { buildPageMetadata, SITE_URL } from '../../src/utils/pageMetadata';
+import {
+  ArrowRightIcon,
+  ChevronRightIcon,
+  CompassIcon,
+  MapPinIcon,
+  RoofFixedIcon,
+  RoofOpenIcon,
+  RoofRetractableIcon,
+} from '../../src/components/Icons';
 import FullFinder from './FullFinder';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -98,130 +107,198 @@ const faqJsonLd = {
   })),
 };
 
+function RoofBadgeIcon({ roof }: { roof: string }) {
+  if (roof === 'fixed') return <RoofFixedIcon size={13} />;
+  if (roof === 'retractable') return <RoofRetractableIcon size={13} />;
+  return <RoofOpenIcon size={13} />;
+}
+
+function formatRoof(roof: string): string {
+  if (roof === 'fixed') return 'Fixed Roof';
+  if (roof === 'retractable') return 'Retractable';
+  return 'Open Air';
+}
+
 export default function SeatsShadeFinderPage() {
   return (
-    <div className="min-h-screen bg-paper-soft">
+    <div className="min-h-screen bg-canvas">
       <SafeSchema schema={breadcrumbJsonLd} />
       <SafeSchema schema={howToJsonLd} />
       <SafeSchema schema={faqJsonLd} />
-      <div className="container mx-auto px-4 py-8 max-w-7xl">
-        <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:underline">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span>Shade Finder</span>
+
+      <div className="max-w-[1200px] mx-auto px-5 pt-6 pb-16">
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
+          <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <span className="font-semibold text-ink-900">Shade Finder</span>
         </nav>
 
-        <div className="flex min-w-0 items-center justify-between py-4 mb-6">
-          <div className="min-w-0">
-            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] break-words">
+        {/* Stadium Shade Navy Hero Band */}
+        <section
+          className="relative overflow-hidden rounded-[20px] px-6 py-9 md:px-10 md:py-11 mb-9 text-white shadow-elevated"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
+          }}
+        >
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-white/15 border border-white/20 text-amber-100 mb-4">
+              <CompassIcon size={14} />
+              <span>Multi-League Sun &amp; Shade Lookup</span>
+            </span>
+            <h1 className="font-display text-balance font-extrabold tracking-tight text-white text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.12] mb-3.5">
               Are My Seats in the Shade?
             </h1>
+            <p className="text-base md:text-[1.0625rem] text-slate-100 leading-relaxed max-w-2xl">
+              For MLB games, pick your ballpark below to see every section in sun or shade, inning by
+              inning. For NFL and minor league games, use the finder: pick yours from the schedule, or
+              set its date and time if it isn&apos;t listed or its time is TBD. We don&apos;t have seating
+              maps for NFL stadiums or minor league parks, so there it says which sideline, or side of
+              the park, shades first.
+            </p>
           </div>
-        </div>
+        </section>
 
-        <div className="rounded-xl border bg-white p-4 md:p-5 shadow-sm mb-8 overflow-hidden stack">
-          <p className="text-lg text-ink-700 max-w-prose">
-            For MLB games, pick your ballpark below to see every section in sun or shade, inning by
-            inning. For NFL and minor league games, use the finder: pick yours from the schedule, or
-            set its date and time if it isn&apos;t listed or its time is TBD. We don&apos;t have seating
-            maps for NFL stadiums or minor league parks, so there it says which sideline, or side of
-            the park, shades first.
-          </p>
-        </div>
-
-        <section className="mb-12" aria-labelledby="full-finder-title">
-          <h2 id="full-finder-title" className="h2 text-gray-900 mb-4 break-words md:break-normal">
-            NFL and Minor League Stadiums
-          </h2>
+        <section className="mb-14" aria-labelledby="full-finder-title">
+          <div className="mb-4">
+            <h2
+              id="full-finder-title"
+              className="font-display text-2xl font-extrabold tracking-tight text-ink-900"
+            >
+              NFL and Minor League Stadiums
+            </h2>
+            <p className="text-sm text-ink-600 mt-1">
+              Select a league, venue, and game time to see directional shade calls, sun-compass geometry, and game-time weather.
+            </p>
+          </div>
           <FullFinder />
         </section>
 
-        <section className="mb-12">
-          <h2 className="h2 text-gray-900 mb-6 break-words md:break-normal">
-            MLB Ballparks: Shade by Game
-          </h2>
+        <section className="mb-14 pt-8 border-t border-slate-200">
+          <div className="mb-6">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink-900">
+              MLB Ballparks: Shade by Game
+            </h2>
+            <p className="text-sm text-ink-600 mt-1">
+              Open any Major League ballpark for an interactive architectural bowl map and section-by-section timeline.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {MLB_STADIUMS.map((stadium) => (
               <Link
                 key={stadium.id}
                 href={`/stadium/${stadium.id}`}
-                className="block rounded-xl border bg-white p-4 md:p-5 shadow-sm hover:shadow-md transition-shadow"
+                className="group flex flex-col rounded-[14px] border border-slate-200 bg-white p-5 shadow-card hover:border-brand-600 hover:-translate-y-0.5 hover:shadow-elevated transition-all"
               >
-                <h3 className="text-lg font-semibold text-blue-600 mb-1">
+                <h3 className="font-display text-[1.0625rem] font-bold text-brand-900 tracking-tight mb-1">
                   {stadium.name}
                 </h3>
-                <p className="text-sm text-ink-700">
-                  {stadium.team} • {stadium.city}
+                <p className="text-sm font-medium text-ink-600 mb-3">
+                  {stadium.team}
                 </p>
-                <span className="inline-block text-sm font-semibold text-white bg-orange-700 hover:bg-orange-800 px-3 py-1 rounded mt-2 transition-colors">
-                  See shade by game →
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-paper-soft text-ink-700 text-xs font-medium">
+                    <MapPinIcon size={12} />
+                    <span>{stadium.city}, {stadium.state}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-paper-soft text-ink-700 text-xs font-medium">
+                    <RoofBadgeIcon roof={stadium.roof} />
+                    <span>{formatRoof(stadium.roof)}</span>
+                  </span>
+                </div>
+                <span className="mt-auto inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-white bg-brand-700 group-hover:bg-brand-800 px-3.5 py-2 rounded-[10px] transition-colors">
+                  <span>See shade by game</span>
+                  <ArrowRightIcon size={15} />
                 </span>
               </Link>
             ))}
           </div>
         </section>
 
-        <section className="rounded-xl border bg-white p-4 md:p-5 shadow-sm mb-8 overflow-hidden prose prose-slate max-w-prose">
-          <h2 className="h2 text-gray-900 mb-4 break-words md:break-normal">
+        <section className="rounded-[14px] border border-slate-200 bg-white p-6 md:p-8 shadow-card mb-12">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink-900 mb-5">
             How to Find Out If Your Seats Are Shaded
           </h2>
 
-          <ol className="space-y-4">
-            <li className="flex text-ink-700">
-              <span className="font-bold tabular-nums text-blue-600 mr-3">1.</span>
+          <ol className="space-y-4 list-none p-0 m-0">
+            <li className="flex items-start gap-3.5 text-ink-700 leading-relaxed">
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-100 text-brand-900 font-display text-sm font-bold tabular-nums shrink-0 mt-0.5">
+                1
+              </span>
               <div>
-                <strong>Pick your stadium:</strong> any of {VENUE_COUNT} MLB, minor league and NFL venues.
+                <strong className="text-ink-900">Pick your stadium:</strong> any of {VENUE_COUNT} MLB, minor league and NFL venues.
               </div>
             </li>
-            <li className="flex text-ink-700">
-              <span className="font-bold tabular-nums text-blue-600 mr-3">2.</span>
+            <li className="flex items-start gap-3.5 text-ink-700 leading-relaxed">
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-100 text-brand-900 font-display text-sm font-bold tabular-nums shrink-0 mt-0.5">
+                2
+              </span>
               <div>
-                <strong>Pick your game:</strong> choose it from the schedule of home games. The minor
+                <strong className="text-ink-900">Pick your game:</strong> choose it from the schedule of home games. The minor
                 league schedules cover the next 30 days, and the NFL ones the next eight regular-season
                 games. If yours isn&apos;t listed or its time is TBD, enter its date and start time.
               </div>
             </li>
-            <li className="flex text-ink-700">
-              <span className="font-bold tabular-nums text-blue-600 mr-3">3.</span>
+            <li className="flex items-start gap-3.5 text-ink-700 leading-relaxed">
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-100 text-brand-900 font-display text-sm font-bold tabular-nums shrink-0 mt-0.5">
+                3
+              </span>
               <div>
-                <strong>Find your section:</strong> tap it on the map or search for it. For NFL and
+                <strong className="text-ink-900">Find your section:</strong> tap it on the map or search for it. For NFL and
                 minor league games, the finder names a side of the field or park instead.
               </div>
             </li>
-            <li className="flex text-ink-700">
-              <span className="font-bold tabular-nums text-blue-600 mr-3">4.</span>
+            <li className="flex items-start gap-3.5 text-ink-700 leading-relaxed">
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-100 text-brand-900 font-display text-sm font-bold tabular-nums shrink-0 mt-0.5">
+                4
+              </span>
               <div>
-                <strong>Check how sure we are:</strong> each MLB answer is labelled High, Medium or Low confidence.
+                <strong className="text-ink-900">Check how sure we are:</strong> each MLB answer is labelled High, Medium or Low confidence.
               </div>
             </li>
           </ol>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink-900 mb-5">
             Common &ldquo;Are My Seats Shaded?&rdquo; Questions
           </h2>
 
-          <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {FINDER_FAQS.map((item) => (
-              <div key={item.question} className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-lg mb-2">{item.question}</h3>
-                <p className="text-ink-700">{item.answer}</p>
+              <div
+                key={item.question}
+                className="rounded-[14px] border border-slate-200 bg-white p-6 shadow-card"
+              >
+                <h3 className="font-display font-bold text-brand-900 text-base mb-2">
+                  {item.question}
+                </h3>
+                <p className="text-sm text-ink-700 leading-relaxed m-0">{item.answer}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <div className="bg-blue-100 rounded-lg p-6 text-center">
-          <h2 className="text-2xl font-semibold text-blue-900 mb-3">
+        <div
+          className="rounded-[20px] p-8 text-center text-white shadow-elevated"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
+          }}
+        >
+          <h2 className="font-display text-2xl font-extrabold text-white mb-2.5">
             Ready to Check If Your Seats Are Shaded?
           </h2>
-          <p className="text-blue-800 mb-4">
+          <p className="text-slate-200 mb-5 max-w-lg mx-auto">
             Pick your ballpark and game on the homepage to see every section&apos;s shade.
           </p>
-          <Link href="/" className="cta-btn">
-            Find my seats
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-white text-brand-900 font-semibold text-sm hover:bg-brand-50 transition-colors shadow-sm"
+          >
+            <span>Find my seats</span>
+            <ArrowRightIcon size={16} />
           </Link>
         </div>
       </div>

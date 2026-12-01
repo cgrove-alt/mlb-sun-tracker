@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { format } from 'date-fns';
 import { stadiumLocalToUTC } from '../utils/stadiumTime';
+import { FootballIcon } from './Icons';
 import './NFLCustomGameSelector.css';
 
 interface NFLCustomGameSelectorProps {
@@ -17,7 +18,7 @@ const NFLCustomGameSelector: React.FC<NFLCustomGameSelectorProps> = ({
   onGameSelect,
   scheduleFailed = false,
   initialDate = format(new Date(), 'yyyy-MM-dd'),
-  initialTime = '13:00'
+  initialTime = '13:00',
 }) => {
   const [gameDate, setGameDate] = useState(initialDate);
   const [gameTime, setGameTime] = useState(initialTime);
@@ -40,7 +41,10 @@ const NFLCustomGameSelector: React.FC<NFLCustomGameSelectorProps> = ({
   return (
     <div className="nfl-custom-game-selector">
       <div className="custom-game-header">
-        <h3>🏈 Select Game Date &amp; Time</h3>
+        <span className="nfl-selector-icon-well">
+          <FootballIcon size={18} />
+        </span>
+        <h3>Select Game Date &amp; Time</h3>
         <p>
           {scheduleFailed
             ? 'NFL schedule data is currently unavailable.'
@@ -79,7 +83,7 @@ const NFLCustomGameSelector: React.FC<NFLCustomGameSelectorProps> = ({
             <strong>Venue:</strong> {selectedVenue?.name}
           </p>
           {isDate && (
-            <p>
+            <p className="tabular-nums">
               <strong>Selected:</strong> {format(selected, 'EEEE, MMMM d, yyyy')} at {format(selected, 'h:mm a')}
             </p>
           )}

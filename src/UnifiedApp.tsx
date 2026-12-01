@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import Link from 'next/link';
-import './App.css';
 import { UnifiedVenue, convertToLegacyStadium } from './data/unifiedVenues';
 import { UnifiedGameSelector } from './components/UnifiedGameSelector';
 import { WeatherDisplay } from './components/WeatherDisplay';
@@ -9,14 +8,24 @@ import { ErrorProvider } from './components/ErrorNotification';
 import { FidelityNotice } from './components/FidelityNotice';
 import { getStadiumDataFidelity, fidelityNote } from './data/stadiumDataFidelity';
 import { VenueChangeSkeleton } from './components/SkeletonScreens';
-import { SunIcon, MoonIcon } from './components/Icons';
+import {
+  AlertTriangleIcon,
+  ArrowRightIcon,
+  CheckIcon,
+  MoonIcon,
+  ShareIcon,
+  SparklesIcon,
+  SunIcon,
+} from './components/Icons';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ShadeAnswer } from './components/ShadeAnswer';
+import SunCompassField from './components/SunCompassField';
 import { buildShareUrl } from './components/ShadeFinder/finderModel';
 
 import { I18nProvider } from './i18n/i18nContext';
 import { getSunPosition, getSunDescription, getCompassDirection, type SunPosition } from './utils/sunCalculations';
 import { isFieldAxisMeasured } from './data/nflOrientationMeasurements';
+import { MILB_FIELD_DIRECTIONS } from './data/milbOrientationMeasurements';
 import { MLBGame } from './services/mlbApi';
 import { NFLGame } from './services/nflApi';
 import { MiLBGame } from './services/milbApi';
@@ -61,6 +70,27 @@ function UnifiedAppContent() {
     return game.side && !isFieldAxisMeasured(selectedVenue.id) ? undefined : game;
   }, [selectedVenue, gameDateTime]);
 
+  const orientationMeasured = useMemo(() => {
+    if (!selectedVenue) return true;
+    if (selectedVenue.league === 'NFL') return isFieldAxisMeasured(selectedVenue.id);
+    if (selectedVenue.league === 'MiLB') {
+      const dir = MILB_FIELD_DIRECTIONS[selectedVenue.id];
+      return Boolean(dir && dir.method !== 'unverified');
+    }
+    return true;
+  }, [selectedVenue]);
+
+  const roofStyle = useMemo<'opaque' | 'translucent' | undefined>(() => {
+    if (!selectedVenue?.roofTranslucency) return undefined;
+    if (
+      selectedVenue.roofTranslucency === 'translucent' ||
+      selectedVenue.roofTranslucency === 'translucent-open-sides'
+    ) {
+      return 'translucent';
+    }
+    return 'opaque';
+  }, [selectedVenue]);
+
   // Open the park and time a link names
   useEffect(() => {
     const { venue, dateTime } = readFinderLink(window.location.search);
@@ -88,7 +118,7 @@ function UnifiedAppContent() {
     try {
       const forecast = await weatherApi.getForecast(
         selectedVenue.latitude,
-        selectedVenue.longitude
+        selectedVenue.longitude,
       );
       setWeatherForecast(forecast);
       setWeatherError(null);
@@ -187,11 +217,11 @@ function UnifiedAppContent() {
   }, [selectedVenue, isMlb, selectedGame, gameDateTime]);
 
   return (
-    <div className="App">
+    <div className="unified-finder-shell w-full">
       <OfflineIndicator />
 
-      <div className="App-main">
-        <div className="sun-tracker-container">
+      <div className="w-full">
+        <div className="sun-tracker-container space-y-5">
           {changingVenue && (
             <VenueChangeSkeleton venueName={selectedVenue?.name} />
           )}
@@ -199,22 +229,9 @@ function UnifiedAppContent() {
           {weatherError && (
             <div
               role="alert"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                marginBottom: '16px',
-                padding: '12px 14px',
-                border: '1px solid #f5c26b',
-                borderLeft: '4px solid #b45309',
-                borderRadius: '8px',
-                background: '#fff8ec',
-                color: '#7a4a06',
-                fontSize: '0.9rem',
-                lineHeight: 1.4,
-              }}
+              className="flex items-center gap-2.5 px-4 py-3 rounded-[10px] border border-amber-200 border-l-4 border-l-sun-700 bg-sun-50 text-amber-900 text-sm leading-snug"
             >
-              <span aria-hidden="true">⚠️</span>
+              <AlertTriangleIcon size={18} className="shrink-0 text-sun-700" />
               <span>{weatherError}</span>
             </div>
           )}
@@ -236,7 +253,7 @@ function UnifiedAppContent() {
             <EmptyState
               type="no-stadium"
               action={
-                <p style={{ fontSize: '0.9rem', color: '#4b5563', margin: 0 }}>
+                <p className="text-sm text-ink-600 m-0">
                   Choose from MLB, MiLB and NFL venues to see where the sun and shade will be
                 </p>
               }
@@ -248,20 +265,16 @@ function UnifiedAppContent() {
               type="no-game"
               league={selectedVenue.league}
               action={
-                <div style={{ textAlign: 'center' }}>
-                  <p style={{ fontSize: '0.9rem', color: '#4b5563', margin: '0 0 1rem 0' }}>
+                <div className="text-center">
+                  <p className="text-sm text-ink-600 m-0 mb-3.5">
                     If your game isn&apos;t listed or its time is TBD, set a date and time
                   </p>
                   <Link
                     href={`/stadium/${selectedVenue.id}`}
-                    style={{
-                      color: '#0c447c',
-                      textDecoration: 'underline',
-                      fontWeight: 600,
-                      fontSize: '0.95rem',
-                    }}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-2"
                   >
-                    View {selectedVenue.name} Shade Guide →
+                    <span>View {selectedVenue.name} Shade Guide</span>
+                    <ArrowRightIcon size={15} />
                   </Link>
                 </div>
               }
@@ -269,23 +282,17 @@ function UnifiedAppContent() {
           )}
 
           {selectedVenue && gameDateTime && (
-            <div className="results" id="results">
+            <div className="results space-y-5" id="results">
               {isMlb && (
-                <section
-                  style={{
-                    margin: '0.5rem 0',
-                    padding: '1rem 1.25rem',
-                    border: '1px solid #b5d4f4',
-                    borderRadius: '10px',
-                    background: '#e6f1fb',
-                    color: '#0c447c',
-                  }}
-                >
-                  <h2 style={{ marginTop: 0, fontSize: '1.2rem', color: '#0c447c' }}>
+                <section className="rounded-[14px] border border-brand-200 bg-brand-50 p-5 shadow-xs">
+                  <h3 className="font-display text-lg font-bold text-brand-900 mt-0 mb-2">
                     Every section&apos;s shade for this game
-                  </h2>
-                  <p style={{ marginBottom: 0, color: '#0c447c' }}>
-                    <Link href={mlbShadeMapHref} style={{ color: '#0c447c', fontWeight: 700, textDecoration: 'underline' }}>
+                  </h3>
+                  <p className="text-sm text-brand-800 m-0 mb-3 leading-relaxed">
+                    <Link
+                      href={mlbShadeMapHref}
+                      className="font-bold text-brand-700 hover:text-brand-900 underline underline-offset-2"
+                    >
                       See the {selectedVenue.name} shade map
                     </Link>{' '}
                     — sun or shade for every section, inning by inning.
@@ -296,33 +303,28 @@ function UnifiedAppContent() {
               {milbGame && <ShadeAnswer venue={selectedVenue} milbGame={milbGame} />}
               {selectedVenue.league === 'NFL' && <ShadeAnswer venue={selectedVenue} nflGame={nflGame} />}
 
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  gap: '10px',
-                }}
-              >
+              {(selectedVenue.league === 'NFL' || selectedVenue.league === 'MiLB') && (
+                <SunCompassField
+                  venue={selectedVenue}
+                  gameStart={gameDateTime}
+                  orientationMeasured={orientationMeasured}
+                  nflShade={selectedVenue.league === 'NFL' ? nflGame : undefined}
+                  milbShade={selectedVenue.league === 'MiLB' ? milbGame : undefined}
+                  roofStyle={roofStyle}
+                />
+              )}
+
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={handleShare}
-                  style={{
-                    minHeight: '44px',
-                    padding: '8px 16px',
-                    fontSize: '0.95rem',
-                    fontWeight: 600,
-                    color: '#0c447c',
-                    background: '#ffffff',
-                    border: '1px solid #0c447c',
-                    borderRadius: '8px',
-                    cursor: 'pointer',
-                  }}
+                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 text-sm font-semibold text-brand-700 bg-white border border-brand-700 rounded-[10px] hover:bg-brand-50 transition-colors cursor-pointer"
                 >
-                  Share this game lookup
+                  {shareNote === 'Link copied!' ? <CheckIcon size={16} /> : <ShareIcon size={16} />}
+                  <span>Share this game lookup</span>
                 </button>
                 {shareNote && (
-                  <span role="status" style={{ fontSize: '0.875rem', fontWeight: 600, color: '#15803d' }}>
+                  <span role="status" className="text-sm font-semibold text-emerald-800">
                     {shareNote}
                   </span>
                 )}
@@ -335,51 +337,52 @@ function UnifiedAppContent() {
                   value={shareFallbackUrl}
                   aria-label="Shareable game lookup link"
                   onFocus={(e) => e.currentTarget.select()}
-                  style={{
-                    width: '100%',
-                    minHeight: '40px',
-                    padding: '6px 10px',
-                    fontSize: '0.875rem',
-                    color: '#111827',
-                    background: '#f9fafb',
-                    border: '1px solid #9ca3af',
-                    borderRadius: '6px',
-                  }}
+                  className="w-full min-h-[42px] px-3 py-2 text-sm text-ink-900 bg-paper-soft border border-slate-300 rounded-[10px] font-mono"
                 />
               )}
 
-              <div className="weather-info-section">
+              <div className="weather-info-section space-y-5">
                 {sunPosition && (
-                  <div className="sun-info">
-                    <h2 style={{ marginTop: 0, fontSize: '1.2rem' }}>
-                      Sun Information
-                      {selectedVenue?.roofHeight && (
-                        <span className="enhanced-indicator" title="Using enhanced shadow calculations with venue geometry">
-                          ✨ Enhanced
-                        </span>
-                      )}
-                    </h2>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div className="sun-info rounded-[14px] border border-slate-200 bg-white p-5 shadow-card">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                      <h3 className="font-display text-base font-bold text-brand-900 m-0 flex items-center gap-2">
+                        <span>Sun Information</span>
+                        {selectedVenue?.roofHeight && (
+                          <span
+                            className="enhanced-indicator inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-900"
+                            title="Using enhanced shadow calculations with venue geometry"
+                          >
+                            <SparklesIcon size={12} />
+                            <span>Enhanced</span>
+                          </span>
+                        )}
+                      </h3>
+                    </div>
+                    <div className="flex items-center gap-3.5">
                       {sunPosition.altitudeDegrees > 0 ? (
                         <>
-                          <SunIcon size={24} />
-                          <div className="sun-details">
-                            <span className="sun-status" style={{ fontWeight: 600, color: '#111827' }}>
+                          <span className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] bg-sun-50 text-sun-700 shrink-0">
+                            <SunIcon size={22} />
+                          </span>
+                          <div className="sun-details flex flex-col gap-0.5">
+                            <span className="sun-status text-base font-semibold text-ink-900">
                               {getSunDescription(sunPosition)}
                             </span>
-                            <span className="sun-position">
+                            <span className="sun-position w-fit">
                               {sunPosition.altitudeDegrees.toFixed(1)}° · {getCompassDirection(sunPosition.azimuthDegrees)}
                             </span>
                           </div>
                         </>
                       ) : (
                         <>
-                          <MoonIcon size={24} />
-                          <div className="sun-details">
-                            <span className="sun-status" style={{ fontWeight: 600, color: '#111827' }}>
+                          <span className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] bg-brand-50 text-brand-700 shrink-0">
+                            <MoonIcon size={22} />
+                          </span>
+                          <div className="sun-details flex flex-col gap-0.5">
+                            <span className="sun-status text-base font-semibold text-ink-900">
                               Night Game
                             </span>
-                            <span className="sun-position">Sun below horizon</span>
+                            <span className="sun-position w-fit">Sun below horizon</span>
                           </div>
                         </>
                       )}
