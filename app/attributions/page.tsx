@@ -168,17 +168,21 @@ export default function AttributionsPage() {
               2025)
             </li>
             <li>
-              The direction NFL fields run, where we&apos;ve measured it, from OpenStreetMap (
-              <a
-                href="https://www.openstreetmap.org/copyright"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline"
-              >
-                © OpenStreetMap contributors
-              </a>
-              ), USDA NAIP aerial photos and, at Highmark Stadium, satellite images (contains modified
-              Copernicus Sentinel data 2026)
+              {/* A <p>, so on phones the link stays part of the sentence (app-utilities.css);
+                  inline, so the bullet stays on the first line. */}
+              <p className="inline">
+                The direction NFL fields run, where we&apos;ve measured it, from OpenStreetMap (
+                <a
+                  href="https://www.openstreetmap.org/copyright"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  © OpenStreetMap contributors
+                </a>
+                ), USDA NAIP aerial photos and, at Highmark Stadium, satellite images (contains modified
+                Copernicus Sentinel data 2026)
+              </p>
             </li>
           </ul>
         </div>
