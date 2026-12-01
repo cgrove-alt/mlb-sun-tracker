@@ -34,3 +34,13 @@
   font-weight: 500;
   aria-current: page;
 }
+
+/* Phones: the global touch-target rule (app-utilities.css) pads every link
+   16px at each side, which wraps this short row onto two lines. The links
+   keep its 48px height and minimum width; only the side padding goes. */
+@media (max-width: 768px) {
+  .nav .link {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
