@@ -8,7 +8,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2002,
     capacity: 6300,
     overview: {
-      description: 'Leidos Field at Ripken Stadium in Aberdeen, Maryland, is the home of the Aberdeen IronBirds, Orioles High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6300 fans. ',
+      description: 'Leidos Field at Ripken Stadium in Aberdeen, Maryland, is the home of the Aberdeen IronBirds, Orioles High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6300 fans.',
       highlights: [
         'Orioles High-A affiliate since 2002',
         'Modern facility',
@@ -48,14 +48,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -106,10 +99,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -195,7 +185,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6300 Leidos Field at Ripken Stadium, Aberdeen, Maryland',
+      address: 'Aberdeen, Maryland',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -269,7 +259,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2001,
     capacity: 7500,
     overview: {
-      description: 'Maimonides Park in Brooklyn, New York, is the home of the Brooklyn Cyclones, Mets High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7500 fans. ',
+      description: 'Maimonides Park in Brooklyn, New York, is the home of the Brooklyn Cyclones, Mets High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7500 fans.',
       highlights: [
         'Mets High-A affiliate since 2001',
         'Modern facility',
@@ -309,14 +299,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -353,8 +336,8 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       ]
     },
     concessions: {
-      signature: ["Nathan\\'s hot dogs", 'New York pizza', 'Knishes', 'Black and white cookies'],
-      local: ["Nathan\\'s hot dogs", 'New York pizza', 'Knishes', 'Local craft selections'],
+      signature: ["Nathan's hot dogs", 'New York pizza', 'Knishes', 'Black and white cookies'],
+      local: ["Nathan's hot dogs", 'New York pizza', 'Knishes', 'Local craft selections'],
       healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
       vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
       glutenFree: ['Limited options'],
@@ -367,10 +350,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$15-20', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$10-15', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -456,7 +436,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7500 Maimonides Park, Brooklyn, New York',
+      address: 'Brooklyn, New York',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -525,12 +505,12 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
   },
   'hudson-valley-renegades': {
     id: 'hudson-valley-renegades',
-    name: 'Dutchess Stadium',
+    name: 'Heritage Financial Park',
     team: 'Hudson Valley Renegades',
     opened: 1994,
     capacity: 4494,
     overview: {
-      description: 'Dutchess Stadium in Wappingers Falls, New York, is the home of the Hudson Valley Renegades, Yankees High-A affiliate. This updated facility maintains its classic charm with intimate seating for 4494 fans. ',
+      description: 'Heritage Financial Park in Wappingers Falls, New York, is the home of the Hudson Valley Renegades, Yankees High-A affiliate. This updated facility maintains its classic charm with intimate seating for 4494 fans.',
       highlights: [
         'Yankees High-A affiliate since 2000',
         'Renovated Classic facility',
@@ -570,14 +550,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -614,8 +587,8 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       ]
     },
     concessions: {
-      signature: ["Nathan\\'s hot dogs", 'New York pizza', 'Knishes', 'Black and white cookies'],
-      local: ["Nathan\\'s hot dogs", 'New York pizza', 'Knishes', 'Local craft selections'],
+      signature: ["Nathan's hot dogs", 'New York pizza', 'Knishes', 'Black and white cookies'],
+      local: ["Nathan's hot dogs", 'New York pizza', 'Knishes', 'Local craft selections'],
       healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
       vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
       glutenFree: ['Limited options'],
@@ -628,10 +601,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -717,7 +687,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4494 Dutchess Stadium, Wappingers Falls, New York',
+      address: 'Wappingers Falls, New York',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -791,7 +761,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2001,
     capacity: 6588,
     overview: {
-      description: 'ShoreTown Ballpark in Lakewood, New Jersey, is the home of the Jersey Shore BlueClaws, Phillies High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6588 fans. ',
+      description: 'ShoreTown Ballpark in Lakewood, New Jersey, is the home of the Jersey Shore BlueClaws, Phillies High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6588 fans.',
       highlights: [
         'Phillies High-A affiliate since 2001',
         'Modern facility',
@@ -831,14 +801,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -889,10 +852,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -978,7 +938,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6588 ShoreTown Ballpark, Lakewood, New Jersey',
+      address: 'Lakewood, New Jersey',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1052,7 +1012,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1993,
     capacity: 6532,
     overview: {
-      description: 'Frawley Stadium in Wilmington, Delaware, is the home of the Wilmington Blue Rocks, Nationals High-A affiliate. This updated facility maintains its classic charm with a capacity of 6532 fans. ',
+      description: 'Frawley Stadium in Wilmington, Delaware, is the home of the Wilmington Blue Rocks, Nationals High-A affiliate. This updated facility maintains its classic charm with a capacity of 6532 fans.',
       highlights: [
         'Nationals High-A affiliate since 2000',
         'Renovated Classic facility',
@@ -1092,14 +1052,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1150,10 +1103,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -1239,7 +1189,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6532 Frawley Stadium, Wilmington, Delaware',
+      address: 'Wilmington, Delaware',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1313,7 +1263,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1924,
     capacity: 4000,
     overview: {
-      description: 'McCormick Field in Asheville, North Carolina, is the home of the Asheville Tourists, Astros High-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 4000 fans. ',
+      description: 'McCormick Field in Asheville, North Carolina, is the home of the Asheville Tourists, Astros High-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 4000 fans.',
       highlights: [
         'Astros High-A affiliate since 2000',
         'Historic facility',
@@ -1353,14 +1303,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1411,10 +1354,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -1500,7 +1440,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4000 McCormick Field, Asheville, North Carolina',
+      address: 'Asheville, North Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1574,7 +1514,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2009,
     capacity: 4559,
     overview: {
-      description: 'Bowling Green Ballpark in Bowling Green, Kentucky, is the home of the Bowling Green Hot Rods, Rays High-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4559 fans. ',
+      description: 'Bowling Green Ballpark in Bowling Green, Kentucky, is the home of the Bowling Green Hot Rods, Rays High-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4559 fans.',
       highlights: [
         'Rays High-A affiliate since 2009',
         'Modern facility',
@@ -1592,7 +1532,6 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       renovations: [
         { year: 2019, description: 'LED lighting upgrade' },
         { year: 2024, description: 'Concourse and concessions renovation' },
-        { year: 2029, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -1614,14 +1553,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1672,10 +1604,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -1761,7 +1690,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4559 Bowling Green Ballpark, Bowling Green, Kentucky',
+      address: 'Bowling Green, Kentucky',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1835,7 +1764,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2005,
     capacity: 7499,
     overview: {
-      description: 'First National Bank Field in Greensboro, North Carolina, is the home of the Greensboro Grasshoppers, Pirates High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7499 fans. ',
+      description: 'First National Bank Field in Greensboro, North Carolina, is the home of the Greensboro Grasshoppers, Pirates High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7499 fans.',
       highlights: [
         'Pirates High-A affiliate since 2005',
         'Modern facility',
@@ -1875,14 +1804,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1933,10 +1855,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2022,7 +1941,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7499 First National Bank Field, Greensboro, North Carolina',
+      address: 'Greensboro, North Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2096,7 +2015,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2006,
     capacity: 6700,
     overview: {
-      description: 'Fluor Field in Greenville, South Carolina, is the home of the Greenville Drive, Red Sox High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6700 fans. ',
+      description: 'Fluor Field in Greenville, South Carolina, is the home of the Greenville Drive, Red Sox High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6700 fans.',
       highlights: [
         'Red Sox High-A affiliate since 2006',
         'Modern facility',
@@ -2136,14 +2055,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2194,10 +2106,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2283,7 +2192,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6700 Fluor Field, Greenville, South Carolina',
+      address: 'Greenville, South Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2357,7 +2266,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1993,
     capacity: 5062,
     overview: {
-      description: 'L.P. Frans Stadium in Hickory, North Carolina, is the home of the Hickory Crawdads, Rangers High-A affiliate. This updated facility maintains its classic charm with a capacity of 5062 fans. ',
+      description: 'L.P. Frans Stadium in Hickory, North Carolina, is the home of the Hickory Crawdads, Rangers High-A affiliate. This updated facility maintains its classic charm with a capacity of 5062 fans.',
       highlights: [
         'Rangers High-A affiliate since 2000',
         'Renovated Classic facility',
@@ -2397,14 +2306,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2455,10 +2357,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2544,7 +2443,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5062 L.P. Frans Stadium, Hickory, North Carolina',
+      address: 'Hickory, North Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2614,11 +2513,11 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
   'rome-braves': {
     id: 'rome-braves',
     name: 'State Mutual Stadium',
-    team: 'Rome Braves',
+    team: 'Rome Emperors',
     opened: 2003,
     capacity: 5105,
     overview: {
-      description: 'State Mutual Stadium in Rome, Georgia, is the home of the Rome Braves, Braves High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5105 fans. ',
+      description: 'State Mutual Stadium in Rome, Georgia, is the home of the Rome Braves, Braves High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5105 fans.',
       highlights: [
         'Braves High-A affiliate since 2003',
         'Modern facility',
@@ -2658,14 +2557,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2716,10 +2608,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2805,7 +2694,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5105 State Mutual Stadium, Rome, Georgia',
+      address: 'Rome, Georgia',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2879,7 +2768,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2010,
     capacity: 5500,
     overview: {
-      description: 'Truist Stadium in Winston-Salem, North Carolina, is the home of the Winston-Salem Dash, White Sox High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5500 fans. ',
+      description: 'Truist Stadium in Winston-Salem, North Carolina, is the home of the Winston-Salem Dash, White Sox High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5500 fans.',
       highlights: [
         'White Sox High-A affiliate since 2010',
         'Modern facility',
@@ -2897,7 +2786,6 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       renovations: [
         { year: 2020, description: 'Seating improvements' },
         { year: 2025, description: 'Concourse and concessions renovation' },
-        { year: 2030, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -2919,14 +2807,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2977,10 +2858,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3066,7 +2944,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5500 Truist Stadium, Winston-Salem, North Carolina',
+      address: 'Winston-Salem, North Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3140,7 +3018,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2009,
     capacity: 4000,
     overview: {
-      description: 'PK Park in Eugene, Oregon, is the home of the Eugene Emeralds, Giants High-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4000 fans. ',
+      description: 'PK Park in Eugene, Oregon, is the home of the Eugene Emeralds, Giants High-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4000 fans.',
       highlights: [
         'Giants High-A affiliate since 2009',
         'Modern facility',
@@ -3158,7 +3036,6 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       renovations: [
         { year: 2019, description: 'LED lighting upgrade' },
         { year: 2024, description: 'Concourse and concessions renovation' },
-        { year: 2029, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -3180,14 +3057,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -3238,10 +3108,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3327,7 +3194,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4000 PK Park, Eugene, Oregon',
+      address: 'Eugene, Oregon',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3401,7 +3268,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1984,
     capacity: 3682,
     overview: {
-      description: 'Funko Field in Everett, Washington, is the home of the Everett AquaSox, Mariners High-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 3682 fans. ',
+      description: 'Funko Field in Everett, Washington, is the home of the Everett AquaSox, Mariners High-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 3682 fans.',
       highlights: [
         'Mariners High-A affiliate since 2000',
         'Historic facility',
@@ -3441,14 +3308,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -3499,10 +3359,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3588,7 +3445,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '3682 Funko Field, Everett, Washington',
+      address: 'Everett, Washington',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3662,7 +3519,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2013,
     capacity: 4500,
     overview: {
-      description: 'Ron Tonkin Field in Hillsboro, Oregon, is the home of the Hillsboro Hops, Diamondbacks High-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4500 fans. ',
+      description: 'Ron Tonkin Field in Hillsboro, Oregon, is the home of the Hillsboro Hops, Diamondbacks High-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4500 fans.',
       highlights: [
         'Diamondbacks High-A affiliate since 2013',
         'Modern facility',
@@ -3679,8 +3536,6 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       ],
       renovations: [
         { year: 2023, description: 'Seating improvements' },
-        { year: 2028, description: 'Concourse and concessions renovation' },
-        { year: 2033, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -3702,14 +3557,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -3760,10 +3608,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3849,7 +3694,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4500 Ron Tonkin Field, Hillsboro, Oregon',
+      address: 'Hillsboro, Oregon',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3923,7 +3768,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1958,
     capacity: 6803,
     overview: {
-      description: 'Avista Stadium in Spokane, Washington, is the home of the Spokane Indians, Rockies High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 6803 fans. ',
+      description: 'Avista Stadium in Spokane, Washington, is the home of the Spokane Indians, Rockies High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 6803 fans.',
       highlights: [
         'Rockies High-A affiliate since 2000',
         'Historic facility',
@@ -3963,14 +3808,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4021,10 +3859,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4110,7 +3945,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6803 Avista Stadium, Spokane, Washington',
+      address: 'Spokane, Washington',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4184,7 +4019,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1995,
     capacity: 3654,
     overview: {
-      description: 'Gesa Stadium in Pasco, Washington, is the home of the Tri-City Dust Devils, Angels High-A affiliate. This updated facility maintains its classic charm with intimate seating for 3654 fans. ',
+      description: 'Gesa Stadium in Pasco, Washington, is the home of the Tri-City Dust Devils, Angels High-A affiliate. This updated facility maintains its classic charm with intimate seating for 3654 fans.',
       highlights: [
         'Angels High-A affiliate since 2000',
         'Renovated Classic facility',
@@ -4224,14 +4059,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4282,10 +4110,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4371,7 +4196,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '3654 Gesa Stadium, Pasco, Washington',
+      address: 'Pasco, Washington',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4445,7 +4270,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1951,
     capacity: 6500,
     overview: {
-      description: 'Nat Bailey Stadium in Vancouver, British Columbia, is the home of the Vancouver Canadians, Blue Jays High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 6500 fans. ',
+      description: 'Nat Bailey Stadium in Vancouver, British Columbia, is the home of the Vancouver Canadians, Blue Jays High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 6500 fans.',
       highlights: [
         'Blue Jays High-A affiliate since 2000',
         'Historic facility',
@@ -4485,14 +4310,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4543,10 +4361,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4632,7 +4447,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6500 Nat Bailey Stadium, Vancouver, British Columbia',
+      address: 'Vancouver, British Columbia',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4706,7 +4521,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2021,
     capacity: 3850,
     overview: {
-      description: 'ABC Supply Stadium in Beloit, Wisconsin, is the home of the Beloit Sky Carp, Marlins High-A affiliate. This brand new facility features modern amenities with intimate seating for 3850 fans. ',
+      description: 'ABC Supply Stadium in Beloit, Wisconsin, is the home of the Beloit Sky Carp, Marlins High-A affiliate. This brand new facility features modern amenities with intimate seating for 3850 fans.',
       highlights: [
         'Marlins High-A affiliate since 2021',
         'State-Of-The-Art facility',
@@ -4722,8 +4537,6 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         'Kids zone and playground'
       ],
       renovations: [
-        { year: 2031, description: 'Seating improvements' },
-        { year: 2036, description: 'Concourse and concessions renovation' },
         { year: 2041, description: 'Premium areas upgrade' }
       ]
     },
@@ -4746,14 +4559,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4804,10 +4610,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4893,7 +4696,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '3850 ABC Supply Stadium, Beloit, Wisconsin',
+      address: 'Beloit, Wisconsin',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4916,7 +4719,6 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         { year: 2021, event: 'Stadium opens' },
         { year: 2022, event: 'Marlins affiliation established' },
         { year: 2026, event: 'First championship' },
-        { year: 2031, event: 'Fan experience upgrades' }
       ],
       traditions: [
         { name: 'Splash race', description: 'Between innings entertainment' },
@@ -4967,7 +4769,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1949,
     capacity: 5300,
     overview: {
-      description: 'Veterans Memorial Stadium in Cedar Rapids, Iowa, is the home of the Cedar Rapids Kernels, Twins High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 5300 fans. ',
+      description: 'Veterans Memorial Stadium in Cedar Rapids, Iowa, is the home of the Cedar Rapids Kernels, Twins High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 5300 fans.',
       highlights: [
         'Twins High-A affiliate since 2000',
         'Historic facility',
@@ -5007,14 +4809,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5051,7 +4846,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       ]
     },
     concessions: {
-      signature: ['Pork tenderloin', 'Sweet corn', 'Maid-Rites', "Casey\\'s pizza"],
+      signature: ['Pork tenderloin', 'Sweet corn', 'Maid-Rites', "Casey's pizza"],
       local: ['Pork tenderloin', 'Sweet corn', 'Maid-Rites', 'Local craft selections'],
       healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
       vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
@@ -5065,10 +4860,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5154,7 +4946,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5300 Veterans Memorial Stadium, Cedar Rapids, Iowa',
+      address: 'Cedar Rapids, Iowa',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -5228,7 +5020,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2000,
     capacity: 7230,
     overview: {
-      description: 'Day Air Ballpark in Dayton, Ohio, is the home of the Dayton Dragons, Reds High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7230 fans. ',
+      description: 'Day Air Ballpark in Dayton, Ohio, is the home of the Dayton Dragons, Reds High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7230 fans.',
       highlights: [
         'Reds High-A affiliate since 2000',
         'Modern facility',
@@ -5268,14 +5060,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5319,17 +5104,14 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       glutenFree: ['Limited options'],
       kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
       alcohol: {
-        beer: ['Great Lakes', 'Platform', "Fat Head\\'s", 'Domestic options'],
+        beer: ['Great Lakes', 'Platform', "Fat Head's", 'Domestic options'],
         wine: true,
         cocktails: false,
-        localBreweries: ['Great Lakes', 'Platform', "Fat Head\\'s"]
+        localBreweries: ['Great Lakes', 'Platform', "Fat Head's"]
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5415,7 +5197,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7230 Day Air Ballpark, Dayton, Ohio',
+      address: 'Dayton, Ohio',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -5489,7 +5271,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2009,
     capacity: 8100,
     overview: {
-      description: 'Parkview Field in Fort Wayne, Indiana, is the home of the Fort Wayne TinCaps, Padres High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8100 fans. ',
+      description: 'Parkview Field in Fort Wayne, Indiana, is the home of the Fort Wayne TinCaps, Padres High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8100 fans.',
       highlights: [
         'Padres High-A affiliate since 2009',
         'Modern facility',
@@ -5507,7 +5289,6 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       renovations: [
         { year: 2019, description: 'LED lighting upgrade' },
         { year: 2024, description: 'Concourse and concessions renovation' },
-        { year: 2029, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -5529,14 +5310,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5587,10 +5361,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5676,7 +5447,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '8100 Parkview Field, Fort Wayne, Indiana',
+      address: 'Fort Wayne, Indiana',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -5750,7 +5521,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2007,
     capacity: 5500,
     overview: {
-      description: 'Dow Diamond in Midland, Michigan, is the home of the Great Lakes Loons, Dodgers High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5500 fans. ',
+      description: 'Dow Diamond in Midland, Michigan, is the home of the Great Lakes Loons, Dodgers High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5500 fans.',
       highlights: [
         'Dodgers High-A affiliate since 2007',
         'Modern facility',
@@ -5768,7 +5539,6 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       renovations: [
         { year: 2018, description: 'LED lighting upgrade' },
         { year: 2022, description: 'Concourse and concessions renovation' },
-        { year: 2027, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -5790,14 +5560,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5841,17 +5604,14 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       glutenFree: ['Limited options'],
       kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
       alcohol: {
-        beer: ['Founders', "Bell\\'s", 'Shorts', 'Domestic options'],
+        beer: ['Founders', "Bell's", 'Shorts', 'Domestic options'],
         wine: false,
         cocktails: false,
-        localBreweries: ['Founders', "Bell\\'s", 'Shorts']
+        localBreweries: ['Founders', "Bell's", 'Shorts']
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5937,7 +5697,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5500 Dow Diamond, Midland, Michigan',
+      address: 'Midland, Michigan',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6011,7 +5771,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2003,
     capacity: 7273,
     overview: {
-      description: 'Classic Park in Eastlake, Ohio, is the home of the Lake County Captains, Guardians High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7273 fans. ',
+      description: 'Classic Park in Eastlake, Ohio, is the home of the Lake County Captains, Guardians High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7273 fans.',
       highlights: [
         'Guardians High-A affiliate since 2003',
         'Modern facility',
@@ -6051,14 +5811,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6102,17 +5855,14 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       glutenFree: ['Limited options'],
       kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
       alcohol: {
-        beer: ['Great Lakes', 'Platform', "Fat Head\\'s", 'Domestic options'],
+        beer: ['Great Lakes', 'Platform', "Fat Head's", 'Domestic options'],
         wine: true,
         cocktails: false,
-        localBreweries: ['Great Lakes', 'Platform', "Fat Head\\'s"]
+        localBreweries: ['Great Lakes', 'Platform', "Fat Head's"]
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6198,7 +5948,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7273 Classic Park, Eastlake, Ohio',
+      address: 'Eastlake, Ohio',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6272,7 +6022,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1996,
     capacity: 11000,
     overview: {
-      description: 'Jackson Field in Lansing, Michigan, is the home of the Lansing Lugnuts, Athletics High-A affiliate. This updated facility maintains its classic charm with a capacity of 11000 fans. ',
+      description: 'Jackson Field in Lansing, Michigan, is the home of the Lansing Lugnuts, Athletics High-A affiliate. This updated facility maintains its classic charm with a capacity of 11000 fans.',
       highlights: [
         'Athletics High-A affiliate since 2000',
         'Renovated Classic facility',
@@ -6312,14 +6062,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6363,10 +6106,10 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       glutenFree: ['Limited options'],
       kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
       alcohol: {
-        beer: ['Founders', "Bell\\'s", 'Shorts', 'Domestic options'],
+        beer: ['Founders', "Bell's", 'Shorts', 'Domestic options'],
         wine: true,
         cocktails: false,
-        localBreweries: ['Founders', "Bell\\'s", 'Shorts']
+        localBreweries: ['Founders', "Bell's", 'Shorts']
       }
     },
     parking: {
@@ -6459,7 +6202,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '11000 Jackson Field, Lansing, Michigan',
+      address: 'Lansing, Michigan',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6533,7 +6276,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2002,
     capacity: 7500,
     overview: {
-      description: 'Dozer Park in Peoria, Illinois, is the home of the Peoria Chiefs, Cardinals High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7500 fans. ',
+      description: 'Dozer Park in Peoria, Illinois, is the home of the Peoria Chiefs, Cardinals High-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7500 fans.',
       highlights: [
         'Cardinals High-A affiliate since 2002',
         'Modern facility',
@@ -6573,14 +6316,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6631,10 +6367,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6720,7 +6453,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7500 Dozer Park, Peoria, Illinois',
+      address: 'Peoria, Illinois',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6794,7 +6527,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1931,
     capacity: 7140,
     overview: {
-      description: 'Modern Woodmen Park in Davenport, Iowa, is the home of the Quad Cities River Bandits, Royals High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 7140 fans. ',
+      description: 'Modern Woodmen Park in Davenport, Iowa, is the home of the Quad Cities River Bandits, Royals High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 7140 fans.',
       highlights: [
         'Royals High-A affiliate since 2000',
         'Historic facility',
@@ -6834,14 +6567,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6878,7 +6604,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       ]
     },
     concessions: {
-      signature: ['Pork tenderloin', 'Sweet corn', 'Maid-Rites', "Casey\\'s pizza"],
+      signature: ['Pork tenderloin', 'Sweet corn', 'Maid-Rites', "Casey's pizza"],
       local: ['Pork tenderloin', 'Sweet corn', 'Maid-Rites', 'Local craft selections'],
       healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
       vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
@@ -6892,10 +6618,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6981,7 +6704,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7140 Modern Woodmen Park, Davenport, Iowa',
+      address: 'Davenport, Iowa',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7055,7 +6778,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1987,
     capacity: 5000,
     overview: {
-      description: 'Four Winds Field in South Bend, Indiana, is the home of the South Bend Cubs, Cubs High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 5000 fans. ',
+      description: 'Four Winds Field in South Bend, Indiana, is the home of the South Bend Cubs, Cubs High-A affiliate. This historic venue offers nostalgic baseball with a capacity of 5000 fans.',
       highlights: [
         'Cubs High-A affiliate since 2000',
         'Historic facility',
@@ -7095,14 +6818,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -7153,10 +6869,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -7242,7 +6955,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5000 Four Winds Field, South Bend, Indiana',
+      address: 'South Bend, Indiana',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7316,7 +7029,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1994,
     capacity: 9281,
     overview: {
-      description: 'LMCU Ballpark in Comstock Park, Michigan, is the home of the West Michigan Whitecaps, Tigers High-A affiliate. This updated facility maintains its classic charm with a capacity of 9281 fans. ',
+      description: 'LMCU Ballpark in Comstock Park, Michigan, is the home of the West Michigan Whitecaps, Tigers High-A affiliate. This updated facility maintains its classic charm with a capacity of 9281 fans.',
       highlights: [
         'Tigers High-A affiliate since 2000',
         'Renovated Classic facility',
@@ -7356,14 +7069,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -7407,17 +7113,14 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       glutenFree: ['Limited options'],
       kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
       alcohol: {
-        beer: ['Founders', "Bell\\'s", 'Shorts', 'Domestic options'],
+        beer: ['Founders', "Bell's", 'Shorts', 'Domestic options'],
         wine: true,
         cocktails: false,
-        localBreweries: ['Founders', "Bell\\'s", 'Shorts']
+        localBreweries: ['Founders', "Bell's", 'Shorts']
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -7503,7 +7206,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '9281 LMCU Ballpark, Comstock Park, Michigan',
+      address: 'Comstock Park, Michigan',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7577,7 +7280,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1995,
     capacity: 5500,
     overview: {
-      description: 'Neuroscience Group Field in Grand Chute, Wisconsin, is the home of the Wisconsin Timber Rattlers, Brewers High-A affiliate. This updated facility maintains its classic charm with a capacity of 5500 fans. ',
+      description: 'Neuroscience Group Field in Grand Chute, Wisconsin, is the home of the Wisconsin Timber Rattlers, Brewers High-A affiliate. This updated facility maintains its classic charm with a capacity of 5500 fans.',
       highlights: [
         'Brewers High-A affiliate since 2000',
         'Renovated Classic facility',
@@ -7617,14 +7320,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -7675,10 +7371,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -7764,7 +7457,7 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5500 Neuroscience Group Field, Grand Chute, Wisconsin',
+      address: 'Grand Chute, Wisconsin',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7829,6 +7522,133 @@ export const aPlusStadiumGuides: Record<string, StadiumGuide> = {
         'Family packs',
         'Flex plans'
       ]
+    }
+  },
+  'hub-city-spartanburgers': {
+    id: 'hub-city-spartanburgers',
+    name: 'Fifth Third Park',
+    team: 'Hub City Spartanburgers',
+    opened: 2025,
+    capacity: 5000,
+    overview: {
+      description: 'Fifth Third Park in downtown Spartanburg, South Carolina, is the modern open-air home of the Hub City Spartanburgers, High-A affiliate of the Texas Rangers.',
+      highlights: [
+        'Opened in 2025 in downtown Spartanburg',
+        'High-A affiliate of the Texas Rangers',
+        'Intimate 5,000-capacity ballpark with 360-degree concourse'
+      ],
+      uniqueFeatures: [
+        'Downtown Spartanburg location',
+        'Modern lighting and shaded concourse spaces'
+      ],
+      renovations: []
+    },
+    shadeGuide: {
+      bestShadedSections: {
+        morning: [],
+        afternoon: [],
+        evening: []
+      },
+      coveredSeating: ['Suite and club overhangs', 'Covered concourse areas'],
+      shadeTips: ['Check the game-time shade lookup above for your exact start time'],
+      sunProtection: {
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store and club areas'],
+        sunscreenStations: ['Guest services']
+      },
+      worstSunExposure: ['Uncovered outfield seating during afternoon games'],
+      monthlyPatterns: []
+    },
+    seatingGuide: {
+      premiumSeating: {
+        clubs: [],
+        suites: { levels: ['Suite level'], amenities: ['Climate-controlled interior', 'Restrooms'] },
+        specialAreas: []
+      },
+      budgetOptions: ['Outfield berm seating', 'General admission'],
+      familySections: ['Infield box sections'],
+      standingRoom: ['Main concourse drink rails'],
+      partyAreas: [],
+      tips: []
+    },
+    concessions: {
+      signature: [],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
+      alcohol: { beer: [], wine: false, cocktails: false, localBreweries: [] }
+    },
+    parking: {
+      lots: [],
+      streetParking: { available: false, restrictions: 'Check local downtown Spartanburg garages', tip: 'Arrive early on weekends' },
+      alternativeTransport: { publicTransit: [], rideShare: 'Downtown drop-off near ballpark entrance', bicycle: 'Bike racks' }
+    },
+    gates: [],
+    amenities: {
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: { available: true, network: '' },
+      chargingStations: [],
+      kidZones: []
+    },
+    accessibility: {
+      wheelchairAccess: { available: true, sections: ['ADA seating across bowl'], entrance: 'Main gates', elevators: ['Available to suite level'] },
+      assistiveListening: true,
+      signageAndBraille: true,
+      serviceAnimals: true,
+      companionSeats: true,
+      accessibleRestrooms: ['Main concourse'],
+      accessibleConcessions: ['Main concourse'],
+      parkingSpaces: 'Accessible spaces in nearby garages'
+    },
+    gameDay: {
+      tips: [],
+      typicalSchedule: {
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM (check schedule for afternoon starts)',
+        rushHours: ['30 minutes before first pitch']
+      },
+      security: {
+        allowedBags: 'Check official ballpark bag policy',
+        prohibitedItems: ['Outside glass containers'],
+        metalDetectors: true,
+        clearBagPolicy: true
+      }
+    },
+    neighborhood: {
+      name: 'Downtown Spartanburg, SC',
+      description: 'Walkable downtown dining and entertainment surrounding Fifth Third Park.',
+      beforeGame: ['Downtown Spartanburg restaurants'],
+      afterGame: ['Local cafés and breweries'],
+      radius: 'Walking distance'
+    },
+    transportation: {
+      address: 'Spartanburg, South Carolina',
+      publicTransit: {},
+      driving: { majorRoutes: ['I-85', 'I-26'], typicalTraffic: 'Moderate before first pitch', bestApproach: 'Downtown Spartanburg' },
+      rideShare: { pickupZone: 'Near main entrance', dropoffZone: 'Near main entrance', surgePricing: 'Possible on weekend nights' }
+    },
+    proTips: {
+      insiderTips: ['Use the game lookup at the top of this page to see which side shades first for your start time'],
+      bestValue: [],
+      hiddenGems: [],
+      avoidThese: [],
+      photoSpots: []
+    },
+    history: {
+      timeline: [{ year: 2025, event: 'Fifth Third Park opens in downtown Spartanburg' }],
+      traditions: [],
+      retired: []
+    },
+    fanExperience: {
+      atmosphere: 'Downtown High-A minor league ballpark',
+      bestExperiences: ['Walkable downtown Spartanburg pregame'],
+      traditions: [],
+      music: 'Modern ballpark playlist'
     }
   }
 };

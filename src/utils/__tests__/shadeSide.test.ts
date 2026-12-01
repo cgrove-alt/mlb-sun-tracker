@@ -1,6 +1,6 @@
 import { ALL_UNIFIED_VENUES } from '../../data/unifiedVenues';
 import { calendarDateAndTimeToUTC } from '../stadiumTime';
-import { dayGameShadeSides, gameShade, shadeSides } from '../shadeSide';
+import { dayGameShadeSides, gameShade, SEASON_SUNDAYS, shadeSides } from '../shadeSide';
 
 // Directions measured on aerial photos (src/data/milbOrientationMeasurements.ts).
 const park = (latitude: number, longitude: number, timezone: string, orientation: number) =>
@@ -66,7 +66,7 @@ describe('which side has the sun at its back for one game', () => {
 
   it('every MiLB park: the day answer is the six Sundays put together', () => {
     for (const venue of ALL_UNIFIED_VENUES.filter((v) => v.league === 'MiLB')) {
-      const starts = ['2025-04-13', '2025-05-18', '2025-06-15', '2025-07-20', '2025-08-24', '2025-09-14']
+      const starts = SEASON_SUNDAYS
         .map((date) => at(venue, date, 13, 5));
       expect(dayGameShadeSides(venue)).toEqual(shadeSides(venue, starts));
     }

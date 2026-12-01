@@ -216,7 +216,7 @@ export class MLBApiService {
       return games;
     } catch (error) {
       console.error('Error fetching team schedule:', error);
-      return [];
+      throw error;
     }
   }
 

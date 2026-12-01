@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('MLB shade trust boundary (production runtime)', () => {
-  test('renders the remote-measurement disclosure without browser failures', async ({ page }) => {
+  test('renders real shade confidence and source-review disclosures without browser failures', async ({ page }) => {
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
     const failedResponses: string[] = [];
@@ -19,13 +19,28 @@ test.describe('MLB shade trust boundary (production runtime)', () => {
     await page.waitForLoadState('networkidle');
 
     await expect(page.locator('body')).toContainText('Petco Park');
-    const confidenceNotice = page.getByRole('note', { name: 'Shade data confidence' });
-    await expect(confidenceNotice).toBeVisible();
-    await expect(confidenceNotice).toContainText('Measurement status: remote reconstruction in progress.');
 
-    await confidenceNotice.getByText('Data details').click();
-    await expect(confidenceNotice).toContainText(/Publication gate: withheld \(\d+ blockers\)/);
-    await expect(confidenceNotice).toContainText('Independent observation validation: not-started');
+    // SSR shade summary table communicates model methodology and section confidence levels.
+    const ssrSummaryHeading = page.locator('#ssr-shade-summary-title');
+    await expect(ssrSummaryHeading).toBeVisible();
+    await expect(ssrSummaryHeading).toContainText('Shaded seats at Petco Park by game start time');
+    await expect(page.locator('table th', { hasText: 'Confidence' })).toBeVisible();
+    await expect(page.locator('main a[href="/how-it-works"]').first()).toBeVisible();
+
+    // Interactive ShadeFinder explains what confidence ratings mean without claiming exact row certainty.
+    await expect(
+      page.getByText(/Confidence is how sure we are: High means the answer holds even if our ballpark measurements are a little off\./i),
+    ).toBeVisible();
+
+    // Provenance footer discloses section source review date (never claims shade geometry is verified).
+    const provenance = page.locator('.shade-data-verified');
+    await expect(provenance).toBeVisible();
+    await expect(provenance).toContainText('Section source last reviewed:');
+    await expect(provenance.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+
+    // Guard against unvalidated precision claims leaking onto stadium pages.
+    const bodyText = await page.locator('body').innerText();
+    expect(bodyText).not.toMatch(/guaranteed shade|highly accurate shade|shows you exactly which/i);
 
     const runtimeState = await page.evaluate(() => ({
       bodyHasContent: document.body.innerText.trim().length > 0,

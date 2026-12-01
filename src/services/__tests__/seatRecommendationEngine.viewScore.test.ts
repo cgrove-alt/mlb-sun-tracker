@@ -1,43 +1,54 @@
 /**
- * Regression test for the third-base view-preference band.
+ * View-preference angle tests for SeatRecommendationEngine.
  *
- * The wide band was written `angle >= 240 && angle <= 30`, which no number can
- * satisfy. The branch was unreachable, so sections just outside the 270°–360°
- * core band scored the 30 fallback instead of the intended 70. The band wraps
- * through 0°/360°, so it needs `||`.
+ * Uses the universal stadium-local `baseAngle` convention shared by
+ * `bowlGeometry.ts`, `parkSectionBuilder.ts`, and every MLB section file:
+ *   0° = first base line
+ *   90° = center field
+ *   180° = third base line
+ *   270° = behind home plate
  */
 import { SeatRecommendationEngine } from '../seatRecommendationEngine';
 
-// scoreView is private; reach it directly so the branch is tested in isolation.
 function scoreView(baseAngle: number, preference: string, level = 'lower'): number {
   const engine = new SeatRecommendationEngine();
   return (engine as any).scoreView({ baseAngle, level }, preference);
 }
 
-describe('scoreView — third-base preference', () => {
-  // Core band 270-360 scores 100, unaffected by the fix.
-  it.each([270, 300, 359, 360])('scores %i° as the core band (100)', angle => {
+function viewDescription(baseAngle: number): string {
+  const engine = new SeatRecommendationEngine();
+  return (engine as any).getViewDescription({ baseAngle });
+}
+
+describe('scoreView — stadium-local baseAngle convention (0°=1B, 90°=CF, 180°=3B, 270°=Home)', () => {
+  it.each([245, 270, 295])('scores %i° as behind home plate core (100)', angle => {
+    expect(scoreView(angle, 'home-plate')).toBe(100);
+    expect(viewDescription(angle)).toBe('Behind home plate view');
+  });
+
+  it.each([315, 350, 0, 15, 45])('scores %i° as first-base core across 0°/360° wrap (100)', angle => {
+    expect(scoreView(angle, 'first-base')).toBe(100);
+    expect(viewDescription(angle)).toBe('First base line view');
+  });
+
+  it.each([296, 310, 50, 65])('scores %i° as first-base wide band (70)', angle => {
+    expect(scoreView(angle, 'first-base')).toBe(70);
+  });
+
+  it.each([135, 180, 225])('scores %i° as third-base core (100)', angle => {
     expect(scoreView(angle, 'third-base')).toBe(100);
+    expect(viewDescription(angle)).toBe('Third base line view');
   });
 
-  // These are the angles the dead branch was supposed to cover. Before the fix
-  // every one of them returned 30.
-  it.each([240, 250, 265, 269])('scores %i° in the wraparound band (70)', angle => {
+  it.each([115, 130, 230, 245])('scores %i° as third-base wide band (70)', angle => {
     expect(scoreView(angle, 'third-base')).toBe(70);
   });
 
-  it.each([0, 10, 25, 30])('scores %i° in the wraparound band past 0° (70)', angle => {
-    expect(scoreView(angle, 'third-base')).toBe(70);
+  it.each([45, 90, 135])('scores %i° as outfield core (100)', angle => {
+    expect(scoreView(angle, 'outfield')).toBe(100);
   });
 
-  // Genuinely outside both bands: first-base / outfield side.
-  it.each([31, 90, 150, 200, 239])('scores %i° as outside the band (30)', angle => {
+  it.each([0, 60, 90, 270, 330])('scores %i° outside third-base band (30)', angle => {
     expect(scoreView(angle, 'third-base')).toBe(30);
-  });
-
-  it('never leaves the wide band unreachable', () => {
-    const inWideBand = [240, 250, 260, 269, 0, 15, 30];
-    const scores = inWideBand.map(a => scoreView(a, 'third-base'));
-    expect(scores.every(s => s === 70)).toBe(true);
   });
 });

@@ -1,32 +1,32 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { SafeSchema } from '../../components/SafeSchema';
+import { buildPageMetadata, SITE_URL } from '../../src/utils/pageMetadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Baseball Shade Guides | The Shadium',
   description: 'Complete guides for finding seats in the shade at MLB stadiums. Learn how to avoid sun exposure and stay comfortable at baseball games.',
+  path: '/guide',
   keywords: ['baseball shade guide', 'MLB shade tips', 'stadium sun protection', 'shaded seats guide'],
-  alternates: {
-    canonical: 'https://theshadium.com/guide',
-  },
-};
+});
 
 const guides = [
   {
-    title: "How to Find Shaded Seats at Baseball Games",
-    description: "Complete guide to finding seats in the shade at MLB stadiums. Learn strategies for any ballpark.",
-    href: "/guide/how-to-find-shaded-seats",
+    title: 'How to Find Shaded Seats at Baseball Games',
+    description: 'Complete guide to finding seats in the shade at MLB stadiums. Learn strategies for any ballpark.',
+    href: '/guide/how-to-find-shaded-seats',
     featured: true,
   },
   {
-    title: "Best Shaded Seats at MLB Ballparks",
-    description: "Where the shade is at MLB ballparks, and how to find the shadiest sections for your game.",
-    href: "/guide/best-shaded-seats-mlb",
+    title: 'Best Shaded Seats at MLB Ballparks',
+    description: 'Compare all 30 MLB ballparks side by side: roof types, orientations, afternoon shade sides, and covered seating tiers.',
+    href: '/guide/best-shaded-seats-mlb',
     featured: true,
   },
   {
-    title: "How to Avoid Sun at Baseball Games",
-    description: "Essential sun protection tips and strategies for staying cool during hot baseball games.",
-    href: "/guide/avoid-sun-baseball-games",
+    title: 'How to Avoid Sun at Baseball Games',
+    description: 'Essential sun protection tips and strategies for staying cool during hot baseball games.',
+    href: '/guide/avoid-sun-baseball-games',
     featured: true,
   },
 ];
@@ -35,15 +35,15 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://theshadium.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://theshadium.com/guide' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_URL}/guide` },
   ],
 };
 
 export default function GuidesPage() {
   return (
     <div className="guide-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <SafeSchema schema={breadcrumbJsonLd} />
       <div className="guide-container">
         <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
           <Link href="/" className="hover:underline">Home</Link>
@@ -53,7 +53,7 @@ export default function GuidesPage() {
 
         <div className="flex min-w-0 items-center justify-between py-4 mb-6">
           <div className="min-w-0">
-            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] truncate md:whitespace-normal">
+            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] break-words">
               Baseball Shade Guides
             </h1>
             <p className="text-base text-ink-700 mt-2 max-w-prose">

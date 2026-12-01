@@ -38,12 +38,54 @@ const show = async (className: string) => {
 };
 
 describe.each([['desktop', 'App'], ['mobile', 'mobile-app']])('the game picker on %s', (_device, className) => {
-  it('NFL: switches between the schedule and a date of your own', async () => {
+  it('NFL: switches between the schedule and a date of your own via click and keyboard arrows', async () => {
     await show(className);
-    fireEvent.click(screen.getByRole('tab', { name: /custom time/i }));
+    const gamesTab = screen.getByRole('tab', { name: /real games/i });
+    const customTab = screen.getByRole('tab', { name: /custom time/i });
+    // Tab IDs match panel aria-labelledby on both desktop and mobile.
+    expect(gamesTab.id).toBe('games-tab');
+    expect(customTab.id).toBe('custom-tab');
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'games-tab');
+
+    // Keyboard ArrowRight switches to Custom Time tab.
+    fireEvent.keyDown(gamesTab, { key: 'ArrowRight' });
     expect(screen.getByRole('tabpanel').id).toBe('custom-panel');
-    fireEvent.click(screen.getByRole('tab', { name: /real games/i }));
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'custom-tab');
+
+    // Keyboard ArrowLeft switches back to Real Games tab.
+    fireEvent.keyDown(customTab, { key: 'ArrowLeft' });
     expect(screen.getByRole('tabpanel').id).toBe('games-panel');
+
+    fireEvent.click(customTab);
+    expect(screen.getByRole('tabpanel').id).toBe('custom-panel');
+    fireEvent.click(gamesTab);
+    expect(screen.getByRole('tabpanel').id).toBe('games-panel');
+  });
+});
+
+// This picker is the full finder on /seats-shade-finder, under "NFL and Minor
+// League Stadiums" (MLB fans have the seat map on the homepage and each
+// ballpark's page), so on a first visit it opens on the NFL.
+describe('the league it opens on', () => {
+  const open = async () => {
+    render(
+      <I18nProvider>
+        <UnifiedGameSelector selectedVenue={null} selectedGame={null} onGameSelect={() => {}} onVenueChange={() => {}} />
+      </I18nProvider>,
+    );
+    await wait(100);
+  };
+
+  it('is the NFL on a first visit', async () => {
+    await open();
+    expect(screen.getByText(/National Football League \(\d+\)/)).toBeInTheDocument();
+  });
+
+  it("is the fan's own choice after that", async () => {
+    // setupTests' localStorage stores nothing: hand back a saved choice.
+    jest.spyOn(window.localStorage, 'getItem').mockReturnValue(JSON.stringify({ selectedLeague: 'MiLB' }));
+    await open();
+    expect(screen.getByText(/Minor League Baseball \(\d+\)/)).toBeInTheDocument();
   });
 });
 

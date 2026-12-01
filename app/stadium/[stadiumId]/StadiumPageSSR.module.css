@@ -1,6 +1,8 @@
 .stadiumSsrPage {
   min-height: 100vh;
   background: #f8f9fa;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Shade Result Banner */
@@ -150,9 +152,12 @@
 }
 
 .container {
+  width: 100%;
   max-width: 1200px;
+  min-width: 0;
   margin: 0 auto;
   padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .section {
@@ -469,19 +474,20 @@
 }
 
 .stadiumCta {
-  background: linear-gradient(135deg, #2196f3, #1976d2);
-  color: white;
+  background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+  color: #ffffff;
   text-align: center;
   padding: 40px 0; /* Standardized padding */
 }
 
 .stadiumCta h2 {
-  color: white;
+  color: #ffffff;
   margin-bottom: 1rem;
 }
 
 .stadiumCta p {
   font-size: 1.125rem;
+  color: #f8fafc;
   margin-bottom: 2rem;
   max-width: 600px;
   margin-left: auto;
@@ -500,7 +506,7 @@
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
-  transition: transform 0.2s;
+  transition: transform 0.2s, background-color 0.2s;
   display: inline-block;
 }
 
@@ -509,14 +515,83 @@
 }
 
 .btnPrimary {
-  background: white;
-  color: #2196f3;
+  background: #ffffff;
+  color: #1e3a8a;
 }
 
 .btnSecondary {
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: 2px solid white;
+  background: #ffffff;
+  color: #1e3a8a;
+  border: 2px solid #ffffff;
+}
+
+.btnSecondary:hover,
+.btnSecondary:focus-visible {
+  background: #e0f2fe;
+  color: #1e3a8a;
+}
+
+.summaryCard {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.summaryLead {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #0f172a;
+}
+
+.summaryTableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 0.875rem;
+}
+
+.summaryTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 0.9375rem;
+  min-width: 560px;
+}
+
+.summaryTable th,
+.summaryTable td {
+  padding: 0.75rem 0.875rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+  color: #1e293b;
+}
+
+.summaryTable thead th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.summaryNote {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+.summaryNote a {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 @media (max-width: 768px) {
@@ -539,10 +614,15 @@
   .sectionsGrid,
   .monthsGrid,
   .timeGrid,
-  .tipsGrid {
-    grid-template-columns: 1fr;
+  .tipsGrid,
+  .amenitiesGrid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px; /* Reduced mobile gap */
     margin-top: 20px; /* Reduced mobile margin */
+  }
+
+  .summaryCard {
+    padding: 1rem;
   }
   
   .sectionCard,

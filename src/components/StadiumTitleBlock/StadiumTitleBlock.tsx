@@ -1,10 +1,70 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect, useId, useRef } from 'react';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import { StadiumTitleBlockProps } from './StadiumTitleBlock.types';
 import { compassPoint } from '../../utils/compass';
 import styles from './StadiumTitleBlock.module.css';
+
+const IANA_TIMEZONE_LABELS: Record<string, string> = {
+  'America/New_York': 'Eastern (America/New_York)',
+  'America/Detroit': 'Eastern (America/Detroit)',
+  'America/Toronto': 'Eastern (America/Toronto)',
+  'America/Indiana/Indianapolis': 'Eastern (America/Indiana/Indianapolis)',
+  'America/Chicago': 'Central (America/Chicago)',
+  'America/Denver': 'Mountain (America/Denver)',
+  'America/Phoenix': 'Mountain — No DST (America/Phoenix)',
+  'America/Los_Angeles': 'Pacific (America/Los_Angeles)',
+  'America/Vancouver': 'Pacific (America/Vancouver)',
+};
+
+const STATE_TIMEZONE_FALLBACK: Record<string, string> = {
+  CA: 'Pacific',
+  WA: 'Pacific',
+  OR: 'Pacific',
+  NV: 'Pacific',
+  BC: 'Pacific',
+  AZ: 'Mountain (No DST)',
+  CO: 'Mountain',
+  UT: 'Mountain',
+  NM: 'Mountain',
+  MT: 'Mountain',
+  ID: 'Mountain',
+  WY: 'Mountain',
+  TX: 'Central',
+  IL: 'Central',
+  WI: 'Central',
+  MO: 'Central',
+  MN: 'Central',
+  LA: 'Central',
+  TN: 'Central',
+  KS: 'Central',
+  IA: 'Central',
+  NE: 'Central',
+  OK: 'Central',
+  AR: 'Central',
+  AL: 'Central',
+  MS: 'Central',
+  SD: 'Central',
+  ND: 'Central',
+};
+
+function formatTimeZone(timezone: string | undefined, state: string): string {
+  if (timezone) {
+    if (IANA_TIMEZONE_LABELS[timezone]) return IANA_TIMEZONE_LABELS[timezone];
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone,
+        timeZoneName: 'longGeneric',
+      }).formatToParts(new Date('2026-07-01T12:00:00Z'));
+      const name = parts.find((p) => p.type === 'timeZoneName')?.value;
+      return name ? `${name} (${timezone})` : timezone;
+    } catch {
+      return timezone;
+    }
+  }
+  return STATE_TIMEZONE_FALLBACK[state] || 'Eastern';
+}
 
 const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
   data,
@@ -15,15 +75,11 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
   weatherInfo,
   shadeInfo,
   onCalculateShade,
-  onViewSections
+  onViewSections,
 }) => {
   const { purpose, stadium, team, quickFacts } = data;
-  const { location, capacity, orientation, roofType, yearBuilt } = quickFacts;
-  // A fixed-roof (domed) stadium is shaded everywhere regardless of sun angle,
-  // so orientation / "shaded side" facts are not applicable and are suppressed.
+  const { location, capacity, orientation, roofType, yearBuilt, timezone } = quickFacts;
   const domed = roofType === 'fixed';
-  // Baseball parks are measured home plate -> center field; football fields
-  // by their long axis (end zone to end zone).
   const football = team.league === 'NFL';
   const direction = orientation === undefined
     ? undefined
@@ -31,12 +87,40 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
     ? `Field runs ${compassPoint(orientation)}–${compassPoint((orientation + 180) % 360)}`
     : `Faces ${compassPoint(orientation)}`;
 
-  // State for expandable sections
   const [isExpanded, setIsExpanded] = useState(false);
   const [showShareMenu, setShowShareMenu] = useState(false);
-  const [isFavorite, setIsFavorite] = useState(false);
+  const [copyFeedback, setCopyFeedback] = useState('');
+  const shareRef = useRef<HTMLDivElement>(null);
+  const shareBtnRef = useRef<HTMLButtonElement>(null);
+  const detailsId = useId();
 
-  // Format roof type for display
+  useEffect(() => {
+    if (!showShareMenu) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (shareRef.current && !shareRef.current.contains(event.target as Node)) {
+        setShowShareMenu(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowShareMenu(false);
+        shareBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showShareMenu]);
+
+  useEffect(() => {
+    if (!copyFeedback) return;
+    const timer = window.setTimeout(() => setCopyFeedback(''), 2500);
+    return () => window.clearTimeout(timer);
+  }, [copyFeedback]);
+
   const getRoofTypeDisplay = (type: string) => {
     switch (type) {
       case 'open': return 'Open Air';
@@ -46,17 +130,15 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
     }
   };
 
-  // Format purpose badge text
-  const getPurposeText = (purpose: string) => {
-    switch (purpose) {
+  const getPurposeText = (value: string) => {
+    switch (value) {
       case 'shade-guide': return 'SHADE GUIDE';
       case 'game-day': return 'GAME DAY';
       case 'visitor-guide': return 'VISITOR GUIDE';
-      default: return purpose.toUpperCase();
+      default: return value.toUpperCase();
     }
   };
 
-  // Get league-specific icon
   const getLeagueIcon = (league: string) => {
     switch (league) {
       case 'NFL': return '🏈';
@@ -66,65 +148,48 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
     }
   };
 
-  // Format capacity based on league
-  const getCapacityLabel = (league: string) => {
-    switch (league) {
-      case 'NFL': return 'capacity';
-      case 'MiLB': return 'seats';
-      case 'MLB':
-      default: return 'seats';
-    }
-  };
+  const getCapacityLabel = (league: string) => (league === 'NFL' ? 'capacity' : 'seats');
 
-  // Get climate zone based on state
   const getClimateZone = (state: string) => {
     const zones: Record<string, string> = {
-      'CA': 'Mediterranean',
-      'AZ': 'Desert',
-      'TX': 'Subtropical',
-      'FL': 'Tropical',
-      'NY': 'Continental',
-      'MA': 'Continental',
-      'IL': 'Continental',
-      'CO': 'Semi-arid',
-      'WA': 'Marine',
-      'GA': 'Humid Subtropical'
+      CA: 'Mediterranean',
+      AZ: 'Desert',
+      NV: 'Desert',
+      TX: 'Subtropical',
+      FL: 'Tropical',
+      LA: 'Humid Subtropical',
+      GA: 'Humid Subtropical',
+      NC: 'Humid Subtropical',
+      SC: 'Humid Subtropical',
+      TN: 'Humid Subtropical',
+      NY: 'Continental',
+      MA: 'Continental',
+      IL: 'Continental',
+      WI: 'Continental',
+      MN: 'Continental',
+      MI: 'Continental',
+      OH: 'Continental',
+      PA: 'Continental',
+      MO: 'Continental',
+      ON: 'Continental',
+      CO: 'Semi-arid',
+      WA: 'Marine',
+      OR: 'Marine',
+      BC: 'Marine',
     };
     return zones[state] || 'Temperate';
   };
 
-  // Get timezone based on state
-  const getTimeZone = (state: string) => {
-    const timezones: Record<string, string> = {
-      'CA': 'Pacific',
-      'WA': 'Pacific',
-      'AZ': 'Mountain',
-      'CO': 'Mountain',
-      'TX': 'Central',
-      'IL': 'Central',
-      'WI': 'Central',
-      'FL': 'Eastern',
-      'NY': 'Eastern',
-      'MA': 'Eastern',
-      'GA': 'Eastern'
-    };
-    return timezones[state] || 'Eastern';
-  };
-
-  // Handlers
   const toggleExpanded = useCallback(() => {
-    setIsExpanded(prev => !prev);
+    setIsExpanded((prev) => !prev);
   }, []);
 
-  const handleShare = useCallback((platform: string) => {
+  const handleShare = useCallback(async (platform: string) => {
     const url = window.location.href;
-    const text = `Check out ${stadium.name} - Home of the ${team.name}`;
+    const text = `Check out shaded seats at ${stadium.name} (${team.name})`;
 
     switch (platform) {
       case 'twitter':
-        // 'noopener,noreferrer': without noopener the opened page gets a live
-        // window.opener handle back to this tab and can navigate it somewhere
-        // hostile (reverse tabnabbing).
         window.open(
           `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
           '_blank',
@@ -139,53 +204,36 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
         );
         break;
       case 'copy':
-        navigator.clipboard.writeText(url);
-        // Could show a toast notification here
+        try {
+          await navigator.clipboard.writeText(url);
+          setCopyFeedback('Link copied');
+        } catch {
+          setCopyFeedback('Copy failed — use address bar');
+        }
         break;
     }
     setShowShareMenu(false);
   }, [stadium.name, team.name]);
 
-  const toggleFavorite = useCallback(() => {
-    setIsFavorite(prev => !prev);
-    // In production, this would save to localStorage or backend
-    if (typeof window !== 'undefined') {
-      const favorites = JSON.parse(localStorage.getItem('favoriteStadiums') || '[]');
-      if (!isFavorite) {
-        favorites.push(stadium.id);
-      } else {
-        const index = favorites.indexOf(stadium.id);
-        if (index > -1) favorites.splice(index, 1);
-      }
-      localStorage.setItem('favoriteStadiums', JSON.stringify(favorites));
-    }
-  }, [isFavorite, stadium.id]);
-
-  // Check if stadium is favorite on mount
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const favorites = JSON.parse(localStorage.getItem('favoriteStadiums') || '[]');
-      setIsFavorite(favorites.includes(stadium.id));
-    }
-  }, [stadium.id]);
-
-  // Breadcrumb items
+  // Matches the 4-level BreadcrumbList JSON-LD emitted by app/stadium/[stadiumId]/page.tsx
+  const leagueSlug = team.league.toLowerCase();
   const breadcrumbItems = [
     { label: 'Home', href: '/' },
     { label: 'Stadiums', href: '/stadiums' },
-    { label: stadium.name }
+    { label: `${team.league} Stadiums`, href: `/league/${leagueSlug}` },
+    { label: stadium.name },
   ];
+
+  const displayTimeZone = formatTimeZone(timezone, location.state);
 
   return (
     <div className={`${styles.titleBlock} ${className} ${compact ? styles.compact : ''}`}>
-      {/* Breadcrumb Navigation */}
       {showBreadcrumb && (
         <div className={styles.breadcrumbWrapper}>
           <Breadcrumb items={breadcrumbItems} className={styles.breadcrumb} />
         </div>
       )}
 
-      {/* Purpose Badge with Game Indicator */}
       <div className={styles.badgeRow}>
         <div className={styles.purposeBadge} aria-label={`${getPurposeText(purpose)} for ${stadium.name}`}>
           <span className={styles.purposeText}>{getPurposeText(purpose)}</span>
@@ -193,7 +241,7 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
 
         {gameInfo?.isToday && (
           <div className={styles.gameIndicator}>
-            <span className={styles.liveIcon}>🔴</span>
+            <span className={styles.liveIcon} aria-hidden="true">🔴</span>
             <span className={styles.gameText}>
               Game Today {gameInfo.time && `at ${gameInfo.time}`}
             </span>
@@ -201,58 +249,61 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
         )}
       </div>
 
-      {/* Stadium Name with Interactive Controls */}
       <div className={styles.titleRow}>
-        <h1 className={styles.stadiumName}>
-          {stadium.name}
-        </h1>
+        <h1 className={styles.stadiumName}>{stadium.name}</h1>
 
         <div className={styles.controls}>
-          {/* Favorite Button */}
-          <button
-            className={`${styles.controlButton} ${isFavorite ? styles.favorited : ''}`}
-            onClick={toggleFavorite}
-            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-            title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-          >
-            <span aria-hidden="true">{isFavorite ? '⭐' : '☆'}</span>
-          </button>
-
-          {/* Share Button */}
-          <div className={styles.shareWrapper}>
+          <div className={styles.shareWrapper} ref={shareRef}>
             <button
+              ref={shareBtnRef}
+              type="button"
               className={styles.controlButton}
-              onClick={() => setShowShareMenu(!showShareMenu)}
+              onClick={() => setShowShareMenu((prev) => !prev)}
               aria-label="Share stadium"
+              aria-expanded={showShareMenu}
+              aria-haspopup="menu"
               title="Share"
             >
               <span aria-hidden="true">📤</span>
             </button>
             {showShareMenu && (
-              <div className={styles.shareMenu}>
-                <button onClick={() => handleShare('twitter')} aria-label="Share on Twitter" title="Share on Twitter">Twitter</button>
-                <button onClick={() => handleShare('facebook')} aria-label="Share on Facebook" title="Share on Facebook">Facebook</button>
-                <button onClick={() => handleShare('copy')} aria-label="Copy link to clipboard" title="Copy link to clipboard">Copy Link</button>
+              <div className={styles.shareMenu} role="menu" aria-label="Share options">
+                <button type="button" role="menuitem" onClick={() => handleShare('twitter')}>
+                  Share on X / Twitter
+                </button>
+                <button type="button" role="menuitem" onClick={() => handleShare('facebook')}>
+                  Share on Facebook
+                </button>
+                <button type="button" role="menuitem" onClick={() => handleShare('copy')}>
+                  Copy Link
+                </button>
               </div>
             )}
           </div>
 
-          {/* Expand/Collapse Button */}
           <button
+            type="button"
             className={styles.controlButton}
             onClick={toggleExpanded}
-            aria-label={isExpanded ? 'Show less details' : 'Show more details'}
-            title={isExpanded ? 'Show less' : 'Show more'}
+            aria-label={isExpanded ? 'Show fewer venue details' : 'Show more venue details'}
+            aria-expanded={isExpanded}
+            aria-controls={detailsId}
+            title={isExpanded ? 'Show less' : 'Show more details'}
           >
             <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
           </button>
+
+          {copyFeedback && (
+            <span className={styles.copyToast} role="status" aria-live="polite">
+              {copyFeedback}
+            </span>
+          )}
         </div>
       </div>
 
-      {/* Team Information - Secondary Context */}
       <div className={styles.teamInfo}>
         <span className={styles.teamName}>{team.name}</span>
-        <span className={styles.separator}>•</span>
+        <span className={styles.separator} aria-hidden="true">•</span>
         <span className={styles.league}>
           <span className={styles.leagueIcon} aria-hidden="true">
             {getLeagueIcon(team.league)}
@@ -261,13 +312,12 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
         </span>
         {team.division && (
           <>
-            <span className={styles.separator}>•</span>
+            <span className={styles.separator} aria-hidden="true">•</span>
             <span className={styles.division}>{team.division}</span>
           </>
         )}
       </div>
 
-      {/* Quick Facts - Metadata Pills */}
       <div className={styles.quickFacts}>
         <div className={styles.factPill}>
           <span className={styles.factIcon} aria-hidden="true">📍</span>
@@ -299,13 +349,11 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
         )}
       </div>
 
-      {/* Expandable Additional Details */}
       {isExpanded && (
-        <div className={styles.expandedSection}>
+        <div id={detailsId} className={styles.expandedSection}>
           <div className={styles.detailsGrid}>
-            {/* Stadium Details */}
             <div className={styles.detailCard}>
-              <h3>Stadium Details</h3>
+              <p className={styles.detailCardTitle}>Stadium Details</p>
               <dl className={styles.detailsList}>
                 <dt>Full Name</dt>
                 <dd>{stadium.name}</dd>
@@ -318,31 +366,37 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
                 <dt>Seating Capacity</dt>
                 <dd>{capacity.toLocaleString()}</dd>
                 <dt>Field Orientation</dt>
-                <dd>{domed ? 'N/A — fixed roof' : orientation === undefined || !direction ? 'Not measured yet' : football ? `${direction.replace('Field runs ', '')} (${orientation}°)` : `${compassPoint(orientation)}, home plate to center field (${orientation}°)`}</dd>
+                <dd>
+                  {domed
+                    ? 'N/A — fixed roof'
+                    : orientation === undefined || !direction
+                    ? 'Not measured yet'
+                    : football
+                    ? `${direction.replace('Field runs ', '')} (${orientation}°)`
+                    : `${compassPoint(orientation)}, home plate to center field (${orientation}°)`}
+                </dd>
               </dl>
             </div>
 
-            {/* Location & Weather */}
             <div className={styles.detailCard}>
-              <h3>Location & Climate</h3>
+              <p className={styles.detailCardTitle}>Location &amp; Climate</p>
               <dl className={styles.detailsList}>
                 <dt>City</dt>
                 <dd>{location.city}</dd>
-                <dt>State</dt>
+                <dt>State / Province</dt>
                 <dd>{location.state}</dd>
                 <dt>Roof Type</dt>
                 <dd>{getRoofTypeDisplay(roofType)}</dd>
                 <dt>Climate Zone</dt>
                 <dd>{getClimateZone(location.state)}</dd>
                 <dt>Time Zone</dt>
-                <dd>{getTimeZone(location.state)}</dd>
+                <dd>{displayTimeZone}</dd>
               </dl>
             </div>
           </div>
         </div>
       )}
 
-      {/* Enhanced Info Row - Weather & Shade */}
       {(weatherInfo || shadeInfo) && (
         <div className={styles.enhancedInfo}>
           {weatherInfo && (
@@ -351,12 +405,8 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
                 {weatherInfo.icon || '☀️'}
               </span>
               <div className={styles.weatherDetails}>
-                <span className={styles.temperature}>
-                  {weatherInfo.temperature}°F
-                </span>
-                <span className={styles.condition}>
-                  {weatherInfo.condition}
-                </span>
+                <span className={styles.temperature}>{weatherInfo.temperature}°F</span>
+                <span className={styles.condition}>{weatherInfo.condition}</span>
               </div>
             </div>
           )}
@@ -364,9 +414,7 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
           {shadeInfo?.percentage !== undefined && (
             <div className={styles.shadeCard}>
               <div className={styles.shadeIndicator}>
-                <span className={styles.shadePercentage}>
-                  {shadeInfo.percentage}%
-                </span>
+                <span className={styles.shadePercentage}>{shadeInfo.percentage}%</span>
                 <span className={styles.shadeLabel}>Shaded</span>
               </div>
               {shadeInfo.bestSections && shadeInfo.bestSections.length > 0 && (
@@ -379,39 +427,32 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
         </div>
       )}
 
-      {/* Quick Action Buttons */}
       {(onCalculateShade || onViewSections) && (
         <div className={styles.actionButtons}>
           {onCalculateShade && (
             <button
+              type="button"
               className={styles.actionButton}
               onClick={onCalculateShade}
               aria-label="Calculate shade for this stadium"
             >
-              <span className={styles.buttonIcon}>🌤️</span>
+              <span className={styles.buttonIcon} aria-hidden="true">🌤️</span>
               <span className={styles.buttonText}>Calculate Shade</span>
             </button>
           )}
           {onViewSections && (
             <button
+              type="button"
               className={`${styles.actionButton} ${styles.secondaryButton}`}
               onClick={onViewSections}
               aria-label="View all sections"
             >
-              <span className={styles.buttonIcon}>🏟️</span>
+              <span className={styles.buttonIcon} aria-hidden="true">🏟️</span>
               <span className={styles.buttonText}>View Sections</span>
             </button>
           )}
         </div>
       )}
-
-      {/* Accessibility: Hidden text for screen readers */}
-      <div className={styles.srOnly} aria-live="polite">
-        {stadium.name} stadium information: Home of the {team.name} in {team.league}.
-        Located in {location.city}, {location.state} with a capacity of {capacity.toLocaleString()} seats.
-        The stadium has {getRoofTypeDisplay(roofType).toLowerCase()}{domed ? ', so every seat is shaded regardless of field orientation' : direction ? `. ${direction}` : ''}.
-        {yearBuilt && ` Built in ${yearBuilt}.`}
-      </div>
     </div>
   );
 };

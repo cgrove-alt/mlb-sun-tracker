@@ -11,13 +11,15 @@ interface WeatherDisplayProps {
   gameTime?: Date;
   loading?: boolean;
   stadium?: Stadium | null;
+  league?: string;
 }
 
 export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({ 
   weather, 
   gameTime, 
   loading = false,
-  stadium = null
+  stadium = null,
+  league
 }) => {
   const { t } = useTranslation();
   
@@ -71,27 +73,34 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
   };
 
   const getUVIndexLevel = (uvIndex: number): { level: string; color: string } => {
-    if (uvIndex <= 2) return { level: 'Low', color: '#4CAF50' };
-    if (uvIndex <= 5) return { level: 'Moderate', color: '#FF9800' };
-    if (uvIndex <= 7) return { level: 'High', color: '#FF5722' };
-    if (uvIndex <= 10) return { level: 'Very High', color: '#9C27B0' };
-    return { level: 'Extreme', color: '#E91E63' };
+    if (uvIndex <= 2) return { level: 'Low', color: '#15803d' };
+    if (uvIndex <= 5) return { level: 'Moderate', color: '#b45309' };
+    if (uvIndex <= 7) return { level: 'High', color: '#c2410c' };
+    if (uvIndex <= 10) return { level: 'Very High', color: '#7e22ce' };
+    return { level: 'Extreme', color: '#be123c' };
   };
 
   const uvLevel = getUVIndexLevel(relevantWeather.uvIndex);
+  const sportEmoji = league === 'NFL' ? '🏈' : '⚾';
 
-  // If forecast is not available for games beyond 7 days, show only the warning
-  if (!isForecastAvailable && daysUntilGame > 7) {
+  // If target time is outside the 7-day forecast window (either in the past or > 7 days away),
+  // show an honest unavailable notice instead of displaying an unrelated hour's weather.
+  if (!isForecastAvailable) {
+    const isPast = gameTime ? gameTime.getTime() < Date.now() : false;
     return (
       <div className="weather-display unavailable">
         <div className="weather-header">
           <h3>{t('weather.forecast')}</h3>
         </div>
         <div className="weather-unavailable">
-          <span className="unavailable-icon">🌤️</span>
+          <span className="unavailable-icon" aria-hidden="true">🌤️</span>
           <div className="unavailable-content">
             <strong>Weather Forecast Unavailable</strong>
-            <p>This game is {daysUntilGame} days away. Weather forecasts are only available up to 7 days in advance.</p>
+            <p>
+              {isPast
+                ? 'Live weather forecasts are only available for upcoming games within the next 7 days.'
+                : `This game is ${daysUntilGame} days away. Weather forecasts are only available up to 7 days in advance.`}
+            </p>
             <p className="unavailable-note">Sun position calculations are still accurate and based on astronomical data.</p>
           </div>
         </div>
@@ -228,7 +237,7 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
                   <div key={index} className={`hourly-item ${isGameHour ? 'game-hour' : ''}`}>
                     <div className="hourly-time">
                       {stadium ? formatInTimeZone(hourTime, stadium.timezone, 'h a') : hourTime.toLocaleTimeString([], { hour: 'numeric' })}
-                      {isGameHour && <span className="game-indicator">⚾</span>}
+                      {isGameHour && <span className="game-indicator" aria-hidden="true">{sportEmoji}</span>}
                     </div>
                     <div className="hourly-icon">
                       {getWeatherIcon(hourWeather.conditions[0].main, hourWeather.conditions[0].icon)}

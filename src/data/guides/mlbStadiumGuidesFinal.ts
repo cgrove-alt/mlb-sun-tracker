@@ -276,240 +276,218 @@ export const mlbStadiumGuidesFinal: Record<string, StadiumGuide> = {
 
   'athletics': {
     id: 'athletics',
-    name: 'Oakland Coliseum',
+    name: 'Sutter Health Park',
     team: 'Athletics',
-    opened: 1966,
-    capacity: 46847,
+    opened: 2000,
+    capacity: 14014,
     overview: {
-      description: 'The Oakland Coliseum, one of the last multi-purpose stadiums in MLB, is known for its vast foul territory and passionate fanbase. Despite its age and the infamous Mt. Davis addition, it maintains a unique charm with drum circles, creative fan sections, and affordable prices.',
+      description: 'Sutter Health Park in West Sacramento, California, serves as the Athletics\' home ballpark alongside the Triple-A Sacramento River Cats. The intimate, open-air ballpark features views of the Tower Bridge and downtown Sacramento skyline with close-to-the-field seating and an outfield lawn.',
       highlights: [
-        'Largest foul territory in MLB',
-        'Passionate A\'s fanbase',
-        'Affordable ticket prices',
-        'BART accessible'
+        'Intimate 14,014-capacity ballpark with close sightlines',
+        'Views of the Sacramento River and Tower Bridge beyond left field',
+        'Outfield grass berm and family seating',
+        'Hot Central Valley summer afternoons make shade planning essential'
       ],
       uniqueFeatures: [
-        'Mt. Davis upper deck structure',
-        'Massive foul territory',
-        'Drum section in right field',
-        'Shared with NFL Raiders (formerly)'
+        'Single-deck main bowl with club/suite level above',
+        'Outfield lawn seating beyond right-center field',
+        'Open concourse with field sightlines',
+        'Major League clubhouse and lighting upgrades completed for 2025'
       ],
       renovations: [
-        { year: 1995, description: 'Mt. Davis addition for Raiders' },
-        { year: 2017, description: 'New video boards' },
-        { year: 2024, description: 'Minor improvements for final season' }
+        { year: 2025, description: 'MLB clubhouse, turf, and broadcast upgrades for Athletics games' }
       ],
-      previousNames: ['Oakland-Alameda County Coliseum', 'Network Associates Coliseum', 'McAfee Coliseum', 'O.co Coliseum', 'RingCentral Coliseum']
+      previousNames: ['Raley Field']
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Plaza Level 213-230 third base', 'Field Level 113-130', 'Diamond Level'],
-        afternoon: ['Plaza Level 230-245', 'Sections 125-135 third base', 'Club seats'],
-        evening: ['First base side after 6 PM', 'Sections 105-115', 'Most Plaza level']
+        morning: ['Upper rows under the press box and club overhang'],
+        afternoon: ['Third-base side and seats behind home plate'],
+        evening: ['Most of the seating bowl as the sun drops behind third base']
       },
-      coveredSeating: ['Plaza Club', 'Upper deck overhang rows'],
+      coveredSeating: ['Club level overhang', 'Press box overhang rows'],
       shadeTips: [
-        'Third base side gets afternoon shade',
-        'Upper levels provide overhang coverage',
-        'Bleachers stay sunny longest',
-        'Bay breeze provides cooling'
+        'Sacramento summers frequently top 95°F — prioritize covered back rows for day games',
+        'The third-base side shades earliest in the afternoon',
+        'Outfield lawn and right-field seats stay in full sun longest',
+        'Check the exact game start time on the interactive shade map'
       ],
       sunProtection: {
-        sunscreenStations: ['Section 120', 'Section 220'],
-        shadedConcourses: ['All concourses covered'],
-        indoorAreas: ['Plaza Club', 'Team Store']
+        sunscreenStations: ['Guest Services'],
+        shadedConcourses: ['Main concourse beneath club overhang'],
+        indoorAreas: ['Solon Club', 'Team Store']
       },
-      worstSunExposure: ['Bleachers 145-150', 'Right field sections', 'Field Level 100-110'],
+      worstSunExposure: ['Outfield lawn', 'First-base lower rows during afternoon starts'],
       monthlyPatterns: [
-        { month: 'April', avgTemp: 62, avgHumidity: 70, rainChance: 20, typicalConditions: 'Cool with marine layer', shadeTip: 'Bring layers' },
-        { month: 'May', avgTemp: 66, avgHumidity: 70, rainChance: 10, typicalConditions: 'Mild', shadeTip: 'Third base for afternoon' },
-        { month: 'June', avgTemp: 70, avgHumidity: 70, rainChance: 5, typicalConditions: 'Perfect weather', shadeTip: 'Any section comfortable' },
-        { month: 'July', avgTemp: 72, avgHumidity: 70, rainChance: 2, typicalConditions: 'Warm but breezy', shadeTip: 'Upper deck stays cool' },
-        { month: 'August', avgTemp: 73, avgHumidity: 70, rainChance: 2, typicalConditions: 'Peak summer', shadeTip: 'Shade helpful afternoon' },
-        { month: 'September', avgTemp: 72, avgHumidity: 70, rainChance: 5, typicalConditions: 'Indian summer', shadeTip: 'Most sections fine' }
+        { month: 'April', avgTemp: 72, avgHumidity: 50, rainChance: 15, typicalConditions: 'Mild spring days, cool evenings', shadeTip: 'Comfortable afternoon conditions' },
+        { month: 'May', avgTemp: 80, avgHumidity: 45, rainChance: 5, typicalConditions: 'Warm and dry', shadeTip: 'Seek third-base or covered rows for day games' },
+        { month: 'June', avgTemp: 88, avgHumidity: 40, rainChance: 2, typicalConditions: 'Hot, dry sunshine', shadeTip: 'Covered seating strongly recommended for afternoon starts' },
+        { month: 'July', avgTemp: 93, avgHumidity: 38, rainChance: 1, typicalConditions: 'Very hot afternoons, cooling Delta breeze at night', shadeTip: 'Choose evening games or shaded upper rows' },
+        { month: 'August', avgTemp: 92, avgHumidity: 40, rainChance: 1, typicalConditions: 'Peak Central Valley heat', shadeTip: 'Bring water, hat, and sunscreen for day games' },
+        { month: 'September', avgTemp: 87, avgHumidity: 42, rainChance: 3, typicalConditions: 'Warm late summer', shadeTip: 'Lower sun angle brings earlier afternoon shade' }
       ]
     },
     seatingGuide: {
       premiumSeating: {
         clubs: [
-          { name: 'Diamond Level', perks: ['Premium seats', 'Wider seats', 'Better food options'], access: 'Behind home plate' },
-          { name: 'Plaza Club', perks: ['Indoor club', 'Private bar'], access: 'Plaza level' }
+          { name: 'Solon Club', perks: ['Air-conditioned lounge', 'Full bar', 'Upgraded concessions'], access: 'Club level behind home plate' }
         ],
         suites: {
           levels: ['Suite Level'],
-          amenities: ['Private entrance', 'Catering', 'HDTV']
+          amenities: ['Air-conditioned indoor seating', 'Catering', 'Private restrooms']
         },
         specialAreas: [
-          { name: 'The Treehouse', description: 'Left field bar and lounge', capacity: 200 },
-          { name: 'Championship Plaza', description: 'Standing room area' }
+          { name: 'Outfield Lawn', description: 'General admission grass berm beyond outfield', capacity: 3000 }
         ]
       },
-      budgetOptions: ['Mt. Davis sections', 'Bleachers', 'Value Deck'],
-      familySections: ['Sections 213-215', 'Family Value sections'],
-      standingRoom: ['The Treehouse', 'Championship Plaza'],
+      budgetOptions: ['Outfield lawn seating', 'Corner infield sections'],
+      familySections: ['Outfield lawn', 'Third-base side sections'],
+      standingRoom: ['Main concourse drink rails'],
       partyAreas: [
-        { name: 'The Treehouse', capacity: '200', amenities: ['Full bar', 'Food options'] },
-        { name: 'Shibe Park Tavern', description: 'Restaurant with views', capacity: '150', amenities: ['Full restaurant', 'Field views'] }
+        { name: 'Home Run Terrace', description: 'Group picnic area in left field', capacity: '150', amenities: ['Group food options', 'Field views'] }
       ],
       tips: [
-        { section: 'Field Level 115-125', tip: 'Best views despite foul territory', category: 'view' },
-        { section: 'Plaza Level 220-230', tip: 'Good value with shade', category: 'value' },
-        { section: 'Bleachers 147-149', tip: 'Drum section atmosphere', category: 'experience' },
-        { section: 'Mt. Davis', tip: 'Cheapest seats but far away', category: 'value' }
+        { section: 'Behind Home Plate (back rows)', tip: 'Closest access to overhead overhang shade', category: 'view' },
+        { section: 'Third-Base Side', tip: 'Shades earlier during afternoon games', category: 'value' },
+        { section: 'Outfield Lawn', tip: 'Bring a blanket and sun protection for day games', category: 'experience' }
       ]
     },
     concessions: {
-      signature: ['Saag\'s sausages', 'Ribs & Things BBQ', 'Nachos', 'Stomper Burger'],
-      local: ['Saag\'s', 'Ribs & Things', 'Kinder\'s BBQ', 'Shibe Park Tavern'],
-      healthy: ['Fresh salads', 'Grilled options', 'Fruit'],
-      vegetarian: ['Veggie dogs', 'Impossible Burger', 'Salads'],
-      glutenFree: ['GF options available'],
-      kidsFriendly: ['Kids meals', 'Ice cream', 'Popcorn'],
+      signature: ['Tri-tip sandwiches', 'Garlic fries', 'Local craft beer', 'Ballpark classics'],
+      local: ['Sacramento-area breweries', 'Regional BBQ options'],
+      healthy: ['Fresh salads', 'Grilled options'],
+      vegetarian: ['Veggie options', 'Salads', 'Nachos'],
+      glutenFree: ['GF options available at select stands'],
+      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
       alcohol: {
-        beer: ['Drake\'s', 'Lagunitas', 'Sierra Nevada', 'Coors'],
+        beer: ['Local Sacramento craft beers', 'Domestic options'],
         wine: true,
         cocktails: true,
-        localBreweries: ['Drake\'s', 'Fieldwork', 'Oakland United']
+        localBreweries: ['Track 7', 'Urban Roots', 'Drake\'s']
       },
     },
     parking: {
       lots: [
-        { name: 'Coliseum Parking', distance: 'Surrounding stadium', price: '$30', shadedSpots: false, covered: false, tip: 'Large lots all around' },
-        { name: 'BART Parking', distance: 'At station', price: '$3', shadedSpots: false, covered: false, tip: 'Take BART to avoid parking' }
+        { name: 'Sutter Health Park Lots', distance: 'Adjacent to ballpark', price: 'Varies by game', shadedSpots: false, covered: false, tip: 'Pre-purchase parking for weekend games' }
       ],
       streetParking: {
         available: false,
-        restrictions: 'No street parking',
-        tip: 'Use stadium lots or BART'
+        restrictions: 'Limited nearby street parking in West Sacramento',
+        tip: 'Use official ballpark lots or walk across Tower Bridge from downtown Sacramento'
       },
       alternativeTransport: {
-        publicTransit: ['BART Coliseum Station (direct access)', 'AC Transit buses'],
-        rideShare: 'Designated zones near BART',
-        bicycle: 'Bike racks available'
+        publicTransit: ['SacRT Light Rail (walk across Tower Bridge from downtown Sacramento)', 'Yolobus routes'],
+        rideShare: 'Designated drop-off zone along Riverfront Street',
+        bicycle: 'Bike racks near main gates'
       },
     },
     gates: [
-      { name: 'Home Plate Gate', location: 'Behind home plate', bestFor: ['Field Level'], openTime: '2 hours before' },
-      { name: 'Gate B', location: 'First base', bestFor: ['Right side sections'], openTime: '90 minutes before' },
-      { name: 'Gate C', location: 'Center field', bestFor: ['Bleachers'], openTime: '90 minutes before' },
-      { name: 'Gate D', location: 'Third base', bestFor: ['Left side sections'], openTime: '90 minutes before' }
+      { name: 'Home Plate Gate', location: 'Behind home plate', bestFor: ['Infield seating', 'Club level'], openTime: '90 minutes before first pitch' },
+      { name: 'Right Field Gate', location: 'Right field plaza', bestFor: ['Outfield lawn', 'First-base side'], openTime: '90 minutes before first pitch' }
     ],
     amenities: {
       merchandise: [
-        { location: 'A\'s Team Store', exclusive: ['Final season items', 'Authentics'] },
-        { location: 'The Treehouse Shop', exclusive: ['Unique designs'] }
+        { location: 'Team Store behind home plate', exclusive: ['Athletics gear and ballpark exclusives'] }
       ],
-      firstAid: ['Section 121', 'Section 221'],
-      babyChanging: ['Family restrooms'],
+      firstAid: ['Main concourse'],
+      babyChanging: ['Family restrooms on main concourse'],
       nursingRooms: ['Guest Services'],
-      atms: ['All gates', 'Concourses'],
-      wifi: { available: true, network: 'Athletics_WiFi', freeZones: ['Limited areas'] },
-      chargingStations: ['The Treehouse', 'Plaza Club'],
+      atms: ['Main entrance'],
+      wifi: { available: true, network: 'SutterHealthPark_WiFi', freeZones: ['Concourse and seating bowl'] },
+      chargingStations: ['Guest Services'],
       kidZones: [
-        { name: 'Stomper Fun Zone', location: 'Left field', activities: ['Play area', 'Games'] }
+        { name: 'Kids Play Area', location: 'Outfield concourse', activities: ['Family games and activities'] }
       ]
     },
     accessibility: {
       wheelchairAccess: {
         available: true,
-        sections: ['All levels have ADA seating'],
+        sections: ['ADA seating across main bowl and club level'],
         entrance: 'All gates accessible',
-        elevators: ['Available at main gates']
+        elevators: ['Elevator access to club and suite level']
       },
       assistiveListening: true,
       signageAndBraille: true,
       serviceAnimals: true,
       companionSeats: true,
-      accessibleRestrooms: ['All levels'],
-      accessibleConcessions: ['Main stands'],
-      parkingSpaces: 'Designated ADA parking areas'
+      accessibleRestrooms: ['Main concourse and club level'],
+      accessibleConcessions: ['Main concourse'],
+      parkingSpaces: 'Designated ADA parking near gates'
     },
     transportation: {
-      address: '7000 Coliseum Way, Oakland, CA 94621',
+      address: '400 Ballpark Dr, West Sacramento, CA 95691',
       publicTransit: {
         train: [
-          { lines: ['BART'], station: 'Coliseum', walkTime: '5 minutes' }
+          { lines: ['SacRT Light Rail'], station: 'Downtown Sacramento / Capitol Mall', walkTime: '15 minutes across Tower Bridge' }
         ]
       },
       driving: {
-        majorRoutes: ['Local roads'],
-        typicalTraffic: 'Moderate on game days',
-        bestApproach: 'Limited availability'
+        majorRoutes: ['I-5', 'US-50', 'I-80 Business'],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Exit Jefferson Blvd or Tower Bridge Gateway'
       },
       rideShare: {
-        pickupZone: 'Near BART station',
-        dropoffZone: 'Near BART station',
-        surgePricing: 'Common during games'
+        pickupZone: 'Riverfront Street',
+        dropoffZone: 'Riverfront Street',
+        surgePricing: 'Common after games'
       },
     },
     gameDay: {
       typicalSchedule: {
         gatesOpen: '90 minutes before first pitch',
-        firstPitch: '7:10 PM weekdays, various weekend times',
+        firstPitch: '6:40 PM weekdays, afternoon weekend games',
         rushHours: ['30 minutes before first pitch', 'End of game']
       },
       tips: [
-        { title: 'Early Arrival', description: 'Gates open 90 minutes before first pitch', category: 'arrival' },
-        { title: 'Sun Protection', description: 'Bring sunscreen for day games', category: 'shade' },
-        { title: 'Local Food', description: 'Try the stadium signature items', category: 'food' },
-        { title: 'Beat Traffic', description: 'Leave early or stay late to avoid congestion', category: 'departure' }
+        { title: 'Plan for Central Valley heat', description: 'Bring sealed water (per stadium policy) and sunscreen for summer starts', category: 'shade' },
+        { title: 'Walk across Tower Bridge', description: 'Downtown Sacramento restaurants are a short walk across the river', category: 'arrival' },
+        { title: 'Evening Delta breeze', description: 'Night games cool down quickly after sunset', category: 'experience' }
       ],
       security: {
-        allowedBags: 'Soft-sided bags under 16"x16"x8"',
+        allowedBags: 'Clear bag policy — check current ballpark bag guidelines before arrival',
         prohibitedItems: ['Hard coolers', 'Glass bottles', 'Weapons', 'Drones'],
         metalDetectors: true,
-        clearBagPolicy: false
+        clearBagPolicy: true
       }
       },
     neighborhood: {
-      name: 'East Oakland',
-      description: 'Industrial area with limited nearby entertainment',
-      beforeGame: ['Tailgating in lots', 'Limited nearby options'],
-      afterGame: ['Jack London Square (10 min)', 'Downtown Oakland (15 min)'],
-      radius: 'Entertainment districts 10-15 minutes away'
+      name: 'West Sacramento / Bridge District',
+      description: 'Riverfront district across the Tower Bridge from Old Sacramento and downtown',
+      beforeGame: ['Old Sacramento waterfront', 'Bridge District taprooms and restaurants'],
+      afterGame: ['Downtown Sacramento (10–15 min walk across Tower Bridge)'],
+      radius: 'Dining and hotels within 1 mile across Tower Bridge'
     },
     proTips: {
       insiderTips: [
-        'Right field drums are iconic',
-        'The Treehouse has best food/drinks',
-        'Final season memorabilia valuable',
-        'BART is easiest transport'
+        'Summer day games are among the hottest in MLB — pick covered rows or night starts',
+        'Walking from downtown Sacramento via Tower Bridge avoids ballpark lot queues',
+        'Every seat is close to the field in the single-deck bowl'
       ],
       bestValue: [
-        'Bleachers very affordable',
-        'Mt. Davis cheapest seats',
-        'Wednesday deals'
+        'Outfield lawn for night games',
+        'Third-base infield sections for afternoon shade'
       ],
       hiddenGems: [
-        'Championship banners',
-        'A\'s Hall of Fame',
-        'Stomper\'s birthday celebrations'
+        'Views of the golden Tower Bridge behind left field',
+        'Delta breeze cooling down evening games'
       ],
       avoidThese: [
-        'Driving if possible (take BART)',
-        'Mt. Davis for close views',
-        'Leaving early (traffic)'
+        'Outfield lawn without sun protection during midday July/August games',
+        'Arriving right at first pitch on weekend sellouts'
       ],
       photoSpots: [
-        'Stadium entrance sign',
-        'Statues and monuments',
-        'City skyline views',
-        'Unique stadium features'
+        'Tower Bridge view from the concourse',
+        'Main plaza entrance'
       ]
     },
     history: {
       timeline: [
-        { year: 1968, event: 'A\'s move to Oakland' },
-        { year: 1972, event: 'Win World Series' },
-        { year: 1973, event: 'Win World Series' },
-        { year: 1974, event: 'Win World Series' },
-        { year: 1989, event: 'Win World Series' },
-        { year: 2024, event: 'Final season in Oakland' }
+        { year: 2000, event: 'Ballpark opens as Raley Field in West Sacramento' },
+        { year: 2019, event: 'Renamed Sutter Health Park' },
+        { year: 2025, event: 'Becomes the Athletics\' MLB home ballpark' }
       ],
       traditions: [
-        { name: 'Right Field Drummers', description: 'Fan drummers since 1981' },
-        { name: 'Stomper', description: 'Elephant mascot' },
-        { name: 'Dot Racing', description: 'Between innings entertainment' }
+        { name: 'Tower Bridge Walk', description: 'Fans walking over the Sacramento River from downtown before first pitch' }
       ],
       retired: [
         { number: '9', player: 'Reggie Jackson', year: 2004 },

@@ -1,34 +1,47 @@
 /**
  * Stadium slug mapping utility
- * Maps various URL formats to canonical stadium IDs
+ * Maps various URL formats, current stadium names, and historical aliases
+ * to canonical stadium IDs. All keys MUST be lowercase because normalizeSlug()
+ * lowercases incoming slugs before lookup.
  */
 
 // Map of alternative slugs/names to canonical stadium IDs
 export const stadiumSlugMap: Record<string, string> = {
-  // Stadium name slugs to team IDs
+  // Current & historical MLB stadium name slugs -> canonical team IDs
   'angel-stadium': 'angels',
   'minute-maid-park': 'astros',
   'daikin-park': 'astros',
   'oakland-coliseum': 'athletics',
+  'sutter-health-park': 'athletics',
   'rogers-centre': 'bluejays',
   'truist-park': 'braves',
+  'suntrust-park': 'braves',
   'american-family-field': 'brewers',
+  'miller-park': 'brewers',
   'busch-stadium': 'cardinals',
   'wrigley-field': 'cubs',
   'chase-field': 'diamondbacks',
   'dodger-stadium': 'dodgers',
   'marlins-park': 'marlins',
-  'loanDepot-park': 'marlins',
+  'loandepot-park': 'marlins',
+  'loan-depot-park': 'marlins',
   'citi-field': 'mets',
   'yankee-stadium': 'yankees',
   'citizens-bank-park': 'phillies',
   'pnc-park': 'pirates',
   'petco-park': 'padres',
   'oracle-park': 'giants',
+  'at-t-park': 'giants',
   'tropicana-field': 'rays',
+  'steinbrenner-field': 'rays',
+  'george-m-steinbrenner-field': 'rays',
   'globe-life-field': 'rangers',
+  'globelife-field': 'rangers',
   'fenway-park': 'redsox',
+  'rate-field': 'whitesox',
   'guaranteed-rate-field': 'whitesox',
+  'us-cellular-field': 'whitesox',
+  'comiskey-park': 'whitesox',
   'kauffman-stadium': 'royals',
   'target-field': 'twins',
   'coors-field': 'rockies',
@@ -39,19 +52,20 @@ export const stadiumSlugMap: Record<string, string> = {
   'nationals-park': 'nationals',
   'camden-yards': 'orioles',
   'oriole-park': 'orioles',
-  
-  // Alternative names
+  'oriole-park-at-camden-yards': 'orioles',
+
+  // Alternative nicknames / legacy names
   'skydome': 'bluejays',
   'the-jake': 'guardians',
   'jacobs-field': 'guardians',
   'the-trop': 'rays',
   'safeco-field': 'mariners',
-  
+
   // Team name variations
   'blue-jays': 'bluejays',
   'red-sox': 'redsox',
   'white-sox': 'whitesox',
-  
+
   // Direct team mappings (identity)
   'angels': 'angels',
   'astros': 'astros',
@@ -82,7 +96,7 @@ export const stadiumSlugMap: Record<string, string> = {
   'reds': 'reds',
   'mariners': 'mariners',
   'nationals': 'nationals',
-  'orioles': 'orioles'
+  'orioles': 'orioles',
 };
 
 /**
@@ -101,12 +115,12 @@ export function getCanonicalStadiumId(slug: string): string | undefined {
 }
 
 /**
- * Check if a slug needs redirect (not a canonical ID)
+ * Check if a slug needs redirect (not a canonical ID, or differs in case)
  */
 export function needsRedirect(slug: string): boolean {
   const normalized = normalizeSlug(slug);
   const canonical = stadiumSlugMap[normalized];
-  return canonical !== undefined && canonical !== normalized;
+  return canonical !== undefined && canonical !== slug;
 }
 
 /**

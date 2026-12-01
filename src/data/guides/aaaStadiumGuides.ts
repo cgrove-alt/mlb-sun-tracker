@@ -2036,7 +2036,7 @@ export const aaaStadiumGuides: Record<string, StadiumGuide> = {
       seatingGuide: {
         premiumSeating: {
           clubs: [
-            { name: 'SunTrust Club', perks: ['All-inclusive food/drinks', 'Climate controlled', 'Premium seating'], access: 'Behind home plate' }
+            { name: 'Truist Club', perks: ['All-inclusive food/drinks', 'Climate controlled', 'Premium seating'], access: 'Behind home plate' }
           ],
           suites: {
             levels: ['Suite level'],
@@ -4696,7 +4696,7 @@ export const aaaStadiumGuides: Record<string, StadiumGuide> = {
   'oklahoma-city-dodgers': {
     id: 'oklahoma-city-dodgers',
     name: 'Chickasaw Bricktown Ballpark',
-    team: 'Oklahoma City Baseball Club',
+    team: 'Oklahoma City Comets',
     opened: 1998,
     capacity: 13066,
 

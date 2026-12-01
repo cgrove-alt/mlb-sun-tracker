@@ -17,7 +17,7 @@ const NIGHT_GAME = new Date('2025-11-04T01:15:00Z');
 jest.mock('../components/UnifiedGameSelector', () => ({
   UnifiedGameSelector: ({ onVenueChange, onGameSelect }: any) => (
     <>
-      {['buffalo-bisons', 'lambeau-field', 'at-t-stadium', 'lucas-oil-stadium', 'ford-field', 'sofi-stadium-chargers', 'yankees'].map((id) => (
+      {['buffalo-bisons', 'lambeau-field', 'at-t-stadium', 'lucas-oil-stadium', 'ford-field', 'caesars-superdome', 'sofi-stadium-chargers', 'yankees'].map((id) => (
         <button key={id} onClick={() => onVenueChange(getUnifiedVenueById(id))}>{id}</button>
       ))}
       <button onClick={() => onGameSelect(null, GAME)}>pick game</button>
@@ -83,8 +83,8 @@ describe.each([['desktop', 1280], ['mobile', 390]])('the finder on %s', (device,
   });
 
   it('NFL: says so when the direction was never measured', async () => {
-    await pickGame('at-t-stadium', width);
-    expect(answer('AT&T Stadium')?.textContent).toContain("can't yet say which sideline shades first");
+    await pickGame('lucas-oil-stadium', width);
+    expect(answer('Lucas Oil Stadium')?.textContent).toContain("can't yet say which sideline shades first");
     noSections();
   });
 
@@ -100,9 +100,15 @@ describe.each([['desktop', 1280], ['mobile', 390]])('the finder on %s', (device,
     expect(answer(name)?.textContent).not.toContain("can't yet say");
   });
 
-  it.each(['ford-field', 'sofi-stadium-chargers'])('NFL: says every seat is shaded under a fixed roof (%s)', async (id) => {
+  it.each(['ford-field', 'caesars-superdome'])('NFL: says every seat is shaded under a fixed roof (%s)', async (id) => {
     await pickGame(id, width);
     expect(answer(getUnifiedVenueById(id)!.name)?.textContent).toContain('has a fixed roof, so every seat is out of the sun');
+    noSections();
+  });
+
+  it('NFL: discloses translucent ETFE open-sided canopy at SoFi Stadium', async () => {
+    await pickGame('sofi-stadium-chargers', width);
+    expect(answer('SoFi Stadium')?.textContent).toContain('translucent ETFE canopy with open sides');
     noSections();
   });
 

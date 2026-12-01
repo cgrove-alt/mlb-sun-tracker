@@ -8,7 +8,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1997,
     capacity: 7630,
     overview: {
-      description: 'Canal Park in Akron, Ohio, is the home of the Akron RubberDucks, Guardians AA affiliate. This updated facility maintains its classic charm with a capacity of 7630 fans. ',
+      description: 'Canal Park in Akron, Ohio, is the home of the Akron RubberDucks, Guardians AA affiliate. This updated facility maintains its classic charm with a capacity of 7630 fans.',
       highlights: [
         'Guardians AA affiliate since 2000',
         'Renovated Classic facility',
@@ -48,14 +48,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -99,17 +92,14 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       glutenFree: ['Limited options'],
       kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
       alcohol: {
-        beer: ['Great Lakes', 'Platform', "Fat Head\\'s", 'Domestic options'],
+        beer: ['Great Lakes', 'Platform', "Fat Head's", 'Domestic options'],
         wine: true,
         cocktails: false,
-        localBreweries: ['Great Lakes', 'Platform', "Fat Head\\'s"]
+        localBreweries: ['Great Lakes', 'Platform', "Fat Head's"]
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$10', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$7', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -195,7 +185,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7630 Canal Park, Akron, Ohio',
+      address: 'Akron, Ohio',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -269,7 +259,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1985,
     capacity: 9560,
     overview: {
-      description: 'The Diamond in Richmond, Virginia, is the home of the Richmond Flying Squirrels, Giants AA affiliate. This historic venue offers nostalgic baseball with a capacity of 9560 fans. ',
+      description: 'The Diamond in Richmond, Virginia, is the home of the Richmond Flying Squirrels, Giants AA affiliate. This historic venue offers nostalgic baseball with a capacity of 9560 fans.',
       highlights: [
         'Giants AA affiliate since 2000',
         'Historic facility',
@@ -309,14 +299,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -367,10 +350,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$10', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: '$7', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -456,7 +436,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '9560 The Diamond, Richmond, Virginia',
+      address: 'Richmond, Virginia',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -530,7 +510,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1987,
     capacity: 6187,
     overview: {
-      description: 'FNB Field in Harrisburg, Pennsylvania, is the home of the Harrisburg Senators, Nationals AA affiliate. This historic venue offers nostalgic baseball with a capacity of 6187 fans. ',
+      description: 'FNB Field in Harrisburg, Pennsylvania, is the home of the Harrisburg Senators, Nationals AA affiliate. This historic venue offers nostalgic baseball with a capacity of 6187 fans.',
       highlights: [
         'Nationals AA affiliate since 2000',
         'Historic facility',
@@ -570,14 +550,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -628,10 +601,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$10', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$7', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -717,7 +687,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6187 FNB Field, Harrisburg, Pennsylvania',
+      address: 'Harrisburg, Pennsylvania',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -787,11 +757,11 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
   'bowie-baysox': {
     id: 'bowie-baysox',
     name: 'Prince George\'s Stadium',
-    team: 'Bowie Baysox',
+    team: 'Chesapeake Baysox',
     opened: 2000,
     capacity: 10000,
     overview: {
-      description: 'Prince George\'s Stadium in Bowie, Maryland, is the home of the Bowie Baysox, Orioles AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10000 fans. ',
+      description: 'Prince George\'s Stadium in Bowie, Maryland, is the home of the Bowie Baysox, Orioles AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10000 fans.',
       highlights: [
         'Orioles AA affiliate since 2000',
         'Modern facility',
@@ -831,14 +801,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -889,10 +852,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -978,7 +938,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '10000 Prince George\'s Stadium, Bowie, Maryland',
+      address: 'Bowie, Maryland',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1052,7 +1012,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1994,
     capacity: 7368,
     overview: {
-      description: 'Hadlock Field in Portland, Maine, is the home of the Portland Sea Dogs, Red Sox AA affiliate. This updated facility maintains its classic charm with a capacity of 7368 fans. ',
+      description: 'Hadlock Field in Portland, Maine, is the home of the Portland Sea Dogs, Red Sox AA affiliate. This updated facility maintains its classic charm with a capacity of 7368 fans.',
       highlights: [
         'Red Sox AA affiliate since 2000',
         'Renovated Classic facility',
@@ -1092,14 +1052,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1150,10 +1103,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$15-20', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$10-15', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -1239,7 +1189,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7368 Hadlock Field, Portland, Maine',
+      address: 'Portland, Maine',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1313,7 +1263,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1999,
     capacity: 6100,
     overview: {
-      description: 'TD Bank Ballpark in Bridgewater, New Jersey, is the home of the Somerset Patriots, Yankees AA affiliate. This updated facility maintains its classic charm with a capacity of 6100 fans. ',
+      description: 'TD Bank Ballpark in Bridgewater, New Jersey, is the home of the Somerset Patriots, Yankees AA affiliate. This updated facility maintains its classic charm with a capacity of 6100 fans.',
       highlights: [
         'Yankees AA affiliate since 2000',
         'Renovated Classic facility',
@@ -1353,14 +1303,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1411,10 +1354,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -1500,7 +1440,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6100 TD Bank Ballpark, Bridgewater, New Jersey',
+      address: 'Bridgewater, New Jersey',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1574,7 +1514,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2005,
     capacity: 6500,
     overview: {
-      description: 'Delta Dental Stadium in Manchester, New Hampshire, is the home of the New Hampshire Fisher Cats, Blue Jays AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6500 fans. ',
+      description: 'Delta Dental Stadium in Manchester, New Hampshire, is the home of the New Hampshire Fisher Cats, Blue Jays AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6500 fans.',
       highlights: [
         'Blue Jays AA affiliate since 2005',
         'Modern facility',
@@ -1614,14 +1554,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1672,10 +1605,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -1761,7 +1691,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6500 Delta Dental Stadium, Manchester, New Hampshire',
+      address: 'Manchester, New Hampshire',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1835,7 +1765,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1995,
     capacity: 6000,
     overview: {
-      description: 'UPMC Park in Erie, Pennsylvania, is the home of the Erie SeaWolves, Tigers AA affiliate. This updated facility maintains its classic charm with a capacity of 6000 fans. ',
+      description: 'UPMC Park in Erie, Pennsylvania, is the home of the Erie SeaWolves, Tigers AA affiliate. This updated facility maintains its classic charm with a capacity of 6000 fans.',
       highlights: [
         'Tigers AA affiliate since 2000',
         'Renovated Classic facility',
@@ -1875,14 +1805,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1933,10 +1856,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2022,7 +1942,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6000 UPMC Park, Erie, Pennsylvania',
+      address: 'Erie, Pennsylvania',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2096,7 +2016,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1999,
     capacity: 7210,
     overview: {
-      description: 'Peoples Natural Gas Field in Altoona, Pennsylvania, is the home of the Altoona Curve, Pirates AA affiliate. This updated facility maintains its classic charm with a capacity of 7210 fans. ',
+      description: 'Peoples Natural Gas Field in Altoona, Pennsylvania, is the home of the Altoona Curve, Pirates AA affiliate. This updated facility maintains its classic charm with a capacity of 7210 fans.',
       highlights: [
         'Pirates AA affiliate since 2000',
         'Renovated Classic facility',
@@ -2136,14 +2056,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2194,10 +2107,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2283,7 +2193,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7210 Peoples Natural Gas Field, Altoona, Pennsylvania',
+      address: 'Altoona, Pennsylvania',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2357,7 +2267,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1992,
     capacity: 6012,
     overview: {
-      description: 'Mirabito Stadium in Binghamton, New York, is the home of the Binghamton Rumble Ponies, Mets AA affiliate. This updated facility maintains its classic charm with a capacity of 6012 fans. ',
+      description: 'Mirabito Stadium in Binghamton, New York, is the home of the Binghamton Rumble Ponies, Mets AA affiliate. This updated facility maintains its classic charm with a capacity of 6012 fans.',
       highlights: [
         'Mets AA affiliate since 2000',
         'Renovated Classic facility',
@@ -2397,14 +2307,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2441,8 +2344,8 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       ]
     },
     concessions: {
-      signature: ["Nathan\\'s hot dogs", 'New York pizza', 'Knishes', 'Black and white cookies'],
-      local: ["Nathan\\'s hot dogs", 'New York pizza', 'Knishes', 'Local craft selections'],
+      signature: ["Nathan's hot dogs", 'New York pizza', 'Knishes', 'Black and white cookies'],
+      local: ["Nathan's hot dogs", 'New York pizza', 'Knishes', 'Local craft selections'],
       healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
       vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
       glutenFree: ['Limited options'],
@@ -2455,10 +2358,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2544,7 +2444,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6012 Mirabito Stadium, Binghamton, New York',
+      address: 'Binghamton, New York',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2618,7 +2518,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2017,
     capacity: 6121,
     overview: {
-      description: 'Dunkin Park in Hartford, Connecticut, is the home of the Hartford Yard Goats, Rockies AA affiliate. This brand new facility features modern amenities with a capacity of 6121 fans. ',
+      description: 'Dunkin Park in Hartford, Connecticut, is the home of the Hartford Yard Goats, Rockies AA affiliate. This brand new facility features modern amenities with a capacity of 6121 fans.',
       highlights: [
         'Rockies AA affiliate since 2017',
         'State-Of-The-Art facility',
@@ -2634,9 +2534,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         'Kids zone and playground'
       ],
       renovations: [
-        { year: 2027, description: 'Seating improvements' },
-        { year: 2032, description: 'Concourse and concessions renovation' },
-        { year: 2037, description: 'Premium areas upgrade' }
       ]
     },
     shadeGuide: {
@@ -2658,14 +2555,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2716,10 +2606,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$10', shadedSpots: true, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$7', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2805,7 +2692,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6121 Dunkin Park, Hartford, Connecticut',
+      address: 'Hartford, Connecticut',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2828,7 +2715,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         { year: 2017, event: 'Stadium opens' },
         { year: 2018, event: 'Rockies affiliation established' },
         { year: 2022, event: 'First championship' },
-        { year: 2027, event: 'Fan experience upgrades' }
       ],
       traditions: [
         { name: 'Chompers and Chew Chew race', description: 'Between innings entertainment' },
@@ -2879,7 +2765,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1951,
     capacity: 9000,
     overview: {
-      description: 'FirstEnergy Stadium in Reading, Pennsylvania, is the home of the Reading Fightin Phils, Phillies AA affiliate. This historic venue offers nostalgic baseball with a capacity of 9000 fans. ',
+      description: 'FirstEnergy Stadium in Reading, Pennsylvania, is the home of the Reading Fightin Phils, Phillies AA affiliate. This historic venue offers nostalgic baseball with a capacity of 9000 fans.',
       highlights: [
         'Phillies AA affiliate since 2000',
         'Historic facility',
@@ -2919,14 +2805,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2977,10 +2856,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3066,7 +2942,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '9000 FirstEnergy Stadium, Reading, Pennsylvania',
+      address: 'Reading, Pennsylvania',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3140,7 +3016,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2015,
     capacity: 6067,
     overview: {
-      description: 'MGM Park in Biloxi, Mississippi, is the home of the Biloxi Shuckers, Brewers AA affiliate. This brand new facility features modern amenities with a capacity of 6067 fans. ',
+      description: 'MGM Park in Biloxi, Mississippi, is the home of the Biloxi Shuckers, Brewers AA affiliate. This brand new facility features modern amenities with a capacity of 6067 fans.',
       highlights: [
         'Brewers AA affiliate since 2015',
         'State-Of-The-Art facility',
@@ -3157,8 +3033,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       ],
       renovations: [
         { year: 2025, description: 'Seating improvements' },
-        { year: 2030, description: 'Concourse and concessions renovation' },
-        { year: 2035, description: 'Premium areas upgrade' }
       ]
     },
     shadeGuide: {
@@ -3180,14 +3054,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -3224,8 +3091,8 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       ]
     },
     concessions: {
-      signature: ['BBQ ribs', "Catfish po\\'boys", 'Fried green tomatoes', 'Sweet tea'],
-      local: ['BBQ ribs', "Catfish po\\'boys", 'Fried green tomatoes', 'Local craft selections'],
+      signature: ['BBQ ribs', "Catfish po'boys", 'Fried green tomatoes', 'Sweet tea'],
+      local: ['BBQ ribs', "Catfish po'boys", 'Fried green tomatoes', 'Local craft selections'],
       healthy: ['Veggie wraps', 'Fresh salads', 'Gluten-free options'],
       vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
       glutenFree: ['Dedicated GF stand'],
@@ -3238,10 +3105,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3327,7 +3191,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6067 MGM Park, Biloxi, Mississippi',
+      address: 'Biloxi, Mississippi',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3401,7 +3265,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2013,
     capacity: 8500,
     overview: {
-      description: 'Regions Field in Birmingham, Alabama, is the home of the Birmingham Barons, White Sox AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8500 fans. ',
+      description: 'Regions Field in Birmingham, Alabama, is the home of the Birmingham Barons, White Sox AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8500 fans.',
       highlights: [
         'White Sox AA affiliate since 2013',
         'Modern facility',
@@ -3418,8 +3282,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       ],
       renovations: [
         { year: 2023, description: 'Seating improvements' },
-        { year: 2028, description: 'Concourse and concessions renovation' },
-        { year: 2033, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -3441,14 +3303,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -3499,10 +3354,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$10', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: '$7', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3588,7 +3440,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '8500 Regions Field, Birmingham, Alabama',
+      address: 'Birmingham, Alabama',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3662,7 +3514,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2000,
     capacity: 6340,
     overview: {
-      description: 'AT&T Field in Chattanooga, Tennessee, is the home of the Chattanooga Lookouts, Reds AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6340 fans. ',
+      description: 'AT&T Field in Chattanooga, Tennessee, is the home of the Chattanooga Lookouts, Reds AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6340 fans.',
       highlights: [
         'Reds AA affiliate since 2000',
         'Modern facility',
@@ -3702,14 +3554,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -3746,7 +3591,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       ]
     },
     concessions: {
-      signature: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', "Jack Daniel\\'s items"],
+      signature: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', "Jack Daniel's items"],
       local: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', 'Local craft selections'],
       healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
       vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
@@ -3760,10 +3605,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3849,7 +3691,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6340 AT&T Field, Chattanooga, Tennessee',
+      address: 'Chattanooga, Tennessee',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3923,7 +3765,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2004,
     capacity: 7000,
     overview: {
-      description: 'Riverwalk Stadium in Montgomery, Alabama, is the home of the Montgomery Biscuits, Rays AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7000 fans. ',
+      description: 'Riverwalk Stadium in Montgomery, Alabama, is the home of the Montgomery Biscuits, Rays AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7000 fans.',
       highlights: [
         'Rays AA affiliate since 2004',
         'Modern facility',
@@ -3963,14 +3805,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4021,10 +3856,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4110,7 +3942,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7000 Riverwalk Stadium, Montgomery, Alabama',
+      address: 'Montgomery, Alabama',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4184,7 +4016,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2012,
     capacity: 5038,
     overview: {
-      description: 'Blue Wahoos Stadium in Pensacola, Florida, is the home of the Pensacola Blue Wahoos, Marlins AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5038 fans. ',
+      description: 'Blue Wahoos Stadium in Pensacola, Florida, is the home of the Pensacola Blue Wahoos, Marlins AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5038 fans.',
       highlights: [
         'Marlins AA affiliate since 2012',
         'Modern facility',
@@ -4201,8 +4033,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       ],
       renovations: [
         { year: 2022, description: 'Seating improvements' },
-        { year: 2027, description: 'Concourse and concessions renovation' },
-        { year: 2032, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -4224,14 +4054,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4282,10 +4105,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4371,7 +4191,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5038 Blue Wahoos Stadium, Pensacola, Florida',
+      address: 'Pensacola, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4445,7 +4265,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2020,
     capacity: 7500,
     overview: {
-      description: 'Toyota Field in Madison, Alabama, is the home of the Rocket City Trash Pandas, Angels AA affiliate. This brand new facility features modern amenities with a capacity of 7500 fans. ',
+      description: 'Toyota Field in Madison, Alabama, is the home of the Rocket City Trash Pandas, Angels AA affiliate. This brand new facility features modern amenities with a capacity of 7500 fans.',
       highlights: [
         'Angels AA affiliate since 2020',
         'State-Of-The-Art facility',
@@ -4461,8 +4281,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         'Kids zone and playground'
       ],
       renovations: [
-        { year: 2030, description: 'Seating improvements' },
-        { year: 2035, description: 'Concourse and concessions renovation' },
         { year: 2040, description: 'Premium areas upgrade' }
       ]
     },
@@ -4485,14 +4303,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4543,10 +4354,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4632,7 +4440,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7500 Toyota Field, Madison, Alabama',
+      address: 'Madison, Alabama',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4655,7 +4463,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         { year: 2020, event: 'Stadium opens' },
         { year: 2021, event: 'Angels affiliation established' },
         { year: 2025, event: 'First championship' },
-        { year: 2030, event: 'Fan experience upgrades' }
       ],
       traditions: [
         { name: 'Sprocket race', description: 'Between innings entertainment' },
@@ -4706,7 +4513,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2000,
     capacity: 8000,
     overview: {
-      description: 'Smokies Stadium in Kodak, Tennessee, is the home of the Tennessee Smokies, Cubs AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8000 fans. ',
+      description: 'Smokies Stadium in Kodak, Tennessee, is the home of the Tennessee Smokies, Cubs AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8000 fans.',
       highlights: [
         'Cubs AA affiliate since 2000',
         'Modern facility',
@@ -4746,14 +4553,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4790,7 +4590,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       ]
     },
     concessions: {
-      signature: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', "Jack Daniel\\'s items"],
+      signature: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', "Jack Daniel's items"],
       local: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', 'Local craft selections'],
       healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
       vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
@@ -4804,10 +4604,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4893,7 +4690,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '8000 Smokies Stadium, Kodak, Tennessee',
+      address: 'Kodak, Tennessee',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4967,7 +4764,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2005,
     capacity: 8480,
     overview: {
-      description: 'Trustmark Park in Pearl, Mississippi, is the home of the Mississippi Braves, Braves AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8480 fans. ',
+      description: 'Trustmark Park in Pearl, Mississippi, is the home of the Mississippi Braves, Braves AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8480 fans.',
       highlights: [
         'Braves AA affiliate since 2005',
         'Modern facility',
@@ -5007,14 +4804,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5051,8 +4841,8 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       ]
     },
     concessions: {
-      signature: ['BBQ ribs', "Catfish po\\'boys", 'Fried green tomatoes', 'Sweet tea'],
-      local: ['BBQ ribs', "Catfish po\\'boys", 'Fried green tomatoes', 'Local craft selections'],
+      signature: ['BBQ ribs', "Catfish po'boys", 'Fried green tomatoes', 'Sweet tea'],
+      local: ['BBQ ribs', "Catfish po'boys", 'Fried green tomatoes', 'Local craft selections'],
       healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
       vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
       glutenFree: ['Limited options'],
@@ -5065,10 +4855,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5154,7 +4941,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '8480 Trustmark Park, Pearl, Mississippi',
+      address: 'Pearl, Mississippi',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -5228,7 +5015,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2019,
     capacity: 7279,
     overview: {
-      description: 'HODGETOWN in Amarillo, Texas, is the home of the Amarillo Sod Poodles, Diamondbacks AA affiliate. This brand new facility features modern amenities with a capacity of 7279 fans. ',
+      description: 'HODGETOWN in Amarillo, Texas, is the home of the Amarillo Sod Poodles, Diamondbacks AA affiliate. This brand new facility features modern amenities with a capacity of 7279 fans.',
       highlights: [
         'Diamondbacks AA affiliate since 2019',
         'State-Of-The-Art facility',
@@ -5244,9 +5031,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         'Kids zone and playground'
       ],
       renovations: [
-        { year: 2029, description: 'Seating improvements' },
-        { year: 2034, description: 'Concourse and concessions renovation' },
-        { year: 2039, description: 'Premium areas upgrade' }
       ]
     },
     shadeGuide: {
@@ -5268,14 +5052,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5326,10 +5103,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5415,7 +5189,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7279 HODGETOWN, Amarillo, Texas',
+      address: 'Amarillo, Texas',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -5438,7 +5212,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         { year: 2019, event: 'Stadium opens' },
         { year: 2020, event: 'Diamondbacks affiliation established' },
         { year: 2024, event: 'First championship' },
-        { year: 2029, event: 'Fan experience upgrades' }
       ],
       traditions: [
         { name: 'Ruckus race', description: 'Between innings entertainment' },
@@ -5489,7 +5262,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2007,
     capacity: 7480,
     overview: {
-      description: 'Dickey-Stephens Park in North Little Rock, Arkansas, is the home of the Arkansas Travelers, Mariners AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7480 fans. ',
+      description: 'Dickey-Stephens Park in North Little Rock, Arkansas, is the home of the Arkansas Travelers, Mariners AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7480 fans.',
       highlights: [
         'Mariners AA affiliate since 2007',
         'Modern facility',
@@ -5507,7 +5280,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       renovations: [
         { year: 2018, description: 'LED lighting upgrade' },
         { year: 2022, description: 'Concourse and concessions renovation' },
-        { year: 2027, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -5529,14 +5301,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5587,10 +5352,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5676,7 +5438,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7480 Dickey-Stephens Park, North Little Rock, Arkansas',
+      address: 'North Little Rock, Arkansas',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -5750,7 +5512,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2005,
     capacity: 5368,
     overview: {
-      description: 'Whataburger Field in Corpus Christi, Texas, is the home of the Corpus Christi Hooks, Astros AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5368 fans. ',
+      description: 'Whataburger Field in Corpus Christi, Texas, is the home of the Corpus Christi Hooks, Astros AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5368 fans.',
       highlights: [
         'Astros AA affiliate since 2005',
         'Modern facility',
@@ -5790,14 +5552,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5848,10 +5603,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5937,7 +5689,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5368 Whataburger Field, Corpus Christi, Texas',
+      address: 'Corpus Christi, Texas',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6011,7 +5763,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2003,
     capacity: 10316,
     overview: {
-      description: 'Riders Field in Frisco, Texas, is the home of the Frisco RoughRiders, Rangers AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10316 fans. ',
+      description: 'Riders Field in Frisco, Texas, is the home of the Frisco RoughRiders, Rangers AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10316 fans.',
       highlights: [
         'Rangers AA affiliate since 2003',
         'Modern facility',
@@ -6051,14 +5803,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6198,7 +5943,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '10316 Riders Field, Frisco, Texas',
+      address: 'Frisco, Texas',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6272,7 +6017,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2002,
     capacity: 4999,
     overview: {
-      description: 'Momentum Bank Ballpark in Midland, Texas, is the home of the Midland RockHounds, Athletics AA affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4999 fans. ',
+      description: 'Momentum Bank Ballpark in Midland, Texas, is the home of the Midland RockHounds, Athletics AA affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4999 fans.',
       highlights: [
         'Athletics AA affiliate since 2002',
         'Modern facility',
@@ -6312,14 +6057,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6370,10 +6108,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6459,7 +6194,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4999 Momentum Bank Ballpark, Midland, Texas',
+      address: 'Midland, Texas',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6533,7 +6268,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2008,
     capacity: 7492,
     overview: {
-      description: 'Arvest Ballpark in Springdale, Arkansas, is the home of the Northwest Arkansas Naturals, Royals AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7492 fans. ',
+      description: 'Arvest Ballpark in Springdale, Arkansas, is the home of the Northwest Arkansas Naturals, Royals AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7492 fans.',
       highlights: [
         'Royals AA affiliate since 2008',
         'Modern facility',
@@ -6551,7 +6286,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       renovations: [
         { year: 2018, description: 'LED lighting upgrade' },
         { year: 2023, description: 'Concourse and concessions renovation' },
-        { year: 2028, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -6573,14 +6307,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6631,10 +6358,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6720,7 +6444,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7492 Arvest Ballpark, Springdale, Arkansas',
+      address: 'Springdale, Arkansas',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6794,7 +6518,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1994,
     capacity: 9200,
     overview: {
-      description: 'Nelson W. Wolff Stadium in San Antonio, Texas, is the home of the San Antonio Missions, Padres AA affiliate. This updated facility maintains its classic charm with a capacity of 9200 fans. ',
+      description: 'Nelson W. Wolff Stadium in San Antonio, Texas, is the home of the San Antonio Missions, Padres AA affiliate. This updated facility maintains its classic charm with a capacity of 9200 fans.',
       highlights: [
         'Padres AA affiliate since 2000',
         'Renovated Classic facility',
@@ -6834,14 +6558,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6892,10 +6609,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$15-20', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: '$10-15', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6981,7 +6695,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '9200 Nelson W. Wolff Stadium, San Antonio, Texas',
+      address: 'San Antonio, Texas',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7055,7 +6769,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2004,
     capacity: 10486,
     overview: {
-      description: 'Hammons Field in Springfield, Missouri, is the home of the Springfield Cardinals, Cardinals AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10486 fans. ',
+      description: 'Hammons Field in Springfield, Missouri, is the home of the Springfield Cardinals, Cardinals AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10486 fans.',
       highlights: [
         'Cardinals AA affiliate since 2004',
         'Modern facility',
@@ -7095,14 +6809,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -7242,7 +6949,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '10486 Hammons Field, Springfield, Missouri',
+      address: 'Springfield, Missouri',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7316,7 +7023,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2010,
     capacity: 7833,
     overview: {
-      description: 'ONEOK Field in Tulsa, Oklahoma, is the home of the Tulsa Drillers, Dodgers AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7833 fans. ',
+      description: 'ONEOK Field in Tulsa, Oklahoma, is the home of the Tulsa Drillers, Dodgers AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7833 fans.',
       highlights: [
         'Dodgers AA affiliate since 2010',
         'Modern facility',
@@ -7334,7 +7041,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       renovations: [
         { year: 2020, description: 'Seating improvements' },
         { year: 2025, description: 'Concourse and concessions renovation' },
-        { year: 2030, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -7356,14 +7062,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -7414,10 +7113,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -7503,7 +7199,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7833 ONEOK Field, Tulsa, Oklahoma',
+      address: 'Tulsa, Oklahoma',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7577,7 +7273,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2020,
     capacity: 10025,
     overview: {
-      description: 'Riverfront Stadium in Wichita, Kansas, is the home of the Wichita Wind Surge, Twins AA affiliate. This brand new facility features modern amenities with a capacity of 10025 fans. ',
+      description: 'Riverfront Stadium in Wichita, Kansas, is the home of the Wichita Wind Surge, Twins AA affiliate. This brand new facility features modern amenities with a capacity of 10025 fans.',
       highlights: [
         'Twins AA affiliate since 2020',
         'State-Of-The-Art facility',
@@ -7593,8 +7289,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         'Kids zone and playground'
       ],
       renovations: [
-        { year: 2030, description: 'Seating improvements' },
-        { year: 2035, description: 'Concourse and concessions renovation' },
         { year: 2040, description: 'Premium areas upgrade' }
       ]
     },
@@ -7617,14 +7311,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -7764,7 +7451,7 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '10025 Riverfront Stadium, Wichita, Kansas',
+      address: 'Wichita, Kansas',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7787,7 +7474,6 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         { year: 2020, event: 'Stadium opens' },
         { year: 2021, event: 'Twins affiliation established' },
         { year: 2025, event: 'First championship' },
-        { year: 2030, event: 'Attendance record set' }
       ],
       traditions: [
         { name: 'Surge race', description: 'Between innings entertainment' },

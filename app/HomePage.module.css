@@ -97,13 +97,109 @@
   text-decoration: underline;
 }
 
+.home .leagueSwitcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.home .leaguePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.home .leaguePill:hover,
+.home .leaguePill:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.home .leaguePillActive {
+  background: #ffffff;
+  color: #0c447c;
+  border-color: #ffffff;
+}
+
+.home .leaguePillActive:hover,
+.home .leaguePillActive:focus-visible {
+  background: #e0f2fe;
+  color: #0c447c;
+}
+
+.home .homeFaq {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.home .homeFaqTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1b2432;
+  margin: 0 0 1rem;
+}
+
+.home .homeFaqList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.home .homeFaqItem {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.home .homeFaqQuestion {
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.home .homeFaqAnswer {
+  margin: 0;
+  color: #334155;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.home .homeFaqMore {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: #334155;
+}
+
+.home .homeFaqMore a {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
 @media (max-width: 768px) {
   .home .hero::after {
     display: none;
   }
 
+  /* Sides only: the hero's own 32px is the space above the headline, as on
+     desktop. (Its extra 2rem here used to sit under the fixed header.) */
   .home .content {
-    padding: 2rem 1.5rem;
+    padding: 0 1.5rem;
   }
 
   .home .headline {

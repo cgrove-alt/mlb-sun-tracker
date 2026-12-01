@@ -1,7 +1,8 @@
-// Server component: the venue page's static content (header, monthly sun
-// heights, tips, FAQ). The one interactive part is the shade finder, a
-// client component that loads the park's games and sections in the browser.
+// Server component: the venue page's static content (header, SSR shade
+// summary table by start time, monthly sun heights, tips, FAQ). The interactive
+// game picker / map is a client component that loads the park's live schedule.
 import React from 'react';
+import Link from 'next/link';
 import { Stadium } from '../../../src/data/stadiums';
 import type { StadiumSection } from '../../../src/data/stadiumSectionTypes';
 import { StadiumAmenities } from '../../../src/data/stadiumAmenities';
@@ -11,6 +12,7 @@ import ShadeFinder from '../../../src/components/ShadeFinder/ShadeFinder';
 import { finderParks } from '../../../src/components/ShadeFinder/finderParks';
 import { buildSeasonalShadeCopy } from '../../../src/utils/seasonalShade';
 import { stadiumHistories } from '../../../src/data/stadiumDetails';
+import type { MlbSsrShadeSummary, StadiumFaqItem } from './mlbShadeSummary';
 import styles from './StadiumPageSSR.module.css';
 
 interface StadiumPageSSRProps {
@@ -18,9 +20,16 @@ interface StadiumPageSSRProps {
   sections: StadiumSection[];
   amenities: StadiumAmenities | null;
   guide: unknown;
+  shadeSummary: MlbSsrShadeSummary;
+  faqs: StadiumFaqItem[];
 }
 
-export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRProps) {
+export default function StadiumPageSSR({
+  stadium,
+  amenities,
+  shadeSummary,
+  faqs,
+}: StadiumPageSSRProps) {
   const isDome = stadium.roof === 'fixed';
 
   // Monthly midday sun height computed from THIS park's latitude.
@@ -29,7 +38,7 @@ export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRPro
     stadium.longitude,
     stadium.name,
     [3, 4, 5, 6, 7, 8, 9],
-  ).map(m => ({ num: m.month, name: m.name, pattern: m.note, peakAltitudeDeg: m.peakAltitudeDeg }));
+  ).map((m) => ({ num: m.month, name: m.name, pattern: m.note, peakAltitudeDeg: m.peakAltitudeDeg }));
 
   const stadiumHistory = stadiumHistories[stadium.id];
   const titleData: StadiumTitleData = {
@@ -42,6 +51,7 @@ export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRPro
       orientation: stadium.orientation,
       roofType: stadium.roof,
       yearBuilt: stadiumHistory?.opened,
+      timezone: stadium.timezone,
     },
   };
 
@@ -53,7 +63,7 @@ export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRPro
         </div>
       </section>
 
-      {/* The answer: every section's sun and shade for the fan's game. */}
+      {/* Interactive game-by-game shade map */}
       <section className={styles.section} aria-labelledby="game-shade-title">
         <div className={styles.container}>
           <h2 id="game-shade-title">Shade for your game</h2>
@@ -66,6 +76,48 @@ export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRPro
         <ShadeFinder parks={finderParks(stadium.id)} lockedStadiumId={stadium.id} />
       </section>
 
+      {/* Pure server-rendered answer-first shade summary & table for crawlers and quick skimmers */}
+      <section className={styles.section} aria-labelledby="ssr-shade-summary-title">
+        <div className={styles.container}>
+          <h2 id="ssr-shade-summary-title">
+            Shaded seats at {stadium.name} by game start time
+          </h2>
+          <div className={styles.summaryCard}>
+            <p className={styles.summaryLead}>{shadeSummary.summaryParagraph}</p>
+            <div className={styles.summaryTableWrap}>
+              <table className={styles.summaryTable}>
+                <thead>
+                  <tr>
+                    <th scope="col">Start Time</th>
+                    <th scope="col">Most-Shaded Sections by Tier</th>
+                    <th scope="col">Confidence</th>
+                    <th scope="col">Most Sun-Exposed Areas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shadeSummary.windows.map((row) => (
+                    <tr key={row.firstPitchLocal}>
+                      <th scope="row">
+                        {row.label} ({row.firstPitchLocal})
+                      </th>
+                      <td>{row.shadedSummary}</td>
+                      <td>{row.confidenceLabel}</td>
+                      <td>{row.sunExposedSummary}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className={styles.summaryNote}>
+              Modeled for a clear {shadeSummary.referenceDateLabel} schedule using NREL&apos;s Solar Position Algorithm
+              and {stadium.name}&apos;s seating geometry
+              {stadium.roof === 'retractable' ? ' (retractable roof shown open)' : ''}.{' '}
+              <Link href="/how-it-works">How we calculate shade</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.section}>
         <div className={styles.container}>
           <h2>How High the Sun Gets</h2>
@@ -75,7 +127,7 @@ export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRPro
             <>
               <p>The higher the sun, the less shade the stands throw. Midday sun height at {stadium.name} by month:</p>
               <div className={styles.monthsGrid}>
-                {months.map(month => (
+                {months.map((month) => (
                   <div key={month.num} className={styles.monthCard}>
                     <h3>{month.name}</h3>
                     <p className={styles.monthPattern}>{month.pattern}</p>
@@ -104,8 +156,8 @@ export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRPro
             <div className={styles.tipCard}>
               <h3>🧴 Sunscreen Stations</h3>
               <p>
-                {amenities?.amenities.filter(a => a.type === 'sunscreen_kiosk').length
-                  ? `Free sunscreen available at ${amenities.amenities.filter(a => a.type === 'sunscreen_kiosk').length} locations`
+                {amenities?.amenities.filter((a) => a.type === 'sunscreen_kiosk').length
+                  ? `Free sunscreen available at ${amenities.amenities.filter((a) => a.type === 'sunscreen_kiosk').length} locations`
                   : 'Bring your own sunscreen - SPF 30+ recommended'}
               </p>
             </div>
@@ -145,7 +197,7 @@ export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRPro
               </div>
               <div className={styles.amenityCategory}>
                 <h3>Family Areas</h3>
-                {amenities.amenities.filter(a => a.type === 'family_area').map(area => (
+                {amenities.amenities.filter((a) => a.type === 'family_area').map((area) => (
                   <div key={area.id}>
                     <p>{area.name} - Level {area.level}</p>
                   </div>
@@ -156,35 +208,15 @@ export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRPro
         </section>
       )}
 
-      <section className={styles.section}>
+      <section className={styles.section} aria-labelledby="stadium-faq-title">
         <div className={styles.container}>
-          <h2>Frequently Asked Questions</h2>
-
-          <div className={styles.faqItem}>
-            <h3>Where are the shaded seats at {stadium.name}?</h3>
-            <p>{isDome
-              ? `${stadium.name} has a fixed roof, so every seat is out of the sun at any game time.`
-              : 'It depends on when the game starts: shade moves across the park as the sun drops. Pick your game above to see every section, inning by inning.'}</p>
-          </div>
-
-          <div className={styles.faqItem}>
-            <h3>Which sections have covered seating?</h3>
-            <p>{isDome
-              ? `${stadium.name}'s roof covers the whole seating bowl.`
-              : 'Rows under a deck or roof are built into the map above: they show as shaded even when the sun is high overhead, and tapping a section shows how its shade changes through the game.'}</p>
-          </div>
-
-          <div className={styles.faqItem}>
-            <h3>How early does shade reach the lower bowl?</h3>
-            <p>{isDome
-              ? 'There is no direct sun inside the roof.'
-              : 'Pick your game above and move the slider: it steps through the game every half hour, labelled by inning.'}</p>
-          </div>
-
-          <div className={styles.faqItem}>
-            <h3>Are there shaded standing room areas?</h3>
-            <p>Standing-room and concourse access can change by event and ticket type. Check the club&apos;s current venue guide; standing-room areas aren&apos;t rated on the map.</p>
-          </div>
+          <h2 id="stadium-faq-title">Frequently Asked Questions</h2>
+          {faqs.map((item) => (
+            <div key={item.question} className={styles.faqItem}>
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -193,9 +225,9 @@ export default function StadiumPageSSR({ stadium, amenities }: StadiumPageSSRPro
           <h2>More Ballparks</h2>
           <p>Planning another trip? Every MLB ballpark has the same game-by-game shade map.</p>
           <div className={styles.ctaButtons}>
-            <a href="/stadiums" className={`${styles.btn} ${styles.btnSecondary}`}>
+            <Link href="/stadiums" className={`${styles.btn} ${styles.btnSecondary}`}>
               View All Stadiums
-            </a>
+            </Link>
           </div>
         </div>
       </section>

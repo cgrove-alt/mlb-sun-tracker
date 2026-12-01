@@ -1,20 +1,14 @@
 import { Metadata } from 'next';
 import StadiumsPageSSR from './StadiumsPageSSR';
 import { VENUE_COUNT } from '../../src/data/venueCount';
+import { buildPageMetadata } from '../../src/utils/pageMetadata';
 
-export const metadata: Metadata = {
-  title: 'All Stadiums - MLB, MiLB & NFL Shade Guides | The Shadium',
-  description:
-    `Browse shaded-seat guides for ${VENUE_COUNT} venues across MLB, MiLB, and the NFL. Find shade by league and division, with covered sections and seasonal recommendations.`,
-  alternates: {
-    // Self-canonical — /stadiums is now a real index and no longer redirects
-    // to /league/mlb.
-    canonical: 'https://theshadium.com/stadiums',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'All Stadiums — MLB, NFL & MiLB Shade Guides | The Shadium',
+  description: `Browse shaded-seat guides for ${VENUE_COUNT} venues across MLB, MiLB, and the NFL. Search by ballpark, team, or city and check shade for any game.`,
+  path: '/stadiums',
+});
 
-// True "All Stadiums" index across every league (audit Phase 6). Previously
-// this route redirected to /league/mlb.
 export default function StadiumsPage() {
   return <StadiumsPageSSR />;
 }

@@ -3,39 +3,34 @@ const path = require('path');
 const matter = require('gray-matter');
 const { execFileSync } = require('child_process');
 
-// Read venues from the generated unifiedVenues.ts file
+// Read venues from unifiedVenues.ts
 const unifiedVenuesPath = path.join(__dirname, '../src/data/unifiedVenues.ts');
 const unifiedVenuesContent = fs.readFileSync(unifiedVenuesPath, 'utf-8');
 
-// Extract the venues array from the TypeScript file
 const venuesMatch = unifiedVenuesContent.match(/export const ALL_UNIFIED_VENUES: UnifiedVenue\[\] = (\[[\s\S]*?\]);/);
 if (!venuesMatch) {
   console.error('Could not parse venues from unifiedVenues.ts');
   process.exit(1);
 }
 
-// Parse the venues array
 const venuesArray = eval(venuesMatch[1]);
 
-// Group venues by league
-const mlbVenues = venuesArray.filter(v => v.league === 'MLB').map(v => v.id);
-const nflVenues = venuesArray.filter(v => v.league === 'NFL').map(v => v.id);
-const milbVenues = venuesArray.filter(v => v.league === 'MiLB').map(v => v.id);
+const mlbVenues = venuesArray.filter((v) => v.league === 'MLB');
+const nflVenues = venuesArray.filter((v) => v.league === 'NFL');
+const milbVenues = venuesArray.filter((v) => v.league === 'MiLB');
 
-// Read blog posts from content/blog
+// Read published blog posts from content/blog
 const blogDir = path.join(__dirname, '../content/blog');
 let blogPosts = [];
 try {
   blogPosts = fs.readdirSync(blogDir)
-    .filter(f => f.endsWith('.mdx'))
-    .map(f => {
+    .filter((f) => f.endsWith('.mdx'))
+    .map((f) => {
       const fullPath = path.join(blogDir, f);
       const raw = fs.readFileSync(fullPath, 'utf-8');
       const { data } = matter(raw);
       if (data.draft === true) return null; // unpublished: redirects elsewhere
       const slug = f.replace(/\.mdx$/, '');
-      // Prefer dateModified (correction date) over the original publish date so
-      // Google sees an accurate lastmod for posts we substantively updated.
       const effective = data.dateModified || data.date;
       const dateISO = effective
         ? new Date(effective).toISOString().split('T')[0]
@@ -47,30 +42,33 @@ try {
   console.warn('No blog posts found or error reading them:', err.message);
 }
 
-// Static pages
+// Core static pages in main sitemap.xml.
+// Guides & /blog live exclusively in sitemap-guides.xml (zero duplicates across sub-sitemaps).
 const staticPages = [
   '',
+  'stadiums',
+  'seats-shade-finder',
   'how-it-works',
   'faq',
+  'attributions',
+  'contact',
   'privacy',
   'terms',
+  'accessibility',
+];
+
+const guidePages = [
   'guide',
   'guide/best-shaded-seats-mlb',
   'guide/how-to-find-shaded-seats',
   'guide/avoid-sun-baseball-games',
-  'seats-shade-finder',
-  'accessibility',
-  'do-not-sell',
-  'privacy-rights',
-  'blog'
+  'blog',
 ];
 
-// League pages. There are no per-level MiLB pages (/league/milb/aaa and so
-// on 404), so only the three league hubs are listed.
 const leaguePages = [
   'league/mlb',
   'league/nfl',
-  'league/milb'
+  'league/milb',
 ];
 
 const baseUrl = 'https://theshadium.com';
@@ -78,10 +76,6 @@ const publicDir = path.join(__dirname, '../public');
 const repoRoot = path.join(__dirname, '..');
 const today = new Date().toISOString().split('T')[0];
 
-// lastmod is the date a page's own source last changed, not the build date.
-// That needs the full git history. Vercel builds from a shallow clone, where
-// `git log` would date every file to the clone's oldest commit, so there we
-// reuse the dates already in the committed sitemaps instead.
 const git = (args) => execFileSync('git', args, { cwd: repoRoot, encoding: 'utf-8' }).trim();
 let fullHistory = false;
 try {
@@ -106,15 +100,16 @@ for (const file of ['sitemap.xml', 'sitemap-stadiums.xml', 'sitemap-guides.xml',
 function sourceDate(loc, sources) {
   if (!fullHistory) return committedLastmod.get(loc);
   try {
-    if (git(['status', '--porcelain', '--', ...sources])) return today; // edited, not yet committed
+    if (git(['status', '--porcelain', '--', ...sources])) return today;
     return git(['log', '-1', '--format=%cs', '--', ...sources]) || committedLastmod.get(loc);
   } catch {
     return committedLastmod.get(loc);
   }
 }
 
-/** A route's own directory, without the routes nested inside it. */
 const routeFiles = (dir) => `:(glob)${dir}/*.*`;
+
+const pageLoc = (page) => (page === '' ? baseUrl : `${baseUrl}/${page}`);
 
 const urlEntry = (loc, { changefreq = 'weekly', priority = '0.5', lastmod } = {}) => `
   <url>
@@ -125,85 +120,86 @@ const urlEntry = (loc, { changefreq = 'weekly', priority = '0.5', lastmod } = {}
   </url>`;
 
 const pageLastmod = (page) => {
-  const loc = `${baseUrl}/${page}`;
+  const loc = pageLoc(page);
   const sources = page === '' ? ['app/page.tsx', 'app/HomePage.tsx'] : [routeFiles(`app/${page}`)];
   return sourceDate(loc, sources);
 };
 
 const leagueLastmod = (page) => sourceDate(`${baseUrl}/${page}`, [routeFiles('app/league/[leagueId]')]);
 
-/** A venue page changes with its template and with its own section data. */
-const venueLastmod = (venue, league) => {
+const venueLastmod = (venueId, league) => {
   const sources = [routeFiles('app/stadium/[stadiumId]')];
-  const sectionFile = `src/data/sections/${league}/${venue}.ts`;
+  const sectionFile = `src/data/sections/${league}/${venueId}.ts`;
   if (fs.existsSync(path.join(repoRoot, sectionFile))) sources.push(sectionFile);
-  return sourceDate(`${baseUrl}/stadium/${venue}`, sources);
+  return sourceDate(`${baseUrl}/stadium/${venueId}`, sources);
 };
 
-/** The newest lastmod in a sitemap, for the index. */
 const newest = (dates) => dates.filter(Boolean).sort().pop();
 
-// Generate main sitemap with static pages and league pages
+// 1. Main sitemap (core pages + league hubs — no duplicate guide/blog URLs)
 let mainSitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 const mainDates = [];
 
-// The blog index changes whenever a post does.
-const newestPost = newest(blogPosts.map((post) => post.lastmod));
-const lastmodFor = (page) => (page === 'blog' ? newest([pageLastmod(page), newestPost]) : pageLastmod(page));
-
-staticPages.forEach(page => {
-  const priority = page === '' ? '1.0' : page.startsWith('guide') ? '0.8' : '0.5';
+staticPages.forEach((page) => {
+  const priority = page === '' ? '1.0' : page === 'stadiums' || page === 'seats-shade-finder' ? '0.9' : '0.6';
   const changefreq = page === '' ? 'daily' : 'weekly';
-  const lastmod = lastmodFor(page);
+  const lastmod = pageLastmod(page);
   mainDates.push(lastmod);
-  mainSitemap += urlEntry(`${baseUrl}/${page}`, { changefreq, priority, lastmod });
+  mainSitemap += urlEntry(pageLoc(page), { changefreq, priority, lastmod });
 });
 
-leaguePages.forEach(page => {
+leaguePages.forEach((page) => {
   const lastmod = leagueLastmod(page);
   mainDates.push(lastmod);
-  mainSitemap += urlEntry(`${baseUrl}/${page}`, { changefreq: 'weekly', priority: '0.7', lastmod });
+  mainSitemap += urlEntry(`${baseUrl}/${page}`, { changefreq: 'weekly', priority: '0.8', lastmod });
 });
 
 mainSitemap += `
 </urlset>`;
 
-// Generate stadiums sitemap with all venue pages
+// 2. Stadiums sitemap (all MLB, NFL, MiLB venues under canonical /stadium/)
 let stadiumsSitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 const stadiumDates = [];
 
-// All venues live under the single canonical /stadium/ URL pattern.
-// The former /venue/ URLs 301-redirect here and are intentionally omitted.
-[[mlbVenues, 'mlb', '0.9'], [nflVenues, 'nfl', '0.8'], [milbVenues, 'milb', '0.7']].forEach(([venues, league, priority]) => {
-  venues.forEach(venue => {
-    const lastmod = venueLastmod(venue, league);
+[
+  [mlbVenues.map((v) => v.id), 'mlb', '0.9'],
+  [nflVenues.map((v) => v.id), 'nfl', '0.8'],
+  [milbVenues.map((v) => v.id), 'milb', '0.7'],
+].forEach(([venueIds, league, priority]) => {
+  venueIds.forEach((venueId) => {
+    const lastmod = venueLastmod(venueId, league);
     stadiumDates.push(lastmod);
-    stadiumsSitemap += urlEntry(`${baseUrl}/stadium/${venue}`, { changefreq: 'weekly', priority, lastmod });
+    stadiumsSitemap += urlEntry(`${baseUrl}/stadium/${venueId}`, { changefreq: 'weekly', priority, lastmod });
   });
 });
 
 stadiumsSitemap += `
 </urlset>`;
 
-// Generate guides sitemap
+// 3. Guides sitemap (sole owner of /guide, /guide/*, and /blog)
+const newestPost = newest(blogPosts.map((post) => post.lastmod));
+const lastmodForGuide = (page) => (page === 'blog' ? newest([pageLastmod(page), newestPost]) : pageLastmod(page));
+
 let guidesSitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 const guideDates = [];
 
-const guidePaths = staticPages.filter(page => page.startsWith('guide'));
-[...guidePaths, 'blog'].forEach(page => {
-  const lastmod = lastmodFor(page);
+guidePages.forEach((page) => {
+  const lastmod = lastmodForGuide(page);
   guideDates.push(lastmod);
-  guidesSitemap += urlEntry(`${baseUrl}/${page}`, { changefreq: page === 'blog' ? 'daily' : 'weekly', priority: '0.8', lastmod });
+  guidesSitemap += urlEntry(`${baseUrl}/${page}`, {
+    changefreq: page === 'blog' ? 'weekly' : 'monthly',
+    priority: '0.8',
+    lastmod,
+  });
 });
 
 guidesSitemap += `
 </urlset>`;
 
-// Generate blog sitemap: every post, then each category page, dated by its
-// newest post.
+// 4. Blog sitemap (published posts; category pages only when > 1 category exists so no thin duplicate of /blog)
 let blogSitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 
@@ -216,7 +212,8 @@ blogPosts.forEach(({ slug, lastmod }) => {
 });
 
 const blogCategories = [...new Set(blogPosts.map((post) => post.category))].sort();
-blogCategories.forEach(category => {
+const indexedBlogCategories = blogCategories.length > 1 ? blogCategories : [];
+indexedBlogCategories.forEach((category) => {
   const lastmod = newest(blogPosts.filter((post) => post.category === category).map((post) => post.lastmod));
   blogSitemap += urlEntry(`${baseUrl}/blog/category/${category}`, { changefreq: 'weekly', priority: '0.5', lastmod });
 });
@@ -224,8 +221,7 @@ blogCategories.forEach(category => {
 blogSitemap += `
 </urlset>`;
 
-// Generate sitemap index. Each child is dated by its newest page; the
-// hand-written image sitemap by its own last commit.
+// 5. Sitemap index
 const indexEntry = (file, lastmod) => `
   <sitemap>
     <loc>${baseUrl}/${file}</loc>${lastmod ? `
@@ -252,31 +248,77 @@ const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
   indexEntry('sitemap-images.xml', imagesDate)}
 </sitemapindex>`;
 
-// Write sitemaps
+// 6. Generate public/llms-full.txt (complete machine-readable AEO directory for all 182 venues)
+const COMPASS_16 = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+function compassDir(deg) {
+  if (typeof deg !== 'number' || Number.isNaN(deg)) return 'Unmeasured';
+  const normalized = ((deg % 360) + 360) % 360;
+  return `${COMPASS_16[Math.round(normalized / 22.5) % 16]} (${Math.round(normalized)}°)`;
+}
+
+function formatRoof(roof) {
+  if (roof === 'fixed') return 'Fixed roof';
+  if (roof === 'retractable') return 'Retractable roof';
+  return 'Open air';
+}
+
+function venueSummaryLine(v) {
+  const url = `${baseUrl}/stadium/${v.id}`;
+  const loc = `${v.city}, ${v.state}`;
+  const roof = formatRoof(v.roof);
+  const orient = v.roof === 'fixed' ? 'Fixed roof (covered bowl)' : `Orientation: ${compassDir(v.orientation)}`;
+  const levelPart = v.level ? ` [${v.level}]` : '';
+  const capPart = v.capacity ? ` | Capacity: ${v.capacity.toLocaleString()}` : '';
+  return `- ${v.name} (${v.team}${levelPart}) — ${loc} | ${roof} | ${orient}${capPart} | ${url}`;
+}
+
+const llmsFull = [
+  '# The Shadium — Complete Venue Directory (llms-full.txt)',
+  '',
+  '> Machine-readable reference of all 182 sports venues covered by The Shadium (https://theshadium.com), helping fans find shaded seats for specific MLB, NFL, and MiLB games.',
+  '',
+  '## How to Query Specific Games',
+  `- MLB interactive section-by-section shade map: ${baseUrl}/stadium/{id} (direct link: ?game={mlbGamePk}&section={sectionId})`,
+  `- NFL & MiLB specific-game shade lookup: ${baseUrl}/stadium/{id} or ${baseUrl}/seats-shade-finder?venue={id}&datetime={ISO8601}`,
+  `- Search all venues: ${baseUrl}/stadiums?q={query}`,
+  `- 30-Park MLB quick-comparison table: ${baseUrl}/guide/best-shaded-seats-mlb`,
+  `- Methodology (NREL SPA + USGS lidar + MLB StatsAPI + ESPN + Open-Meteo): ${baseUrl}/how-it-works`,
+  '',
+  `## Major League Baseball (${mlbVenues.length} Ballparks)`,
+  'Each MLB page provides server-rendered 1:05 PM, 4:05 PM, and 7:05 PM shade summaries plus an interactive inning-by-inning seat map with High/Medium/Low confidence labels.',
+  '',
+  ...[...mlbVenues].sort((a, b) => a.name.localeCompare(b.name)).map(venueSummaryLine),
+  '',
+  `## National Football League (${nflVenues.length} Team Guides across 30 Stadiums)`,
+  'Each NFL page provides early/late kickoff sideline shade guidance plus an interactive game-by-game kickoff lookup.',
+  '',
+  ...[...nflVenues].sort((a, b) => a.name.localeCompare(b.name)).map(venueSummaryLine),
+  '',
+  `## Minor League Baseball (${milbVenues.length} Parks)`,
+  'Each MiLB page provides day-game orientation shade guidance plus an interactive game-by-game first-pitch lookup.',
+  '',
+  ...[...milbVenues].sort((a, b) => a.name.localeCompare(b.name)).map(venueSummaryLine),
+  '',
+].join('\n');
+
+// Write sitemaps + llms-full.txt
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), mainSitemap);
 fs.writeFileSync(path.join(publicDir, 'sitemap-stadiums.xml'), stadiumsSitemap);
 fs.writeFileSync(path.join(publicDir, 'sitemap-guides.xml'), guidesSitemap);
 fs.writeFileSync(path.join(publicDir, 'sitemap-blog.xml'), blogSitemap);
 fs.writeFileSync(path.join(publicDir, 'sitemap-index.xml'), sitemapIndex);
+fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), llmsFull);
 
 // Calculate stats
 const mainUrls = staticPages.length + leaguePages.length;
 const stadiumUrls = mlbVenues.length + nflVenues.length + milbVenues.length;
-const guideUrls = guidePaths.length + 1; // +1 for /blog
-const blogUrls = blogPosts.length + blogCategories.length;
+const guideUrls = guidePages.length;
+const blogUrls = blogPosts.length + indexedBlogCategories.length;
 const totalUrls = mainUrls + stadiumUrls + guideUrls + blogUrls;
 
-console.log(`✓ Sitemaps generated with ${totalUrls} total URLs (dates from ${fullHistory ? 'git history' : 'the committed sitemaps'})`);
-console.log(`  Main sitemap: ${mainUrls} URLs (static + league pages)`);
-console.log(`  Stadiums sitemap: ${stadiumUrls} URLs`);
-console.log(`    - ${mlbVenues.length} MLB stadiums (/stadium/)`);
-console.log(`    - ${nflVenues.length} NFL venues`);
-console.log(`    - ${milbVenues.length} MiLB stadiums`);
+console.log(`✓ Sitemaps generated with ${totalUrls} unique URLs (dates from ${fullHistory ? 'git history' : 'the committed sitemaps'})`);
+console.log(`  Main sitemap: ${mainUrls} URLs (core static + league pages)`);
+console.log(`  Stadiums sitemap: ${stadiumUrls} URLs (${mlbVenues.length} MLB, ${nflVenues.length} NFL, ${milbVenues.length} MiLB)`);
 console.log(`  Guides sitemap: ${guideUrls} URLs`);
 console.log(`  Blog sitemap: ${blogUrls} URLs`);
-console.log(`✓ Saved to: ${publicDir}/`);
-console.log(`  - sitemap.xml`);
-console.log(`  - sitemap-stadiums.xml`);
-console.log(`  - sitemap-guides.xml`);
-console.log(`  - sitemap-blog.xml`);
-console.log(`  - sitemap-index.xml`);
+console.log(`✓ Generated ${publicDir}/llms-full.txt (${venuesArray.length} venues)`);

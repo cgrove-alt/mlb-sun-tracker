@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { MLB_STADIUMS } from '../../../src/data/stadiums';
 import { getStadiumSectionsAsync } from '../../../src/data/getStadiumSections';
+import { getStadiumSections } from '../../../src/data/stadium-data-aggregator';
 import { getStadiumAmenities } from '../../../src/data/stadiumAmenities';
 import { getStadiumGuide } from '../../../src/data/guides';
 // R1: computed server-side so the venue page ships only the current venue's
@@ -10,14 +11,30 @@ import { getStadiumDataFidelity, fidelityNote } from '../../../src/data/stadiumD
 import { getCanonicalStadiumId, needsRedirect } from '../../../src/utils/stadiumSlugMapping';
 import { ALL_UNIFIED_VENUES, getUnifiedVenueById } from '../../../src/data/unifiedVenues';
 import { STADIUM_WIKIPEDIA } from '../../../src/data/stadiumWikipedia';
+import { SHADE_DATA_VERIFIED_ISO } from '../../../src/data/shadeDataVerified';
 import ComprehensiveStadiumGuide from '../../../src/components/ComprehensiveStadiumGuide';
 import { ShadeDataVerified } from '../../../src/components/ShadeDataVerified';
 import { getStadiumSectionProvenance } from '../../../src/data/stadiumSectionProvenance';
 import { RelatedStadiums } from '../../../src/components/RelatedStadiums';
+import { SafeSchema } from '../../../components/SafeSchema';
 import StadiumPageSSR from './StadiumPageSSR';
 import { kickoffSunSides } from '../../../src/utils/nflSunSide';
 import { dayGameShadeSides } from '../../../src/utils/shadeSide';
 import { isFieldAxisMeasured } from '../../../src/data/nflOrientationMeasurements';
+import {
+  addressCountryForState,
+  buildPageMetadata,
+  formatStadiumTitle,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_URL,
+} from '../../../src/utils/pageMetadata';
+import {
+  buildMlbStadiumFaqs,
+  buildNonMlbStadiumFaqs,
+  computeMlbSsrShadeSummary,
+  type StadiumFaqItem,
+} from './mlbShadeSummary';
 import styles from './StadiumPage.module.css';
 import killOverhang from './KillOverhang.module.css';
 
@@ -29,8 +46,7 @@ interface StadiumPageProps {
 
 // /stadium/[stadiumId] is the single canonical URL for every venue.
 // MLB parks (30) render the rich SSR + client experience; all other
-// venues (MiLB + NFL) render the comprehensive guide. The former /venue/
-// route now 301-redirects here (see next.config.js).
+// venues (MiLB + NFL) render the comprehensive guide + live game lookup.
 export async function generateStaticParams() {
   const ids = new Set<string>([
     ...MLB_STADIUMS.map((stadium) => stadium.id),
@@ -39,34 +55,57 @@ export async function generateStaticParams() {
   return Array.from(ids).map((stadiumId) => ({ stadiumId }));
 }
 
+function buildNonMlbMetaDescription(venue: NonNullable<ReturnType<typeof getUnifiedVenueById>>): string {
+  if (venue.roof === 'fixed') {
+    if (venue.roofTranslucency === 'translucent-open-sides') {
+      return `${venue.name} (${venue.team}) has a translucent ETFE canopy with open sides. Check sun glare notes, seating layout, and game-day tips on The Shadium.`;
+    }
+    if (venue.roofTranslucency === 'translucent') {
+      return `${venue.name} (${venue.team}) has a translucent ETFE roof. Check diffused daylight and glare notes, layout, and game-day guide on The Shadium.`;
+    }
+    return `${venue.name} (${venue.team}) has a fixed roof covering the seating bowl. Check sun notes, seating layout, and game-day guide on The Shadium.`;
+  }
+  if (venue.league === 'NFL') {
+    if (isFieldAxisMeasured(venue.id)) {
+      const { early, late, hostsEarlySlot, earlyLabel, lateLabel } = kickoffSunSides(venue);
+      const primary = hostsEarlySlot === false ? late : early;
+      const slotLabel = hostsEarlySlot === false
+        ? (lateLabel ?? earlyLabel ?? 'afternoon')
+        : (earlyLabel ?? '1:00 PM');
+      const sideText = primary.clear
+        ? `the ${primary.shadedSideline} sideline shades first for ${slotLabel} kickoffs`
+        : 'sun runs along the field — overhang seats shade best';
+      const prefix = venue.roof === 'retractable'
+        ? (venue.sunGlareNote ? 'Roof closed blocks overhead sun; when open, ' : 'Roof closed shades all seats; when open, ')
+        : '';
+      return `Shaded seats at ${venue.name} (${venue.team}): ${prefix}${sideText}. Check any kickoff date and time on The Shadium.`;
+    }
+    return `Sun and shade guide for ${venue.team} games at ${venue.name}. Check kickoff sun angles, roof notes, and seating tips on The Shadium.`;
+  }
+  const sides = dayGameShadeSides(venue);
+  const sideText = sides.length
+    ? `the ${sides.join(' and ')} tend to shade first for day games`
+    : 'seats under overhangs or canopies offer the surest day-game shade';
+  return `Shaded seats at ${venue.name} (${venue.team}): ${sideText}. Check any game date and start time on The Shadium.`;
+}
+
 export async function generateMetadata({ params }: StadiumPageProps): Promise<Metadata> {
   const { stadiumId } = await params;
-  const stadium = MLB_STADIUMS.find(s => s.id === stadiumId);
+  const resolvedId = getCanonicalStadiumId(stadiumId) ?? stadiumId;
+  const stadium = MLB_STADIUMS.find((s) => s.id === resolvedId);
 
   if (stadium) {
-    // SEO-optimized title targeting "shaded seats at [stadium]"
-    const title = `Shaded Seats at ${stadium.name} - ${stadium.team} | The Shadium`;
-    const description = `Which seats are in the shade at ${stadium.name}? Pick any ${stadium.team} home game to see every section in sun or shade, inning by inning.`;
+    const detailedSections = await getStadiumSections(stadium.id, 'MLB');
+    const summary = computeMlbSsrShadeSummary(stadium, detailedSections);
+    const title = formatStadiumTitle(stadium.name, stadium.team);
 
-    return {
+    return buildPageMetadata({
       title,
-      description,
-      alternates: {
-        canonical: `https://theshadium.com/stadium/${stadiumId}`,
-      },
-      // openGraph/twitter images come from the per-venue opengraph-image.tsx in
-      // this route segment (audit Phase 8) — do not hardcode logo512 here.
-      openGraph: {
-        title: `Shaded Seats at ${stadium.name} | The Shadium`,
-        description,
-        type: 'article',
-        url: `https://theshadium.com/stadium/${stadiumId}`,
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: `Shaded Seats at ${stadium.name}`,
-        description,
-      },
+      ogTitle: `Shaded Seats at ${stadium.name} | ${SITE_NAME}`,
+      description: summary.metaDescription,
+      path: `/stadium/${stadium.id}`,
+      ogType: 'article',
+      hasSegmentOgImage: true,
       robots: {
         index: true,
         follow: true,
@@ -77,50 +116,37 @@ export async function generateMetadata({ params }: StadiumPageProps): Promise<Me
           'max-snippet': -1,
         },
       },
-    };
+    });
   }
 
-  // Non-MLB venues (MiLB / NFL) now live under /stadium/ as well.
-  const venue = getUnifiedVenueById(stadiumId);
+  const venue = getUnifiedVenueById(resolvedId);
 
   if (!venue) {
     return {
       title: 'Stadium Not Found | The Shadium',
+      robots: { index: false, follow: false },
     };
   }
 
-  const title = `Shaded Seats at ${venue.name} - ${venue.team} | The Shadium`;
-  const description = `Sun and shade guide for ${venue.team} games at ${venue.name}: seating, roof and sun-protection tips.`;
+  const title = formatStadiumTitle(venue.name, venue.team);
+  const description = buildNonMlbMetaDescription(venue);
 
-  return {
+  return buildPageMetadata({
     title,
+    ogTitle: `Shaded Seats at ${venue.name} | ${SITE_NAME}`,
     description,
-    alternates: {
-      canonical: `https://theshadium.com/stadium/${venue.id}`,
-    },
-    // openGraph/twitter images come from opengraph-image.tsx (audit Phase 8).
-    openGraph: {
-      title,
-      description,
-      url: `https://theshadium.com/stadium/${venue.id}`,
-      type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    path: `/stadium/${venue.id}`,
+    ogType: 'article',
+    hasSegmentOgImage: true,
     other: {
       'venue:league': venue.league,
       'venue:sport': venue.venueType,
       'venue:city': venue.city,
       'venue:state': venue.state,
     },
-  };
+  });
 }
 
-// Real publish date for the stadium-guide content (replaces the old hardcoded
-// "2024-01-01"). dateModified is stamped at build time.
 const CONTENT_PUBLISHED = '2025-04-01';
 
 interface VenueSchemaInput {
@@ -134,30 +160,40 @@ interface VenueSchemaInput {
   latitude?: number;
   longitude?: number;
   capacity?: number;
-  orientation: number;
+  description: string;
+  dateModified: string;
+  faqs: StadiumFaqItem[];
 }
 
-// Single source of the JSON-LD for a venue page — used by both the MLB and the
-// MiLB/NFL branches so every venue page emits Article + StadiumOrArena +
-// FAQPage + BreadcrumbList as proper <script type="application/ld+json">.
+// Single source of JSON-LD for every venue page (MLB, MiLB, NFL).
+// FAQPage is always generated verbatim from the same `faqs` array rendered visibly.
 function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
-  const url = `https://theshadium.com/stadium/${v.id}`;
+  const url = `${SITE_URL}/stadium/${v.id}`;
   const stadiumNodeId = `${url}#stadium`;
+  const ogImageUrl = `${url}/opengraph-image`;
   const wikipedia = STADIUM_WIKIPEDIA[v.id];
+  const country = addressCountryForState(v.state);
 
   const article: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `Shaded Seats at ${v.name} - Complete Guide`,
-    description: `Solar-orientation context and seating inventory for ${v.name}; measurement limits are disclosed before any seat-level result.`,
-    author: { '@type': 'Organization', name: 'The Shadium', url: 'https://theshadium.com' },
+    headline: `Shaded Seats at ${v.name} — ${v.team} Shade Guide`,
+    description: v.description,
+    image: [ogImageUrl],
+    author: { '@type': 'Organization', '@id': SITE_ORG_ID, name: SITE_NAME, url: SITE_URL },
     publisher: {
       '@type': 'Organization',
-      name: 'The Shadium',
-      logo: { '@type': 'ImageObject', url: 'https://theshadium.com/logo512.png' },
+      '@id': SITE_ORG_ID,
+      name: SITE_NAME,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/logo512.png`,
+        width: 512,
+        height: 512,
+      },
     },
     datePublished: CONTENT_PUBLISHED,
-    dateModified: new Date().toISOString(),
+    dateModified: v.dateModified,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     about: {
       '@type': 'StadiumOrArena',
@@ -167,7 +203,7 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
         '@type': 'PostalAddress',
         addressLocality: v.city,
         addressRegion: v.state,
-        addressCountry: 'US',
+        addressCountry: country,
       },
     },
   };
@@ -177,15 +213,16 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
     '@type': 'StadiumOrArena',
     '@id': stadiumNodeId,
     name: v.name,
-    alternateName: `${v.team} Stadium`,
+    alternateName: `${v.team} Home Venue`,
     description: `${v.name} is the home venue of the ${v.team}, located in ${v.city}, ${v.state}.`,
     sport: v.sport,
     url,
+    image: ogImageUrl,
     address: {
       '@type': 'PostalAddress',
       addressLocality: v.city,
       addressRegion: v.state,
-      addressCountry: 'US',
+      addressCountry: country,
     },
     ...(v.latitude != null && v.longitude != null
       ? { geo: { '@type': 'GeoCoordinates', latitude: v.latitude, longitude: v.longitude } }
@@ -197,52 +234,30 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
   const faq: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: `What are the best shaded seats at ${v.name}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: v.league === 'MLB'
-            ? `It depends on when the game starts: shade moves across ${v.name} as the sun drops. The Shadium's map shows every section in sun or shade for any home game, inning by inning.`
-            : `It depends on the time of day and where the sun is. Covered areas and the side of the stadium facing away from the afternoon sun stay out of the sun longest; check the ${v.name} guide for covered seating.`,
-        },
+    mainEntity: v.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
       },
-      {
-        '@type': 'Question',
-        name: `Which sections at ${v.name} have covered seating?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: v.league === 'MLB'
-            ? `Rows under a deck or roof are built into The Shadium's map of ${v.name}: they show as shaded even when the sun is high overhead.`
-            : `Covered seating depends on the stadium's roof and upper decks; check the ${v.name} guide and the venue's own seating information.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `How can I avoid sun at ${v.name} during day games?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: v.league === 'MLB'
-            ? `Pick your game on The Shadium to see which sections are shaded at each point of the game, then search for your section or choose from the shadiest sections list.`
-            : `Choose covered seats or the side of the stadium in its own shadow for the time of your game, and bring sun protection.`,
-        },
-      },
-    ],
+    })),
   };
 
+  // Matches the 4-level visible breadcrumb in StadiumTitleBlock.tsx
   const breadcrumb: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://theshadium.com/' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Stadiums', item: `${SITE_URL}/stadiums` },
       {
         '@type': 'ListItem',
-        position: 2,
+        position: 3,
         name: `${v.league} Stadiums`,
-        item: `https://theshadium.com/league/${v.league.toLowerCase()}`,
+        item: `${SITE_URL}/league/${v.league.toLowerCase()}`,
       },
-      { '@type': 'ListItem', position: 3, name: v.name, item: url },
+      { '@type': 'ListItem', position: 4, name: v.name, item: url },
     ],
   };
 
@@ -252,31 +267,35 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
 export default async function StadiumPage({ params }: StadiumPageProps) {
   const { stadiumId } = await params;
 
-  // Check if this slug needs redirect to canonical ID
+  // Permanent redirect (308) from legacy/alias slugs to canonical stadium ID
   if (needsRedirect(stadiumId)) {
     const canonicalId = getCanonicalStadiumId(stadiumId);
     if (canonicalId) {
-      redirect(`/stadium/${canonicalId}`);
+      permanentRedirect(`/stadium/${canonicalId}`);
     }
   }
 
-  // Try to find MLB stadium by ID or by using slug mapping
-  let stadium = MLB_STADIUMS.find(s => s.id === stadiumId);
-
-  // If not found directly, try using the slug mapping
+  let stadium = MLB_STADIUMS.find((s) => s.id === stadiumId);
   if (!stadium) {
     const canonicalId = getCanonicalStadiumId(stadiumId);
     if (canonicalId) {
-      stadium = MLB_STADIUMS.find(s => s.id === canonicalId);
+      stadium = MLB_STADIUMS.find((s) => s.id === canonicalId);
     }
   }
 
-  // Non-MLB venues (MiLB / NFL) render the comprehensive guide.
+  // Non-MLB venues (MiLB / NFL) render the comprehensive guide + live game lookup.
   if (!stadium) {
     const venue = getUnifiedVenueById(stadiumId);
     if (!venue) {
       notFound();
     }
+
+    const fieldMeasured = venue.league === 'NFL' ? isFieldAxisMeasured(venue.id) : true;
+    const nflSunSides = venue.league === 'NFL' && venue.roof !== 'fixed' && fieldMeasured
+      ? kickoffSunSides(venue)
+      : undefined;
+    const milbShadeSides = venue.league === 'MiLB' ? dayGameShadeSides(venue) : undefined;
+    const faqs = buildNonMlbStadiumFaqs(venue, { nflSunSides, milbShadeSides });
 
     const venueSchemas = buildVenueSchemas({
       id: venue.id,
@@ -289,25 +308,27 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
       latitude: venue.latitude,
       longitude: venue.longitude,
       capacity: venue.capacity,
-      orientation: venue.orientation,
+      description: buildNonMlbMetaDescription(venue),
+      dateModified: SHADE_DATA_VERIFIED_ISO,
+      faqs,
     });
+
+    // Gate MLB-specific fidelity notice off for fixed-roof domes (every seat is covered)
+    const note = venue.roof === 'fixed' ? null : fidelityNote(getStadiumDataFidelity(venue.id));
 
     return (
       <div className={styles.pageContainer}>
         {venueSchemas.map((schema, i) => (
-          <script
-            key={i}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-            suppressHydrationWarning
-          />
+          <SafeSchema key={i} schema={schema} />
         ))}
         <ComprehensiveStadiumGuide
           stadiumId={venue.id}
           guide={getStadiumGuide(venue.id)}
-          fidelityNote={fidelityNote(getStadiumDataFidelity(venue.id))}
-          nflSunSides={venue.league === 'NFL' && venue.roof !== 'fixed' && isFieldAxisMeasured(venue.id) ? kickoffSunSides(venue) : undefined}
-          milbShadeSides={venue.league === 'MiLB' ? dayGameShadeSides(venue) : undefined}
+          fidelityNote={note}
+          nflSunSides={nflSunSides}
+          milbShadeSides={milbShadeSides}
+          fieldAxisMeasured={fieldMeasured}
+          faqs={faqs}
         />
         <RelatedStadiums venueId={venue.id} />
         <ShadeDataVerified />
@@ -315,16 +336,19 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
     );
   }
 
-  // Load sections asynchronously to avoid bundling all section data
-  const sections = await getStadiumSectionsAsync(stadium.id);
+  // Load both compact page sections and full DetailedSection[] for server-side shade summary
+  const [sections, detailedSections] = await Promise.all([
+    getStadiumSectionsAsync(stadium.id),
+    getStadiumSections(stadium.id, 'MLB'),
+  ]);
   const amenities = getStadiumAmenities(stadium.id);
-  // Use the stadium's canonical ID for guide lookup
   const guide = getStadiumGuide(stadium.id) || getStadiumGuide(stadiumId);
+  const shadeSummary = computeMlbSsrShadeSummary(stadium, detailedSections);
+  const faqs = buildMlbStadiumFaqs(stadium, shadeSummary);
+  const reviewedOn = getStadiumSectionProvenance(stadium.id)?.reviewedOn;
 
-  // Structured data (Article + StadiumOrArena + FAQPage + BreadcrumbList),
-  // built from the same helper the MiLB/NFL branch uses.
   const venueSchemas = buildVenueSchemas({
-    id: stadiumId,
+    id: stadium.id,
     name: stadium.name,
     team: stadium.team,
     league: 'MLB',
@@ -334,32 +358,30 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
     latitude: stadium.latitude,
     longitude: stadium.longitude,
     capacity: stadium.capacity,
-    orientation: stadium.orientation,
+    description: shadeSummary.metaDescription,
+    dateModified: reviewedOn ?? SHADE_DATA_VERIFIED_ISO,
+    faqs,
   });
 
   return (
     <div className={`${styles.pageContainer} ${killOverhang.killOverhang}`}>
       {venueSchemas.map((schema, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-          suppressHydrationWarning
-        />
+        <SafeSchema key={i} schema={schema} />
       ))}
 
-      {/* SEO content — always rendered so Googlebot indexes it */}
       <div className={styles.contentSection}>
         <StadiumPageSSR
           stadium={stadium}
           sections={sections}
           amenities={amenities}
           guide={guide}
+          shadeSummary={shadeSummary}
+          faqs={faqs}
         />
       </div>
 
       <RelatedStadiums venueId={stadium.id} />
-      <ShadeDataVerified verifiedOn={getStadiumSectionProvenance(stadium.id)?.reviewedOn} />
+      <ShadeDataVerified verifiedOn={reviewedOn} />
     </div>
   );
 }

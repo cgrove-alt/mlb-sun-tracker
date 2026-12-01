@@ -81,7 +81,7 @@ const openAndPickGame = async (width: number, id: string) => {
 /** A stadium, another one, and the answer for the game and for 1:00 PM on September 14. */
 const LEAGUES: Record<string, [string, string, RegExp, RegExp]> = {
   NFL: ['lambeau-field', 'lumen-field', /^For the 12:00 PM game on December 7 /, /^For the 1:00 PM game on September 14 /],
-  MLB: ['yankees', 'redsox', /^\/stadium\/yankees\?game=777$/, /^\/stadium\/yankees$/],
+  MLB: ['yankees', 'redsox', /^\/stadium\/yankees\?game=777$/, /^\/stadium\/yankees\?date=2025-09-14&time=13%3A00$/],
   MiLB: ['buffalo-bisons', 'durham-bulls', /^For the 1:05 PM game on July 20 /, /^For the 1:00 PM game on September 14 /],
 };
 const GAME = expect.stringContaining('Visitors @ Hosts');

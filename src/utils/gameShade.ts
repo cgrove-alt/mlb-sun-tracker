@@ -40,6 +40,8 @@ export interface SectionGameShade {
   samples: ShadeSample[];
   confidence: Confidence;
   sentence: string;
+  /** Concise front-vs-back row breakdown when rows differ meaningfully over the game. */
+  rowSummary?: string;
 }
 
 export interface GameShadeInput {
@@ -86,23 +88,125 @@ export function shadeSentence(label: string, samples: readonly ShadeSample[], su
   const firstShaded = statuses.indexOf('shaded');
   if (firstShaded === 0) {
     const lost = statuses.findIndex((s) => s !== 'shaded');
+    const returned = statuses.findIndex((s, i) => i > lost && s === 'shaded');
+    if (returned !== -1) {
+      const dipKind = statuses.slice(lost, returned).includes('sun') ? 'sun' : 'partial shade';
+      const dipStart = inningAt(samples[lost].minutesFromStart);
+      const dipEnd = inningAt(samples[returned].minutesFromStart);
+      if (dipStart && dipEnd && dipStart !== dipEnd) {
+        return `${label}: shaded most of the game, with ${dipKind} around ${dipStart} to ${dipEnd}.`;
+      }
+      return dipStart
+        ? `${label}: shaded most of the game, with brief ${dipKind} around ${dipStart}.`
+        : `${label}: shaded most of the game.`;
+    }
     const next = statuses[lost] === 'sun' ? 'sun' : 'partial shade';
     const when = inningAt(samples[lost].minutesFromStart);
     return when ? `${label}: shaded until about ${when}, then ${next}.` : `${label}: shaded until late in the game.`;
   }
   if (firstShaded > 0) {
+    const lostAfter = statuses.findIndex((s, i) => i > firstShaded && s !== 'shaded');
     const when = inningAt(samples[firstShaded].minutesFromStart);
+    if (lostAfter !== -1) {
+      const after = statuses[lostAfter] === 'sun' ? 'sun' : 'partial shade';
+      const until = inningAt(samples[lostAfter].minutesFromStart);
+      if (when && until) return `${label}: shaded from about ${when} to ${until}, then ${after}.`;
+      if (when) return `${label}: shaded from about ${when}, then ${after} late in the game.`;
+      return `${label}: briefly shaded late in the game.`;
+    }
     return when ? `${label}: shade from about ${when}.` : `${label}: shade arrives by the end of the game.`;
   }
   const firstPartial = statuses.indexOf('partial');
   if (firstPartial === 0) {
     const sun = statuses.indexOf('sun');
     if (sun === -1) return `${label}: partly shaded, with sun on some rows all game.`;
+    const returned = statuses.findIndex((s, i) => i > sun && s === 'partial');
     const until = inningAt(samples[sun].minutesFromStart);
+    if (returned !== -1) {
+      return until
+        ? `${label}: partly shaded, with direct sun around ${until}.`
+        : `${label}: partly shaded, with brief sun mid-game.`;
+    }
     return until ? `${label}: partly shaded until about ${until}, then sun.` : `${label}: partly shaded until late in the game.`;
   }
+  const sunAgain = statuses.findIndex((s, i) => i > firstPartial && s === 'sun');
   const when = inningAt(samples[firstPartial].minutesFromStart);
+  if (sunAgain !== -1) {
+    return when
+      ? `${label}: mostly in the sun, with brief partial shade around ${when}.`
+      : `${label}: mostly in the sun.`;
+  }
   return when ? `${label}: partial shade from about ${when}.` : `${label}: mostly in the sun.`;
+}
+
+function describeRowBand(
+  startRow: number,
+  endRow: number,
+  rowTrajectories: readonly (readonly ('sun' | 'shade')[])[],
+  offsets: readonly number[],
+): string {
+  const rowLabel = startRow === endRow ? `Row ${startRow}` : `Rows ${startRow}–${endRow}`;
+  const mid = rowTrajectories[Math.floor((startRow - 1 + endRow - 1) / 2)];
+  const shadedSteps = mid.filter((l) => l === 'shade').length;
+  if (shadedSteps === mid.length) return `${rowLabel} shaded all game`;
+  if (shadedSteps === 0) return `${rowLabel} in the sun all game`;
+  const firstShade = mid.indexOf('shade');
+  if (firstShade === 0) {
+    const firstSun = mid.indexOf('sun');
+    const when = inningAt(offsets[firstSun]);
+    return when ? `${rowLabel} shaded until about ${when}` : `${rowLabel} shaded most of the game`;
+  }
+  const when = inningAt(offsets[firstShade]);
+  return when ? `${rowLabel} shade from about ${when}` : `${rowLabel} in the sun until late`;
+}
+
+/**
+ * Concise front-vs-back row breakdown when a section has meaningful variation
+ * across its rows (e.g. back rows tucked under an overhang vs sunny front rows).
+ */
+export function buildRowSummary(
+  stand: StandProfile,
+  faces: readonly number[],
+  park: StadiumStructure['park'],
+  sun: readonly (SunAngles & { minutesFromStart: number })[],
+  sunDown: boolean,
+): string | undefined {
+  const rowCount = Math.max(1, Math.round(stand.rows));
+  if (sunDown || park.roof === 'fixed' || rowCount < 4) return undefined;
+
+  // For each row (0 = front row 1, rowCount - 1 = back row N) and each sample,
+  // consider the row shaded when at least half of the section's faces shade it.
+  const perStep = sun.map((s) => {
+    const faceLights = faces.map((face) => rowLight(stand, face, park, s));
+    return Array.from({ length: rowCount }, (_, r) => {
+      const shadedCount = faceLights.reduce((acc, fl) => acc + (fl[r] === 'shade' ? 1 : 0), 0);
+      return shadedCount * 2 >= faceLights.length ? ('shade' as const) : ('sun' as const);
+    });
+  });
+
+  const rowTrajectories: ('sun' | 'shade')[][] = Array.from({ length: rowCount }, (_, r) =>
+    perStep.map((step) => step[r]),
+  );
+
+  // Compare front row vs back row shaded-step counts; skip if nearly uniform.
+  const shadedCounts = rowTrajectories.map((traj) => traj.filter((l) => l === 'shade').length);
+  const minSteps = Math.min(...shadedCounts);
+  const maxSteps = Math.max(...shadedCounts);
+  if (maxSteps - minSteps < 2) return undefined;
+
+  const offsets = sun.map((s) => s.minutesFromStart);
+  // Find the split point separating back rows with the strongest shade from front rows.
+  const backTarget = shadedCounts[rowCount - 1];
+  let splitIdx = rowCount - 1;
+  while (splitIdx > 0 && Math.abs(shadedCounts[splitIdx - 1] - backTarget) <= 1) {
+    splitIdx -= 1;
+  }
+  if (splitIdx <= 0 || splitIdx >= rowCount) return undefined;
+
+  const backDesc = describeRowBand(splitIdx + 1, rowCount, rowTrajectories, offsets);
+  const frontDesc = describeRowBand(1, splitIdx, rowTrajectories, offsets);
+  if (backDesc === frontDesc) return undefined;
+  return `${backDesc} · ${frontDesc}`;
 }
 
 /**
@@ -124,6 +228,10 @@ export function standFor(
   const rows = tier.rowsFromMap && mapRows ? mapRows : tier.stand.rows;
   const stand: StandProfile = { ...tier.stand, rows, ...override };
   if (override?.noCover) delete stand.overhang;
+  // Shorter sections whose rows end before the tier's overhang lip are uncovered.
+  if (stand.overhang && stand.overhang.coveredFromRow > stand.rows) {
+    delete stand.overhang;
+  }
   // Its back where the tier's stands, measured from the front row.
   if (tier.backFromFront && override?.backSetbackFt === undefined) {
     stand.backSetbackFt = (tier.stand.backSetbackFt ?? 0) + (tier.stand.rows - stand.rows) * (stand.treadFt ?? DEFAULT_TREAD_FT);
@@ -259,6 +367,7 @@ export function computeGameShade(input: GameShadeInput): GameShadeResult {
       shadedFraction: fractions[i],
       status: base[i],
     }));
+    const rowSummary = buildRowSummary(stand, faces, park, sun, sunDown);
     sections.push({
       sectionId: section.id,
       sectionName: section.name,
@@ -267,6 +376,7 @@ export function computeGameShade(input: GameShadeInput): GameShadeResult {
       samples,
       confidence,
       sentence: shadeSentence(`Section ${section.id}`, samples, sunDown),
+      ...(rowSummary ? { rowSummary } : {}),
     });
   }
   return { sun, sections };

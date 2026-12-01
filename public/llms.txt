@@ -1,24 +1,36 @@
 # The Shadium
 
-> The Shadium finds the shaded seats at sports venues. Pick a stadium and a game, and it shows which sections and seats will be in sun or shade at that game's real first-pitch time.
+> The Shadium helps fans find shaded seats at sports stadiums for specific games. Pick a stadium and a game, and see which sections (MLB) or sidelines/sides (NFL, MiLB) are in sun or shade at that game's real local start time.
 
-For MLB ballparks, The Shadium works out shade from the sun's position (NREL's Solar Position Algorithm), the shape of the stands, decks and roofs (measured from USGS lidar at 24 of the 30 parks), and the real first-pitch time from MLB's schedule. The MLB map shows a clear sky; the full finder for MiLB and NFL venues shows the forecast from Open-Meteo. See the full methodology, including accuracy and limitations, at https://theshadium.com/how-it-works.
+For all 30 MLB ballparks, The Shadium computes solar azimuth and elevation via NREL's Solar Position Algorithm (SPA), models stand heights, deck overhangs, and roofs (measured from USGS airborne lidar at 24 of 30 parks), and evaluates each section every 30 minutes across the game with a High, Medium, or Low confidence rating. For NFL and MiLB venues, pages provide an instant game-time shade lookup using official ESPN NFL and MLB StatsAPI MiLB schedules plus Open-Meteo forecasts in the full finder.
 
 ## Coverage
 
-- 182 venues across three leagues: 30 MLB ballparks, 120 Minor League Baseball (MiLB) parks, and 32 NFL stadiums.
-- MLB ballpark pages show every section in sun or shade for any game, inning by inning, with the sections that get the most shade, a High, Medium or Low confidence label, and how high the sun gets each month.
-- Nearly all MiLB and NFL pages are sun and shade guides: which side or sideline tends to shade first, plus seating, food and travel notes.
+- 182 venue pages across three leagues:
+  - **MLB**: 30 ballparks (interactive section-by-section game map + SSR 1:05 PM / 4:05 PM / 7:05 PM shade tables)
+  - **NFL**: 32 team guides across 30 physical stadiums (MetLife Stadium hosts Giants & Jets; SoFi Stadium hosts Rams & Chargers)
+  - **MiLB**: 120 Minor League Baseball parks (AAA, AA, High-A, Single-A)
 
-## URL patterns
+## Key Pages & URL Patterns
 
-- Venue guide: https://theshadium.com/stadium/{id} — e.g. /stadium/yankees, /stadium/dodgers, /stadium/durham-bulls
-- League index: https://theshadium.com/league/{league} — /league/mlb, /league/milb, /league/nfl
-- All stadiums index: https://theshadium.com/stadiums
-- Methodology: https://theshadium.com/how-it-works
-- Blog: https://theshadium.com/blog
+- Homepage (MLB interactive shade finder): https://theshadium.com
+- All stadiums searchable directory: https://theshadium.com/stadiums (supports `?q={search_term}`)
+- Full NFL & MiLB game finder (with weather): https://theshadium.com/seats-shade-finder (supports `?venue={id}&datetime={ISO8601}`)
+- Individual stadium shade guide: https://theshadium.com/stadium/{id} (e.g. `/stadium/yankees`, `/stadium/dodgers`, `/stadium/metlife-stadium-giants`, `/stadium/las-vegas-aviators`)
+- Direct MLB game & section share URL: https://theshadium.com/stadium/{id}?game={mlbGamePk}&section={sectionId}
+- League hubs: https://theshadium.com/league/mlb, https://theshadium.com/league/nfl, https://theshadium.com/league/milb
+- 30-Ballpark MLB shade comparison table: https://theshadium.com/guide/best-shaded-seats-mlb
+- How to find shaded seats guide: https://theshadium.com/guide/how-to-find-shaded-seats
+- Sun protection guide: https://theshadium.com/guide/avoid-sun-baseball-games
+- Methodology & data sources: https://theshadium.com/how-it-works
+- Frequently asked questions: https://theshadium.com/faq
+- Engine-verified stadium blog guides: https://theshadium.com/blog
+- Full machine-readable directory of all 182 venues: https://theshadium.com/llms-full.txt
 
-## Notes
+## Accuracy & Provenance
 
-- The Shadium is an independent tool and is not affiliated with MLB, MiLB, the NFL, or any team.
-- Shade predictions are strong guides, not guarantees; real bowls curve, rows vary, and weather changes.
+- Solar position: NREL Solar Position Algorithm (SPA), verified against NOAA Solar Calculator.
+- Schedules: MLB Advanced Media (MLB & MiLB) and ESPN (NFL), converted in each venue's IANA timezone.
+- Weather: Open-Meteo (used in the full NFL/MiLB finder; MLB section maps show a clear sky).
+- Retractable-roof parks are modeled with the roof open; when closed, the seating bowl is shaded.
+- Independent tool — not affiliated with MLB, MiLB, the NFL, or any team.

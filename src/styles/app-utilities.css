@@ -388,28 +388,20 @@
   }
 }
 
-/* Optimize touch targets for mobile */
+/* Optimize touch targets for mobile without breaking inline prose links or icon buttons */
 @media (max-width: 768px) {
-  /* Ensure all interactive elements are at least 48x48px */
-  button,
-  a,
-  input,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
   textarea,
-  [role="button"],
-  [role="link"],
   [role="tab"],
   [role="menuitem"],
+  .btn,
+  .cta-btn,
+  .cta-button,
   .clickable {
-    min-height: 48px;
-    min-width: 48px;
+    min-height: 44px;
+    min-width: 44px;
     position: relative;
-  }
-
-  /* Add touch-friendly padding to small buttons */
-  button:not(.hero-cta-button),
-  a:not(.nav-link) {
-    padding: 12px 16px;
   }
 
   /* Optimize scrolling performance */
@@ -609,22 +601,13 @@ textarea {
   }
 }
 
-/* Dark mode optimizations for OLED screens */
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #000;
-  }
-
-  .card {
-    background-color: #111;
-    border: 1px solid #222;
-  }
-}
+/* Light theme only — OS dark mode overrides removed to prevent dark ink on black surfaces. */
 /* ===== accessibility-fixes.css ===== */
 /* Accessibility Color Contrast Fixes */
 /* Ensures WCAG AA compliance (4.5:1 for normal text, 3:1 for large text) */
 
 :root {
+  color-scheme: light;
   /* Updated color variables for better contrast */
   --color-text-light: #595959; /* Changed from #666 (5.74:1); 7.00:1 on white */
   --color-text-secondary: #545454; /* Meets 4.6:1 on white */
@@ -690,12 +673,8 @@ textarea:focus-visible,
   box-shadow: 0 0 0 4px rgba(0, 82, 204, 0.2);
 }
 
-/* Remove any outline: none that breaks accessibility */
-*:focus {
-  outline-width: var(--focus-outline-width);
-  outline-style: solid;
-  outline-color: var(--focus-outline-color);
-}
+/* Keyboard focus rings are handled via :focus-visible above so mouse clicks
+   do not leave persistent focus boxes on clicked controls or main landmarks. */
 
 /* Fix specific component contrast issues */
 .mobile-stadium-selector .stadium-meta,
@@ -745,17 +724,5 @@ textarea:focus-visible,
   select,
   textarea {
     border: 2px solid currentColor !important;
-  }
-}
-
-/* Dark mode contrast adjustments */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-text-light: #A6A6A6; /* Meets 4.5:1 on black */
-    --color-text-secondary: #B3B3B3; /* Meets 5.3:1 on black */
-    --color-text-primary: #E6E6E6; /* Meets 11:1 on black */
-    --color-link: #6DB3F2; /* Light blue that meets 4.5:1 on black */
-    --color-link-hover: #93C5FD;
-    --color-link-visited: #B794F4;
   }
 }

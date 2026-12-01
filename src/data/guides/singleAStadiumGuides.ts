@@ -8,7 +8,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2018,
     capacity: 4782,
     overview: {
-      description: 'SRP Park in North Augusta, South Carolina, is the home of the Augusta GreenJackets, Braves Single-A affiliate. This brand new facility features modern amenities with intimate seating for 4782 fans. ',
+      description: 'SRP Park in North Augusta, South Carolina, is the home of the Augusta GreenJackets, Braves Single-A affiliate. This brand new facility features modern amenities with intimate seating for 4782 fans.',
       highlights: [
         'Braves Single-A affiliate since 2018',
         'State-Of-The-Art facility',
@@ -24,9 +24,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         'Kids zone and playground'
       ],
       renovations: [
-        { year: 2028, description: 'Seating improvements' },
-        { year: 2033, description: 'Concourse and concessions renovation' },
-        { year: 2038, description: 'Premium areas upgrade' }
       ]
     },
     shadeGuide: {
@@ -48,14 +45,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -106,10 +96,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -195,7 +182,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4782 SRP Park, North Augusta, South Carolina',
+      address: 'North Augusta, South Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -218,7 +205,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         { year: 2018, event: 'Stadium opens' },
         { year: 2019, event: 'Braves affiliation established' },
         { year: 2023, event: 'First championship' },
-        { year: 2028, event: 'Fan experience upgrades' }
       ],
       traditions: [
         { name: 'Auggie race', description: 'Between innings entertainment' },
@@ -269,7 +255,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1997,
     capacity: 6000,
     overview: {
-      description: 'Joseph P. Riley Jr. Park in Charleston, South Carolina, is the home of the Charleston RiverDogs, Rays Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6000 fans. ',
+      description: 'Joseph P. Riley Jr. Park in Charleston, South Carolina, is the home of the Charleston RiverDogs, Rays Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6000 fans.',
       highlights: [
         'Rays Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -309,14 +295,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -367,10 +346,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -456,7 +432,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6000 Joseph P. Riley Jr. Park, Charleston, South Carolina',
+      address: 'Charleston, South Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -530,7 +506,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2016,
     capacity: 9077,
     overview: {
-      description: 'Segra Park in Columbia, South Carolina, is the home of the Columbia Fireflies, Royals Single-A affiliate. This brand new facility features modern amenities with a capacity of 9077 fans. ',
+      description: 'Segra Park in Columbia, South Carolina, is the home of the Columbia Fireflies, Royals Single-A affiliate. This brand new facility features modern amenities with a capacity of 9077 fans.',
       highlights: [
         'Royals Single-A affiliate since 2016',
         'State-Of-The-Art facility',
@@ -547,8 +523,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       ],
       renovations: [
         { year: 2026, description: 'Seating improvements' },
-        { year: 2031, description: 'Concourse and concessions renovation' },
-        { year: 2036, description: 'Premium areas upgrade' }
       ]
     },
     shadeGuide: {
@@ -570,14 +544,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -628,10 +595,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -717,7 +681,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '9077 Segra Park, Columbia, South Carolina',
+      address: 'Columbia, South Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -787,11 +751,11 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
   'carolina-mudcats': {
     id: 'carolina-mudcats',
     name: 'Five County Stadium',
-    team: 'Carolina Mudcats',
+    team: 'Wilson Warbirds',
     opened: 1991,
     capacity: 6500,
     overview: {
-      description: 'Five County Stadium in Zebulon, North Carolina, is the home of the Carolina Mudcats, Brewers Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6500 fans. ',
+      description: 'Five County Stadium in Zebulon, North Carolina, is the home of the Carolina Mudcats, Brewers Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6500 fans.',
       highlights: [
         'Brewers Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -831,14 +795,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -889,10 +846,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -978,7 +932,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6500 Five County Stadium, Zebulon, North Carolina',
+      address: 'Zebulon, North Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1052,7 +1006,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1996,
     capacity: 5200,
     overview: {
-      description: 'Arthur W. Perdue Stadium in Salisbury, Maryland, is the home of the Delmarva Shorebirds, Orioles Single-A affiliate. This updated facility maintains its classic charm with a capacity of 5200 fans. ',
+      description: 'Arthur W. Perdue Stadium in Salisbury, Maryland, is the home of the Delmarva Shorebirds, Orioles Single-A affiliate. This updated facility maintains its classic charm with a capacity of 5200 fans.',
       highlights: [
         'Orioles Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -1092,14 +1046,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1150,10 +1097,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -1239,7 +1183,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5200 Arthur W. Perdue Stadium, Salisbury, Maryland',
+      address: 'Salisbury, Maryland',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1313,7 +1257,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2019,
     capacity: 5200,
     overview: {
-      description: 'Segra Stadium in Fayetteville, North Carolina, is the home of the Fayetteville Woodpeckers, Astros Single-A affiliate. This brand new facility features modern amenities with a capacity of 5200 fans. ',
+      description: 'Segra Stadium in Fayetteville, North Carolina, is the home of the Fayetteville Woodpeckers, Astros Single-A affiliate. This brand new facility features modern amenities with a capacity of 5200 fans.',
       highlights: [
         'Astros Single-A affiliate since 2019',
         'State-Of-The-Art facility',
@@ -1329,9 +1273,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         'Kids zone and playground'
       ],
       renovations: [
-        { year: 2029, description: 'Seating improvements' },
-        { year: 2034, description: 'Concourse and concessions renovation' },
-        { year: 2039, description: 'Premium areas upgrade' }
       ]
     },
     shadeGuide: {
@@ -1353,14 +1294,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1411,10 +1345,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -1500,7 +1431,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5200 Segra Stadium, Fayetteville, North Carolina',
+      address: 'Fayetteville, North Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1523,7 +1454,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         { year: 2019, event: 'Stadium opens' },
         { year: 2020, event: 'Astros affiliation established' },
         { year: 2024, event: 'First championship' },
-        { year: 2029, event: 'Fan experience upgrades' }
       ],
       traditions: [
         { name: 'Bunker race', description: 'Between innings entertainment' },
@@ -1574,7 +1504,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2020,
     capacity: 5000,
     overview: {
-      description: 'Virginia Credit Union Stadium in Fredericksburg, Virginia, is the home of the Fredericksburg Nationals, Nationals Single-A affiliate. This brand new facility features modern amenities with a capacity of 5000 fans. ',
+      description: 'Virginia Credit Union Stadium in Fredericksburg, Virginia, is the home of the Fredericksburg Nationals, Nationals Single-A affiliate. This brand new facility features modern amenities with a capacity of 5000 fans.',
       highlights: [
         'Nationals Single-A affiliate since 2020',
         'State-Of-The-Art facility',
@@ -1590,8 +1520,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         'Kids zone and playground'
       ],
       renovations: [
-        { year: 2030, description: 'Seating improvements' },
-        { year: 2035, description: 'Concourse and concessions renovation' },
         { year: 2040, description: 'Premium areas upgrade' }
       ]
     },
@@ -1614,14 +1542,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1672,10 +1593,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -1761,7 +1679,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5000 Virginia Credit Union Stadium, Fredericksburg, Virginia',
+      address: 'Fredericksburg, Virginia',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -1784,7 +1702,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         { year: 2020, event: 'Stadium opens' },
         { year: 2021, event: 'Nationals affiliation established' },
         { year: 2025, event: 'First championship' },
-        { year: 2030, event: 'Fan experience upgrades' }
       ],
       traditions: [
         { name: 'Gus race', description: 'Between innings entertainment' },
@@ -1835,7 +1752,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2020,
     capacity: 4930,
     overview: {
-      description: 'Atrium Health Ballpark in Kannapolis, North Carolina, is the home of the Kannapolis Cannon Ballers, White Sox Single-A affiliate. This brand new facility features modern amenities with intimate seating for 4930 fans. ',
+      description: 'Atrium Health Ballpark in Kannapolis, North Carolina, is the home of the Kannapolis Cannon Ballers, White Sox Single-A affiliate. This brand new facility features modern amenities with intimate seating for 4930 fans.',
       highlights: [
         'White Sox Single-A affiliate since 2020',
         'State-Of-The-Art facility',
@@ -1851,8 +1768,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         'Kids zone and playground'
       ],
       renovations: [
-        { year: 2030, description: 'Seating improvements' },
-        { year: 2035, description: 'Concourse and concessions renovation' },
         { year: 2040, description: 'Premium areas upgrade' }
       ]
     },
@@ -1875,14 +1790,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'First aid stations']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -1933,10 +1841,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2022,7 +1927,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4930 Atrium Health Ballpark, Kannapolis, North Carolina',
+      address: 'Kannapolis, North Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2045,7 +1950,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         { year: 2020, event: 'Stadium opens' },
         { year: 2021, event: 'White Sox affiliation established' },
         { year: 2025, event: 'First championship' },
-        { year: 2030, event: 'Fan experience upgrades' }
       ],
       traditions: [
         { name: 'Boomer race', description: 'Between innings entertainment' },
@@ -2096,7 +2000,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2004,
     capacity: 4291,
     overview: {
-      description: 'Bank of the James Stadium in Lynchburg, Virginia, is the home of the Lynchburg Hillcats, Guardians Single-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4291 fans. ',
+      description: 'Bank of the James Stadium in Lynchburg, Virginia, is the home of the Lynchburg Hillcats, Guardians Single-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4291 fans.',
       highlights: [
         'Guardians Single-A affiliate since 2004',
         'Modern facility',
@@ -2136,14 +2040,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2194,10 +2091,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2283,7 +2177,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4291 Bank of the James Stadium, Lynchburg, Virginia',
+      address: 'Lynchburg, Virginia',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2357,7 +2251,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1999,
     capacity: 6599,
     overview: {
-      description: 'Pelicans Ballpark in Myrtle Beach, South Carolina, is the home of the Myrtle Beach Pelicans, Cubs Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6599 fans. ',
+      description: 'Pelicans Ballpark in Myrtle Beach, South Carolina, is the home of the Myrtle Beach Pelicans, Cubs Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6599 fans.',
       highlights: [
         'Cubs Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -2397,14 +2291,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2455,10 +2342,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2544,7 +2428,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6599 Pelicans Ballpark, Myrtle Beach, South Carolina',
+      address: 'Myrtle Beach, South Carolina',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2614,11 +2498,11 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
   'salem-red-sox': {
     id: 'salem-red-sox',
     name: 'Carilion Clinic Field',
-    team: 'Salem Red Sox',
+    team: 'Salem RidgeYaks',
     opened: 1995,
     capacity: 6419,
     overview: {
-      description: 'Carilion Clinic Field in Salem, Virginia, is the home of the Salem Red Sox, Red Sox Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6419 fans. ',
+      description: 'Carilion Clinic Field in Salem, Virginia, is the home of the Salem Red Sox, Red Sox Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6419 fans.',
       highlights: [
         'Red Sox Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -2658,14 +2542,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -2716,10 +2593,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -2805,7 +2679,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6419 Carilion Clinic Field, Salem, Virginia',
+      address: 'Salem, Virginia',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -2872,267 +2746,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       ]
     }
   },
-  'down-east-wood-ducks': {
-    id: 'down-east-wood-ducks',
-    name: 'Grainger Stadium',
-    team: 'Down East Wood Ducks',
-    opened: 1949,
-    capacity: 4100,
-    overview: {
-      description: 'Grainger Stadium in Kinston, North Carolina, is the home of the Down East Wood Ducks, Rangers Single-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 4100 fans. ',
-      highlights: [
-        'Rangers Single-A affiliate since 2000',
-        'Historic facility',
-        'Kinston landmark',
-        'Family-friendly atmosphere',
-        'Intimate setting'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Historic ballpark',
-        'Home of Dewd',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Upper rows'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Limited coverage', 'Picnic pavilions'],
-      shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Dewd team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['General admission', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
-        },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 82 }
-        ]
-      },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Alcohol-free sections', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '102',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['Carolina BBQ', 'Hush puppies', 'Sweet tea', 'Cheerwine floats'],
-      local: ['Carolina BBQ', 'Hush puppies', 'Sweet tea', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Mini corn dogs', 'Chicken tenders', 'Ice cream'],
-      alcohol: {
-        beer: ['Highland', 'Wicked Weed', 'NoDa', 'Domestic options'],
-        wine: false,
-        cocktails: false,
-        localBreweries: ['Highland', 'Wicked Weed', 'NoDa']
-      }
-    },
-    parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Down East Wood Ducks authentic gear', 'Dewd merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Dewds Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['Designated areas'],
-        entrance: 'Main gate accessible',
-        elevators: ['Main entrance']
-      },
-      assistiveListening: false,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Throughout'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Dewd', description: 'Wood duck appears pregame', category: 'family' },
-        { title: 'Try the Carolina BBQ', description: 'Local favorite', category: 'food' },
-        { title: 'Dollar beers', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Kinston area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: '4100 Grainger Stadium, Kinston, North Carolina',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 1949, event: 'Stadium opens' },
-        { year: 2000, event: 'Rangers affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
-      ],
-      traditions: [
-        { name: 'Dewd race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Dewd', description: 'Wood duck' },
-      bestExperiences: ['Meeting Dewd', 'Fireworks shows', 'Trying Carolina BBQ', 'Theme nights'],
-      traditions: ['Dewd antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Carolina BBQ at Section 100',
-        'Early bird specials'
-      ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Dewd meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Dewd at Kids zone',
-        'Team logo at entrance',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
   'bradenton-marauders': {
     id: 'bradenton-marauders',
     name: 'LECOM Park',
@@ -3140,7 +2753,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1923,
     capacity: 8500,
     overview: {
-      description: 'LECOM Park in Bradenton, Florida, is the home of the Bradenton Marauders, Pirates Single-A affiliate. This historic venue offers nostalgic baseball with a capacity of 8500 fans. ',
+      description: 'LECOM Park in Bradenton, Florida, is the home of the Bradenton Marauders, Pirates Single-A affiliate. This historic venue offers nostalgic baseball with a capacity of 8500 fans.',
       highlights: [
         'Pirates Single-A affiliate since 2000',
         'Historic facility',
@@ -3180,14 +2793,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -3238,10 +2844,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3327,7 +2930,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '8500 LECOM Park, Bradenton, Florida',
+      address: 'Bradenton, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3401,7 +3004,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2004,
     capacity: 8500,
     overview: {
-      description: 'BayCare Ballpark in Clearwater, Florida, is the home of the Clearwater Threshers, Phillies Single-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8500 fans. ',
+      description: 'BayCare Ballpark in Clearwater, Florida, is the home of the Clearwater Threshers, Phillies Single-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8500 fans.',
       highlights: [
         'Phillies Single-A affiliate since 2004',
         'Modern facility',
@@ -3441,14 +3044,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -3499,10 +3095,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3588,7 +3181,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '8500 BayCare Ballpark, Clearwater, Florida',
+      address: 'Clearwater, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3662,7 +3255,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1914,
     capacity: 5100,
     overview: {
-      description: 'Jackie Robinson Ballpark in Daytona Beach, Florida, is the home of the Daytona Tortugas, Reds Single-A affiliate. This historic venue offers nostalgic baseball with a capacity of 5100 fans. ',
+      description: 'Jackie Robinson Ballpark in Daytona Beach, Florida, is the home of the Daytona Tortugas, Reds Single-A affiliate. This historic venue offers nostalgic baseball with a capacity of 5100 fans.',
       highlights: [
         'Reds Single-A affiliate since 2000',
         'Historic facility',
@@ -3702,14 +3295,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -3760,10 +3346,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -3849,7 +3432,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5100 Jackie Robinson Ballpark, Daytona Beach, Florida',
+      address: 'Daytona Beach, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -3923,7 +3506,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1990,
     capacity: 8500,
     overview: {
-      description: 'TD Ballpark in Dunedin, Florida, is the home of the Dunedin Blue Jays, Blue Jays Single-A affiliate. This updated facility maintains its classic charm with a capacity of 8500 fans. ',
+      description: 'TD Ballpark in Dunedin, Florida, is the home of the Dunedin Blue Jays, Blue Jays Single-A affiliate. This updated facility maintains its classic charm with a capacity of 8500 fans.',
       highlights: [
         'Blue Jays Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -3963,14 +3546,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4021,10 +3597,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4110,7 +3683,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '8500 TD Ballpark, Dunedin, Florida',
+      address: 'Dunedin, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4184,7 +3757,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1991,
     capacity: 9300,
     overview: {
-      description: 'Hammond Stadium in Fort Myers, Florida, is the home of the Fort Myers Mighty Mussels, Twins Single-A affiliate. This updated facility maintains its classic charm with a capacity of 9300 fans. ',
+      description: 'Hammond Stadium in Fort Myers, Florida, is the home of the Fort Myers Mighty Mussels, Twins Single-A affiliate. This updated facility maintains its classic charm with a capacity of 9300 fans.',
       highlights: [
         'Twins Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -4224,14 +3797,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4282,10 +3848,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4371,7 +3934,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '9300 Hammond Stadium, Fort Myers, Florida',
+      address: 'Fort Myers, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4445,7 +4008,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1998,
     capacity: 6940,
     overview: {
-      description: 'Roger Dean Chevrolet Stadium in Jupiter, Florida, is the home of the Jupiter Hammerheads, Marlins Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6940 fans. ',
+      description: 'Roger Dean Chevrolet Stadium in Jupiter, Florida, is the home of the Jupiter Hammerheads, Marlins Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6940 fans.',
       highlights: [
         'Marlins Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -4485,14 +4048,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4543,10 +4099,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4632,7 +4185,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6940 Roger Dean Chevrolet Stadium, Jupiter, Florida',
+      address: 'Jupiter, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4706,7 +4259,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1966,
     capacity: 8500,
     overview: {
-      description: 'Publix Field at Joker Marchant Stadium in Lakeland, Florida, is the home of the Lakeland Flying Tigers, Tigers Single-A affiliate. This historic venue offers nostalgic baseball with a capacity of 8500 fans. ',
+      description: 'Publix Field at Joker Marchant Stadium in Lakeland, Florida, is the home of the Lakeland Flying Tigers, Tigers Single-A affiliate. This historic venue offers nostalgic baseball with a capacity of 8500 fans.',
       highlights: [
         'Tigers Single-A affiliate since 2000',
         'Historic facility',
@@ -4746,14 +4299,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -4804,10 +4350,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -4893,7 +4436,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '8500 Publix Field at Joker Marchant Stadium, Lakeland, Florida',
+      address: 'Lakeland, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -4967,7 +4510,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1998,
     capacity: 6940,
     overview: {
-      description: 'Roger Dean Chevrolet Stadium in Jupiter, Florida, is the home of the Palm Beach Cardinals, Cardinals Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6940 fans. ',
+      description: 'Roger Dean Chevrolet Stadium in Jupiter, Florida, is the home of the Palm Beach Cardinals, Cardinals Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6940 fans.',
       highlights: [
         'Cardinals Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -5007,14 +4550,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5065,10 +4601,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5154,7 +4687,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6940 Roger Dean Chevrolet Stadium, Jupiter, Florida',
+      address: 'Jupiter, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -5228,7 +4761,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1988,
     capacity: 7000,
     overview: {
-      description: 'Clover Park in Port St. Lucie, Florida, is the home of the St. Lucie Mets, Mets Single-A affiliate. This historic venue offers nostalgic baseball with a capacity of 7000 fans. ',
+      description: 'Clover Park in Port St. Lucie, Florida, is the home of the St. Lucie Mets, Mets Single-A affiliate. This historic venue offers nostalgic baseball with a capacity of 7000 fans.',
       highlights: [
         'Mets Single-A affiliate since 2000',
         'Historic facility',
@@ -5268,14 +4801,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5326,10 +4852,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -5415,7 +4938,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7000 Clover Park, Port St. Lucie, Florida',
+      address: 'Port St. Lucie, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -5489,7 +5012,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1996,
     capacity: 11076,
     overview: {
-      description: 'George M. Steinbrenner Field in Tampa, Florida, is the home of the Tampa Tarpons, Yankees Single-A affiliate. This updated facility maintains its classic charm with a capacity of 11076 fans. ',
+      description: 'George M. Steinbrenner Field in Tampa, Florida, is the home of the Tampa Tarpons, Yankees Single-A affiliate. This updated facility maintains its classic charm with a capacity of 11076 fans.',
       highlights: [
         'Yankees Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -5529,14 +5052,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5676,7 +5192,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '11076 George M. Steinbrenner Field, Tampa, Florida',
+      address: 'Tampa, Florida',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -5750,7 +5266,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2002,
     capacity: 10650,
     overview: {
-      description: 'Chukchansi Park in Fresno, California, is the home of the Fresno Grizzlies, Rockies Single-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10650 fans. ',
+      description: 'Chukchansi Park in Fresno, California, is the home of the Fresno Grizzlies, Rockies Single-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10650 fans.',
       highlights: [
         'Rockies Single-A affiliate since 2002',
         'Modern facility',
@@ -5790,14 +5306,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -5937,7 +5446,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '10650 Chukchansi Park, Fresno, California',
+      address: 'Fresno, California',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6011,7 +5520,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1996,
     capacity: 8000,
     overview: {
-      description: 'San Manuel Stadium in San Bernardino, California, is the home of the Inland Empire 66ers, Angels Single-A affiliate. This updated facility maintains its classic charm with a capacity of 8000 fans. ',
+      description: 'San Manuel Stadium in San Bernardino, California, is the home of the Inland Empire 66ers, Angels Single-A affiliate. This updated facility maintains its classic charm with a capacity of 8000 fans.',
       highlights: [
         'Angels Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -6051,14 +5560,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6109,10 +5611,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6198,7 +5697,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '8000 San Manuel Stadium, San Bernardino, California',
+      address: 'San Bernardino, California',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6272,7 +5771,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1994,
     capacity: 7866,
     overview: {
-      description: 'Lake Elsinore Diamond in Lake Elsinore, California, is the home of the Lake Elsinore Storm, Padres Single-A affiliate. This updated facility maintains its classic charm with a capacity of 7866 fans. ',
+      description: 'Lake Elsinore Diamond in Lake Elsinore, California, is the home of the Lake Elsinore Storm, Padres Single-A affiliate. This updated facility maintains its classic charm with a capacity of 7866 fans.',
       highlights: [
         'Padres Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -6312,14 +5811,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6370,10 +5862,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6459,7 +5948,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '7866 Lake Elsinore Diamond, Lake Elsinore, California',
+      address: 'Lake Elsinore, California',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6529,11 +6018,11 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
   'modesto-nuts': {
     id: 'modesto-nuts',
     name: 'John Thurman Field',
-    team: 'Modesto Nuts',
+    team: 'Ontario Tower Buzzers',
     opened: 1955,
     capacity: 4000,
     overview: {
-      description: 'John Thurman Field in Modesto, California, is the home of the Modesto Nuts, Mariners Single-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 4000 fans. ',
+      description: 'John Thurman Field in Modesto, California, is the home of the Modesto Nuts, Mariners Single-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 4000 fans.',
       highlights: [
         'Mariners Single-A affiliate since 2000',
         'Historic facility',
@@ -6573,14 +6062,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6631,10 +6113,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6720,7 +6199,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4000 John Thurman Field, Modesto, California',
+      address: 'Modesto, California',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -6794,7 +6273,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1993,
     capacity: 6615,
     overview: {
-      description: 'LoanMart Field in Rancho Cucamonga, California, is the home of the Rancho Cucamonga Quakes, Dodgers Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6615 fans. ',
+      description: 'LoanMart Field in Rancho Cucamonga, California, is the home of the Rancho Cucamonga Quakes, Dodgers Single-A affiliate. This updated facility maintains its classic charm with a capacity of 6615 fans.',
       highlights: [
         'Dodgers Single-A affiliate since 2000',
         'Renovated Classic facility',
@@ -6834,14 +6313,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -6892,10 +6364,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -6981,7 +6450,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '6615 LoanMart Field, Rancho Cucamonga, California',
+      address: 'Rancho Cucamonga, California',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7055,7 +6524,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1942,
     capacity: 4200,
     overview: {
-      description: 'Excite Ballpark in San Jose, California, is the home of the San Jose Giants, Giants Single-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 4200 fans. ',
+      description: 'Excite Ballpark in San Jose, California, is the home of the San Jose Giants, Giants Single-A affiliate. This historic venue offers nostalgic baseball with intimate seating for 4200 fans.',
       highlights: [
         'Giants Single-A affiliate since 2000',
         'Historic facility',
@@ -7095,14 +6564,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'Field level seats'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -7153,10 +6615,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -7242,7 +6701,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '4200 Excite Ballpark, San Jose, California',
+      address: 'San Jose, California',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7316,7 +6775,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2005,
     capacity: 5200,
     overview: {
-      description: 'Banner Island Ballpark in Stockton, California, is the home of the Stockton Ports, Athletics Single-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5200 fans. ',
+      description: 'Banner Island Ballpark in Stockton, California, is the home of the Stockton Ports, Athletics Single-A affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5200 fans.',
       highlights: [
         'Athletics Single-A affiliate since 2005',
         'Modern facility',
@@ -7356,14 +6815,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -7414,10 +6866,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -7503,7 +6952,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '5200 Banner Island Ballpark, Stockton, California',
+      address: 'Stockton, California',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }
@@ -7577,7 +7026,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2009,
     capacity: 2468,
     overview: {
-      description: 'Valley Strong Ballpark in Visalia, California, is the home of the Visalia Rawhide, Diamondbacks Single-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 2468 fans. ',
+      description: 'Valley Strong Ballpark in Visalia, California, is the home of the Visalia Rawhide, Diamondbacks Single-A affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 2468 fans.',
       highlights: [
         'Diamondbacks Single-A affiliate since 2009',
         'Modern facility',
@@ -7595,7 +7044,6 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       renovations: [
         { year: 2019, description: 'LED lighting upgrade' },
         { year: 2024, description: 'Concourse and concessions renovation' },
-        { year: 2029, description: 'Video board installation' }
       ]
     },
     shadeGuide: {
@@ -7617,14 +7065,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
         sunscreenStations: ['Guest services', 'Fan assistance']
       },
       worstSunExposure: ['General admission', 'First base line lower'],
-      monthlyPatterns: [
-        { month: 'April', avgTemp: 60, avgHumidity: 55, rainChance: 35, typicalConditions: 'Cool and sometimes rainy, layer up', shadeTip: 'Bring layers and rain gear' },
-        { month: 'May', avgTemp: 70, avgHumidity: 60, rainChance: 25, typicalConditions: 'Perfect baseball weather, mild temperatures', shadeTip: 'Ideal conditions, any seat works' },
-        { month: 'June', avgTemp: 80, avgHumidity: 65, rainChance: 20, typicalConditions: 'Warm days, comfortable evenings', shadeTip: 'Seek shade for day games' },
-        { month: 'July', avgTemp: 85, avgHumidity: 70, rainChance: 30, typicalConditions: 'Hot and humid, stay hydrated', shadeTip: 'Choose covered seating if possible' },
-        { month: 'August', avgTemp: 85, avgHumidity: 70, rainChance: 35, typicalConditions: 'Peak summer heat, evening games preferred', shadeTip: 'Avoid direct sun exposure' },
-        { month: 'September', avgTemp: 75, avgHumidity: 60, rainChance: 25, typicalConditions: 'Cooling down, great for afternoon games', shadeTip: 'Perfect weather for any seating' }
-      ]
+      monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
@@ -7675,10 +7116,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       }
     },
     parking: {
-      lots: [
-        { name: 'Main Lot', distance: '100 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'Overflow Lot', distance: '0.25 miles', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
         restrictions: 'Residential permit required',
@@ -7764,7 +7202,7 @@ export const singleAStadiumGuides: Record<string, StadiumGuide> = {
       radius: 'Short drive'
     },
     transportation: {
-      address: '2468 Valley Strong Ballpark, Visalia, California',
+      address: 'Visalia, California',
       publicTransit: {
         bus: [
           { routes: ['Local routes'], stops: ['Stadium stop'] }

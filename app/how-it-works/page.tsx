@@ -1,17 +1,57 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { SHADE_DATA_VERIFIED_LABEL } from '../../src/data/shadeDataVerified';
+import { SHADE_DATA_VERIFIED_ISO, SHADE_DATA_VERIFIED_LABEL } from '../../src/data/shadeDataVerified';
+import { SafeSchema } from '../../components/SafeSchema';
+import {
+  buildPageMetadata,
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_URL,
+} from '../../src/utils/pageMetadata';
 
-export const metadata: Metadata = {
-  title: 'How The Shadium Calculates Shade | Methodology',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'How The Shadium Calculates Shade | The Shadium',
   description:
-    'How The Shadium works out sun and shade for every MLB section: the sun\'s position, the stands measured from lidar, the real game schedule, and the limits.',
-  alternates: { canonical: 'https://theshadium.com/how-it-works' },
+    'How The Shadium works out sun and shade for every MLB section: NREL solar position, USGS lidar stand measurements, official schedules, and confidence limits.',
+  path: '/how-it-works',
+  ogType: 'article',
+});
+
+const techArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'How The Shadium Calculates Stadium Shade',
+  description:
+    'Methodology behind The Shadium: NREL Solar Position Algorithm, USGS airborne lidar stand geometry, MLB StatsAPI and ESPN game schedules, and Open-Meteo weather forecasts.',
+  image: [DEFAULT_OG_IMAGE],
+  url: `${SITE_URL}/how-it-works`,
+  datePublished: '2025-04-01',
+  dateModified: SHADE_DATA_VERIFIED_ISO,
+  author: { '@type': 'Organization', '@id': SITE_ORG_ID, name: SITE_NAME, url: SITE_URL },
+  publisher: {
+    '@type': 'Organization',
+    '@id': SITE_ORG_ID,
+    name: SITE_NAME,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo512.png`, width: 512, height: 512 },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/how-it-works` },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'How It Works', item: `${SITE_URL}/how-it-works` },
+  ],
 };
 
 export default function HowItWorksPage() {
   return (
     <div style={{ maxWidth: 820, margin: '0 auto', padding: '2rem 1.25rem', lineHeight: 1.65 }}>
+      <SafeSchema schema={techArticleSchema} />
+      <SafeSchema schema={breadcrumbSchema} />
       <nav aria-label="Breadcrumb" style={{ fontSize: '0.875rem', marginBottom: '1rem' }}>
         <Link href="/">Home</Link> / <span>How It Works</span>
       </nav>
@@ -43,7 +83,7 @@ export default function HowItWorksPage() {
         from aircraft. A few decks the scans can&apos;t see are estimated. At Chase Field,
         American Family Field and loanDepot park no scan shows the roof open, so their stands
         are estimated, with the layout and roof edges taken from aerial photos. Globe Life Field
-        and Rogers Centre use a generic stand shape. Tropicana Field has a fixed roof, so every
+        and Rogers Centre use modeled stand geometry. Tropicana Field has a fixed roof, so every
         seat is shaded.
       </p>
       <p>

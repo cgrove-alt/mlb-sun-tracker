@@ -23,7 +23,7 @@ describe('stadium guide lookup', () => {
   it('never gives a venue another team\'s guide', () => {
     for (const venue of ALL_UNIFIED_VENUES) {
       const guide = getStadiumGuide(venue.id);
-      if (!guide || venue.id === 'oklahoma-city-dodgers') continue; // team renamed; see todo.md
+      if (!guide) continue;
       expect([venue.id, guide.team]).toEqual([venue.id, venue.team]);
     }
   });

@@ -2,13 +2,14 @@
 
 .pageContainer {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   grid-auto-flow: row;
   gap: 2rem; /* Consistent with card spacing */
   width: 100%;
   max-width: 1280px;
   padding: 0 16px; /* Prevent edge touching */
   margin: 0 auto;
+  box-sizing: border-box;
   position: relative;
   isolation: isolate;
 }
@@ -19,6 +20,8 @@
   position: static !important;
   transform: none !important;
   z-index: auto !important;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Header section specifically */
@@ -38,10 +41,12 @@
 .contentWrapper {
   grid-column: 1;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   margin: 0;
   padding: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Individual content sections */
@@ -49,6 +54,8 @@
   grid-column: 1;
   margin: 0;
   padding: 0;
+  min-width: 0;
+  max-width: 100%;
   position: relative;
   z-index: 1;
 }

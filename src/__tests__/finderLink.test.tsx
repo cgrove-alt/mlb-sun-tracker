@@ -60,7 +60,8 @@ describe.each([['desktop', 1280], ['mobile', 390]])('a finder link on %s', (_dev
 
   it('opens nothing without a park', async () => {
     await open('?venue=no-such-park', width);
-    expect(picked('Select league')).toContain('Major League Baseball');
+    // The finder's own first league, as if there were no link.
+    expect(picked('Select league')).toContain('National Football League');
     expect(screen.queryByText(/For the .* game on/)).toBeNull();
   });
 });
@@ -69,4 +70,20 @@ it('the mobile sun line says how high the sun is', async () => {
   await open('?venue=memphis-redbirds&datetime=2025-07-20T18:35:00-05:00', 390);
   expect(document.querySelector('.sun-status')?.textContent).toBe('Sun is low in the sky');
   expect(document.querySelector('.sun-position')?.textContent).toBe('17.9° · W');
+});
+
+it('parses ?date=&time= and offset-less ?datetime= in the venue timezone and renders zero duplicate footers', async () => {
+  await open('?venue=tacoma-rainiers&date=2025-07-20&time=18:35', 390);
+  expect(answer('Cheney Stadium')).toContain('For the 6:35 PM game on July 20 at Cheney Stadium');
+  expect(document.querySelectorAll('footer')).toHaveLength(0);
+});
+
+it('preserves selected venue and game time when resizing across 768px', async () => {
+  await open('?venue=tacoma-rainiers&datetime=2025-07-20T18:35:00', 1280);
+  expect(answer('Cheney Stadium')).toContain('For the 6:35 PM game on July 20 at Cheney Stadium');
+  await act(async () => {
+    window.innerWidth = 390;
+    window.dispatchEvent(new Event('resize'));
+  });
+  expect(answer('Cheney Stadium')).toContain('For the 6:35 PM game on July 20 at Cheney Stadium');
 });

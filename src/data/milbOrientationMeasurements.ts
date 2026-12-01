@@ -18,7 +18,7 @@
 export interface MilbFieldDirection {
   orientation: number;
   precisionDeg: number;
-  method: 'photo' | 'satellite';
+  method: 'photo' | 'satellite' | 'unverified';
   mound: [number, number];
   source: string;
 }
@@ -64,11 +64,11 @@ export const MILB_FIELD_DIRECTIONS: Record<string, MilbFieldDirection> = {
   'new-hampshire-fisher-cats': { orientation: 38, precisionDeg: 5, method: 'photo', mound: [42.98118, -71.46647], source: 'NAIP 38° (0.95), USGS 37° (0.85); Sentinel-2 2025 42°.' },
   'portland-sea-dogs': { orientation: 14, precisionDeg: 5, method: 'photo', mound: [43.65664, -70.27826], source: 'NAIP 14° (0.91), USGS 14° (0.84).' },
   'reading-fightin-phils': { orientation: 39, precisionDeg: 5, method: 'photo', mound: [40.36523, -75.93400], source: 'NAIP 39° (0.95), USGS 40° (0.90); Sentinel-2 2025 38°.' },
-  'richmond-flying-squirrels': { orientation: 104, precisionDeg: 5, method: 'photo', mound: [37.57180, -77.46370], source: 'NAIP 104° (0.91), USGS 103° (0.87); Sentinel-2 2025 104°.' },
+  'richmond-flying-squirrels': { orientation: 65, precisionDeg: 25, method: 'unverified', mound: [37.56944, -77.46444], source: 'CarMax Park (opened 2026, Richmond, VA, replacing The Diamond); coordinates from ballpark site, home-to-CF axis pending aerial survey.' },
   'somerset-patriots': { orientation: 125, precisionDeg: 5, method: 'photo', mound: [40.56081, -74.55329], source: 'NAIP 125° (0.91), USGS 125° (0.85).' },
   'birmingham-barons': { orientation: 104, precisionDeg: 5, method: 'photo', mound: [33.50763, -86.81090], source: 'NAIP 104° (0.94), USGS 104° (0.79); Sentinel-2 2025 104°.' },
   'biloxi-shuckers': { orientation: 135, precisionDeg: 5, method: 'photo', mound: [30.39569, -88.89337], source: 'NAIP 135° (0.94), USGS 137° (0.83); Sentinel-2 2025 130°.' },
-  'chattanooga-lookouts': { orientation: 340, precisionDeg: 5, method: 'photo', mound: [35.05422, -85.31388], source: 'NAIP 340° (0.89), USGS 341° (0.84); Sentinel-2 2025 346°.' },
+  'chattanooga-lookouts': { orientation: 65, precisionDeg: 25, method: 'unverified', mound: [35.02602, -85.32085], source: 'Erlanger Park (opened 2026, Chattanooga, TN, replacing AT&T Field); coordinates from ballpark site, home-to-CF axis pending aerial survey.' },
   'columbus-clingstones': { orientation: 88, precisionDeg: 8, method: 'satellite', mound: [32.45233, -84.99181], source: 'Sentinel-2 2025, 7 dates, median 88°. NAIP 2023 (92°) is from before the rebuild.' },
   'montgomery-biscuits': { orientation: 14, precisionDeg: 5, method: 'photo', mound: [32.38208, -86.31060], source: 'NAIP 14° (0.89), USGS 13° (0.68); Sentinel-2 2025 13°.' },
   'pensacola-blue-wahoos': { orientation: 124, precisionDeg: 5, method: 'photo', mound: [30.40445, -87.21850], source: 'NAIP 124° (0.88), USGS 344° (0.62); the USGS photo is a poor match; Sentinel-2 2025 123°.' },
@@ -110,24 +110,24 @@ export const MILB_FIELD_DIRECTIONS: Record<string, MilbFieldDirection> = {
   'wisconsin-timber-rattlers': { orientation: 47, precisionDeg: 5, method: 'photo', mound: [44.28329, -88.46884], source: 'NAIP 47° (0.89), USGS 47° (0.88); Sentinel-2 2025 46°.' },
   'eugene-emeralds': { orientation: 131, precisionDeg: 5, method: 'photo', mound: [44.05927, -123.06580], source: 'NAIP 130° (0.87), USGS 131° (0.90); Sentinel-2 2025 129°.' },
   'everett-aquasox': { orientation: 64, precisionDeg: 5, method: 'photo', mound: [47.96667, -122.20297], source: 'NAIP 64° (0.93), USGS 65° (0.90); Sentinel-2 2025 64°.' },
-  'hillsboro-hops': { orientation: 192, precisionDeg: 5, method: 'photo', mound: [45.55401, -122.90857], source: 'NAIP 192° (0.91), USGS 191° (0.89); Sentinel-2 2025 194°.' },
+  'hillsboro-hops': { orientation: 65, precisionDeg: 25, method: 'unverified', mound: [45.55528, -122.90944], source: 'Hillsboro Hops Ballpark (opened 2026, Hillsboro, OR, adjacent to former Hillsboro Ballpark); coordinates from ballpark site, home-to-CF axis pending aerial survey.' },
   'spokane-indians': { orientation: 136, precisionDeg: 5, method: 'photo', mound: [47.66166, -117.34479], source: 'NAIP 136° (0.94), USGS 137° (0.89); Sentinel-2 2025 136°.' },
   'tri-city-dust-devils': { orientation: 181, precisionDeg: 5, method: 'photo', mound: [46.26647, -119.17198], source: 'NAIP 181° (0.94), USGS 183° (0.89); Sentinel-2 2025 180°.' },
   'vancouver-canadians': { orientation: 213, precisionDeg: 8, method: 'satellite', mound: [49.24291, -123.10649], source: 'Sentinel-2 2025, 13 dates, median 213°; OSM way 427252706 (field outline) 211°. No USGS photos in Canada.' },
   'fresno-grizzlies': { orientation: 100, precisionDeg: 8, method: 'satellite', mound: [36.73216, -119.79065], source: 'Sentinel-2 2025, 4 dates, 98–102°, median 100° (all 19 clear dates: 99°). Neither photo is a clear match: NAIP 100° (0.65), USGS 103° (0.73).' },
   'inland-empire-66ers': { orientation: 45, precisionDeg: 5, method: 'photo', mound: [34.09750, -117.29541], source: 'NAIP 45° (0.86), USGS 45° (0.79); Sentinel-2 2025 46°.' },
   'lake-elsinore-storm': { orientation: 62, precisionDeg: 5, method: 'photo', mound: [33.65427, -117.30236], source: 'NAIP 62° (0.89), USGS 62° (0.83); Sentinel-2 2025 63°.' },
-  'modesto-nuts': { orientation: 179, precisionDeg: 5, method: 'photo', mound: [37.62260, -121.00073], source: 'NAIP 179° (0.70), USGS 179° (0.84).' },
+  'modesto-nuts': { orientation: 65, precisionDeg: 25, method: 'unverified', mound: [34.01846, -117.60332], source: 'ONT Field (opened 2026, Ontario, CA — relocated franchise Ontario Tower Buzzers); coordinates from ballpark site, home-to-CF axis pending aerial survey.' },
   'rancho-cucamonga-quakes': { orientation: 45, precisionDeg: 5, method: 'photo', mound: [34.10271, -117.54796], source: 'NAIP 45° (0.96), USGS 47° (0.84); Sentinel-2 2025 45°.' },
   'san-jose-giants': { orientation: 196, precisionDeg: 5, method: 'photo', mound: [37.32073, -121.86228], source: 'NAIP 196° (0.85), USGS 194° (0.84); Sentinel-2 2025 194°.' },
   'stockton-ports': { orientation: 121, precisionDeg: 5, method: 'photo', mound: [37.95525, -121.29781], source: 'NAIP 121° (0.89), USGS 122° (0.80); Sentinel-2 2025 124°.' },
   'visalia-rawhide': { orientation: 142, precisionDeg: 5, method: 'photo', mound: [36.33270, -119.30486], source: 'NAIP 142° (0.88), USGS 142° (0.89); Sentinel-2 2025 144°.' },
   'augusta-greenjackets': { orientation: 140, precisionDeg: 5, method: 'photo', mound: [33.48468, -81.97444], source: 'NAIP 140° (0.91), USGS 143° (0.81); Sentinel-2 2025 140°.' },
-  'carolina-mudcats': { orientation: 47, precisionDeg: 5, method: 'photo', mound: [35.81705, -78.27044], source: 'NAIP 47° (0.91), USGS 47° (0.83); Sentinel-2 2025 47°.' },
+  'carolina-mudcats': { orientation: 65, precisionDeg: 25, method: 'unverified', mound: [35.72083, -77.91444], source: 'Wilson Ballpark (opened 2026, Wilson, NC — relocated franchise Wilson Warbirds); coordinates from ballpark site, home-to-CF axis pending aerial survey.' },
   'charleston-riverdogs': { orientation: 193, precisionDeg: 5, method: 'photo', mound: [32.79069, -79.96127], source: 'NAIP 193° (0.91), USGS 193° (0.88); Sentinel-2 2025 189°.' },
   'columbia-fireflies': { orientation: 118, precisionDeg: 5, method: 'photo', mound: [34.01840, -81.03128], source: 'NAIP 118° (0.89), USGS 113° (0.82); Sentinel-2 2025 115°.' },
   'delmarva-shorebirds': { orientation: 90, precisionDeg: 5, method: 'photo', mound: [38.36988, -75.53002], source: 'NAIP 90° (0.91), USGS 90° (0.56); Sentinel-2 2025 93°.' },
-  'down-east-wood-ducks': { orientation: 46, precisionDeg: 5, method: 'photo', mound: [35.26998, -77.57444], source: 'NAIP 46° (0.92), USGS 47° (0.88); Sentinel-2 2025 44°.' },
+  'hub-city-spartanburgers': { orientation: 65, precisionDeg: 25, method: 'unverified', mound: [34.94500, -81.93583], source: 'Fifth Third Park (opened 2025, Spartanburg, SC); coordinates from official ballpark site, home-to-CF axis pending aerial survey.' },
   'fayetteville-woodpeckers': { orientation: 43, precisionDeg: 5, method: 'photo', mound: [35.05585, -78.88366], source: 'NAIP 43° (0.92), USGS 43° (0.89); Sentinel-2 2025 47°.' },
   'fredericksburg-nationals': { orientation: 67, precisionDeg: 5, method: 'photo', mound: [38.31840, -77.50908], source: 'NAIP 67° (0.90), USGS 66° (0.83); Sentinel-2 2025 65°.' },
   'kannapolis-cannon-ballers': { orientation: 42, precisionDeg: 5, method: 'photo', mound: [35.49813, -80.62725], source: 'NAIP 42° (0.89), USGS 43° (0.86); Sentinel-2 2025 47°.' },

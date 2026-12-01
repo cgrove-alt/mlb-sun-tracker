@@ -2,6 +2,7 @@
  * Stadium Timezone Utilities
  * Provides accurate timezone handling for stadium-specific solar calculations
  */
+import { stadiumLocalToUTC } from './stadiumTime';
 
 /**
  * Get the UTC offset in hours for a specific timezone and date
@@ -40,90 +41,40 @@ export function getTimezoneOffset(date: Date, timezone: string): number {
 }
 
 /**
- * Convert a local date/time string to a Date object in the stadium's timezone
+ * Convert a local date/time string to a Date object in the stadium's timezone.
+ * Delegates to `stadiumLocalToUTC` (date-fns-tz `fromZonedTime`) so spring-forward
+ * and fall-back DST transitions resolve accurately without off-by-one-hour drift.
  * @param localDateTimeStr - Local date/time string (e.g., "2024-07-04 15:00:00")
  * @param timezone - IANA timezone identifier (e.g., "America/New_York")
  */
 export function createStadiumDate(localDateTimeStr: string, timezone: string): Date {
-  // Parse the local date/time components
-  const [datePart, timePart] = localDateTimeStr.split(' ');
-  const [year, month, day] = datePart.split('-').map(Number);
-  const [hour, minute, second = 0] = (timePart || '12:00:00').split(':').map(Number);
-
-  // Create date in the stadium's timezone
-  // We need to create the date as if it's in the target timezone
-  const formatter = new Intl.DateTimeFormat('en-US', {
-    timeZone: timezone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false
-  });
-
-  // Create a date object and adjust it to match the target timezone
-  // Start with a date in UTC
-  const utcDate = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
-  
-  // Get the offset for this specific date/time in the target timezone
-  const offset = getTimezoneOffset(utcDate, timezone);
-  
-  // Adjust the UTC date by the offset to get the correct moment in time
-  const adjustedDate = new Date(utcDate.getTime() - offset * 60 * 60 * 1000);
-  
-  return adjustedDate;
+  const [datePart, timePart] = localDateTimeStr.trim().split(/[ T]/);
+  return stadiumLocalToUTC(datePart, timePart || '12:00:00', timezone);
 }
 
 /**
- * Get the current date/time in a stadium's timezone
+ * Get the current instant (UTC Date); callers formatting local wall-clock time
+ * should use `formatStadiumLocal(new Date(), timezone, pattern)`.
  */
-export function getCurrentStadiumTime(timezone: string): Date {
-  const now = new Date();
-  const formatter = new Intl.DateTimeFormat('en-US', {
-    timeZone: timezone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false
-  });
-
-  const parts = formatter.formatToParts(now);
-  const dateParts: { [key: string]: string } = {};
-  parts.forEach(p => {
-    if (p.type !== 'literal') {
-      dateParts[p.type] = p.value;
-    }
-  });
-
-  return new Date(
-    parseInt(dateParts.year),
-    parseInt(dateParts.month) - 1,
-    parseInt(dateParts.day),
-    parseInt(dateParts.hour),
-    parseInt(dateParts.minute),
-    parseInt(dateParts.second || '0')
-  );
+export function getCurrentStadiumTime(_timezone: string): Date {
+  return new Date();
 }
 
 /**
- * Check if a date is during daylight saving time for a timezone
+ * Check if a date is during daylight saving time for a timezone.
+ * Returns false for non-DST zones like America/Phoenix where January and July
+ * offsets are identical.
  */
 export function isDST(date: Date, timezone: string): boolean {
-  const january = new Date(date.getFullYear(), 0, 1);
-  const july = new Date(date.getFullYear(), 6, 1);
-  
+  const year = date.getUTCFullYear();
+  const january = new Date(Date.UTC(year, 0, 15, 12));
+  const july = new Date(Date.UTC(year, 6, 15, 12));
+
   const janOffset = getTimezoneOffset(january, timezone);
   const julOffset = getTimezoneOffset(july, timezone);
-  
+  if (janOffset === julOffset) return false;
+
   const currentOffset = getTimezoneOffset(date, timezone);
-  
-  // In Northern Hemisphere, DST makes offset less negative (closer to 0)
-  // In Southern Hemisphere, it's opposite
   const maxOffset = Math.max(janOffset, julOffset);
   return currentOffset === maxOffset;
 }

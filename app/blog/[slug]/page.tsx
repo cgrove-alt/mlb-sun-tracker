@@ -3,14 +3,15 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPostBySlug, getAllPosts, getRelatedPosts } from '@/lib/blog';
 import { findVenueForPost } from '@/src/utils/venueForPost';
-import { marked } from 'marked';
+import { SafeSchema } from '../../../components/SafeSchema';
+import {
+  buildPageMetadata,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_URL,
+} from '../../../src/utils/pageMetadata';
+import { renderMarkdownWithToc } from './renderMarkdown';
 import '../blog-post.css';
-
-// Configure marked options
-marked.setOptions({
-  gfm: true,
-  breaks: true,
-});
 
 // Only published posts have pages; a draft's URL 301-redirects (next.config.js).
 export const dynamicParams = false;
@@ -25,82 +26,56 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  
+
   if (!post) {
     return {
       title: 'Post Not Found | The Shadium Blog',
+      robots: { index: false, follow: false },
     };
   }
 
-  return {
+  return buildPageMetadata({
     title: `${post.title} | The Shadium Blog`,
+    ogTitle: post.title,
     description: post.description,
+    path: `/blog/${slug}`,
+    ogType: 'article',
+    hasSegmentOgImage: true,
     keywords: post.tags,
     authors: [{ name: post.author }],
-    // OG/twitter images come from the per-post opengraph-image.tsx (the frontmatter
-    // `image` paths point to a non-existent public/images/blog/ directory).
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: 'article',
-      publishedTime: post.dateISO,
-      authors: [post.author],
-      url: `https://theshadium.com/blog/${slug}`,
-    },
-    alternates: {
-      canonical: `https://theshadium.com/blog/${slug}`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.description,
-    },
-  };
+    publishedTime: post.dateISO,
+    modifiedTime: post.dateModifiedISO || post.dateISO,
+  });
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  
+
   if (!post) {
     notFound();
   }
 
   const relatedPosts = getRelatedPosts(slug);
-  // Match this post to the venue it's about, to link to that venue's guide.
   const matchedVenue = findVenueForPost(post);
-  
-  // Generate table of contents from content
-  const headings = post.content.match(/^#{2,3}\s.+$/gm) || [];
-  const toc = headings.map((heading) => {
-    const level = heading.match(/^#+/)?.[0].length || 2;
-    const text = heading.replace(/^#+\s/, '');
-    const id = text.toLowerCase()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-      .trim();
-    return { level, text, id };
-  });
+  const { html: htmlContent, toc } = await renderMarkdownWithToc(post.content);
 
-  // Convert markdown to HTML using marked
-  const htmlContent = await marked.parse(post.content);
+  const postUrl = `${SITE_URL}/blog/${slug}`;
+  const postImage = post.image
+    ? post.image.startsWith('http')
+      ? post.image
+      : `${SITE_URL}${post.image}`
+    : `${postUrl}/opengraph-image`;
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://theshadium.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://theshadium.com/blog' },
-      { '@type': 'ListItem', position: 3, name: post.title, item: `https://theshadium.com/blog/${slug}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: postUrl },
     ],
   };
-
-  const postUrl = `https://theshadium.com/blog/${slug}`;
-  // Each post has a generated share image (opengraph-image.tsx).
-  const postImage = post.image
-    ? (post.image.startsWith('http') ? post.image : `https://theshadium.com${post.image}`)
-    : `${postUrl}/opengraph-image`;
 
   const blogPostingJsonLd = {
     '@context': 'https://schema.org',
@@ -112,15 +87,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     dateModified: post.dateModifiedISO || post.dateISO,
     author: {
       '@type': 'Organization',
-      name: post.author || 'The Shadium',
-      url: 'https://theshadium.com',
+      '@id': SITE_ORG_ID,
+      name: post.author || SITE_NAME,
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'The Shadium',
+      '@id': SITE_ORG_ID,
+      name: SITE_NAME,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://theshadium.com/logo512.png',
+        url: `${SITE_URL}/logo512.png`,
+        width: 512,
+        height: 512,
       },
     },
     mainEntityOfPage: {
@@ -134,14 +113,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="blog-post-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <SafeSchema schema={blogPostingJsonLd} />
+      <SafeSchema schema={breadcrumbJsonLd} />
       <article className="blog-post">
         <div className="post-container">
           <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
@@ -149,7 +122,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <span aria-hidden="true">/</span>
             <Link href="/blog" className="hover:underline">Blog</Link>
             <span aria-hidden="true">/</span>
-            <span className="truncate">{post.title}</span>
+            <span>{post.title}</span>
           </nav>
 
           <header className="post-header">
@@ -157,21 +130,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <Link href={`/blog/category/${post.category}`} className="post-category">
                 {post.category.replace(/-/g, ' ')}
               </Link>
-              <span className="post-date">{new Date(post.date).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}</span>
+              <span className="post-date">{post.date}</span>
               {post.dateModified && (
                 <span className="post-updated">Updated {post.dateModified}</span>
               )}
               <span className="post-reading-time">{post.readingTime}</span>
             </div>
-            
+
             <h1>{post.title}</h1>
-            
+
             <p className="post-description">{post.description}</p>
-            
+
             <div className="post-author">
               By <strong>{post.author}</strong>
             </div>
@@ -206,10 +175,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <aside className="post-sidebar">
               <div className="toc-widget">
                 <h2>Table of Contents</h2>
-                <nav className="toc">
-                  {toc.map((item, index) => (
+                <nav className="toc" aria-label="Table of contents">
+                  {toc.map((item) => (
                     <a
-                      key={index}
+                      key={item.id}
                       href={`#${item.id}`}
                       className={`toc-item toc-level-${item.level}`}
                     >
@@ -223,25 +192,25 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <h2>Share This Post</h2>
                 <div className="share-buttons">
                   <a
-                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`https://theshadium.com/blog/${post.slug}`)}`}
+                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(postUrl)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="share-button twitter"
                     aria-label="Share on Twitter"
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
                     </svg>
                     <span>Twitter</span>
                   </a>
                   <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://theshadium.com/blog/${post.slug}`)}`}
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="share-button facebook"
                     aria-label="Share on Facebook"
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                     </svg>
                     <span>Facebook</span>
@@ -254,8 +223,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
 
           <div className="post-tags">
-            {/* Tags are labels, not links: 93 tag pages would each hold one
-                or two posts. Categories have their own pages. */}
             {post.tags.map((tag) => (
               <span key={tag} className="post-tag">
                 #{tag}

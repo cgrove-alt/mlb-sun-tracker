@@ -11,7 +11,7 @@
 
 .hero {
   text-align: center;
-  padding: 3rem 0;
+  padding: 2.5rem 1.5rem;
   background: white;
   border-radius: 12px;
   margin-bottom: 3rem;
@@ -25,16 +25,16 @@
 
 .lead {
   font-size: 1.25rem;
-  color: #666;
+  color: #475569;
   max-width: 700px;
   margin: 0 auto 2rem;
 }
 
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 2rem;
-  max-width: 500px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  max-width: 720px;
   margin: 0 auto;
 }
 
@@ -179,7 +179,7 @@
 
 .shadeStats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   padding: 1rem 0;
   margin: 1rem 0;
