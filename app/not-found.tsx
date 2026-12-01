@@ -1,148 +1,82 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import {
+  ArrowRightIcon,
+  BrandLogo,
+  HomeIcon,
+  StadiumIcon,
+  SunIcon,
+} from '../src/components/Icons';
 
 export default function NotFound() {
-  const [hoveredButton, setHoveredButton] = useState<string | null>(null);
-
   return (
     <div
-      className="not-found-page"
+      className="not-found-page min-h-[calc(100vh-var(--site-header-height,64px))] flex flex-col items-center justify-center px-5 py-16 text-center text-white"
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '100vh',
-        textAlign: 'center',
-        padding: '20px',
-        background: 'linear-gradient(135deg, #1e3a8a 0%, #4c1d95 100%)',
-        color: '#ffffff',
+        background:
+          'radial-gradient(ellipse 68% 75% at 85% 10%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
       }}
     >
-      <div
-        style={{
-          background: 'rgba(255, 255, 255, 0.12)',
-          backdropFilter: 'blur(10px)',
-          padding: '3rem',
-          borderRadius: '20px',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2)',
-          maxWidth: '500px',
-          width: '100%',
-        }}
-      >
-        <h1
-          style={{
-            fontSize: '6rem',
-            margin: '0 0 1rem 0',
-            fontWeight: '700',
-            color: '#ffffff',
-            textShadow: '2px 2px 4px rgba(0, 0, 0, 0.25)',
-          }}
-        >
+      <div className="w-full max-w-[520px] rounded-[20px] border border-white/15 bg-white/[0.08] backdrop-blur-md p-8 md:p-11 shadow-elevated">
+        <div className="flex justify-center mb-6">
+          <BrandLogo variant="dark" size="md" />
+        </div>
+
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/20 border border-amber-300/30 text-amber-100 mb-4">
+          <SunIcon size={13} />
+          <span>Full Sun Exposure</span>
+        </span>
+
+        <h1 className="font-display text-[clamp(4rem,10vw,5.5rem)] font-extrabold leading-none tracking-tight text-white tabular-nums mt-0 mb-3">
           404
         </h1>
-        <h2
-          style={{
-            fontSize: '1.8rem',
-            margin: '0 0 1.5rem 0',
-            fontWeight: '600',
-            color: '#ffffff',
-          }}
-        >
-          Oops! Page Not Found
+
+        <h2 className="font-display text-xl md:text-2xl font-bold text-white mt-0 mb-3">
+          Page Not Found
         </h2>
-        <p
-          style={{
-            fontSize: '1.1rem',
-            margin: '0 0 2rem 0',
-            color: '#f8fafc',
-            lineHeight: '1.6',
-          }}
-        >
+
+        <p className="text-base text-slate-200 leading-relaxed mb-8">
           Looks like this page is out in the sun without any shade.
-          Let&apos;s get you back to finding those shaded seats!
+          Let&apos;s get you back to finding those shaded seats.
         </p>
 
-        <div
-          style={{
-            display: 'flex',
-            gap: '1rem',
-            justifyContent: 'center',
-            flexWrap: 'wrap',
-          }}
-        >
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            style={{
-              backgroundColor: '#ffffff',
-              color: '#1e3a8a',
-              padding: '12px 28px',
-              borderRadius: '50px',
-              textDecoration: 'none',
-              fontSize: '1rem',
-              fontWeight: '700',
-              transition: 'transform 0.2s, box-shadow 0.2s',
-              display: 'inline-block',
-              transform: hoveredButton === 'home' ? 'translateY(-2px)' : 'translateY(0)',
-              boxShadow: hoveredButton === 'home' ? '0 4px 12px rgba(0, 0, 0, 0.25)' : 'none',
-            }}
-            onMouseEnter={() => setHoveredButton('home')}
-            onMouseLeave={() => setHoveredButton(null)}
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-[10px] bg-white text-brand-900 font-bold text-sm hover:bg-brand-50 transition-colors shadow-sm"
           >
-            Go to Homepage
+            <HomeIcon size={16} />
+            <span>Go to Homepage</span>
           </Link>
 
           <Link
             href="/stadiums"
-            style={{
-              backgroundColor: hoveredButton === 'stadiums' ? 'rgba(255, 255, 255, 0.18)' : 'transparent',
-              color: '#ffffff',
-              padding: '12px 28px',
-              borderRadius: '50px',
-              textDecoration: 'none',
-              fontSize: '1rem',
-              fontWeight: '700',
-              border: '2px solid #ffffff',
-              transition: 'background-color 0.2s, transform 0.2s',
-              display: 'inline-block',
-              transform: hoveredButton === 'stadiums' ? 'translateY(-2px)' : 'translateY(0)',
-            }}
-            onMouseEnter={() => setHoveredButton('stadiums')}
-            onMouseLeave={() => setHoveredButton(null)}
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-[10px] border border-white/35 bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition-colors"
           >
-            Browse Stadiums
+            <StadiumIcon size={16} />
+            <span>Browse Stadiums</span>
+            <ArrowRightIcon size={15} />
           </Link>
         </div>
       </div>
 
-      <div
-        style={{
-          marginTop: '2rem',
-          fontSize: '0.95rem',
-          color: '#f1f5f9',
-        }}
-      >
-        <p style={{ color: '#f1f5f9', marginBottom: '0.5rem' }}>Popular destinations:</p>
-        <div
-          style={{
-            display: 'flex',
-            gap: '1rem',
-            marginTop: '0.5rem',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-          }}
-        >
-          <Link href="/guide" style={{ color: '#ffffff', textDecoration: 'underline' }}>
+      <div className="mt-8 text-sm text-slate-200">
+        <p className="text-slate-300 mb-2">Popular destinations:</p>
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link href="/guide" className="text-white font-medium underline underline-offset-4 hover:text-amber-200">
             Guides
           </Link>
-          <span aria-hidden="true">•</span>
-          <Link href="/faq" style={{ color: '#ffffff', textDecoration: 'underline' }}>
+          <span aria-hidden="true" className="text-slate-400">·</span>
+          <Link href="/seats-shade-finder" className="text-white font-medium underline underline-offset-4 hover:text-amber-200">
+            Shade Finder
+          </Link>
+          <span aria-hidden="true" className="text-slate-400">·</span>
+          <Link href="/faq" className="text-white font-medium underline underline-offset-4 hover:text-amber-200">
             FAQs
           </Link>
-          <span aria-hidden="true">•</span>
-          <Link href="/contact" style={{ color: '#ffffff', textDecoration: 'underline' }}>
+          <span aria-hidden="true" className="text-slate-400">·</span>
+          <Link href="/contact" className="text-white font-medium underline underline-offset-4 hover:text-amber-200">
             Contact
           </Link>
         </div>

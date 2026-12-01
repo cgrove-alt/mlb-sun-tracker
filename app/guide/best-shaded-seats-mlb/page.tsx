@@ -7,6 +7,15 @@ import { stadiumLocalToUTC } from '../../../src/utils/stadiumTime';
 import { compassPoint } from '../../../src/utils/compass';
 import { SafeSchema } from '../../../components/SafeSchema';
 import { buildPageMetadata, SITE_URL } from '../../../src/utils/pageMetadata';
+import {
+  ArrowRightIcon,
+  ChevronRightIcon,
+  CompassIcon,
+  RoofFixedIcon,
+  RoofOpenIcon,
+  RoofRetractableIcon,
+  StadiumIcon,
+} from '../../../src/components/Icons';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Best Shaded Seats at All 30 MLB Ballparks | The Shadium',
@@ -50,7 +59,7 @@ const howToJsonLd = {
       '@type': 'HowToStep',
       position: 1,
       name: 'Pick Your Park and Game',
-      text: 'Open your ballpark\'s page on The Shadium and pick your game. The map shows every section in sun or shade, every half hour, labelled by inning.',
+      text: "Open your ballpark's page on The Shadium and pick your game. The map shows every section in sun or shade, every half hour, labelled by inning.",
     },
     {
       '@type': 'HowToStep',
@@ -74,7 +83,7 @@ const howToJsonLd = {
       '@type': 'HowToStep',
       position: 5,
       name: 'Read the Confidence Label',
-      text: 'Each section\'s answer is labelled High, Medium or Low confidence. If shade matters, prefer a section labelled High.',
+      text: "Each section's answer is labelled High, Medium or Low confidence. If shade matters, prefer a section labelled High.",
     },
     {
       '@type': 'HowToStep',
@@ -85,10 +94,29 @@ const howToJsonLd = {
   ],
 };
 
-function formatRoof(roof: Stadium['roof']): string {
-  if (roof === 'fixed') return 'Fixed Roof';
-  if (roof === 'retractable') return 'Retractable';
-  return 'Open Air';
+function RoofPill({ roof }: { roof: Stadium['roof'] }) {
+  if (roof === 'fixed') {
+    return (
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 whitespace-nowrap">
+        <RoofFixedIcon size={12} />
+        <span>Fixed Roof</span>
+      </span>
+    );
+  }
+  if (roof === 'retractable') {
+    return (
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-900 whitespace-nowrap">
+        <RoofRetractableIcon size={12} />
+        <span>Retractable</span>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sun-100 text-amber-900 whitespace-nowrap">
+      <RoofOpenIcon size={12} />
+      <span>Open Air</span>
+    </span>
+  );
 }
 
 function capitalize(str: string): string {
@@ -128,18 +156,17 @@ function buildParkRows() {
       const dayText = isDome
         ? 'All seats shaded'
         : daySides.length
-        ? capitalize(daySides.join(' & '))
-        : 'Covered back rows (sun behind outfield)';
+          ? capitalize(daySides.join(' & '))
+          : 'Covered back rows (sun behind outfield)';
 
       const lateText = isDome
         ? 'All seats shaded'
         : lateSides.length
-        ? capitalize(lateSides.join(' & '))
-        : 'Covered back rows';
+          ? capitalize(lateSides.join(' & '))
+          : 'Covered back rows';
 
       return {
         stadium,
-        roofLabel: formatRoof(stadium.roof),
         orientationLabel: isDome ? 'Fixed dome' : `${compassPoint(stadium.orientation)} (${stadium.orientation}°)`,
         dayText,
         lateText,
@@ -152,32 +179,42 @@ export default function BestShadedSeatsMLBPage() {
   const parkRows = buildParkRows();
 
   return (
-    <div className="guide-page">
+    <div className="min-h-screen bg-canvas">
       <SafeSchema schema={howToJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
-      <div className="guide-container" style={{ maxWidth: 1120 }}>
-        <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:underline">Home</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/guide" className="hover:underline">Guides</Link>
-          <span aria-hidden="true">/</span>
-          <span>Best Shaded Seats at MLB Ballparks</span>
+      <div className="max-w-[1160px] mx-auto px-5 pt-6 pb-16">
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
+          <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <Link href="/guide" className="font-medium hover:text-brand-700 hover:underline">Guides</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <span className="font-semibold text-ink-900">Best Shaded Seats at MLB Ballparks</span>
         </nav>
 
-        <div className="flex min-w-0 items-center justify-between py-4 mb-6">
-          <div className="min-w-0">
-            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] break-words">
+        <section
+          className="relative overflow-hidden rounded-[20px] px-6 py-9 md:px-10 md:py-11 mb-8 text-white shadow-elevated"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
+          }}
+        >
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-white/15 border border-white/20 text-amber-100 mb-4">
+              <StadiumIcon size={14} />
+              <span>30-Park Architectural Comparison</span>
+            </span>
+            <h1 className="font-display text-balance font-extrabold tracking-tight text-white text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.12] mb-3">
               Best Shaded Seats at MLB Ballparks
             </h1>
-            <p className="text-base text-ink-700 mt-2 max-w-prose">
+            <p className="text-base md:text-[1.0625rem] text-slate-100 leading-relaxed m-0">
               Where the shade falls depends on each ballpark&apos;s compass orientation, roof, overhangs,
               and game start time. Compare all {MLB_STADIUMS.length} MLB ballparks below, then open your
               park&apos;s page to see every section in sun or shade for your exact game.
             </p>
           </div>
-        </div>
+        </section>
 
-        <article className="prose prose-slate stack" style={{ maxWidth: 'none' }}>
+        <article className="guide-prose bg-white rounded-[14px] border border-slate-200 p-6 md:p-8 shadow-card mb-8">
           <section>
             <h2>All {MLB_STADIUMS.length} MLB Ballparks: Shade Quick-Reference Table</h2>
             <p>
@@ -185,44 +222,46 @@ export default function BestShadedSeatsMLBPage() {
               orientation using NREL&apos;s Solar Position Algorithm. Retractable-roof parks are shown
               with the roof open — when closed, every seat is out of direct sun.
             </p>
-            <div style={{ overflowX: 'auto', margin: '1rem 0 1.5rem' }}>
-              <table
-                style={{
-                  width: '100%',
-                  borderCollapse: 'collapse',
-                  fontSize: '0.9rem',
-                  minWidth: 760,
-                  background: '#ffffff',
-                }}
-              >
+            <div className="overflow-x-auto rounded-[12px] border border-slate-200 bg-white shadow-xs my-5">
+              <table className="w-full border-collapse text-sm min-w-[820px] tabular-nums">
                 <thead>
-                  <tr style={{ background: '#f1f5f9', textAlign: 'left' }}>
-                    <th scope="col" style={{ padding: '0.65rem 0.75rem', borderBottom: '2px solid #cbd5e1' }}>Ballpark</th>
-                    <th scope="col" style={{ padding: '0.65rem 0.75rem', borderBottom: '2px solid #cbd5e1' }}>Team</th>
-                    <th scope="col" style={{ padding: '0.65rem 0.75rem', borderBottom: '2px solid #cbd5e1' }}>Roof</th>
-                    <th scope="col" style={{ padding: '0.65rem 0.75rem', borderBottom: '2px solid #cbd5e1' }}>Orientation</th>
-                    <th scope="col" style={{ padding: '0.65rem 0.75rem', borderBottom: '2px solid #cbd5e1' }}>1:05 PM Earliest Shade</th>
-                    <th scope="col" style={{ padding: '0.65rem 0.75rem', borderBottom: '2px solid #cbd5e1' }}>4:05 PM Earliest Shade</th>
-                    <th scope="col" style={{ padding: '0.65rem 0.75rem', borderBottom: '2px solid #cbd5e1' }}>Covered / Overhang Tiers</th>
+                  <tr className="bg-paper-soft border-b border-slate-300 text-left">
+                    <th scope="col" className="px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-ink-600">Ballpark</th>
+                    <th scope="col" className="px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-ink-600">Team</th>
+                    <th scope="col" className="px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-ink-600">Roof</th>
+                    <th scope="col" className="px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-ink-600">Orientation</th>
+                    <th scope="col" className="px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-ink-600">1:05 PM Earliest Shade</th>
+                    <th scope="col" className="px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-ink-600">4:05 PM Earliest Shade</th>
+                    <th scope="col" className="px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-ink-600">Covered / Overhang Tiers</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {parkRows.map(({ stadium, roofLabel, orientationLabel, dayText, lateText, coveredTiers }) => (
-                    <tr key={stadium.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
-                      <th scope="row" style={{ padding: '0.65rem 0.75rem', textAlign: 'left', fontWeight: 600 }}>
-                        <Link href={`/stadium/${stadium.id}`} style={{ textDecoration: 'underline' }}>
+                <tbody className="divide-y divide-slate-200">
+                  {parkRows.map(({ stadium, orientationLabel, dayText, lateText, coveredTiers }) => (
+                    <tr key={stadium.id} className="hover:bg-brand-50/60 transition-colors">
+                      <th scope="row" className="px-3.5 py-3 text-left font-semibold align-top">
+                        <Link
+                          href={`/stadium/${stadium.id}`}
+                          className="font-display font-bold text-brand-700 hover:text-brand-900 underline underline-offset-2"
+                        >
                           {stadium.name}
                         </Link>
-                        <div style={{ fontSize: '0.78rem', fontWeight: 400, color: '#475569' }}>
+                        <div className="text-xs font-normal text-ink-500 mt-0.5">
                           {stadium.city}, {stadium.state}
                         </div>
                       </th>
-                      <td style={{ padding: '0.65rem 0.75rem' }}>{stadium.team}</td>
-                      <td style={{ padding: '0.65rem 0.75rem', whiteSpace: 'nowrap' }}>{roofLabel}</td>
-                      <td style={{ padding: '0.65rem 0.75rem', whiteSpace: 'nowrap' }}>{orientationLabel}</td>
-                      <td style={{ padding: '0.65rem 0.75rem' }}>{dayText}</td>
-                      <td style={{ padding: '0.65rem 0.75rem' }}>{lateText}</td>
-                      <td style={{ padding: '0.65rem 0.75rem' }}>{coveredTiers}</td>
+                      <td className="px-3.5 py-3 text-ink-700 align-top">{stadium.team}</td>
+                      <td className="px-3.5 py-3 align-top">
+                        <RoofPill roof={stadium.roof} />
+                      </td>
+                      <td className="px-3.5 py-3 text-ink-800 font-medium whitespace-nowrap align-top">
+                        <span className="inline-flex items-center gap-1.5">
+                          <CompassIcon size={13} className="text-ink-500 shrink-0" />
+                          <span>{orientationLabel}</span>
+                        </span>
+                      </td>
+                      <td className="px-3.5 py-3 text-ink-700 align-top">{dayText}</td>
+                      <td className="px-3.5 py-3 text-ink-700 align-top">{lateText}</td>
+                      <td className="px-3.5 py-3 text-ink-700 align-top">{coveredTiers}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -242,9 +281,9 @@ export default function BestShadedSeatsMLBPage() {
 
           <section>
             <h2>Using a Park&apos;s Shade Map</h2>
-            <div className="stadium-shade-card" style={{ padding: '1rem 1.25rem' }}>
-              <h3>Every section, every game</h3>
-              <p>
+            <div className="rounded-[12px] border border-brand-200 border-l-4 border-l-brand-700 bg-brand-50 p-5">
+              <h3 className="mt-0 text-brand-900">Every section, every game</h3>
+              <p className="mb-0">
                 Pick your game and move the slider: it steps through the game every half hour, labelled by
                 inning. Tap a section to see how its shade changes, or choose from the sections with the most
                 shade. Each answer is labelled High, Medium or Low confidence; at 24 parks the stands are
@@ -278,25 +317,37 @@ export default function BestShadedSeatsMLBPage() {
             </ul>
           </section>
 
-          <section className="cta-section">
-            <h2>Find the Shade for Your Game</h2>
-            <p>
-              Pick your park and game to see every section in sun or shade.
-            </p>
-            <Link href="/" className="cta-btn">
-              Find Shaded Seats →
-            </Link>
-          </section>
-
           <section>
             <h2>Additional Resources</h2>
             <ul>
-              <li><Link href="/guide/how-to-find-shaded-seats">How to Find Shaded Seats Guide</Link></li>
-              <li><Link href="/guide/avoid-sun-baseball-games">How to Avoid Sun at Baseball Games</Link></li>
-              <li><Link href="/stadiums">Browse All Stadium Guides (MLB, NFL &amp; MiLB)</Link></li>
+              <li><Link href="/guide/how-to-find-shaded-seats" className="text-brand-700 font-medium hover:underline">How to Find Shaded Seats Guide</Link></li>
+              <li><Link href="/guide/avoid-sun-baseball-games" className="text-brand-700 font-medium hover:underline">How to Avoid Sun at Baseball Games</Link></li>
+              <li><Link href="/stadiums" className="text-brand-700 font-medium hover:underline">Browse All Stadium Guides (MLB, NFL &amp; MiLB)</Link></li>
             </ul>
           </section>
         </article>
+
+        <section
+          className="rounded-[20px] p-8 md:p-10 text-center text-white shadow-elevated"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
+          }}
+        >
+          <h2 className="font-display text-2xl font-extrabold text-white mt-0 mb-2.5">
+            Find the Shade for Your Game
+          </h2>
+          <p className="text-slate-200 max-w-lg mx-auto mb-6">
+            Pick your park and game to see every section in sun or shade.
+          </p>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-white text-brand-900 font-semibold text-sm hover:bg-brand-50 transition-colors shadow-sm"
+          >
+            <span>Find Shaded Seats</span>
+            <ArrowRightIcon size={16} />
+          </Link>
+        </section>
       </div>
     </div>
   );

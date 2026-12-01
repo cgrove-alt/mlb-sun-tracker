@@ -4,6 +4,13 @@ import { notFound } from 'next/navigation';
 import { getAllPosts, getCategories, categoryLabel } from '@/lib/blog';
 import { SafeSchema } from '../../../../components/SafeSchema';
 import { buildPageMetadata, SITE_URL } from '../../../../src/utils/pageMetadata';
+import {
+  ArrowRightIcon,
+  CalendarIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  NewspaperIcon,
+} from '../../../../src/components/Icons';
 import '../../blog.css';
 
 interface CategoryPageProps {
@@ -26,8 +33,6 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     title: `${label} | The Shadium Blog`,
     description: `${label} from The Shadium: where to find shade at MLB ballparks.`,
     path: `/blog/category/${category}`,
-    // When only one category exists, this page is a 100% duplicate of /blog;
-    // keep links crawlable while preventing duplicate-taxonomy indexation.
     robots: singleCategory ? { index: false, follow: true } : { index: true, follow: true },
   });
 }
@@ -52,30 +57,47 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
     <div className="blog-page">
       <SafeSchema schema={breadcrumbJsonLd} />
       <div className="blog-container">
-        <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:underline">Home</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/blog" className="hover:underline">Blog</Link>
-          <span aria-hidden="true">/</span>
-          <span>{label}</span>
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
+          <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <Link href="/blog" className="font-medium hover:text-brand-700 hover:underline">Blog</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <span className="font-semibold text-ink-900">{label}</span>
         </nav>
 
-        <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] mb-6 break-words">
-          {label}
-        </h1>
+        <section className="blog-hero">
+          <span className="blog-hero-eyebrow">
+            <NewspaperIcon size={14} />
+            <span>Blog Category</span>
+          </span>
+          <h1>{label}</h1>
+          <p className="blog-hero-lead">
+            Engine-checked ballpark shade articles in {label}.
+          </p>
+        </section>
 
         <section className="blog-posts">
           {posts.map((post) => (
-            <article key={post.slug} className="blog-card rounded-xl border bg-white shadow-sm overflow-hidden">
-              <div className="blog-card-content p-4 md:p-5 stack">
+            <article key={post.slug} className="blog-card">
+              <div className="blog-card-content">
                 <div className="blog-meta">
-                  <span className="blog-date">{post.date}</span>
-                  <span className="blog-reading-time">{post.readingTime}</span>
+                  <span className="blog-meta-item">
+                    <CalendarIcon size={13} />
+                    <span>{post.date}</span>
+                  </span>
+                  <span className="blog-meta-item">
+                    <ClockIcon size={13} />
+                    <span>{post.readingTime}</span>
+                  </span>
                 </div>
                 <h2>
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h2>
                 <p className="blog-excerpt">{post.excerpt}</p>
+                <Link href={`/blog/${post.slug}`} className="read-more">
+                  <span>Read More</span>
+                  <ArrowRightIcon size={15} />
+                </Link>
               </div>
             </article>
           ))}

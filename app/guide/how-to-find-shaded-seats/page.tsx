@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { SafeSchema } from '../../../components/SafeSchema';
 import { buildPageMetadata, SITE_URL } from '../../../src/utils/pageMetadata';
+import { ArrowRightIcon, ChevronRightIcon, CompassIcon } from '../../../src/components/Icons';
 
 const howToJsonLd = {
   '@context': 'https://schema.org',
@@ -19,25 +20,25 @@ const howToJsonLd = {
     {
       '@type': 'HowToStep',
       position: 2,
-      name: 'Know Your Stadium\'s Orientation',
+      name: "Know Your Stadium's Orientation",
       text: 'Every MLB ballpark is built at a different compass angle. The orientation determines which side of the stadium gets afternoon shade. The Shadium works this out for every section of every MLB park.',
     },
     {
       '@type': 'HowToStep',
       position: 3,
       name: 'Consider the Season',
-      text: 'The sun\'s arc changes through the season: it is highest in June, so the shade is shortest then and reaches further in April and September.',
+      text: "The sun's arc changes through the season: it is highest in June, so the shade is shortest then and reaches further in April and September.",
     },
     {
       '@type': 'HowToStep',
       position: 4,
       name: 'Look for Covered Rows',
-      text: 'Rows under a deck or roof stay shaded all game. A level\'s name doesn\'t tell you which rows are covered; the map does.',
+      text: "Rows under a deck or roof stay shaded all game. A level's name doesn't tell you which rows are covered; the map does.",
     },
     {
       '@type': 'HowToStep',
       position: 5,
-      name: 'Don\'t Rely on a Base-Side Rule',
+      name: "Don't Rely on a Base-Side Rule",
       text: 'Which side shades first depends on the park and the start time. In the afternoon the stands with the sun behind them shade first, and the decks and roofs decide how far the shade reaches.',
     },
     {
@@ -69,31 +70,41 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function HowToFindShadedSeatsPage() {
   return (
-    <div className="guide-page">
+    <div className="min-h-screen bg-canvas">
       <SafeSchema schema={howToJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
-      <div className="guide-container">
-        <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:underline">Home</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/guide" className="hover:underline">Guides</Link>
-          <span aria-hidden="true">/</span>
-          <span>How to Find Shaded Seats</span>
+      <div className="max-w-[860px] mx-auto px-5 pt-6 pb-16">
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
+          <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <Link href="/guide" className="font-medium hover:text-brand-700 hover:underline">Guides</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <span className="font-semibold text-ink-900">How to Find Shaded Seats</span>
         </nav>
 
-        <div className="flex min-w-0 items-center justify-between py-4 mb-6">
-          <div className="min-w-0">
-            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] break-words">
+        <section
+          className="relative overflow-hidden rounded-[20px] px-6 py-9 md:px-10 md:py-11 mb-8 text-white shadow-elevated"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
+          }}
+        >
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-white/15 border border-white/20 text-amber-100 mb-4">
+              <CompassIcon size={14} />
+              <span>Seating Strategy</span>
+            </span>
+            <h1 className="font-display text-balance font-extrabold tracking-tight text-white text-[clamp(1.85rem,3.6vw,2.65rem)] leading-[1.12] mb-3">
               How to Find Shaded Seats at Baseball Games
             </h1>
-            <p className="text-base text-ink-700 mt-2 max-w-prose">
+            <p className="text-base md:text-[1.0625rem] text-slate-100 leading-relaxed m-0">
               Sitting in direct sunlight during a baseball game can turn an enjoyable experience into an uncomfortable one.
               Here&apos;s your comprehensive guide to finding seats in the shade at MLB stadiums.
             </p>
           </div>
-        </div>
+        </section>
 
-        <article className="prose prose-slate max-w-prose stack">
+        <article className="guide-prose bg-white rounded-[14px] border border-slate-200 p-6 md:p-8 shadow-card mb-8">
           <section>
             <h2>Why Finding Shaded Seats Matters</h2>
             <ul>
@@ -107,21 +118,11 @@ export default function HowToFindShadedSeatsPage() {
           <section>
             <h2>Quick Tips for Finding Shade</h2>
             <ol>
-              <li>
-                <strong>Check Game Time:</strong> Day games have more sun exposure than evening games
-              </li>
-              <li>
-                <strong>Know Your Stadium:</strong> Each ballpark has unique shade patterns based on orientation
-              </li>
-              <li>
-                <strong>Consider the Season:</strong> Sun angle changes throughout the baseball season
-              </li>
-              <li>
-                <strong>Look for Covered Rows:</strong> A level&apos;s name doesn&apos;t tell you which rows sit under a deck; the map does
-              </li>
-              <li>
-                <strong>Skip the Rules of Thumb:</strong> &quot;Sit on the first-base side&quot; is right at some parks and wrong at others
-              </li>
+              <li><strong>Check Game Time:</strong> Day games have more sun exposure than evening games</li>
+              <li><strong>Know Your Stadium:</strong> Each ballpark has unique shade patterns based on orientation</li>
+              <li><strong>Consider the Season:</strong> Sun angle changes throughout the baseball season</li>
+              <li><strong>Look for Covered Rows:</strong> A level&apos;s name doesn&apos;t tell you which rows sit under a deck; the map does</li>
+              <li><strong>Skip the Rules of Thumb:</strong> &quot;Sit on the first-base side&quot; is right at some parks and wrong at others</li>
             </ol>
           </section>
 
@@ -150,10 +151,11 @@ export default function HowToFindShadedSeatsPage() {
             </p>
 
             <div className="cta-box">
-              <h3>Find Your Stadium&apos;s Shade</h3>
+              <h3 className="mt-0">Find Your Stadium&apos;s Shade</h3>
               <p>Pick your park and game to see which sections are in the shade, inning by inning.</p>
               <Link href="/" className="cta-button">
-                Find Shaded Seats →
+                <span>Find Shaded Seats</span>
+                <ArrowRightIcon size={16} />
               </Link>
             </div>
           </section>
@@ -182,7 +184,7 @@ export default function HowToFindShadedSeatsPage() {
             <p>
               The sun&apos;s position is calculated with NREL&apos;s Solar Position Algorithm. At 24 MLB parks the stands, decks and roofs are measured
               from USGS lidar scans, and each section&apos;s answer carries a High, Medium or Low confidence label.
-              See <Link href="/how-it-works">how it works</Link>.
+              See <Link href="/how-it-works" className="text-brand-700 font-medium hover:underline">how it works</Link>.
             </p>
 
             <h3>What if my section gets partial shade?</h3>
@@ -191,15 +193,29 @@ export default function HowToFindShadedSeatsPage() {
               game. Tap the section to see how its shade changes through the game.
             </p>
           </section>
-
-          <div className="guide-footer">
-            <h2>Ready to Find Your Seats?</h2>
-            <p>Pick your game to see the shade, and bring sun protection for the innings before it arrives.</p>
-            <Link href="/" className="cta-button primary">
-              Find Shaded Seats
-            </Link>
-          </div>
         </article>
+
+        <section
+          className="rounded-[20px] p-8 md:p-10 text-center text-white shadow-elevated"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
+          }}
+        >
+          <h2 className="font-display text-2xl font-extrabold text-white mt-0 mb-2.5">
+            Ready to Find Your Seats?
+          </h2>
+          <p className="text-slate-200 max-w-lg mx-auto mb-6">
+            Pick your game to see the shade, and bring sun protection for the innings before it arrives.
+          </p>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-white text-brand-900 font-semibold text-sm hover:bg-brand-50 transition-colors shadow-sm"
+          >
+            <span>Find Shaded Seats</span>
+            <ArrowRightIcon size={16} />
+          </Link>
+        </section>
       </div>
     </div>
   );

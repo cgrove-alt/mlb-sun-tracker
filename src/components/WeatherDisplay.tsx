@@ -4,6 +4,17 @@ import { Stadium } from '../data/stadiums';
 import { formatGameTimeInStadiumTZ, formatInTimeZone } from '../utils/dateTimeUtils';
 import { useTranslation } from '../i18n/i18nContext';
 import { AttributionNotice } from './AttributionNotice';
+import {
+  BaseballIcon,
+  CloudIcon,
+  CloudSunIcon,
+  DropletIcon,
+  FootballIcon,
+  RainIcon,
+  SunIcon,
+  ThermometerIcon,
+  WindIcon,
+} from './Icons';
 import './WeatherDisplay.css';
 
 interface WeatherDisplayProps {
@@ -14,15 +25,33 @@ interface WeatherDisplayProps {
   league?: string;
 }
 
-export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({ 
-  weather, 
-  gameTime, 
+function renderConditionIcon(condition: string, size: number): React.ReactNode {
+  switch (condition) {
+    case 'Clear':
+      return <SunIcon size={size} className="wx-icon-sun" />;
+    case 'Clouds':
+    case 'Fog':
+    case 'Mist':
+      return <CloudIcon size={size} className="wx-icon-cloud" />;
+    case 'Rain':
+    case 'Drizzle':
+    case 'Thunderstorm':
+    case 'Snow':
+      return <RainIcon size={size} className="wx-icon-rain" />;
+    default:
+      return <CloudSunIcon size={size} className="wx-icon-partly" />;
+  }
+}
+
+export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
+  weather,
+  gameTime,
   loading = false,
   stadium = null,
-  league
+  league,
 }) => {
   const { t } = useTranslation();
-  
+
   if (loading) {
     return (
       <div className="weather-display loading">
@@ -30,7 +59,7 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
           <h3>Weather Forecast</h3>
         </div>
         <div className="loading-content">
-          <div className="loading-spinner"></div>
+          <div className="loading-spinner" />
           <p>Loading weather data...</p>
         </div>
       </div>
@@ -41,31 +70,11 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
     return null;
   }
 
-  // Use centralized weather selection method
   const relevantWeather = weatherApi.getWeatherForTime(weather, gameTime || undefined);
   const weatherImpact = weatherApi.getWeatherImpactOnSun(relevantWeather);
   const isForecastAvailable = relevantWeather.isForecastAvailable !== false;
-  
-  // Calculate days until game
-  const daysUntilGame = gameTime ? Math.ceil((gameTime.getTime() - Date.now()) / (1000 * 60 * 60 * 24)) : 0;
-  
-  // Debug logging
-  if (process.env.NODE_ENV === 'development') {
-  }
 
-  const getWeatherIcon = (condition: string, iconCode: string): string => {
-    const iconMap: Record<string, string> = {
-      'Clear': '☀️',
-      'Clouds': '☁️',
-      'Rain': '🌧️',
-      'Drizzle': '🌦️',
-      'Thunderstorm': '⛈️',
-      'Snow': '🌨️',
-      'Fog': '🌫️',
-      'Mist': '🌫️'
-    };
-    return iconMap[condition] || '🌤️';
-  };
+  const daysUntilGame = gameTime ? Math.ceil((gameTime.getTime() - Date.now()) / (1000 * 60 * 60 * 24)) : 0;
 
   const getWindDirection = (degrees: number): string => {
     const directions = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
@@ -81,10 +90,8 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
   };
 
   const uvLevel = getUVIndexLevel(relevantWeather.uvIndex);
-  const sportEmoji = league === 'NFL' ? '🏈' : '⚾';
+  const isNfl = league === 'NFL';
 
-  // If target time is outside the 7-day forecast window (either in the past or > 7 days away),
-  // show an honest unavailable notice instead of displaying an unrelated hour's weather.
   if (!isForecastAvailable) {
     const isPast = gameTime ? gameTime.getTime() < Date.now() : false;
     return (
@@ -93,7 +100,9 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
           <h3>{t('weather.forecast')}</h3>
         </div>
         <div className="weather-unavailable">
-          <span className="unavailable-icon" aria-hidden="true">🌤️</span>
+          <span className="unavailable-icon" aria-hidden="true">
+            <CloudSunIcon size={36} />
+          </span>
           <div className="unavailable-content">
             <strong>Weather Forecast Unavailable</strong>
             <p>
@@ -122,7 +131,7 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
       <div className="weather-main">
         <div className="weather-primary">
           <div className="weather-icon">
-            {getWeatherIcon(relevantWeather.conditions[0].main, relevantWeather.conditions[0].icon)}
+            {renderConditionIcon(relevantWeather.conditions[0].main, 44)}
           </div>
           <div className="weather-temp">
             <span className="temp-value">{Math.round(relevantWeather.temperature)}°F</span>
@@ -136,13 +145,13 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
         <div className="weather-details">
           <div className="detail-grid">
             <div className="detail-item">
-              <span className="detail-icon">💧</span>
+              <span className="detail-icon"><DropletIcon size={18} /></span>
               <span className="detail-label">Humidity</span>
               <span className="detail-value">{relevantWeather.humidity}%</span>
             </div>
 
             <div className="detail-item">
-              <span className="detail-icon">💨</span>
+              <span className="detail-icon"><WindIcon size={18} /></span>
               <span className="detail-label">Wind</span>
               <span className="detail-value">
                 {Math.round(relevantWeather.windSpeed)} mph {getWindDirection(relevantWeather.windDirection)}
@@ -150,20 +159,20 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
             </div>
 
             <div className="detail-item">
-              <span className="detail-icon">☁️</span>
+              <span className="detail-icon"><CloudIcon size={18} /></span>
               <span className="detail-label">Cloud Cover</span>
               <span className="detail-value">{relevantWeather.cloudCover}%</span>
             </div>
 
             <div className="detail-item">
-              <span className="detail-icon">🌡️</span>
+              <span className="detail-icon"><ThermometerIcon size={18} /></span>
               <span className="detail-label">Pressure</span>
               <span className="detail-value">{Math.round(relevantWeather.pressure)} hPa</span>
             </div>
 
             {relevantWeather.uvIndex > 0 && (
               <div className="detail-item">
-                <span className="detail-icon">☀️</span>
+                <span className="detail-icon wx-icon-sun"><SunIcon size={18} /></span>
                 <span className="detail-label">UV Index</span>
                 <span className="detail-value" style={{ color: uvLevel.color }}>
                   {relevantWeather.uvIndex} ({uvLevel.level})
@@ -173,7 +182,7 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
 
             {relevantWeather.precipitationProbability && relevantWeather.precipitationProbability > 0 && (
               <div className="detail-item">
-                <span className="detail-icon">🌧️</span>
+                <span className="detail-icon"><RainIcon size={18} /></span>
                 <span className="detail-label">Rain Chance</span>
                 <span className="detail-value">{relevantWeather.precipitationProbability}%</span>
               </div>
@@ -186,24 +195,24 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
         <div className={`impact-indicator ${weatherImpact.visibility}`}>
           <div className="impact-header">
             <span className="impact-icon">
-              {weatherImpact.visibility === 'excellent' && '🌞'}
-              {weatherImpact.visibility === 'good' && '⛅'}
-              {weatherImpact.visibility === 'poor' && '☁️'}
-              {weatherImpact.visibility === 'blocked' && '🌧️'}
+              {weatherImpact.visibility === 'excellent' && <SunIcon size={18} />}
+              {weatherImpact.visibility === 'good' && <CloudSunIcon size={18} />}
+              {weatherImpact.visibility === 'poor' && <CloudIcon size={18} />}
+              {weatherImpact.visibility === 'blocked' && <RainIcon size={18} />}
             </span>
             <span className="impact-title">
               Sun Visibility: {weatherImpact.visibility}
             </span>
           </div>
           <p className="impact-desc">{weatherImpact.recommendation}</p>
-          
+
           {weatherImpact.sunExposureAdjustment < 1 && (
             <div className="exposure-adjustment">
               <div className="adjustment-bar">
-                <div 
-                  className="adjustment-fill" 
+                <div
+                  className="adjustment-fill"
                   style={{ width: `${weatherImpact.sunExposureAdjustment * 100}%` }}
-                ></div>
+                />
               </div>
               <span className="adjustment-text">
                 Sun exposure reduced to {Math.round(weatherImpact.sunExposureAdjustment * 100)}% due to weather
@@ -219,11 +228,10 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
           <div className="hourly-grid">
             {(() => {
               const gameHour = gameTime.getTime();
-              const startTime = gameHour - (2 * 60 * 60 * 1000); // 2 hours before
-              const endTime = gameHour + (5 * 60 * 60 * 1000);   // 5 hours after
-              
-              // Filter hours to show 2 hours before to 5 hours after game time
-              const relevantHours = weather.hourly.filter(hour => {
+              const startTime = gameHour - 2 * 60 * 60 * 1000;
+              const endTime = gameHour + 5 * 60 * 60 * 1000;
+
+              const relevantHours = weather.hourly.filter((hour) => {
                 const hourTime = new Date(hour.time).getTime();
                 return hourTime >= startTime && hourTime <= endTime;
               });
@@ -231,22 +239,33 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
               return relevantHours.map((hour, index) => {
                 const hourTime = new Date(hour.time);
                 const hourWeather = hour.weather;
-                const isGameHour = Math.abs(hourTime.getTime() - gameHour) < (30 * 60 * 1000); // Within 30 min of game
-                
+                const isGameHour = Math.abs(hourTime.getTime() - gameHour) < 30 * 60 * 1000;
+
                 return (
                   <div key={index} className={`hourly-item ${isGameHour ? 'game-hour' : ''}`}>
                     <div className="hourly-time">
-                      {stadium ? formatInTimeZone(hourTime, stadium.timezone, 'h a') : hourTime.toLocaleTimeString([], { hour: 'numeric' })}
-                      {isGameHour && <span className="game-indicator" aria-hidden="true">{sportEmoji}</span>}
+                      <span>
+                        {stadium ? formatInTimeZone(hourTime, stadium.timezone, 'h a') : hourTime.toLocaleTimeString([], { hour: 'numeric' })}
+                      </span>
+                      {isGameHour && (
+                        <span
+                          className="game-indicator"
+                          data-league={isNfl ? 'NFL' : 'baseball'}
+                          aria-hidden="true"
+                        >
+                          {isNfl ? <FootballIcon size={13} /> : <BaseballIcon size={13} />}
+                        </span>
+                      )}
                     </div>
                     <div className="hourly-icon">
-                      {getWeatherIcon(hourWeather.conditions[0].main, hourWeather.conditions[0].icon)}
+                      {renderConditionIcon(hourWeather.conditions[0].main, 22)}
                     </div>
                     <div className="hourly-temp">
                       {Math.round(hourWeather.temperature)}°
                     </div>
                     <div className="hourly-clouds">
-                      ☁️ {hourWeather.cloudCover}%
+                      <CloudIcon size={12} />
+                      <span>{hourWeather.cloudCover}%</span>
                     </div>
                   </div>
                 );
@@ -255,7 +274,7 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
           </div>
         </div>
       )}
-      
+
       <div className="weather-attribution">
         <AttributionNotice type="weather" compact={true} showIcon={false} />
       </div>
@@ -263,5 +282,4 @@ export const WeatherDisplay: React.FC<WeatherDisplayProps> = ({
   );
 };
 
-// Memoize WeatherDisplay to prevent re-renders when weather data hasn't changed
 export default React.memo(WeatherDisplay);

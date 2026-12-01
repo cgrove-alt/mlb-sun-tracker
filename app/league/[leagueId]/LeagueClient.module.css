@@ -2,15 +2,25 @@
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+}
+
+.filterBar {
+  background: var(--paper);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.125rem;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
 }
 
 .controls {
   box-sizing: border-box;
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   grid-template-columns: 1fr;
-  margin-bottom: 16px;
 }
 
 @media (min-width: 768px) {
@@ -20,247 +30,378 @@
   }
 }
 
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--ink-500);
+  pointer-events: none;
+}
+
 .searchInput {
   box-sizing: border-box;
   width: 100%;
-  height: 44px;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
-  padding: 0 12px;
-  font-size: 14px;
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-control);
+  background: var(--paper);
+  color: var(--ink-900);
+  padding: 0.55rem 2.25rem 0.55rem 2.5rem;
+  font-family: var(--font-family-sans);
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.searchInput::placeholder {
+  color: var(--ink-500);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(29, 86, 158, 0.14);
+}
+
+.clearInlineBtn {
+  position: absolute;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+}
+
+.clearInlineBtn:hover {
+  background: var(--paper-soft);
+  color: var(--ink-900);
 }
 
 .filters {
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
 .filter {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
+}
+
+.filterLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-600);
 }
 
 .filterSelect {
   box-sizing: border-box;
-  height: 40px;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
-  padding: 0 10px;
-  background: #fff;
+  min-height: 42px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-control);
+  padding: 0 0.75rem;
+  background: var(--paper);
+  color: var(--ink-900);
+  font-family: var(--font-family-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filterSelect:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(29, 86, 158, 0.14);
+}
+
+.levelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ui-border);
+}
+
+.levelPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.levelPill {
+  min-height: 34px;
+  padding: 0.28rem 0.8rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--ui-border);
+  background: var(--paper-soft);
+  color: var(--ink-700);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.levelPill:hover {
+  background: var(--brand-50);
+  border-color: var(--border-strong);
+  color: var(--brand-900);
+}
+
+.levelPillActive {
+  background: var(--brand-700);
+  border-color: var(--brand-700);
+  color: #ffffff;
+}
+
+.levelPillActive:hover {
+  background: var(--brand-800);
+  border-color: var(--brand-800);
+  color: #ffffff;
+}
+
+.filterMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--ui-border);
+}
+
+.resultCount {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-600);
+}
+
+.resetBtn {
+  background: transparent;
+  border: none;
+  color: var(--accent-700);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+}
+
+.resetBtn:hover {
+  background: var(--brand-50);
+  text-decoration: underline;
 }
 
 .grid {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 1.125rem;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 720px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .card {
-  display: block;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-xs);
   text-decoration: none;
   color: inherit;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition: box-shadow 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
   box-sizing: border-box;
   width: 100%;
-  max-width: 100%;
   min-width: 0;
-  overflow: hidden;
-  word-wrap: break-word;
 }
 
 .card:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-600);
   transform: translateY(-2px);
-}
-
-.card h3 {
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  flex: 1;
 }
 
 .cardHead {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.card h3 {
+  font-family: var(--font-family-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--brand-900);
+  margin: 0;
+  min-width: 0;
 }
 
 .badge {
-  padding: 4px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .badgeOpen {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--sun-100);
+  color: var(--league-milb-ink);
 }
 
 .badgeRetractable {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--brand-100);
+  color: var(--viz-shaded-ink);
 }
 
 .badgeCovered {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--conf-high-bg);
+  color: var(--conf-high-ink);
 }
 
-.muted {
-  color: #334155;
-  margin: 6px 0;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sub {
-  color: #334155;
-  font-size: 13px;
-  margin-bottom: 8px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.meta {
+.teamLine {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  color: #334155;
-  font-size: 13px;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.45rem;
+  color: var(--ink-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0 0 0.85rem;
+}
+
+.levelTag {
+  display: inline-block;
+  padding: 0.12rem 0.48rem;
+  border-radius: var(--radius-sm);
+  background: var(--league-milb-bg);
+  color: var(--league-milb-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.chipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.metaChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper-soft);
+  color: var(--ink-700);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardFooter {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ui-border);
 }
 
 .cta {
-  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-700);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .empty {
+  grid-column: 1 / -1;
   text-align: center;
-  color: #334155;
-  padding: 24px;
-  border: 1px dashed #e5e7eb;
-  border-radius: 12px;
+  background: var(--paper);
+  border: 1px dashed var(--border-control);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.25rem;
 }
 
-/* Mobile optimizations for better tap targets */
+.emptyTitle {
+  font-family: var(--font-family-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  margin: 0 0 0.35rem;
+}
+
+.emptySub {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-600);
+}
+
 @media (max-width: 768px) {
-  /* Make cards large tappable buttons on mobile */
-  .card {
-    padding: 20px;
-    min-height: 100px; /* Ensure 48px+ tap target */
-    touch-action: manipulation; /* Prevent zoom on double-tap */
-    -webkit-tap-highlight-color: rgba(33, 150, 243, 0.1);
-    cursor: pointer;
-    border: 2px solid #e5e7eb;
-    transition: all 0.15s ease;
-  }
-
-  .card:active {
-    transform: scale(0.98);
-    background: #f0f4f8;
-    border-color: #2563eb;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
-  }
-
-  /* Larger text for mobile readability */
-  .card h3 {
-    font-size: 1.25rem;
-    line-height: 1.4;
-    white-space: normal; /* Allow wrapping on mobile */
-  }
-
-  .muted {
-    font-size: 1rem;
-    margin: 8px 0;
-    white-space: normal;
-  }
-
-  .sub {
-    font-size: 0.9375rem; /* 15px */
-    white-space: normal;
-  }
-
-  .meta {
-    font-size: 0.875rem; /* 14px */
-    gap: 12px;
-  }
-
-  .cta {
-    font-size: 1rem;
-    padding: 8px 0;
-    display: block;
-    text-align: center;
-  }
-
-  /* Make badges more prominent on mobile */
-  .badge {
-    padding: 6px 12px;
-    font-size: 0.8125rem; /* 13px */
-    font-weight: 700;
-  }
-
-  /* Ensure search and filter controls are easy to use */
   .searchInput {
-    height: 48px;
-    font-size: 16px; /* Prevent zoom on iOS */
-    padding: 0 16px;
+    font-size: 16px;
   }
 
   .filters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 0.65rem;
   }
 
   .filter {
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
+    gap: 0.25rem;
   }
 
   .filterSelect {
     width: 100%;
-    height: 44px;
-    font-size: 16px; /* Prevent zoom on iOS */
-    padding: 0 12px;
+    min-height: 44px;
+    font-size: 16px;
     min-width: 0;
   }
 
-  /* Single column grid on mobile */
-  .grid {
-    gap: 12px;
+  .card {
+    touch-action: manipulation;
+  }
+
+  .card:active {
+    transform: scale(0.99);
+    background: var(--brand-50);
   }
 }
