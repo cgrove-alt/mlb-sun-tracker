@@ -17,7 +17,7 @@ const NFLCustomGameSelector: React.FC<NFLCustomGameSelectorProps> = ({
   onGameSelect,
   scheduleFailed = false,
   initialDate = format(new Date(), 'yyyy-MM-dd'),
-  initialTime = format(new Date(), 'HH:mm')
+  initialTime = '13:00'
 }) => {
   const [gameDate, setGameDate] = useState(initialDate);
   const [gameTime, setGameTime] = useState(initialTime);
@@ -40,7 +40,7 @@ const NFLCustomGameSelector: React.FC<NFLCustomGameSelectorProps> = ({
   return (
     <div className="nfl-custom-game-selector">
       <div className="custom-game-header">
-        <h3>🏈 Select Game Date & Time</h3>
+        <h3>🏈 Select Game Date &amp; Time</h3>
         <p>
           {scheduleFailed
             ? 'NFL schedule data is currently unavailable.'
@@ -59,7 +59,6 @@ const NFLCustomGameSelector: React.FC<NFLCustomGameSelectorProps> = ({
               value={gameDate}
               onChange={(e) => setGameDate(e.target.value)}
               className="date-input"
-              min={format(new Date(), 'yyyy-MM-dd')}
             />
           </div>
 
@@ -81,12 +80,13 @@ const NFLCustomGameSelector: React.FC<NFLCustomGameSelectorProps> = ({
           </p>
           {isDate && (
             <p>
-              <strong>Selected:</strong> {format(selected, 'EEEE, MMMM d, yyyy')} at {gameTime}
+              <strong>Selected:</strong> {format(selected, 'EEEE, MMMM d, yyyy')} at {format(selected, 'h:mm a')}
             </p>
           )}
         </div>
 
         <button
+          type="button"
           onClick={handleApply}
           className="apply-button"
           disabled={!isDate || !selectedVenue}

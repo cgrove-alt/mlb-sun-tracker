@@ -21,14 +21,14 @@ export const ModernButton: React.FC<ModernButtonProps> = ({
   disabled,
   ...props
 }) => {
-  const baseClasses = 'inline-flex items-center justify-center font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
-  
+  const baseClasses = 'inline-flex items-center justify-center font-semibold transition-colors transition-shadow duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+
   const variantClasses = {
-    primary: 'bg-gradient-to-r from-primary-500 to-primary-600 text-white hover:from-primary-600 hover:to-primary-700 focus:ring-primary-500 shadow-lg hover:shadow-xl',
-    secondary: 'bg-white text-ink-700 border-2 border-ink-200 hover:bg-ink-50 focus:ring-ink-500',
-    ghost: 'bg-transparent text-ink-600 hover:bg-ink-100 focus:ring-ink-400',
-    danger: 'bg-gradient-to-r from-red-500 to-red-600 text-white hover:from-red-600 hover:to-red-700 focus:ring-red-500 shadow-lg hover:shadow-xl',
-    success: 'bg-gradient-to-r from-green-500 to-green-600 text-white hover:from-green-600 hover:to-green-700 focus:ring-green-500 shadow-lg hover:shadow-xl'
+    primary: 'bg-gradient-to-r from-primary-600 to-primary-700 text-white hover:from-primary-700 hover:to-primary-800 focus-visible:ring-primary-600 shadow-lg hover:shadow-xl',
+    secondary: 'bg-white text-ink-700 border-2 border-ink-200 hover:bg-ink-50 focus-visible:ring-ink-600',
+    ghost: 'bg-transparent text-ink-700 hover:bg-ink-100 focus-visible:ring-ink-500',
+    danger: 'bg-gradient-to-r from-red-600 to-red-700 text-white hover:from-red-700 hover:to-red-800 focus-visible:ring-red-600 shadow-lg hover:shadow-xl',
+    success: 'bg-gradient-to-r from-green-700 to-green-800 text-white hover:from-green-800 hover:to-green-900 focus-visible:ring-green-700 shadow-lg hover:shadow-xl'
   };
   
   const sizeClasses = {

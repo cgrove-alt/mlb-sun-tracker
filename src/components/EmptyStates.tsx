@@ -8,13 +8,15 @@ interface EmptyStateProps {
   title?: string;
   message?: string;
   action?: React.ReactNode;
+  league?: string;
 }
 
 export const EmptyState: React.FC<EmptyStateProps> = ({
   type,
   title,
   message,
-  action
+  action,
+  league
 }) => {
   const getEmptyStateContent = () => {
     switch (type) {
@@ -26,7 +28,9 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         };
       case 'no-game':
         return {
-          icon: <BaseballIcon size={48} color="#9ca3af" />,
+          icon: league === 'NFL'
+            ? <span aria-hidden="true" style={{ fontSize: 44, lineHeight: 1 }}>🏈</span>
+            : <BaseballIcon size={48} color="#9ca3af" />,
           title: title || 'Select a Game or Time',
           message: message || 'Choose a game time to see where the sun and shade will be.'
         };

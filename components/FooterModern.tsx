@@ -10,10 +10,10 @@ const FooterModern: React.FC = () => {
   return (
     <footer id="footer" className="mt-auto border-t border-ink-200 bg-white" role="contentinfo">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
           {/* Brand Section */}
           <div>
-            <h3 className="text-lg font-bold text-ink-900 mb-2">The Shadium</h3>
+            <p className="text-lg font-bold text-ink-900 mb-2">The Shadium</p>
             <p className="text-sm text-ink-700 mb-3">
               Find the shade for your game at {VENUE_COUNT} MLB, MiLB and NFL venues.
             </p>
@@ -22,46 +22,60 @@ const FooterModern: React.FC = () => {
             </p>
           </div>
 
-          {/* Links Section */}
+          {/* Stadium Hubs */}
           <div>
-            <h4 className="font-semibold text-ink-900 mb-2 text-sm">Quick Links</h4>
+            <p className="font-semibold text-ink-900 mb-2 text-sm">Stadiums &amp; Finder</p>
+            <ul className="space-y-1.5">
+              <li><Link href="/seats-shade-finder" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Full Shade Finder</Link></li>
+              <li><Link href="/league/mlb" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">MLB Ballparks</Link></li>
+              <li><Link href="/league/nfl" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">NFL Stadiums</Link></li>
+              <li><Link href="/league/milb" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">MiLB Parks</Link></li>
+              <li><Link href="/stadiums" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">All Stadiums</Link></li>
+            </ul>
+          </div>
+
+          {/* Guides & Info */}
+          <div>
+            <p className="font-semibold text-ink-900 mb-2 text-sm">Quick Links</p>
             <div className="grid grid-cols-2 gap-x-4">
               <ul className="space-y-1.5">
-                <li><Link href="/guide" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">Shade Guide</Link></li>
-                <li><Link href="/stadiums" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">All Stadiums</Link></li>
-                <li><Link href="/how-it-works" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">How It Works</Link></li>
-                <li><Link href="/faq" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">FAQ</Link></li>
-                <li><Link href="/contact" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">Contact</Link></li>
+                <li><Link href="/guide" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Shade Guides</Link></li>
+                <li><Link href="/blog" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Blog</Link></li>
+                <li><Link href="/how-it-works" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">How It Works</Link></li>
+                <li><Link href="/faq" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">FAQ</Link></li>
+                <li><Link href="/attributions" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Attributions</Link></li>
               </ul>
               <ul className="space-y-1.5">
-                <li><Link href="/terms" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">Terms</Link></li>
-                <li><Link href="/privacy" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">Privacy</Link></li>
-                <li><Link href="/cookies" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">Cookies</Link></li>
-                <li><Link href="/accessibility" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">Accessibility</Link></li>
+                <li><Link href="/contact" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Contact</Link></li>
+                <li><Link href="/terms" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Terms</Link></li>
+                <li><Link href="/privacy" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Privacy</Link></li>
+                <li><Link href="/cookies" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Cookies</Link></li>
+                <li><Link href="/accessibility" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">Accessibility</Link></li>
               </ul>
             </div>
           </div>
 
           {/* Privacy Section */}
           <div>
-            <h4 className="font-semibold text-ink-900 mb-2 text-sm">Privacy Options</h4>
+            <p className="font-semibold text-ink-900 mb-2 text-sm">Privacy Options</p>
             <ul className="space-y-1.5">
               <li>
-                <Link href="/privacy#california" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">
+                <Link href="/privacy#california" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">
                   California Privacy Rights
                 </Link>
               </li>
               <li>
-                <Link href="/privacy#gdpr" className="text-sm text-ink-700 hover:text-primary-600 transition-colors">
+                <Link href="/privacy#gdpr" className="text-sm text-ink-700 hover:text-primary-700 transition-colors">
                   EU Privacy Rights
                 </Link>
               </li>
               <li>
                 <button
-                  className="text-sm text-ink-700 hover:text-primary-600 text-left transition-colors"
+                  type="button"
+                  className="text-sm text-ink-700 hover:text-primary-700 text-left transition-colors"
                   onClick={() => {
-                    if (typeof window !== 'undefined' && (window as any).showCookiePreferences) {
-                      (window as any).showCookiePreferences();
+                    if (typeof window !== 'undefined' && (window as unknown as { showCookiePreferences?: () => void }).showCookiePreferences) {
+                      (window as unknown as { showCookiePreferences: () => void }).showCookiePreferences();
                     }
                   }}
                 >
@@ -69,7 +83,7 @@ const FooterModern: React.FC = () => {
                 </button>
               </li>
               <li>
-                <Link href="/do-not-sell" className="text-xs text-ink-600 hover:text-primary-500">
+                <Link href="/do-not-sell" className="text-xs text-ink-600 hover:text-primary-700">
                   Do Not Sell My Info
                 </Link>
               </li>

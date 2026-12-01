@@ -68,7 +68,7 @@
 .mobile-main {
   flex: 1;
   padding: var(--space-3);
-  padding-top: calc(4rem + var(--space-3));
+  padding-top: var(--space-3);
   padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom));
   position: relative;
   z-index: 1;
@@ -176,7 +176,7 @@
 /* Sun Information Banner */
 .mobile-sun-banner {
   position: sticky;
-  top: 0;
+  top: var(--site-header-height, 64px);
   z-index: var(--z-fixed);
   background: linear-gradient(135deg, #fffbf0, #fff5e6);
   border-bottom: 1px solid #ffe4cc;
@@ -439,7 +439,6 @@
 @media screen and (max-width: 479px) {
   .mobile-main {
     padding: clamp(0.5rem, 3vw, 1rem);
-    padding-top: calc(4rem + clamp(0.5rem, 3vw, 1rem));
   }
   
   .mobile-content {
@@ -463,7 +462,6 @@
 @media screen and (min-width: 768px) {
   .mobile-main {
     padding: var(--space-6);
-    padding-top: calc(4rem + var(--space-6));
   }
   
   .mobile-section {

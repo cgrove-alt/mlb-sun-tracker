@@ -24,7 +24,7 @@ afterEach(() => jest.restoreAllMocks());
 
 describe('the NFL date form', () => {
   it('gives the kickoff in the stadium\'s own time', () => {
-    expect(screen.getByText(/Sunday, December 20, 2026 at 13:00/)).toBeTruthy();
+    expect(screen.getByText(/Sunday, December 20, 2026 at 1:00 PM/)).toBeTruthy();
     fireEvent.click(button());
     expect(picked).toHaveBeenCalledWith(null, new Date('2026-12-20T19:00:00Z'));
   });
@@ -39,7 +39,7 @@ describe('the NFL date form', () => {
     expect(screen.queryByText('Selected:')).toBeNull();
     expect(button().disabled).toBe(true);
     type(id, complete);
-    expect(screen.getByText(/Sunday, December 20, 2026 at 13:00/)).toBeTruthy();
+    expect(screen.getByText(/Sunday, December 20, 2026 at 1:00 PM/)).toBeTruthy();
     fireEvent.click(button());
     expect(picked).toHaveBeenCalledWith(null, new Date('2026-12-20T19:00:00Z'));
   });
