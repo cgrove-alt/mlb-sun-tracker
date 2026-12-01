@@ -193,8 +193,10 @@
     min-height: 100%;
   }
   
-  /* Links and clickable elements */
-  a,
+  /* Links and clickable elements. Not a link inside a paragraph: as an
+     inline-flex box it can't wrap with its sentence, and the padding pushes
+     the words around it apart. */
+  a:not(p a),
   .clickable,
   [role="link"] {
     position: relative;
