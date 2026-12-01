@@ -1,6 +1,7 @@
 // Server component: the venue page's static content (header, SSR shade
-// summary table by start time, monthly sun heights, tips, FAQ). The interactive
-// game picker / map is a client component that loads the park's live schedule.
+// summary table by start time, pure-CSS seasonal sun-angle bar chart, SVG tips,
+// amenities, and hairline FAQs). The interactive game picker / architectural
+// bowl map is a client component that loads the park's live schedule.
 import React from 'react';
 import Link from 'next/link';
 import { Stadium } from '../../../src/data/stadiums';
@@ -12,6 +13,17 @@ import ShadeFinder from '../../../src/components/ShadeFinder/ShadeFinder';
 import { finderParks } from '../../../src/components/ShadeFinder/finderParks';
 import { buildSeasonalShadeCopy } from '../../../src/utils/seasonalShade';
 import { stadiumHistories } from '../../../src/data/stadiumDetails';
+import {
+  ArrowRightIcon,
+  CapIcon,
+  DropletIcon,
+  HelpCircleIcon,
+  HomeIcon,
+  ShieldCheckIcon,
+  SunIcon,
+  UmbrellaIcon,
+  WindIcon,
+} from '../../../src/components/Icons';
 import type { MlbSsrShadeSummary, StadiumFaqItem } from './mlbShadeSummary';
 import styles from './StadiumPageSSR.module.css';
 
@@ -22,6 +34,13 @@ interface StadiumPageSSRProps {
   guide: unknown;
   shadeSummary: MlbSsrShadeSummary;
   faqs: StadiumFaqItem[];
+}
+
+function confidenceBadgeClass(label: string): string {
+  const lower = label.toLowerCase();
+  if (lower.includes('high')) return styles.confHigh;
+  if (lower.includes('med')) return styles.confMed;
+  return styles.confLow;
 }
 
 export default function StadiumPageSSR({
@@ -55,6 +74,9 @@ export default function StadiumPageSSR({
     },
   };
 
+  const sunscreenCount = amenities?.amenities.filter((a) => a.type === 'sunscreen_kiosk').length ?? 0;
+  const familyAreas = amenities?.amenities.filter((a) => a.type === 'family_area') ?? [];
+
   return (
     <div className={styles.stadiumSsrPage}>
       <section className={styles.stadiumHero}>
@@ -66,20 +88,22 @@ export default function StadiumPageSSR({
       {/* Interactive game-by-game shade map */}
       <section className={styles.section} aria-labelledby="game-shade-title">
         <div className={styles.container}>
-          <h2 id="game-shade-title">Shade for your game</h2>
-          <p>
-            {isDome
-              ? `${stadium.name} has a fixed roof, so every seat is out of the sun. Pick a game to check any section.`
-              : 'Pick your game to see every section in sun or shade, inning by inning. Tap a section on the map, or search for yours.'}
-          </p>
+          <div className={styles.sectionHeader}>
+            <h2 id="game-shade-title" className={styles.sectionTitle}>Shade for your game</h2>
+            <p className={styles.sectionLead}>
+              {isDome
+                ? `${stadium.name} has a fixed roof, so every seat is out of the sun. Pick a game to check any section.`
+                : 'Pick your game to see every section in sun or shade, inning by inning. Tap a section on the map, or search for yours.'}
+            </p>
+          </div>
+          <ShadeFinder parks={finderParks(stadium.id)} lockedStadiumId={stadium.id} />
         </div>
-        <ShadeFinder parks={finderParks(stadium.id)} lockedStadiumId={stadium.id} />
       </section>
 
       {/* Pure server-rendered answer-first shade summary & table for crawlers and quick skimmers */}
       <section className={styles.section} aria-labelledby="ssr-shade-summary-title">
         <div className={styles.container}>
-          <h2 id="ssr-shade-summary-title">
+          <h2 id="ssr-shade-summary-title" className={styles.sectionTitle}>
             Shaded seats at {stadium.name} by game start time
           </h2>
           <div className={styles.summaryCard}>
@@ -97,11 +121,15 @@ export default function StadiumPageSSR({
                 <tbody>
                   {shadeSummary.windows.map((row) => (
                     <tr key={row.firstPitchLocal}>
-                      <th scope="row">
+                      <th scope="row" className={styles.timeCell}>
                         {row.label} ({row.firstPitchLocal})
                       </th>
                       <td>{row.shadedSummary}</td>
-                      <td>{row.confidenceLabel}</td>
+                      <td>
+                        <span className={`${styles.confPill} ${confidenceBadgeClass(row.confidenceLabel)}`}>
+                          {row.confidenceLabel}
+                        </span>
+                      </td>
                       <td>{row.sunExposedSummary}</td>
                     </tr>
                   ))}
@@ -118,116 +146,189 @@ export default function StadiumPageSSR({
         </div>
       </section>
 
-      <section className={styles.section}>
+      {/* Pure-CSS Seasonal Sun-Angle Visual Bar Chart */}
+      <section className={styles.section} aria-labelledby="seasonal-sun-title">
         <div className={styles.container}>
-          <h2>How High the Sun Gets</h2>
+          <h2 id="seasonal-sun-title" className={styles.sectionTitle}>How High the Sun Gets</h2>
           {isDome ? (
-            <p>{stadium.name} has a fixed roof and is climate-controlled, so the time of year doesn&apos;t change anything: every seat is out of the sun all season.</p>
+            <div className={styles.panelCard}>
+              <p className={styles.domeNote}>
+                {stadium.name} has a fixed roof and is climate-controlled, so the time of year doesn&apos;t change anything:
+                every seat is out of the sun all season.
+              </p>
+            </div>
           ) : (
-            <>
-              <p>The higher the sun, the less shade the stands throw. Midday sun height at {stadium.name} by month:</p>
-              <div className={styles.monthsGrid}>
-                {months.map((month) => (
-                  <div key={month.num} className={styles.monthCard}>
-                    <h3>{month.name}</h3>
-                    <p className={styles.monthPattern}>{month.pattern}</p>
-                    <div className={styles.monthRecommendations}>
-                      <h4>Peak sun angle:</h4>
-                      <ul>
-                        <li>{Math.round(month.peakAltitudeDeg)}° above the horizon at midday</li>
-                      </ul>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
+            <div className={styles.panelCard}>
+              <p className={styles.panelIntro}>
+                The higher the sun, the less shade the stands throw. Peak midday sun altitude at {stadium.name} by month:
+              </p>
+              <ol className={styles.sunChartList} aria-label={`Monthly peak midday sun angle at ${stadium.name}`}>
+                {months.map((month) => {
+                  const deg = Math.round(month.peakAltitudeDeg);
+                  const pct = Math.min(100, Math.max(8, (month.peakAltitudeDeg / 90) * 100));
+                  return (
+                    <li key={month.num} className={styles.sunChartRow}>
+                      <div className={styles.sunChartMain}>
+                        <span className={styles.sunMonthName}>{month.name}</span>
+                        <div className={styles.sunBarTrack} aria-hidden="true">
+                          <div
+                            className={styles.sunBarFill}
+                            style={{ width: `${pct.toFixed(1)}%` }}
+                          />
+                        </div>
+                        <span className={styles.sunDegValue} aria-label={`${deg} degrees above the horizon at midday`}>
+                          {deg}°
+                        </span>
+                      </div>
+                      <p className={styles.sunMonthInsight}>{month.pattern}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           )}
         </div>
       </section>
 
-      <section className={styles.section}>
+      {/* SVG Sun Protection Tip Grid */}
+      <section className={styles.section} aria-labelledby="sun-tips-title">
         <div className={styles.container}>
-          <h2>Sun Protection Tips for {stadium.name}</h2>
+          <h2 id="sun-tips-title" className={styles.sectionTitle}>Sun Protection Tips for {stadium.name}</h2>
           <div className={styles.tipsGrid}>
-            <div className={styles.tipCard}>
-              <h3>☀️ Peak Sun Hours</h3>
+            <article className={styles.tipCard}>
+              <div className={styles.tipHeader}>
+                <span className={`${styles.tipIconBadge} ${styles.tipBadgeSun}`} aria-hidden="true">
+                  <SunIcon size={18} />
+                </span>
+                <h3>Peak Sun Hours</h3>
+              </div>
               <p>The sun is strongest between 11 AM and 4 PM. Day games at {stadium.name} get the most sun during these hours.</p>
-            </div>
-            <div className={styles.tipCard}>
-              <h3>🧴 Sunscreen Stations</h3>
+            </article>
+
+            <article className={styles.tipCard}>
+              <div className={styles.tipHeader}>
+                <span className={`${styles.tipIconBadge} ${styles.tipBadgeShield}`} aria-hidden="true">
+                  <ShieldCheckIcon size={18} />
+                </span>
+                <h3>Sunscreen Stations</h3>
+              </div>
               <p>
-                {amenities?.amenities.filter((a) => a.type === 'sunscreen_kiosk').length
-                  ? `Free sunscreen available at ${amenities.amenities.filter((a) => a.type === 'sunscreen_kiosk').length} locations`
-                  : 'Bring your own sunscreen - SPF 30+ recommended'}
+                {sunscreenCount
+                  ? `Free sunscreen available at ${sunscreenCount} locations`
+                  : 'Bring your own sunscreen — SPF 30+ recommended'}
               </p>
-            </div>
-            <div className={styles.tipCard}>
-              <h3>🧢 Recommended Gear</h3>
-              <ul>
+            </article>
+
+            <article className={styles.tipCard}>
+              <div className={styles.tipHeader}>
+                <span className={`${styles.tipIconBadge} ${styles.tipBadgeCap}`} aria-hidden="true">
+                  <CapIcon size={18} />
+                </span>
+                <h3>Recommended Gear</h3>
+              </div>
+              <ul className={styles.tipList}>
                 <li>Wide-brimmed hat or cap with neck protection</li>
                 <li>Sunglasses with UV protection</li>
                 <li>Light-colored, loose-fitting clothing</li>
                 <li>Portable shade umbrella (check stadium policy)</li>
               </ul>
-            </div>
-            <div className={styles.tipCard}>
-              <h3>💧 Stay Hydrated</h3>
+            </article>
+
+            <article className={styles.tipCard}>
+              <div className={styles.tipHeader}>
+                <span className={`${styles.tipIconBadge} ${styles.tipBadgeWater}`} aria-hidden="true">
+                  <DropletIcon size={18} />
+                </span>
+                <h3>Stay Hydrated</h3>
+              </div>
               <p>Drink water regularly, especially during day games. {stadium.name} has water fountains on each level.</p>
-            </div>
+            </article>
           </div>
         </div>
       </section>
 
       {amenities && (
-        <section className={styles.section}>
+        <section className={styles.section} aria-labelledby="amenities-title">
           <div className={styles.container}>
-            <h2>Shade-Related Amenities</h2>
+            <h2 id="amenities-title" className={styles.sectionTitle}>Shade-Related Amenities</h2>
             <div className={styles.amenitiesGrid}>
               <div className={styles.amenityCategory}>
-                <h3>Covered Concourse Areas</h3>
+                <div className={styles.tipHeader}>
+                  <span className={`${styles.tipIconBadge} ${styles.tipBadgeShield}`} aria-hidden="true">
+                    <UmbrellaIcon size={18} />
+                  </span>
+                  <h3>Covered Concourse Areas</h3>
+                </div>
                 <p>Concourse coverage and access can vary. Check the club&apos;s official venue guide for current shelter and access information.</p>
               </div>
+
               <div className={styles.amenityCategory}>
-                <h3>Indoor Spaces</h3>
-                <ul>
+                <div className={styles.tipHeader}>
+                  <span className={`${styles.tipIconBadge} ${styles.tipBadgeCap}`} aria-hidden="true">
+                    <WindIcon size={18} />
+                  </span>
+                  <h3>Indoor Spaces</h3>
+                </div>
+                <ul className={styles.amenityList}>
                   <li>Club lounges with AC (Club level ticket required)</li>
                   <li>Team stores and restaurants</li>
                   <li>First aid stations with cooling areas</li>
                 </ul>
               </div>
+
               <div className={styles.amenityCategory}>
-                <h3>Family Areas</h3>
-                {amenities.amenities.filter((a) => a.type === 'family_area').map((area) => (
-                  <div key={area.id}>
-                    <p>{area.name} - Level {area.level}</p>
-                  </div>
-                ))}
+                <div className={styles.tipHeader}>
+                  <span className={`${styles.tipIconBadge} ${styles.tipBadgeWater}`} aria-hidden="true">
+                    <HomeIcon size={18} />
+                  </span>
+                  <h3>Family Areas</h3>
+                </div>
+                {familyAreas.length > 0 ? (
+                  <ul className={styles.amenityList}>
+                    {familyAreas.map((area) => (
+                      <li key={area.id}>
+                        {area.name} — Level {area.level}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>Check guest services on the main concourse for family nursing rooms and shaded quiet areas.</p>
+                )}
               </div>
             </div>
           </div>
         </section>
       )}
 
+      {/* Refined Editorial Hairline FAQs (verbatim 1:1 with FAQPage JSON-LD) */}
       <section className={styles.section} aria-labelledby="stadium-faq-title">
         <div className={styles.container}>
-          <h2 id="stadium-faq-title">Frequently Asked Questions</h2>
-          {faqs.map((item) => (
-            <div key={item.question} className={styles.faqItem}>
-              <h3>{item.question}</h3>
-              <p>{item.answer}</p>
-            </div>
-          ))}
+          <h2 id="stadium-faq-title" className={styles.sectionTitle}>Frequently Asked Questions</h2>
+          <div className={styles.faqList}>
+            {faqs.map((item) => (
+              <article key={item.question} className={styles.faqItem}>
+                <h3 className={styles.faqQuestion}>
+                  <HelpCircleIcon size={17} className={styles.faqIcon} />
+                  <span>{item.question}</span>
+                </h3>
+                <p className={styles.faqAnswer}>{item.answer}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className={styles.stadiumCta}>
+      <section className={styles.stadiumCtaWrap}>
         <div className={styles.container}>
-          <h2>More Ballparks</h2>
-          <p>Planning another trip? Every MLB ballpark has the same game-by-game shade map.</p>
-          <div className={styles.ctaButtons}>
-            <Link href="/stadiums" className={`${styles.btn} ${styles.btnSecondary}`}>
-              View All Stadiums
-            </Link>
+          <div className={styles.stadiumCta}>
+            <h2>More Ballparks</h2>
+            <p>Planning another trip? Every MLB ballpark has the same game-by-game shade map.</p>
+            <div className={styles.ctaButtons}>
+              <Link href="/stadiums" className={styles.ctaBtn}>
+                <span>View All Stadiums</span>
+                <ArrowRightIcon size={16} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

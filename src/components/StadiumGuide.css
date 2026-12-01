@@ -1,2046 +1,488 @@
-/* Stadium Guide Styles - Modern CSS Grid Layout */
+/* Comprehensive Stadium Guide — Detoxed Architectural Editorial System
+ * Uses design tokens from src/styles/tokens.css; clean mobile layout with zero overflow.
+ */
 
-/* CSS Custom Properties for consistent spacing */
-:root {
-  --guide-spacing-xs: 4px;
-  --guide-spacing-sm: 8px;
-  --guide-spacing-md: 16px;
-  --guide-spacing-lg: 24px;
-  --guide-spacing-xl: 32px;
-  --guide-spacing-2xl: 48px;
-  --guide-spacing-3xl: 64px;
-  
-  /* Z-index scale */
-  --z-base: 1;
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-overlay: 300;
-  --z-modal: 400;
-  --z-tooltip: 500;
+.stadium-guide,
+.stadium-guide.comprehensive {
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+  color: var(--ink-900, #0B1220);
 }
 
-/* CRITICAL FIX: Force grid layout with maximum specificity */
-div.guide-page.stadium-guide {
-  display: grid !important;
-  grid-template-columns: 1fr !important;
-  grid-auto-rows: auto !important;
-  gap: 1.25rem !important; /* Optimal mobile spacing */
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow-x: hidden !important;
-  position: relative !important;
-  isolation: isolate !important;
-  padding: 1rem !important; /* Ensure minimum padding */
-}
-
-/* Force direct children to behave */
-div.guide-page.stadium-guide > * {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  position: relative !important;
-}
-
-/* Mobile-specific override with ULTRA specificity */
-@media screen and (max-width: 768px) {
-  div.guide-page.stadium-guide {
-    gap: 1.5rem !important; /* Increased gap for better visual separation */
-    padding: 1rem 1rem 2rem 1rem !important; /* More bottom padding */
-  }
-  
-  /* Ensure all sections respect boundaries */
-  div.guide-page.stadium-guide > header.stadium-header {
-    display: block !important;
-    margin: 0 !important;
-    padding: 1.5rem !important; /* More padding for header */
-    width: 100% !important;
-    box-sizing: border-box !important;
-    min-height: 5rem !important; /* Ensure minimum height for header */
-    background: linear-gradient(135deg, #ffffff, #f8fafc) !important;
-  }
-  
-  div.guide-page.stadium-guide > section.quick-facts {
-    display: block !important;
-    margin: 0 !important;
-    padding: 1.25rem !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  
-  /* Hide breadcrumb on mobile to save space */
-  div.guide-page.stadium-guide > .breadcrumb {
-    display: none !important;
-  }
-}
-
-/* Ensure proper box-sizing for all stadium guide elements */
 .stadium-guide *,
-.stadium-guide-wrapper *,
-.guide-section *,
-.guide-page * {
+.guide-section * {
   box-sizing: border-box;
 }
 
-/* Shade Result Banner Styles */
-.shade-result-banner {
-  background: white;
-  border-bottom: 2px solid #e0e0e0;
-  position: fixed;
-  top: 120px; /* Below nav (60px) + sticky bar (60px) */
-  left: 0;
-  right: 0;
-  width: 100%;
-  max-height: calc(100vh - 120px);
-  overflow-y: auto;
-  z-index: 100;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  animation: slideDown 0.3s ease-out;
+/* ===== Guide Section Card ===== */
+.stadium-guide .guide-section {
+  background: var(--paper, #FFFFFF);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-lg, 14px);
+  padding: 1.5rem 1.75rem;
+  margin: 0 0 1.25rem;
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(11, 31, 58, 0.05));
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
-@keyframes slideDown {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.stadium-guide .guide-section:last-child {
+  margin-bottom: 0;
 }
 
-/* Mobile adjustments for shade result banner */
-@media (max-width: 768px) {
-  .shade-result-banner {
-    top: 60px; /* Just below mobile nav */
-    bottom: auto;
-    max-height: calc(100vh - 60px);
-  }
+.stadium-guide .guide-section h2 {
+  font-family: var(--font-family-display, inherit);
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--brand-900, #0B1F3A);
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--ui-border, #E2E8F0);
 }
 
-.shade-result-banner .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+.stadium-guide .guide-section h3 {
+  font-family: var(--font-family-display, inherit);
+  font-size: clamp(1rem, 1.8vw, 1.175rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-900, #0B1220);
+  margin: 1.25rem 0 0.65rem;
+  line-height: 1.3;
 }
 
-.shade-result-banner .calculating {
+.stadium-guide .guide-section h4 {
+  font-size: 0.9625rem;
+  font-weight: 700;
+  color: var(--brand-900, #0B1F3A);
+  margin: 0.85rem 0 0.4rem;
+  line-height: 1.35;
+}
+
+.stadium-guide .guide-section h5 {
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: var(--brand-700, #15437D);
+  margin: 0 0 0.35rem;
+  line-height: 1.35;
+}
+
+.stadium-guide .guide-section p {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-700, #334155);
+}
+
+.stadium-guide .guide-section p:last-child {
+  margin-bottom: 0;
+}
+
+.stadium-guide .guide-section ul {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.25rem;
+  color: var(--ink-700, #334155);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.stadium-guide .guide-section li {
+  margin-bottom: 0.35rem;
+}
+
+.stadium-guide .guide-section li:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Weather Patterns Grid ===== */
+.stadium-guide .weather-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.875rem;
+}
+
+.stadium-guide .weather-month {
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  padding: 1rem;
+  border-radius: var(--radius-md, 10px);
+  min-width: 0;
+}
+
+.stadium-guide .weather-month h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--brand-900, #0B1F3A);
+}
+
+.stadium-guide .weather-stats {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 20px;
-  color: #1F2937;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.8375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-800, #1B2432);
+  margin-bottom: 0.5rem;
 }
 
-.shade-result-banner .spinner {
-  width: 24px;
-  height: 24px;
-  border: 3px solid rgba(0, 0, 0, 0.1);
-  border-top-color: #2563EB;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.shade-result-banner .shade-result {
-  position: relative;
-  padding: 0;
-}
-
-.shade-result-banner .result-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-  background: linear-gradient(135deg, #E0F2FE, #FEF3C7);
-  border-bottom: 1px solid #e0e0e0;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.shade-result-banner .result-header h2 {
-  margin: 0;
-  font-size: 20px;
-  color: #1F2937;
-  flex: 1;
-}
-
-.shade-result-banner .weather-info {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  margin-right: 16px;
-  font-size: 14px;
-  color: #6B7280;
-}
-
-.shade-result-banner .weather-info span {
-  display: flex;
+.stadium-guide .weather-stats span {
+  display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
-.shade-result-banner .result-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.shade-result-banner .result-card {
-  background: white;
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.shade-result-banner .result-card h3 {
-  margin: 0 0 8px 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: #1F2937;
-}
-
-.shade-result-banner .result-card p {
-  margin: 4px 0;
-  color: #6B7280;
-}
-
-.shade-result-banner .close-button {
-  background: white;
-  border: 1px solid #E5E7EB;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
+.stadium-guide .weather-stats svg {
+  color: var(--brand-600, #1D569E);
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 18px;
-  color: #6B7280;
-  transition: all 0.2s;
 }
 
-.shade-result-banner .close-button:hover {
-  background: #F9FAFB;
-  color: #1F2937;
-}
-.stadium-guide-wrapper {
-  max-width: 90rem;
-  margin: 0 auto;
-  padding: var(--guide-spacing-lg) 5%;
-  padding-top: calc(60px + var(--guide-spacing-lg)); /* Account for fixed nav */
-  display: flex;
-  gap: var(--guide-spacing-lg);
-  position: relative;
-  /* Removed background - let comprehensive guide handle its own background */
-  min-height: 100vh;
-  container-type: inline-size;
-  container-name: guide-wrapper;
+.stadium-guide .conditions {
+  font-size: 0.8375rem;
+  color: var(--ink-600, #475569);
+  line-height: 1.45;
+  margin: 0;
 }
 
-.stadium-guide {
-  flex: 1;
-  max-width: 60rem; /* ~800px for optimal readability */
-  padding-top: var(--guide-spacing-md);
-  container-type: inline-size;
-  container-name: stadium-guide;
-  margin: 0 auto; /* Center content */
+/* ===== Premium Clubs ===== */
+.stadium-guide .premium-seating .clubs {
+  margin-top: 0.75rem;
 }
 
-/* Content container for optimal readability */
-.stadium-guide-content {
-  max-width: 60rem; /* ~800px - optimal for ~70 character lines */
-  margin: 0 auto;
-  padding: 0 1rem;
-  width: 100%;
+.stadium-guide .club-info {
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md, 10px);
+  margin-bottom: 0.85rem;
 }
 
-/* Responsive behavior for content width */
-@media (min-width: 1024px) {
-  /* Desktop: enforce max-width for readability */
-  .stadium-guide-content,
-  .history-content,
-  .shade-evolution,
-  .renovations,
-  .fun-facts,
-  .tip {
-    max-width: 60rem;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  /* Tablet: slightly wider content */
-  .stadium-guide-content,
-  .history-content,
-  .shade-evolution,
-  .renovations,
-  .fun-facts,
-  .tip {
-    max-width: 90%;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-@media (max-width: 767px) {
-  /* Mobile: full width */
-  .stadium-guide-content,
-  .history-content,
-  .shade-evolution,
-  .renovations,
-  .fun-facts,
-  .tip {
-    max-width: 100%;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-/* Modern Grid Layout for Guide Pages - High Specificity Fix */
-.guide-page.stadium-guide {
-  display: grid !important;
-  grid-template-columns: 1fr !important;
-  gap: 2rem !important; /* Fixed gap instead of variable */
-  width: 100% !important;
-  container-type: inline-size;
-  container-name: guide-page;
-  position: relative;
-  isolation: isolate;
-}
-
-/* Force all direct children to respect grid */
-.guide-page.stadium-guide > * {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  position: relative;
-  z-index: auto;
-}
-
-/* Mobile-specific layout fixes - Maximum specificity */
-@media (max-width: 768px) {
-  .guide-page.stadium-guide {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 1.5rem !important; /* Explicit mobile gap */
-    padding: 0 1rem !important;
-    width: 100% !important;
-    overflow-x: hidden !important;
-    min-height: auto !important;
-  }
-  
-  .guide-page.stadium-guide > * {
-    grid-column: 1 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-  
-  /* Force proper spacing for sections */
-  .guide-page.stadium-guide > section,
-  .guide-page.stadium-guide > header,
-  .guide-page.stadium-guide > nav {
-    margin: 0 !important;
-    position: relative !important;
-    display: block !important;
-    width: 100% !important;
-  }
-  
-  /* Ensure breadcrumb doesn't interfere */
-  .guide-page.stadium-guide > .breadcrumb {
-    margin-bottom: 0 !important;
-  }
-}
-
-/* Ensure comprehensive guides that aren't in wrapper still have proper padding */
-.stadium-guide:not(.comprehensive) {
-  padding-top: var(--guide-spacing-md);
-}
-
-@media (max-width: 1024px) {
-  .stadium-guide-wrapper {
-    display: block;
-    padding: var(--guide-spacing-md) 3%;
-    padding-top: calc(60px + var(--guide-spacing-md));
-  }
-  
-  .stadium-guide {
-    max-width: 100%;
-    padding-top: var(--guide-spacing-sm);
-  }
-}
-
-/* Breadcrumb Navigation */
-/* Base breadcrumb styles - now handled by StadiumHeader module */
-.breadcrumb {
-  /* Styles moved to StadiumHeader.module.css */
-}
-
-/* Stadium Header - Grid Item with Explicit Spacing */
-.guide-page.stadium-guide .stadium-header {
-  background: linear-gradient(135deg, #ffffff, #f8fafc);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  overflow: visible;
-  word-wrap: break-word;
-  container-type: inline-size;
-  container-name: stadium-header;
-  isolation: isolate;
-  margin: 0 !important; /* Grid gap handles spacing */
-  position: relative;
-  z-index: 1;
-  border: 1px solid #e2e8f0;
-}
-
-@media (max-width: 768px) {
-  .guide-page.stadium-guide .stadium-header {
-    padding: 1rem !important;
-    margin: 0 !important;
-    width: 100% !important;
-    display: block !important;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  }
-}
-
-/* Title styles removed - handled by StadiumHeader module CSS */
-
-.stadium-subtitle {
-  font-size: clamp(0.875rem, 2.5vw, 1.125rem);
-  color: var(--color-ink-700, #666);
-  margin-bottom: 0.75rem;
-  display: block !important; /* Force display */
-  line-height: 1.4;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-.guide-page.stadium-guide .stadium-meta {
-  display: flex !important; /* Force display */
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--color-ink-700, #666);
-  margin-top: 0.5rem;
+.stadium-guide .club-info:last-child {
   margin-bottom: 0;
-  width: 100%;
-  position: relative;
-  visibility: visible !important;
-  opacity: 1 !important;
 }
 
-.stadium-meta > span {
+/* ===== Tips Grid (Seating & Game Day) ===== */
+.stadium-guide .tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.875rem;
+}
+
+.stadium-guide .tip-card,
+.stadium-guide .gameday-tip {
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-left: 3.5px solid var(--accent-700, #15437D);
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md, 10px);
+  min-width: 0;
+}
+
+.stadium-guide .tip-card.shade,
+.stadium-guide .gameday-tip.shade,
+.stadium-guide .gameday-tip.weather {
+  border-left-color: var(--sun-600, #D97706);
+}
+
+.stadium-guide .tip-card.view,
+.stadium-guide .gameday-tip.arrival {
+  border-left-color: var(--success, #047857);
+}
+
+.stadium-guide .tip-card.value,
+.stadium-guide .gameday-tip.departure {
+  border-left-color: var(--info, #0E7490);
+}
+
+.stadium-guide .tip-card-head {
   display: flex;
-  align-items: center;
-  gap: 0.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
-/* CRITICAL: Prevent league-badge from causing overflow */
-.guide-page.stadium-guide .stadium-meta .league-badge,
-.stadium-meta .league-badge {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: fit-content;
+.stadium-guide .tip-card h4,
+.stadium-guide .gameday-tip h3 {
+  margin: 0;
+  font-size: 0.975rem;
+  font-weight: 700;
+  color: var(--ink-900, #0B1220);
+}
+
+.stadium-guide .gameday-tip h3 {
+  margin-bottom: 0.4rem;
+}
+
+.stadium-guide .category-badge {
+  flex-shrink: 0;
+  background: var(--paper, #FFFFFF);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  color: var(--ink-700, #334155);
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 9999px);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ===== Parking Lots ===== */
+.stadium-guide .parking-lots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.875rem;
+}
+
+.stadium-guide .lot-info {
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md, 10px);
+  min-width: 0;
+}
+
+.stadium-guide .lot-info h4 {
+  margin: 0 0 0.45rem;
+}
+
+.stadium-guide .lot-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-700, #334155);
+  margin-bottom: 0.5rem;
+}
+
+.stadium-guide .lot-pill {
   display: inline-flex;
   align-items: center;
-}
-
-/* Mobile-specific meta fixes */
-@media (max-width: 768px) {
-  .guide-page.stadium-guide .stadium-meta > span {
-    display: inline-flex !important; /* Force display */
-    font-size: 0.7rem !important;
-    padding: 3px 8px;
-    background: #f0f4f8;
-    border-radius: 12px;
-    border: 1px solid #e0e7ee;
-    white-space: nowrap;
-    align-items: center;
-    gap: 4px;
-  }
-  
-  /* Ensure all meta items are visible */
-  .guide-page.stadium-guide .stadium-meta .team,
-  .guide-page.stadium-guide .stadium-meta .location,
-  .guide-page.stadium-guide .stadium-meta .league-badge,
-  .guide-page.stadium-guide .stadium-meta .roof-type {
-    display: inline-flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
-}
-
-/* Remove adjacent sibling selectors - grid gap handles spacing */
-.stadium-header + * {
-  /* Grid gap handles spacing now */
-}
-
-/* Small mobile screens - ULTRA HIGH SPECIFICITY FOR H1 */
-@media (max-width: 480px) {
-  .guide-page.stadium-guide {
-    gap: 1.5rem !important; /* Increased gap for better separation */
-    padding: 1rem !important; /* Better padding all around */
-  }
-  
-  .guide-page.stadium-guide .stadium-header {
-    padding: 1.5rem 1.25rem !important; /* More vertical padding for header */
-    margin: 0 !important;
-    border-radius: 12px !important;
-    min-height: 6rem !important; /* Ensure space for title */
-  }
-  
-  .guide-page.stadium-guide .quick-facts {
-    padding: 1.25rem !important;
-    margin: 0 !important;
-    border-radius: 12px !important;
-  }
-  
-  /* H1 mobile override removed - handled by StadiumHeader module CSS */
-  
-  .guide-page.stadium-guide .stadium-subtitle {
-    font-size: 0.9rem !important; /* More readable */
-    margin-bottom: 0.75rem !important;
-    line-height: 1.4 !important;
-    color: #475569 !important;
-    display: block !important;
-    visibility: visible !important;
-  }
-  
-  .guide-page.stadium-guide .stadium-meta {
-    margin-bottom: 0 !important;
-    gap: 0.375rem !important;
-  }
-  
-  .guide-page.stadium-guide .stadium-meta > span {
-    font-size: 0.65rem !important;
-    padding: 2px 6px !important;
-  }
-  
-  .guide-page.stadium-guide .quick-facts h2 {
-    font-size: 1.25rem !important; /* Larger heading */
-    margin-bottom: 0.75rem !important;
-    padding-bottom: 0.5rem !important;
-    display: block !important;
-  }
-  
-  .facts-grid {
-    gap: 0.375rem !important;
-    margin-top: 0.5rem !important;
-  }
-  
-  .fact-card {
-    padding: 0.625rem !important;
-    min-height: 60px !important;
-  }
-  
-  .fact-card h3 {
-    font-size: 0.6rem !important;
-    margin-bottom: 0.125rem !important;
-  }
-  
-  .fact-card p {
-    font-size: 0.9rem !important;
-  }
-}
-
-/* Quick Facts - Enhanced Visual Design with Better Hierarchy */
-.guide-page.stadium-guide .quick-facts {
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  border-radius: 16px;
-  padding: 1.75rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
-  container-type: inline-size;
-  container-name: quick-facts;
-  isolation: isolate;
-  margin: 0 !important; /* Grid gap handles spacing */
-  position: relative;
-  z-index: 1;
-  display: block !important;
-  clear: both !important;
-  border: 2px solid rgba(26, 35, 126, 0.12);
-  overflow: hidden;
-}
-
-/* Add subtle top accent for Quick Facts */
-.guide-page.stadium-guide .quick-facts::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #1a237e 0%, #3949ab 50%, #1a237e 100%);
-  opacity: 0.8;
-}
-
-@media (max-width: 768px) {
-  .guide-page.stadium-guide .quick-facts {
-    padding: 1.5rem !important;
-    margin: 0 !important;
-    width: 100% !important;
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(26, 35, 126, 0.1);
-  }
-  
-  /* Ensure Quick Facts accent bar shows on mobile */
-  .guide-page.stadium-guide .quick-facts::before {
-    display: block !important;
-  }
-}
-
-.guide-page.stadium-guide .quick-facts h2 {
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  font-weight: 800;
-  color: #1a237e;
-  margin: 0.5rem 0 1.25rem 0 !important;
-  padding-bottom: 0.75rem;
-  border-bottom: 3px solid rgba(26, 35, 126, 0.15);
-  display: block;
-  width: 100%;
-  position: relative;
-  letter-spacing: -0.01em;
-  opacity: 1;
-}
-
-.facts-grid {
-  display: grid !important; /* Use grid for better control */
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0.75rem;
-  margin-top: 1rem;
-  width: 100%;
-}
-
-.fact-card {
-  background: linear-gradient(135deg, #f8f9fa, #ffffff);
-  padding: 1rem;
-  border-radius: 12px;
-  text-align: center;
-  border: 1px solid #e9ecef;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-  display: flex !important;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 80px;
-}
-
-.fact-card h3 {
-  font-size: 0.7rem;
-  color: #64748b;
-  margin-bottom: 0.25rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
-  opacity: 0.8;
-}
-
-.fact-card p {
-  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 9999px);
+  font-size: 0.75rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--conf-high-ink, #14532D);
+  background: var(--conf-high-bg, #DCFCE7);
+  border: 1px solid var(--conf-high-border, #BBF7D0);
+}
+
+.stadium-guide .lot-info .tip {
+  font-size: 0.85rem;
+  color: var(--ink-600, #475569);
+  font-style: italic;
   margin: 0;
-  line-height: 1.2;
 }
 
-/* Shade Simulator */
-.shade-simulator {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+/* ===== Typical Game Day Schedule ===== */
+.stadium-guide .schedule ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.45rem;
 }
 
-.shade-simulator h2 {
-  font-size: 1.75rem;
-  color: #1a237e;
-  margin-bottom: 0.5rem;
-}
-
-.shade-simulator > p {
-  color: #6c757d;
-  margin-bottom: 1.5rem;
-}
-
-.simulator-controls {
-  display: flex;
-  gap: 2rem;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-}
-
-.control-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.control-group label {
-  font-weight: 600;
-  color: #495057;
-}
-
-.control-group select {
-  padding: 0.75rem 1rem;
-  border: 0.125rem solid #e0e0e0;
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  background: white;
-  cursor: pointer;
-  transition: border-color 0.2s;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3e%3cpath fill='%23495057' d='M6 9L1 4h10z'/%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  padding-right: 2.5rem;
-}
-
-.control-group select:hover {
-  border-color: #2196f3;
-}
-
-.control-group select:focus {
-  outline: none;
-  border-color: #1976d2;
-}
-
-/* Weather Preview */
-.weather-preview {
-  background: #e3f2fd;
-  border: 2px solid #2196f3;
-  border-radius: 8px;
-  padding: 1.5rem;
-}
-
-.weather-preview h3 {
-  font-size: 1.25rem;
-  color: #1a237e;
-  margin-bottom: 1rem;
-}
-
-.weather-stats {
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.weather-stats span {
+.stadium-guide .schedule li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 500;
-  color: #495057;
-}
-
-/* Best Sections */
-.best-sections {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.best-sections h2 {
-  font-size: 1.75rem;
-  color: #1a237e;
-  margin-bottom: 0.5rem;
-}
-
-.best-sections > p {
-  color: #6c757d;
-  margin-bottom: 1.5rem;
-}
-
-.sections-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1rem;
-}
-
-.section-card {
-  background: #f8f9fa;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 1.5rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  transform: none !important;
-}
-
-.section-card:hover {
-  border-color: #2196f3;
-  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.15);
-  transform: none !important;
-}
-
-.section-card h3 {
-  font-size: 1.25rem;
-  color: #1a237e;
-  margin-bottom: 0.75rem;
-}
-
-.section-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.section-details span {
-  padding: 0.25rem 0.75rem;
-  background: white;
-  border-radius: 4px;
-  font-size: 0.875rem;
-  color: #495057;
-}
-
-.section-details .covered {
-  background: #4caf50;
-  color: white;
-}
-
-.section-details .price {
-  background: #1a237e;
-  color: white;
-}
-
-/* Sun Safety */
-.sun-safety {
-  background: #fff9c4;
-  border: 2px solid #fbc02d;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-}
-
-.sun-safety h2 {
-  font-size: 1.75rem;
-  color: #1a237e;
-  margin-bottom: 1.5rem;
-}
-
-.safety-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 1.5rem;
-}
-
-.safety-card {
-  background: white;
-  border-radius: 8px;
-  padding: 1.5rem;
-}
-
-.safety-card h3 {
-  font-size: 1.25rem;
-  color: #f57f17;
-  margin-bottom: 1rem;
-}
-
-.safety-card ul {
+  gap: 8px;
   margin: 0;
-  padding-left: 1.5rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-sm, 6px);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-800, #1B2432);
 }
 
-.safety-card li {
-  margin-bottom: 0.5rem;
-  color: #495057;
+.stadium-guide .schedule svg {
+  color: var(--brand-600, #1D569E);
+  flex-shrink: 0;
 }
 
-/* Family & Accessibility */
-.family-friendly {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+/* ===== Neighborhood Split ===== */
+.stadium-guide .neighborhood-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
 }
 
-.family-friendly h2 {
-  font-size: 1.75rem;
-  color: #1a237e;
-  margin-bottom: 1.5rem;
+.stadium-guide .before-game,
+.stadium-guide .after-game {
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-md, 10px);
+  padding: 1rem 1.2rem;
 }
 
-.amenities-list {
-  margin-bottom: 2rem;
+.stadium-guide .before-game h3,
+.stadium-guide .after-game h3 {
+  margin-top: 0;
 }
 
-.amenities-list h3 {
-  font-size: 1.25rem;
-  color: #495057;
-  margin-bottom: 1rem;
+/* ===== History Timeline & Retired Numbers ===== */
+.stadium-guide .timeline-events {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--ui-border, #E2E8F0);
 }
 
-.amenities-list ul {
-  list-style: none;
-  padding: 0;
-}
-
-.amenities-list li {
-  padding: 0.75rem;
-  background: #f8f9fa;
-  border-radius: 4px;
-  margin-bottom: 0.5rem;
-}
-
-.accessibility-info {
-  background: #e3f2fd;
-  border-radius: 8px;
-  padding: 1.5rem;
-}
-
-.accessibility-info h3 {
-  font-size: 1.25rem;
-  color: #1a237e;
-  margin-bottom: 0.75rem;
-}
-
-/* Stadium History */
-.stadium-history {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.stadium-history h2 {
-  font-size: 1.75rem;
-  color: #1a237e;
-  margin-bottom: 1.5rem;
-}
-
-.history-content {
-  color: #495057;
-  max-width: 60rem;
-  margin: 0 auto;
-}
-
-.opened-date {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #1a237e;
-  margin-bottom: 1.5rem;
-}
-
-.previous-names,
-.shade-evolution,
-.renovations,
-.fun-facts {
-  margin-bottom: 2rem;
-  max-width: 60rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.stadium-history h3 {
-  font-size: 1.125rem;
-  color: #495057;
-  margin-bottom: 1rem;
-  font-weight: 600;
-}
-
-.previous-names ul,
-.fun-facts ul {
-  list-style: none;
-  padding: 0;
-}
-
-.previous-names li,
-.fun-facts li {
-  padding: 0.5rem 0;
-  padding-left: 1.5rem;
+.stadium-guide .timeline-event {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--paper-soft, #F1F5F9);
+  border-radius: var(--radius-sm, 6px);
   position: relative;
 }
 
-.previous-names li::before,
-.fun-facts li::before {
-  content: "•";
-  position: absolute;
-  left: 0;
-  color: #2196f3;
-  font-weight: bold;
+.stadium-guide .timeline-event .year {
+  font-family: var(--font-family-mono, ui-monospace, monospace);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-700, #15437D);
+  min-width: 52px;
+  flex-shrink: 0;
 }
 
-.timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.timeline-item {
-  display: flex;
-  gap: 1rem;
-  padding: 1rem;
-  background: #f8f9fa;
-  border-radius: 8px;
-  border-left: 3px solid #2196f3;
-}
-
-.timeline-item .year {
-  font-weight: 600;
-  color: #1a237e;
-  min-width: 60px;
-}
-
-.timeline-item .feature,
-.timeline-item .description {
-  color: #495057;
+.stadium-guide .timeline-event .event {
+  color: var(--ink-700, #334155);
+  font-size: 0.9rem;
   line-height: 1.5;
 }
 
-/* Pro Tips */
-.pro-tips {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+.stadium-guide .tradition {
+  padding: 0.75rem 1rem;
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-md, 10px);
+  margin-bottom: 0.65rem;
 }
 
-.pro-tips h2 {
-  font-size: 1.75rem;
-  color: #1a237e;
-  margin-bottom: 1.5rem;
+.stadium-guide .tradition h4 {
+  margin: 0 0 0.25rem;
 }
 
-.tips-container {
+.stadium-guide .numbers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
 }
 
-.tip {
-  background: #f8f9fa;
-  padding: 1.5rem;
-  border-radius: 8px;
-  border-left: 4px solid #2196f3;
-  max-width: 60rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.tip h3 {
-  font-size: 1.125rem;
-  color: #1a237e;
-  margin-bottom: 0.5rem;
-}
-
-.tip p {
-  color: #495057;
-  margin: 0;
-}
-
-/* SEO Content Section */
-.seo-content {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.seo-content h2 {
-  font-size: 1.875rem;
-  color: #1a237e;
-  margin-bottom: 1.5rem;
-}
-
-.seo-content h3 {
-  font-size: 1.5rem;
-  color: #1a237e;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-}
-
-.seo-content p {
-  line-height: 1.8;
-  color: #495057;
-  margin-bottom: 1rem;
-  max-width: 65ch;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.seo-content ul {
-  list-style: none;
-  padding: 0;
-  margin: 1rem 0;
-}
-
-.seo-content ul li {
-  padding: 0.75rem 0;
-  padding-left: 1.5rem;
-  position: relative;
-  line-height: 1.6;
-  color: #495057;
-}
-
-.seo-content ul li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #4caf50;
-  font-weight: bold;
-}
-
-/* CTA Section */
-.cta-section {
-  background: #1a237e;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
-}
-
-.cta-content {
+.stadium-guide .retired-number {
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  padding: 0.85rem;
+  border-radius: var(--radius-md, 10px);
   text-align: center;
-  max-width: 800px;
-  width: 100%;
 }
 
-.cta-section h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: #F5F7FA;
-  font-weight: 600;
-}
-
-.cta-section p {
-  font-size: 1rem;
-  margin-bottom: 2rem;
-  color: #F5F7FA;
-  line-height: 1.6;
-}
-
-.cta-button {
-  display: inline-block;
-  padding: 1rem 2rem;
-  background: white;
-  color: #1a237e;
-  text-decoration: none;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  font-size: clamp(1rem, 2.5vw, 1.125rem);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-  touch-action: manipulation;
-  transform: none !important;
-}
-
-.cta-button:hover {
-  background: #e3f2fd;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  transform: none !important;
-}
-
-/* Related Content */
-.related-content {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.related-content h2 {
-  font-size: 1.75rem;
-  color: #1a237e;
-  margin-bottom: 1.5rem;
-}
-
-.resources-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 1.5rem;
-}
-
-.resource-card {
+.stadium-guide .retired-number .number {
   display: block;
-  padding: 1.5rem;
-  background: #f8f9fa;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  border: 2px solid transparent;
-  transform: none !important;
+  font-family: var(--font-family-display, inherit);
+  font-size: 1.65rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-900, #0B1F3A);
 }
 
-.resource-card:hover {
-  border-color: #2196f3;
-  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.15);
-  transform: none !important;
+.stadium-guide .retired-number .player {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--ink-800, #1B2432);
+  margin-top: 0.2rem;
 }
 
-.resource-card h3 {
-  font-size: 1.25rem;
-  color: #1a237e;
-  margin-bottom: 0.5rem;
+.stadium-guide .retired-number .year {
+  display: block;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-600, #475569);
 }
 
-.resource-card p {
-  color: #6c757d;
+/* ===== Hairline FAQ Cards ===== */
+.stadium-guide .faq-list {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+  background: var(--paper, #FFFFFF);
+}
+
+.stadium-guide .faq-card {
+  padding: 1rem 1.2rem;
+  border-top: 1px solid var(--ui-border, #E2E8F0);
+}
+
+.stadium-guide .faq-card:first-child {
+  border-top: none;
+}
+
+.stadium-guide .guide-section .faq-question {
+  margin: 0 0 0.45rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand-900, #0B1F3A);
+}
+
+.stadium-guide .faq-icon {
+  color: var(--brand-600, #1D569E);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.stadium-guide .faq-answer {
   margin: 0;
+  padding-left: 25px;
+  font-size: 0.925rem;
+  line-height: 1.6;
+  color: var(--ink-700, #334155);
 }
 
-/* Tablet Responsiveness */
-@media (max-width: 1024px) and (min-width: 769px) {
-  .facts-grid {
-    justify-content: center;
-  }
-  
-  .fact-card {
-    flex: 0 1 calc(50% - 0.75rem);
-    max-width: calc(50% - 0.75rem);
-  }
-}
-
-/* Mobile Responsiveness */
+/* ===== Mobile Responsiveness (zero horizontal overflow 360px-414px) ===== */
 @media (max-width: 768px) {
-  .stadium-guide {
-    padding: 1rem 3%;
-    padding-top: 1.5rem; /* Maintain top padding */
-  }
-  
-  /* Fix overlapping issue on mobile */
-  .guide-page .stadium-header {
-    margin-bottom: 3rem !important; /* Force proper spacing */
-    position: relative;
-    z-index: 2;
-    display: block !important;
-  }
-  
-  .guide-page .quick-facts {
-    margin-top: 3rem !important; /* Force extra space to prevent overlap */
-    position: relative;
-    z-index: 1;
-    display: block !important;
-    clear: both !important;
-  }
-  
-  /* Force vertical stacking on mobile */
-  .guide-page {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .guide-page > * {
-    width: 100%;
-    display: block;
-  }
-  
-  .stadium-guide.comprehensive {
-    padding-top: 4.5rem; /* Account for fixed nav on mobile */
-    padding-left: 3%;
-    padding-right: 3%;
+  .stadium-guide .guide-section {
+    padding: 1.1rem 1rem;
+    border-radius: var(--radius-md, 10px);
+    margin-bottom: 1rem;
   }
 
-  .stadium-header {
-    padding: 1.25rem;
-    border-radius: 0.5rem;
-  }
-
-  /* Stadium header h1 removed - handled by StadiumHeader module CSS */
-
-  .stadium-subtitle {
-    font-size: 1rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .stadium-meta {
-    font-size: 0.75rem;
-    gap: 0.5rem;
-    flex-direction: column;
-  }
-  
-  .guide-section {
-    padding: 1.25rem;
-  }
-  
-  .guide-section:first-child,
-  .stadium-guide.comprehensive > .guide-section:first-of-type {
-    margin-top: 1.5rem; /* Slightly less space on mobile */
-  }
-  
-  .guide-section h2 {
-    font-size: 1.25rem;
-  }
-
-  .quick-facts {
-    padding: 1.25rem;
-    margin-top: 1.5rem; /* Ensure proper spacing on mobile */
-    clear: both; /* Clear any floats */
-  }
-
-  .quick-facts h2 {
-    font-size: 1.25rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.75rem;
-  }
-
-  .facts-grid {
-    grid-template-columns: repeat(2, 1fr) !important; /* 2 columns on mobile */
-    gap: 0.5rem !important;
-  }
-  
-  .fact-card {
-    padding: 0.75rem !important;
-    min-height: 70px;
-  }
-
-  .fact-card h3 {
-    font-size: 0.75rem;
-  }
-
-  .fact-card p {
-    font-size: 1.25rem;
-  }
-
-  .shade-simulator {
-    padding: 1.25rem;
-  }
-
-  .shade-simulator h2 {
-    font-size: 1.25rem;
-  }
-
-  .simulator-controls {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .control-group {
-    width: 100%;
-  }
-
-  .control-group label {
-    font-size: 0.875rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .control-group select {
-    width: 100%;
-    padding: 1rem;
-    font-size: 1rem;
-    min-height: 3rem;
-    touch-action: manipulation;
-  }
-
-  .weather-preview {
-    padding: 1rem;
-  }
-
-  .weather-preview h3 {
-    font-size: 1rem;
-  }
-
-  .weather-stats {
-    gap: 1rem;
-    font-size: 0.875rem;
-  }
-
-  .best-sections {
-    padding: 1.25rem;
-  }
-
-  .best-sections h2 {
-    font-size: 1.25rem;
-  }
-
-  .sections-grid {
-    grid-template-columns: 1fr;
+  .stadium-guide .weather-grid,
+  .stadium-guide .tips-grid,
+  .stadium-guide .parking-lots,
+  .stadium-guide .neighborhood-options {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
   }
 
-  .section-card {
-    padding: 1rem;
+  .stadium-guide .numbers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .section-card h3 {
-    font-size: 1.125rem;
-  }
-
-  .section-details {
-    font-size: 0.75rem;
-  }
-
-  .sun-safety {
-    padding: 1.25rem;
-  }
-
-  .sun-safety h2 {
-    font-size: 1.25rem;
-  }
-
-  .safety-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .safety-card {
-    padding: 1rem;
-  }
-
-  .safety-card h3 {
-    font-size: 1rem;
-  }
-
-  .family-friendly {
-    padding: 1.25rem;
-  }
-
-  .family-friendly h2 {
-    font-size: 1.25rem;
-  }
-
-  .stadium-history {
-    padding: 1.25rem;
-  }
-
-  .stadium-history h2 {
-    font-size: 1.25rem;
-  }
-
-  .opened-date {
-    font-size: 1rem;
-  }
-
-  .timeline-item {
-    padding: 0.75rem;
+  .stadium-guide .timeline-event {
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.2rem;
   }
 
-  .timeline-item .year {
-    font-size: 0.875rem;
-  }
-
-  .pro-tips {
-    padding: 1.25rem;
-  }
-
-  .pro-tips h2 {
-    font-size: 1.25rem;
-  }
-
-  .tips-container {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .tip {
-    padding: 1rem;
-  }
-
-  .tip h3 {
-    font-size: 1rem;
-  }
-
-  .seo-content {
-    padding: 1.25rem;
-  }
-
-  .seo-content h2 {
-    font-size: 1.375rem;
-  }
-
-  .seo-content h3 {
-    font-size: 1.125rem;
-    margin-top: 1.5rem;
-  }
-
-  .seo-content p {
-    font-size: 0.9375rem;
-    line-height: 1.6;
-  }
-
-  .cta-section {
-    padding: 2rem 1.25rem;
-    border-radius: 0.5rem;
-    min-height: 180px;
-  }
-
-  .cta-content {
-    max-width: 100%;
-  }
-
-  .cta-section h2 {
-    font-size: 1.5rem;
-    color: #F5F7FA;
-  }
-
-  .cta-section p {
-    font-size: 1rem;
-    color: #F5F7FA;
-  }
-
-  .cta-button {
-    padding: 0.875rem 1.5rem;
-    font-size: 1rem;
-    width: 100%;
-    max-width: 20rem;
-  }
-
-  .related-content {
-    padding: 1.25rem;
-  }
-
-  .related-content h2 {
-    font-size: 1.25rem;
-  }
-
-  .resources-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .resource-card {
-    padding: 1rem;
-  }
-
-  .resource-card h3 {
-    font-size: 1.125rem;
-  }
-
-  .resource-card p {
-    font-size: 0.875rem;
-  }
-
-  /* Touch-friendly adjustments */
-  a, button, select, .cta-button, .resource-card {
-    touch-action: manipulation;
-  }
-
-  /* Increase tap targets */
-  .breadcrumb a {
-    padding: 0.25rem 0.5rem;
-    margin: -0.25rem -0.5rem;
-  }
-
-  /* Reduce animations on mobile - NO TRANSFORMS */
-  * {
-    animation-duration: 0.2s !important;
-    transition-duration: 0.2s !important;
-    transform: none !important;
-  }
-}
-
-/* Comprehensive Stadium Guide Styles */
-.stadium-guide.comprehensive {
-  background: linear-gradient(to bottom, #f8f9fa, #ffffff);
-  padding: 2rem 1.5rem; /* Add consistent padding all around */
-  min-height: 100vh;
-  box-sizing: border-box;
-  max-width: 1200px; /* Constrain max width for better readability */
-  margin: 0 auto; /* Center the content */
-  overflow-x: hidden; /* Prevent horizontal overflow */
-  border-radius: 8px; /* Add subtle rounding to the container */
-}
-
-/* Breadcrumb in comprehensive guide - now handled by StadiumHeader module */
-.stadium-guide.comprehensive .breadcrumb {
-  /* Styles moved to StadiumHeader.module.css */
-}
-
-/* Typography for Comprehensive Stadium Guide Headers - now handled by StadiumHeader module */
-.stadium-guide.comprehensive .stadium-header {
-  /* Styles moved to StadiumHeader.module.css */
-}
-
-/* Subtitle and meta styles - now handled by StadiumHeader module */
-.stadium-guide.comprehensive .stadium-subtitle,
-.stadium-guide.comprehensive .stadium-meta {
-  /* Styles moved to StadiumHeader.module.css */
-}
-
-.stadium-guide.comprehensive .stadium-meta span {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-}
-
-.stadium-guide.comprehensive h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  color: #1a237e;
-  margin: 0 0 1.5rem 0;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  border-bottom: 2px solid #e8eaf6;
-  padding-bottom: 0.5rem;
-}
-
-.stadium-guide.comprehensive h3 {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
-  font-weight: 600;
-  color: #283593;
-  margin: 1.5rem 0 1rem 0;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
-}
-
-.stadium-guide.comprehensive h4 {
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  font-weight: 600;
-  color: #3949ab;
-  margin: 1rem 0 0.75rem 0;
-  line-height: 1.4;
-}
-
-.stadium-guide.comprehensive h5 {
-  font-size: clamp(0.875rem, 1.25vw, 1.125rem);
-  font-weight: 600;
-  color: #5e35b1;
-  margin: 0.75rem 0 0.5rem 0;
-  line-height: 1.4;
-}
-
-/* Guide Section - Enhanced Visual Hierarchy */
-.guide-section {
-  background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
-  border-radius: 16px;
-  padding: 2rem;
-  margin: var(--guide-spacing-lg, 20px) 0 2.5rem 0; /* POSITIVE top margin to avoid overlap */
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  overflow: hidden; /* Prevent content overflow */
-  word-wrap: break-word; /* Break long words if needed */
-  transition: box-shadow 0.2s ease;
-  position: relative;
-  z-index: 1; /* Below header which is z-index: 2 */
-  transform: none !important;
-}
-
-.guide-section:hover {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.06);
-  transform: none !important;
-}
-
-/* Ensure first section has proper spacing from header */
-.guide-section:first-child,
-.stadium-guide.comprehensive > .guide-section:first-of-type {
-  margin-top: 2rem; /* Increased spacing to prevent overlap with header */
-}
-
-/* General card overlap prevention - NO TRANSFORMS */
-.card,
-.card:first-child,
-.cardFirst,
-.heroOverlap {
-  position: relative;
-  z-index: 1;
-  margin-top: 2rem; /* Consistent spacing between sections */
-  transform: none !important;
-}
-
-/* Override for sections within comprehensive guide */
-.stadium-guide.comprehensive .guide-section h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  color: #1a237e;
-  margin: 0 0 1.5rem 0;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  border-bottom: 2px solid #e8eaf6;
-  padding-bottom: 0.5rem;
-  display: block;
-}
-
-.stadium-guide.comprehensive .guide-section h3 {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
-  font-weight: 600;
-  color: #283593;
-  margin: 1.5rem 0 1rem 0;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
-}
-
-/* Fallback for non-comprehensive guides */
-.guide-section h2 {
-  font-size: clamp(1.25rem, 3vw, 1.75rem); /* Responsive font size */
-  color: #1a237e;
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap; /* Allow wrapping if needed */
-  word-break: normal; /* Prevent breaking words unnecessarily */
-  overflow-wrap: break-word; /* Break only when necessary */
-}
-
-.guide-section h3 {
-  font-size: 1.25rem;
-  color: #495057;
-  margin-top: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-/* Shade Guide Section */
-.shade-by-time .time-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-}
-
-.time-slot {
-  background: #f8f9fa;
-  padding: 1.5rem;
-  border-radius: 8px;
-}
-
-.time-slot h4 {
-  color: #1a237e;
-  margin-bottom: 1rem;
-}
-
-.time-slot ul {
-  list-style: none;
-  padding: 0;
-}
-
-.time-slot li {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid #e9ecef;
-}
-
-.time-slot li:last-child {
-  border-bottom: none;
-}
-
-/* Weather Patterns */
-.weather-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1rem;
-}
-
-.weather-month {
-  background: #f8f9fa;
-  padding: 1rem;
-  border-radius: 8px;
-  transition: box-shadow 0.2s;
-  transform: none !important;
-}
-
-.weather-month:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transform: none !important;
-}
-
-.weather-month h4 {
-  color: #1a237e;
-  margin-bottom: 0.5rem;
-}
-
-.weather-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.875rem;
-  color: #495057;
-  margin-bottom: 0.5rem;
-}
-
-.weather-stats span {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.conditions {
-  font-size: 0.875rem;
-  color: #495057; /* 7.8:1; #6c757d was 4.4:1 on #f8f9fa */
-  margin-bottom: 0.5rem;
-}
-
-.shade-tip {
-  font-size: 0.875rem;
-  color: #1e7e34; /* 4.8:1 on the tip's #fff8e1; #28a745 was 2.9:1 */
-  font-style: italic;
-}
-
-/* Premium Seating */
-.premium-seating .clubs {
-  margin-top: 1rem;
-}
-
-.club-info {
-  background: #f8f9fa;
-  padding: 1.5rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-
-.club-info h5 {
-  color: #1a237e;
-  margin-bottom: 0.5rem;
-}
-
-.club-info p {
-  color: #495057;
-  margin-bottom: 0.5rem;
-}
-
-.club-info ul {
-  list-style: disc;
-  padding-left: 1.5rem;
-}
-
-/* Seating Tips Grid */
-.tips-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
-}
-
-.tip-card {
-  background: #f8f9fa;
-  padding: 1.5rem;
-  border-radius: 8px;
-  position: relative;
-  border-left: 4px solid #2196f3;
-}
-
-.tip-card.shade {
-  border-left-color: #ffc107;
-}
-
-.tip-card.view {
-  border-left-color: #28a745;
-}
-
-.tip-card.value {
-  border-left-color: #17a2b8;
-}
-
-.tip-card.experience {
-  border-left-color: #6610f2;
-}
-
-.tip-card.family {
-  border-left-color: #e83e8c;
-}
-
-.tip-card.accessibility {
-  border-left-color: #fd7e14;
-}
-
-.tip-card h4 {
-  color: #1a237e;
-  margin-bottom: 0.5rem;
-}
-
-.category-badge {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: #e9ecef;
-  color: #495057;
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-}
-
-/* Parking Lots */
-.parking-lots {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
-}
-
-.lot-info {
-  background: #f8f9fa;
-  padding: 1.5rem;
-  border-radius: 8px;
-}
-
-.lot-info h4 {
-  color: #1a237e;
-  margin-bottom: 0.5rem;
-}
-
-.lot-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  font-size: 0.875rem;
-  color: #495057;
-  margin-bottom: 0.5rem;
-}
-
-.lot-info .tip {
-  font-size: 0.875rem;
-  color: #1e7e34; /* 4.9:1 on #f8f9fa; #28a745 was 3.0:1 */
-  font-style: italic;
-}
-
-/* Game Day Tips */
-.gameday-tip {
-  background: #f8f9fa;
-  padding: 1.5rem;
-  border-radius: 8px;
-  border-left: 4px solid #2196f3;
-}
-
-.gameday-tip.arrival {
-  border-left-color: #28a745;
-}
-
-.gameday-tip.shade {
-  border-left-color: #ffc107;
-}
-
-.gameday-tip.food {
-  border-left-color: #dc3545;
-}
-
-.gameday-tip.experience {
-  border-left-color: #6610f2;
-}
-
-.gameday-tip.departure {
-  border-left-color: #17a2b8;
-}
-
-.gameday-tip.weather {
-  border-left-color: #fd7e14;
-}
-
-.gameday-tip.family {
-  border-left-color: #e83e8c;
-}
-
-.gameday-tip h3 {
-  color: #1a237e;
-  margin-bottom: 0.5rem;
-}
-
-.schedule ul {
-  list-style: none; /* each line has a clock */
-}
-
-.schedule svg {
-  display: inline;
-}
-
-/* Timeline */
-.timeline-events {
-  position: relative;
-  padding-left: 2rem;
-}
-
-.timeline-event {
-  display: flex;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  border-left: 2px solid #e9ecef;
-  padding-left: 1.5rem;
-  position: relative;
-}
-
-.timeline-event::before {
-  content: '';
-  position: absolute;
-  left: -6px;
-  top: 50%;
-  margin-top: -5px; /* Half of height for vertical centering */
-  width: 10px;
-  height: 10px;
-  background: #2196f3;
-  border-radius: 50%;
-}
-
-.timeline-event .year {
-  font-weight: 600;
-  color: #1a237e;
-  min-width: 60px;
-}
-
-.timeline-event .event {
-  color: #495057;
-}
-
-/* Retired Numbers */
-.numbers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1rem;
-}
-
-.retired-number {
-  background: #f8f9fa;
-  padding: 1rem;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.retired-number .number {
-  display: block;
-  font-size: 2rem;
-  font-weight: 700;
-  color: #1a237e;
-}
-
-.retired-number .player {
-  display: block;
-  font-weight: 500;
-  color: #495057;
-  margin-top: 0.25rem;
-}
-
-.retired-number .year {
-  display: block;
-  font-size: 0.875rem;
-  color: #6c757d;
-}
-
-.quick-jump {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 0.75rem;
-}
-.quick-jump a {
-  padding: 6px 10px;
-  background: #f3f4f6;
-  border: 1px solid #e5e7eb;
-  border-radius: 999px;
-  font-size: 12px;
-  color: #374151;
-  text-decoration: none;
-}
-.quick-jump a:hover {
-  background: #e5e7eb;
-}
-
-/* ============================================
-   FINAL CRITICAL OVERRIDE - ENSURE H1 VISIBILITY
-   This MUST be last to have maximum specificity
-   ============================================ */
-@media (max-width: 768px) {
-  /* Global h1 overrides removed - handled by StadiumHeader module CSS */
-  
-  /* Ensure header section has enough space */
-  .stadium-header,
-  header.stadium-header {
-    min-height: 6rem !important;
-    padding-top: 1.5rem !important;
-    padding-bottom: 1.5rem !important;
+  .stadium-guide .faq-answer {
+    padding-left: 0;
   }
 }

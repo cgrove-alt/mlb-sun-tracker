@@ -2,16 +2,41 @@ import Link from 'next/link';
 import { EARLY_SEASON_DATE, type FieldSunSide, type KickoffSunSides, type NflGameShade } from '../utils/nflSunSide';
 import type { GameShade } from '../utils/shadeSide';
 import type { UnifiedVenue } from '../data/unifiedVenues';
+import { RoofFixedIcon, ShadeHalfIcon } from './Icons';
 
 const boxStyle = {
-  margin: '1rem auto 1.5rem',
+  display: 'flex',
+  alignItems: 'flex-start',
+  gap: '12px',
+  margin: '1rem auto 1.25rem',
   maxWidth: '1200px',
   padding: '1rem 1.25rem',
-  borderRadius: '0.75rem',
-  borderLeft: '4px solid #2563eb',
-  background: '#eff6ff',
-  color: '#1e3a5f',
+  borderRadius: 'var(--radius-md, 10px)',
+  border: '1px solid var(--brand-100, #E8F1FC)',
+  borderLeft: '4px solid var(--accent-700, #15437D)',
+  background: 'var(--brand-50, #F3F8FE)',
+  color: 'var(--ink-900, #0B1220)',
   lineHeight: 1.6,
+  boxSizing: 'border-box',
+} as const;
+
+const badgeStyle = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '34px',
+  height: '34px',
+  borderRadius: '10px',
+  background: 'var(--brand-100, #E8F1FC)',
+  color: 'var(--accent-700, #15437D)',
+  flexShrink: 0,
+  marginTop: '1px',
+} as const;
+
+const linkStyle = {
+  color: 'var(--brand-700, #15437D)',
+  fontWeight: 600,
+  textDecoration: 'underline',
 } as const;
 
 const endZoneToo = ({ shadedEndZone }: FieldSunSide) =>
@@ -101,6 +126,25 @@ function canopyNote(canopyCoveragePct?: number): string {
   return ` A permanent canopy covers about ${canopyCoveragePct}% of seats, giving extra overhead shade beyond the sideline angle.`;
 }
 
+function AnswerShell({
+  name,
+  isFixed,
+  children,
+}: {
+  name: string;
+  isFixed?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+      <span style={badgeStyle} aria-hidden="true">
+        {isFixed ? <RoofFixedIcon size={18} /> : <ShadeHalfIcon size={18} />}
+      </span>
+      <div style={{ flex: 1, minWidth: 0 }}>{children}</div>
+    </section>
+  );
+}
+
 /**
  * Answer-first shade summary at the top of NFL and MiLB venue pages. The
  * advice comes from the sun's path over the field (`nflSunSide.ts`,
@@ -122,38 +166,38 @@ export function ShadeAnswer({ venue, nflSunSides, nflGame, milbShadeSides = [], 
   if (roof === 'fixed') {
     if (roofTranslucency === 'translucent-open-sides') {
       return (
-        <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+        <AnswerShell name={name} isFixed={true}>
           <p style={{ margin: 0 }}>
             <strong>{name}</strong> has a translucent ETFE canopy with open sides, not an opaque dome.{' '}
             {sunGlareNote ?? 'Overhead sunlight is diffused through the canopy while low afternoon sun can enter directly through the open sides.'}
           </p>
-        </section>
+        </AnswerShell>
       );
     }
     if (roofTranslucency === 'translucent') {
       return (
-        <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+        <AnswerShell name={name} isFixed={true}>
           <p style={{ margin: 0 }}>
             <strong>{name}</strong> has a translucent ETFE roof rather than a solid opaque dome.{' '}
             {sunGlareNote ?? 'Direct sunburn is reduced, but diffused daylight and glass glare still enter the bowl.'}
           </p>
-        </section>
+        </AnswerShell>
       );
     }
     return (
-      <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+      <AnswerShell name={name} isFixed={true}>
         <p style={{ margin: 0 }}>
           <strong>{name}</strong> has a fixed roof, so every seat is out of the sun for the whole
           game, whatever the start time.
         </p>
-      </section>
+      </AnswerShell>
     );
   }
 
   if (venue.league === 'NFL' && nflGame) {
     const opening = `the ${nflGame.time} game on ${nflGame.date}`;
     return (
-      <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+      <AnswerShell name={name}>
         <p style={{ margin: 0 }}>
           {nflGame.side ? (
             <>
@@ -161,7 +205,7 @@ export function ShadeAnswer({ venue, nflSunSides, nflGame, milbShadeSides = [], 
               {kickoffSentence(opening, name, nflGame.side)}
               {canopyNote(canopyCoveragePct)}{' '}
               {nflGame.sunset && <>The sun sets at {nflGame.sunset}. </>}
-              <Link href="/how-it-works" style={{ fontWeight: 600, textDecoration: 'underline' }}>
+              <Link href="/how-it-works" style={linkStyle}>
                 How we work this out
               </Link>
               .
@@ -173,7 +217,7 @@ export function ShadeAnswer({ venue, nflSunSides, nflGame, milbShadeSides = [], 
             </>
           )}
         </p>
-      </section>
+      </AnswerShell>
     );
   }
 
@@ -181,7 +225,7 @@ export function ShadeAnswer({ venue, nflSunSides, nflGame, milbShadeSides = [], 
     // Only reached for a field whose direction we could not measure (a
     // retractable roof that was closed in every aerial photo).
     return (
-      <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+      <AnswerShell name={name}>
         <p style={{ margin: 0 }}>
           {sunGlareNote ? (
             <>With the roof closed, overhead sun at <strong>{name}</strong> is blocked, though {lowerFirst(sunGlareNote)} </>
@@ -191,7 +235,7 @@ export function ShadeAnswer({ venue, nflSunSides, nflGame, milbShadeSides = [], 
           We haven&apos;t been able to measure which way the field runs (the roof is closed in every
           aerial photo), so we can&apos;t yet say which sideline shades first when it&apos;s open.
         </p>
-      </section>
+      </AnswerShell>
     );
   }
 
@@ -209,7 +253,7 @@ export function ShadeAnswer({ venue, nflSunSides, nflGame, milbShadeSides = [], 
     } = nflSunSides;
     const dateLabel = formatSampleDate(sampleDate ?? EARLY_SEASON_DATE);
     return (
-      <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+      <AnswerShell name={name}>
         <p style={{ margin: 0 }}>
           {roof === 'retractable' && retractableRoofPrefix(sunGlareNote)}
           {hostsEarlySlot === false ? (
@@ -225,32 +269,32 @@ export function ShadeAnswer({ venue, nflSunSides, nflGame, milbShadeSides = [], 
           )}
           {canopyNote(canopyCoveragePct)}
         </p>
-        <p style={{ margin: '0.5rem 0 0', fontSize: '0.875rem' }}>
+        <p style={{ margin: '0.5rem 0 0', fontSize: '0.875rem', color: 'var(--ink-700, #334155)' }}>
           Based on the sun&apos;s path on {dateLabel}. Later in the season the sun is
           lower, so the shade reaches further toward the field.{' '}
-          <Link href="/how-it-works" style={{ fontWeight: 600, textDecoration: 'underline' }}>
+          <Link href="/how-it-works" style={linkStyle}>
             How we work this out
           </Link>
         </p>
-      </section>
+      </AnswerShell>
     );
   }
 
   const game = milbGame ? `the ${milbGame.time} game on ${milbGame.date}` : 'a 1:05 PM game';
   if (milbGame && !milbGame.sides) {
     return (
-      <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+      <AnswerShell name={name}>
         <p style={{ margin: 0 }}>
           For {game} at <strong>{name}</strong>, the sun is down for the whole game, so every seat is
           out of the sun.
         </p>
-      </section>
+      </AnswerShell>
     );
   }
 
   const [side, secondSide] = milbGame?.sides ?? milbShadeSides;
   return (
-    <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+    <AnswerShell name={name}>
       <p style={{ margin: 0 }}>
         For {game} at <strong>{name}</strong>,{' '}
         {side ? (
@@ -268,11 +312,11 @@ export function ShadeAnswer({ venue, nflSunSides, nflGame, milbShadeSides = [], 
         )}{' '}
         {milbGame?.sunset && <>The sun sets at {milbGame.sunset}. </>}
         We don&apos;t have a seating map for this park, so we can&apos;t say which sections or rows.{' '}
-        <Link href="/how-it-works" style={{ fontWeight: 600, textDecoration: 'underline' }}>
+        <Link href="/how-it-works" style={linkStyle}>
           How we work this out
         </Link>
         .
       </p>
-    </section>
+    </AnswerShell>
   );
 }

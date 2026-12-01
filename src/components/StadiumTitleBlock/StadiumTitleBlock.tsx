@@ -4,6 +4,25 @@ import React, { useState, useCallback, useEffect, useId, useRef } from 'react';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import { StadiumTitleBlockProps } from './StadiumTitleBlock.types';
 import { compassPoint } from '../../utils/compass';
+import {
+  BaseballIcon,
+  CalendarIcon,
+  CheckIcon,
+  CompassIcon,
+  ExternalLinkIcon,
+  FootballIcon,
+  InfoIcon,
+  LinkCopyIcon,
+  MapPinIcon,
+  MinusIcon,
+  RoofFixedIcon,
+  RoofOpenIcon,
+  RoofRetractableIcon,
+  ShadeHalfIcon,
+  ShareIcon,
+  StadiumIcon,
+  SunIcon,
+} from '../Icons';
 import styles from './StadiumTitleBlock.module.css';
 
 const IANA_TIMEZONE_LABELS: Record<string, string> = {
@@ -66,6 +85,18 @@ function formatTimeZone(timezone: string | undefined, state: string): string {
   return STATE_TIMEZONE_FALLBACK[state] || 'Eastern';
 }
 
+function renderRoofIcon(type: string) {
+  switch (type) {
+    case 'retractable':
+      return <RoofRetractableIcon size={15} />;
+    case 'fixed':
+      return <RoofFixedIcon size={15} />;
+    case 'open':
+    default:
+      return <RoofOpenIcon size={15} />;
+  }
+}
+
 const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
   data,
   showBreadcrumb = true,
@@ -84,8 +115,8 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
   const direction = orientation === undefined
     ? undefined
     : football
-    ? `Field runs ${compassPoint(orientation)}–${compassPoint((orientation + 180) % 360)}`
-    : `Faces ${compassPoint(orientation)}`;
+      ? `Field runs ${compassPoint(orientation)}–${compassPoint((orientation + 180) % 360)} · ${orientation}°`
+      : `Faces ${compassPoint(orientation)} · ${orientation}°`;
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [showShareMenu, setShowShareMenu] = useState(false);
@@ -136,15 +167,6 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
       case 'game-day': return 'GAME DAY';
       case 'visitor-guide': return 'VISITOR GUIDE';
       default: return value.toUpperCase();
-    }
-  };
-
-  const getLeagueIcon = (league: string) => {
-    switch (league) {
-      case 'NFL': return '🏈';
-      case 'MiLB': return '⚾';
-      case 'MLB':
-      default: return '⚾';
     }
   };
 
@@ -225,6 +247,12 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
   ];
 
   const displayTimeZone = formatTimeZone(timezone, location.state);
+  const leagueChipClass =
+    team.league === 'NFL'
+      ? styles.leagueNfl
+      : team.league === 'MiLB'
+        ? styles.leagueMilb
+        : styles.leagueMlb;
 
   return (
     <div className={`${styles.titleBlock} ${className} ${compact ? styles.compact : ''}`}>
@@ -239,9 +267,16 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
           <span className={styles.purposeText}>{getPurposeText(purpose)}</span>
         </div>
 
+        <span className={`${styles.league} ${leagueChipClass}`}>
+          <span className={styles.leagueIcon} aria-hidden="true">
+            {football ? <FootballIcon size={13} /> : <BaseballIcon size={13} />}
+          </span>
+          {team.league}
+        </span>
+
         {gameInfo?.isToday && (
           <div className={styles.gameIndicator}>
-            <span className={styles.liveIcon} aria-hidden="true">🔴</span>
+            <span className={styles.liveDot} aria-hidden="true" />
             <span className={styles.gameText}>
               Game Today {gameInfo.time && `at ${gameInfo.time}`}
             </span>
@@ -250,7 +285,18 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
       </div>
 
       <div className={styles.titleRow}>
-        <h1 className={styles.stadiumName}>{stadium.name}</h1>
+        <div className={styles.headingGroup}>
+          <h1 className={styles.stadiumName}>{stadium.name}</h1>
+          <div className={styles.teamInfo}>
+            <span className={styles.teamName}>{team.name}</span>
+            {team.division && (
+              <>
+                <span className={styles.separator} aria-hidden="true">·</span>
+                <span className={styles.division}>{team.division}</span>
+              </>
+            )}
+          </div>
+        </div>
 
         <div className={styles.controls}>
           <div className={styles.shareWrapper} ref={shareRef}>
@@ -264,18 +310,21 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
               aria-haspopup="menu"
               title="Share"
             >
-              <span aria-hidden="true">📤</span>
+              <ShareIcon size={16} />
             </button>
             {showShareMenu && (
               <div className={styles.shareMenu} role="menu" aria-label="Share options">
+                <button type="button" role="menuitem" onClick={() => handleShare('copy')}>
+                  <LinkCopyIcon size={14} />
+                  <span>Copy Link</span>
+                </button>
                 <button type="button" role="menuitem" onClick={() => handleShare('twitter')}>
-                  Share on X / Twitter
+                  <ExternalLinkIcon size={14} />
+                  <span>Share on X / Twitter</span>
                 </button>
                 <button type="button" role="menuitem" onClick={() => handleShare('facebook')}>
-                  Share on Facebook
-                </button>
-                <button type="button" role="menuitem" onClick={() => handleShare('copy')}>
-                  Copy Link
+                  <ExternalLinkIcon size={14} />
+                  <span>Share on Facebook</span>
                 </button>
               </div>
             )}
@@ -283,68 +332,64 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
 
           <button
             type="button"
-            className={styles.controlButton}
+            className={`${styles.controlButton} ${isExpanded ? styles.controlButtonActive : ''}`}
             onClick={toggleExpanded}
             aria-label={isExpanded ? 'Show fewer venue details' : 'Show more venue details'}
             aria-expanded={isExpanded}
             aria-controls={detailsId}
-            title={isExpanded ? 'Show less' : 'Show more details'}
+            title={isExpanded ? 'Show less' : 'Venue specifications'}
           >
-            <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
+            {isExpanded ? <MinusIcon size={16} /> : <InfoIcon size={16} />}
           </button>
 
           {copyFeedback && (
             <span className={styles.copyToast} role="status" aria-live="polite">
-              {copyFeedback}
+              <CheckIcon size={13} />
+              <span>{copyFeedback}</span>
             </span>
           )}
         </div>
       </div>
 
-      <div className={styles.teamInfo}>
-        <span className={styles.teamName}>{team.name}</span>
-        <span className={styles.separator} aria-hidden="true">•</span>
-        <span className={styles.league}>
-          <span className={styles.leagueIcon} aria-hidden="true">
-            {getLeagueIcon(team.league)}
-          </span>
-          {team.league}
-        </span>
-        {team.division && (
-          <>
-            <span className={styles.separator} aria-hidden="true">•</span>
-            <span className={styles.division}>{team.division}</span>
-          </>
-        )}
-      </div>
-
       <div className={styles.quickFacts}>
         <div className={styles.factPill}>
-          <span className={styles.factIcon} aria-hidden="true">📍</span>
+          <span className={styles.factIcon} aria-hidden="true">
+            <MapPinIcon size={15} />
+          </span>
           <span className={styles.factText}>{location.city}, {location.state}</span>
         </div>
 
         <div className={styles.factPill}>
-          <span className={styles.factIcon} aria-hidden="true">🏟️</span>
-          <span className={styles.factText}>{capacity.toLocaleString()} {getCapacityLabel(team.league)}</span>
+          <span className={styles.factIcon} aria-hidden="true">
+            <StadiumIcon size={15} />
+          </span>
+          <span className={`${styles.factText} ${styles.tabular}`}>
+            {capacity.toLocaleString()} {getCapacityLabel(team.league)}
+          </span>
         </div>
 
         {!domed && direction && (
           <div className={styles.factPill}>
-            <span className={styles.factIcon} aria-hidden="true">🧭</span>
-            <span className={styles.factText}>{direction}</span>
+            <span className={styles.factIcon} aria-hidden="true">
+              <CompassIcon size={15} />
+            </span>
+            <span className={`${styles.factText} ${styles.tabular}`}>{direction}</span>
           </div>
         )}
 
         <div className={styles.factPill}>
-          <span className={styles.factIcon} aria-hidden="true">☀️</span>
+          <span className={styles.factIcon} aria-hidden="true">
+            {renderRoofIcon(roofType)}
+          </span>
           <span className={styles.factText}>{getRoofTypeDisplay(roofType)}</span>
         </div>
 
         {yearBuilt && (
           <div className={styles.factPill}>
-            <span className={styles.factIcon} aria-hidden="true">📅</span>
-            <span className={styles.factText}>Built {yearBuilt}</span>
+            <span className={styles.factIcon} aria-hidden="true">
+              <CalendarIcon size={15} />
+            </span>
+            <span className={`${styles.factText} ${styles.tabular}`}>Built {yearBuilt}</span>
           </div>
         )}
       </div>
@@ -360,20 +405,20 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
                 <dt>Home Team</dt>
                 <dd>{team.name}</dd>
                 <dt>League</dt>
-                <dd>{team.league} {team.division && `- ${team.division}`}</dd>
+                <dd>{team.league} {team.division && `· ${team.division}`}</dd>
                 <dt>Year Built</dt>
-                <dd>{yearBuilt || 'N/A'}</dd>
+                <dd className={styles.tabular}>{yearBuilt || 'N/A'}</dd>
                 <dt>Seating Capacity</dt>
-                <dd>{capacity.toLocaleString()}</dd>
+                <dd className={styles.tabular}>{capacity.toLocaleString()}</dd>
                 <dt>Field Orientation</dt>
-                <dd>
+                <dd className={styles.tabular}>
                   {domed
                     ? 'N/A — fixed roof'
-                    : orientation === undefined || !direction
-                    ? 'Not measured yet'
-                    : football
-                    ? `${direction.replace('Field runs ', '')} (${orientation}°)`
-                    : `${compassPoint(orientation)}, home plate to center field (${orientation}°)`}
+                    : orientation === undefined
+                      ? 'Not measured yet'
+                      : football
+                        ? `${compassPoint(orientation)}–${compassPoint((orientation + 180) % 360)} (${orientation}°)`
+                        : `${compassPoint(orientation)}, home plate to center field (${orientation}°)`}
                 </dd>
               </dl>
             </div>
@@ -401,11 +446,11 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
         <div className={styles.enhancedInfo}>
           {weatherInfo && (
             <div className={styles.weatherCard}>
-              <span className={styles.weatherIcon} aria-label={weatherInfo.condition || 'Weather'} role="img">
-                {weatherInfo.icon || '☀️'}
+              <span className={styles.weatherIcon} aria-hidden="true">
+                <SunIcon size={20} />
               </span>
               <div className={styles.weatherDetails}>
-                <span className={styles.temperature}>{weatherInfo.temperature}°F</span>
+                <span className={`${styles.temperature} ${styles.tabular}`}>{weatherInfo.temperature}°F</span>
                 <span className={styles.condition}>{weatherInfo.condition}</span>
               </div>
             </div>
@@ -414,7 +459,7 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
           {shadeInfo?.percentage !== undefined && (
             <div className={styles.shadeCard}>
               <div className={styles.shadeIndicator}>
-                <span className={styles.shadePercentage}>{shadeInfo.percentage}%</span>
+                <span className={`${styles.shadePercentage} ${styles.tabular}`}>{shadeInfo.percentage}%</span>
                 <span className={styles.shadeLabel}>Shaded</span>
               </div>
               {shadeInfo.bestSections && shadeInfo.bestSections.length > 0 && (
@@ -436,7 +481,7 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
               onClick={onCalculateShade}
               aria-label="Calculate shade for this stadium"
             >
-              <span className={styles.buttonIcon} aria-hidden="true">🌤️</span>
+              <ShadeHalfIcon size={16} />
               <span className={styles.buttonText}>Calculate Shade</span>
             </button>
           )}
@@ -447,7 +492,7 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
               onClick={onViewSections}
               aria-label="View all sections"
             >
-              <span className={styles.buttonIcon} aria-hidden="true">🏟️</span>
+              <StadiumIcon size={16} />
               <span className={styles.buttonText}>View Sections</span>
             </button>
           )}
