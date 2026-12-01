@@ -56,6 +56,7 @@ export default function StickyTopNav() {
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasMenuOpenRef = useRef(false);
+  const latestQueryRef = useRef('');
   const haptic = useHapticFeedback();
 
   const ensureVenuesLoaded = useCallback((): Promise<UnifiedVenue[]> => {
@@ -190,6 +191,7 @@ export default function StickyTopNav() {
   }, []);
 
   const handleSearch = (query: string) => {
+    latestQueryRef.current = query;
     setSearchQuery(query);
     setActiveResultIdx(-1);
 
@@ -205,6 +207,7 @@ export default function StickyTopNav() {
     } else {
       setShowSearchResults(true);
       ensureVenuesLoaded().then((loaded) => {
+        if (latestQueryRef.current !== query) return;
         setSearchResults(filterVenues(query, loaded));
       });
     }
@@ -271,7 +274,7 @@ export default function StickyTopNav() {
 
             <div className="nav-right">
               <div className="nav-search" ref={searchRef}>
-                <form onSubmit={handleSearchSubmit} role="search">
+                <form onSubmit={handleSearchSubmit} role="search" aria-label="Header stadium search">
                   <input
                     type="search"
                     placeholder="Search: Yankee Stadium, Dodgers..."
@@ -286,10 +289,10 @@ export default function StickyTopNav() {
                     aria-label="Search stadiums"
                     role="combobox"
                     aria-autocomplete="list"
-                    aria-expanded={showSearchResults}
-                    aria-controls="nav-search-listbox"
+                    aria-expanded={showSearchResults && searchResults.length > 0}
+                    aria-controls={showSearchResults && searchResults.length > 0 ? 'nav-search-listbox' : undefined}
                     aria-activedescendant={
-                      activeResultIdx >= 0 && searchResults[activeResultIdx]
+                      showSearchResults && activeResultIdx >= 0 && searchResults[activeResultIdx]
                         ? `nav-search-opt-${searchResults[activeResultIdx].id}`
                         : undefined
                     }
@@ -307,36 +310,38 @@ export default function StickyTopNav() {
                   </button>
                 </form>
 
-                {showSearchResults && (
+                {showSearchResults && searchResults.length > 0 && (
                   <div id="nav-search-listbox" className="search-results" role="listbox" aria-label="Stadium search results">
-                    {searchResults.length > 0 ? (
-                      searchResults.map((result, idx) => (
-                        <Link
-                          key={result.id}
-                          id={`nav-search-opt-${result.id}`}
-                          href={`/stadium/${result.id}`}
-                          role="option"
-                          aria-selected={idx === activeResultIdx}
-                          className={`search-result-item ${idx === activeResultIdx ? 'highlighted' : ''}`}
-                          onClick={() => {
-                            haptic.tap();
-                            setShowSearchResults(false);
-                          }}
-                        >
-                          <div className="result-header">
-                            <span className="result-name">{result.name}</span>
-                            <span className={`league-badge league-${result.league?.toLowerCase()}`}>
-                              {result.league}
-                            </span>
-                          </div>
-                          <span className="result-team">{result.team}</span>
-                        </Link>
-                      ))
-                    ) : (
-                      <div className="search-no-results" role="status">
-                        {allVenues ? `No stadiums matching "${searchQuery.trim()}"` : 'Loading stadiums…'}
-                      </div>
-                    )}
+                    {searchResults.map((result, idx) => (
+                      <Link
+                        key={result.id}
+                        id={`nav-search-opt-${result.id}`}
+                        href={`/stadium/${result.id}`}
+                        role="option"
+                        aria-selected={idx === activeResultIdx}
+                        className={`search-result-item ${idx === activeResultIdx ? 'highlighted' : ''}`}
+                        onClick={() => {
+                          haptic.tap();
+                          setShowSearchResults(false);
+                        }}
+                      >
+                        <div className="result-header">
+                          <span className="result-name">{result.name}</span>
+                          <span className={`league-badge league-${result.league?.toLowerCase()}`}>
+                            {result.league}
+                          </span>
+                        </div>
+                        <span className="result-team">{result.team}</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {showSearchResults && searchResults.length === 0 && (
+                  <div className="search-results">
+                    <div className="search-no-results" role="status">
+                      {allVenues ? `No stadiums matching "${searchQuery.trim()}"` : 'Loading stadiums…'}
+                    </div>
                   </div>
                 )}
               </div>
@@ -416,7 +421,7 @@ export default function StickyTopNav() {
               </p>
 
               <div className="mobile-search">
-                <form onSubmit={handleSearchSubmit} role="search">
+                <form onSubmit={handleSearchSubmit} role="search" aria-label="Menu stadium search">
                   <input
                     type="search"
                     placeholder={`Search ${VENUE_COUNT} stadiums: Yankee Stadium, Dodgers...`}
@@ -427,7 +432,7 @@ export default function StickyTopNav() {
                     aria-label="Search stadiums"
                   />
                 </form>
-                {searchQuery.trim() !== '' && (
+                {isMenuOpen && searchQuery.trim() !== '' && (
                   <div className="mobile-search-results">
                     {searchResults.length > 0 ? (
                       <>

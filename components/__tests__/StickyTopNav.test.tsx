@@ -56,4 +56,38 @@ describe('StickyTopNav navigation, routing, and accessibility', () => {
     fireEvent.submit(searchInput.closest('form')!);
     expect(pushMock).toHaveBeenCalledWith(expect.stringMatching(/^\/stadium\/metlife-stadium-/));
   });
+
+  it('gives each search landmark a unique aria-label and omits listbox when zero results match', async () => {
+    render(<StickyTopNav />);
+    const searchForms = document.querySelectorAll('form[role="search"]');
+    expect(searchForms).toHaveLength(2);
+    const labels = Array.from(searchForms).map((f) => f.getAttribute('aria-label'));
+    expect(labels[0]).toBeTruthy();
+    expect(labels[1]).toBeTruthy();
+    expect(labels[0]).not.toBe(labels[1]);
+
+    const searchInput = screen.getByRole('combobox', { name: 'Search stadiums' });
+    fireEvent.focus(searchInput);
+    fireEvent.change(searchInput, { target: { value: 'zzzzzzzzzz' } });
+
+    await waitFor(() => {
+      expect(screen.getByText(/No stadiums matching "zzzzzzzzzz"/)).toBeInTheDocument();
+    });
+    expect(document.getElementById('nav-search-listbox')).toBeNull();
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(searchInput).toHaveAttribute('aria-expanded', 'false');
+    expect(searchInput).not.toHaveAttribute('aria-controls');
+  });
+
+  it('ignores stale async search results if the query is cleared before venues finish loading', async () => {
+    render(<StickyTopNav />);
+    const searchInput = screen.getByRole('combobox', { name: 'Search stadiums' });
+    fireEvent.change(searchInput, { target: { value: 'Yankee' } });
+    fireEvent.change(searchInput, { target: { value: '' } });
+
+    await waitFor(() => {
+      expect(document.getElementById('nav-search-listbox')).toBeNull();
+    });
+    expect(searchInput).toHaveAttribute('aria-expanded', 'false');
+  });
 });

@@ -6,10 +6,12 @@ import {
   findSection,
   formatGameOption,
   layoutSeatMap,
+  matchesSectionFilter,
   parseShareParams,
   zoomedViewBox,
 } from '../finderModel';
 import type { SectionGameShade } from '../../../utils/gameShade';
+import { STADIUM_STRUCTURES } from '../../../data/stadiumStructures';
 import type { MLBGame } from '../../../services/mlbApi';
 import { yankeesSections } from '../../../data/sections/mlb/yankees';
 import { MLB_STADIUMS } from '../../../data/stadiums';
@@ -205,4 +207,49 @@ describe('seat map layout', () => {
       expect(clashes).toEqual([]);
     },
   );
+});
+
+describe('matchesSectionFilter across MLB park tier schemes', () => {
+  const tierSection = (tier: string, tierLabel: string): SectionGameShade => ({
+    sectionId: '101',
+    sectionName: 'Section 101',
+    tier,
+    tierLabel,
+    samples: [{ minutesFromStart: 0, shadedFraction: 1, status: 'shaded' }],
+    confidence: 'high',
+    sentence: 'test',
+  });
+
+  const matchingTiers = (stadiumId: string, filter: 'lower' | 'club' | 'upper') => {
+    const struct = STADIUM_STRUCTURES[stadiumId];
+    return Object.entries(struct.tiers)
+      .filter(([tier, def]) => matchesSectionFilter(tierSection(tier, def.label), undefined, 1, filter))
+      .map(([tier]) => tier);
+  };
+
+  it('classifies athletics (Sutter Health Park) lower bowl and club accurately', () => {
+    expect(matchingTiers('athletics', 'lower')).toEqual(expect.arrayContaining(['first', 'home', 'third']));
+    expect(matchingTiers('athletics', 'club')).toEqual(['club']);
+  });
+
+  it('does not misclassify upperBox or field/front boxes as club on cubs and guardians', () => {
+    const cubsClub = matchingTiers('cubs', 'club');
+    expect(cubsClub).toContain('clubBox');
+    expect(cubsClub).not.toContain('upperBox');
+    expect(cubsClub).not.toContain('box');
+    expect(matchingTiers('cubs', 'upper')).toEqual(expect.arrayContaining(['upperBox', 'upperReserved']));
+    expect(matchingTiers('cubs', 'lower')).toContain('box');
+
+    const guardiansClub = matchingTiers('guardians', 'club');
+    expect(guardiansClub).toContain('club');
+    expect(guardiansClub).not.toContain('upperBox');
+    expect(matchingTiers('guardians', 'upper')).toEqual(expect.arrayContaining(['upperBox', 'upper']));
+    expect(matchingTiers('guardians', 'lower')).toEqual(expect.arrayContaining(['first', 'home', 'third']));
+  });
+
+  it('classifies yankees lower, club, and upper tiers accurately', () => {
+    expect(matchingTiers('yankees', 'lower')).toContain('field');
+    expect(matchingTiers('yankees', 'club')).toContain('legends');
+    expect(matchingTiers('yankees', 'upper')).toEqual(expect.arrayContaining(['terrace', 'grandstand']));
+  });
 });

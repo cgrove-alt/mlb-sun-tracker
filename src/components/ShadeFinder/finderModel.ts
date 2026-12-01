@@ -307,13 +307,15 @@ export function matchesSectionFilter(
   if (filter === 'all') return true;
   const key = `${section.tier} ${section.tierLabel}`.toLowerCase();
   if (filter === 'club') {
-    return /club|suite|legends|champions|delta|diamond|premier|press|hall|terrace club|loge club|box/.test(key);
+    return /club|suite|legends|champions|delta|diamond|premier|press|hall|vip|executive|sterling/.test(key) && !/upper/.test(key);
   }
   if (filter === 'upper') {
-    return /upper|grandstand|view|reserve|roof|top|terrace|pavilion|300|400|500|nosebleed|deck/.test(key);
+    return /upper|grandstand|view|reserve|roof|top|terrace|pavilion|gallery|vista|promenade|excelsior|300|400|500|nosebleed|deck/.test(key)
+      && !/club|suite/.test(key);
   }
   if (filter === 'lower') {
-    return /field|lower|main|infield|baseline|dugout|loge|plaza|box|100|orch/.test(key) && !/upper|grandstand|club/.test(key);
+    return /field|lower|main|infield|baseline|dugout|loge|plaza|box|first|third|home|100|101|hundred|orch/.test(key)
+      && !/upper|grandstand|club|suite|200|300|400|500|terrace|pavilion|view|roof|vista|gallery|promenade|mezzanine|top deck|reserve|porch/.test(key);
   }
   if (!tile) return false;
   if (filter === 'outfield') {

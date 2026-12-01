@@ -158,6 +158,18 @@ describe('ShadeFinder UX, error recovery, off-season, TBD, and interactive featu
     fireEvent.click(resetZoom);
     expect(resetZoom).toBeDisabled();
 
+    // Roving tabIndex: only 1 rated polygon is in the Tab order; ArrowRight moves focus to the next tile.
+    const tabbablePolys = map.querySelectorAll('polygon[tabindex="0"]');
+    expect(tabbablePolys).toHaveLength(1);
+    const allRatedPolys = map.querySelectorAll('polygon[role="button"]');
+    expect(allRatedPolys.length).toBeGreaterThan(10);
+    const firstTabbable = tabbablePolys[0] as SVGPolygonElement;
+    fireEvent.focus(firstTabbable);
+    fireEvent.keyDown(firstTabbable, { key: 'ArrowRight' });
+    const afterArrow = map.querySelectorAll('polygon[tabindex="0"]');
+    expect(afterArrow).toHaveLength(1);
+    expect(afterArrow[0]).not.toBe(firstTabbable);
+
     // Select Section 214A via keyboard Enter on its SVG polygon.
     const poly214A = screen.getByRole('button', { name: /^Section 214A,/ });
     fireEvent.keyDown(poly214A, { key: 'Enter' });

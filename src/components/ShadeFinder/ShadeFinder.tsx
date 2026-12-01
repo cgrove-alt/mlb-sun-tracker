@@ -223,6 +223,18 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
   );
   const byId = useMemo(() => new Map((result?.sections ?? []).map((s) => [s.sectionId, s])), [result]);
   const tileById = useMemo(() => new Map((layout?.tiles ?? []).map((t) => [t.id, t])), [layout]);
+  const ratedTileIds = useMemo(
+    () => (layout ? layout.tiles.filter((t) => byId.has(t.id)).map((t) => t.id) : []),
+    [layout, byId],
+  );
+  const [focusedTileId, setFocusedTileId] = useState<string | undefined>(undefined);
+  const tileRefs = useRef<Record<string, SVGPolygonElement | null>>({});
+  const activeTabTileId =
+    focusedTileId && byId.has(focusedTileId)
+      ? focusedTileId
+      : selectedId && byId.has(selectedId)
+        ? selectedId
+        : ratedTileIds[0];
   const best = useMemo(() => (result ? bestSections(result.sections, 5) : []), [result]);
   const rankedAll = useMemo(() => (result ? rankSections(result.sections) : []), [result]);
   const filteredRanked = useMemo(() => {
@@ -254,6 +266,7 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
   const choose = (id: string) => {
     userInteractedRef.current = true;
     setSelectedId(id);
+    setFocusedTileId(id);
     setShareNote('');
     setShareFallbackUrl('');
     setQueryError('');
@@ -308,6 +321,26 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       choose(id);
+      return;
+    }
+    if (ratedTileIds.length < 2) return;
+    const idx = ratedTileIds.indexOf(id);
+    if (idx < 0) return;
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      nextIdx = (idx + 1) % ratedTileIds.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      nextIdx = (idx - 1 + ratedTileIds.length) % ratedTileIds.length;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = ratedTileIds.length - 1;
+    }
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const nextId = ratedTileIds[nextIdx];
+      setFocusedTileId(nextId);
+      tileRefs.current[nextId]?.focus();
     }
   };
 
@@ -610,17 +643,26 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
                 return (
                   <polygon
                     key={t.id}
+                    ref={s ? (el) => {
+                      if (el) tileRefs.current[t.id] = el;
+                      else delete tileRefs.current[t.id];
+                    } : undefined}
                     points={t.cell.map(([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`).join(' ')}
                     className={tileClasses}
                     role={s ? 'button' : undefined}
-                    tabIndex={s ? 0 : undefined}
+                    tabIndex={s ? (t.id === activeTabTileId ? 0 : -1) : undefined}
                     aria-label={s ? `Section ${t.id}, ${s.tierLabel}: ${STATUS_LABEL[s.samples[step].status]}` : undefined}
                     aria-pressed={s ? selectedId === t.id : undefined}
                     onClick={() => { if (s) choose(t.id); }}
                     onKeyDown={(e) => handleTileKeyDown(e, t.id, Boolean(s))}
                     onMouseEnter={() => { if (s) setHoveredId(t.id); }}
                     onMouseLeave={() => setHoveredId((prev) => (prev === t.id ? undefined : prev))}
-                    onFocus={() => { if (s) setHoveredId(t.id); }}
+                    onFocus={() => {
+                      if (s) {
+                        setHoveredId(t.id);
+                        setFocusedTileId(t.id);
+                      }
+                    }}
                     onBlur={() => setHoveredId((prev) => (prev === t.id ? undefined : prev))}
                   >
                     <title>{s ? `Section ${t.id}: ${STATUS_LABEL[s.samples[step].status]}` : `${t.id}: not rated`}</title>
