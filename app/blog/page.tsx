@@ -3,6 +3,13 @@ import Link from 'next/link';
 import { getAllPosts, getCategories, categoryLabel } from '@/lib/blog';
 import { SafeSchema } from '../../components/SafeSchema';
 import { buildPageMetadata, SITE_URL } from '../../src/utils/pageMetadata';
+import {
+  ArrowRightIcon,
+  CalendarIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  NewspaperIcon,
+} from '../../src/components/Icons';
 import './blog.css';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -38,23 +45,23 @@ export default function BlogPage() {
     <div className="blog-page">
       <SafeSchema schema={breadcrumbJsonLd} />
       <div className="blog-container">
-        <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:underline">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span>Blog</span>
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
+          <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <span className="font-semibold text-ink-900">Blog</span>
         </nav>
 
-        <div className="flex min-w-0 items-center justify-between py-4 mb-6">
-          <div className="min-w-0">
-            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] break-words">
-              The Shadium Blog
-            </h1>
-            <p className="text-base text-ink-700 mt-2 max-w-prose">
-              Engine-checked ballpark shade guides and practical tips for finding shaded seats
-              and staying comfortable at MLB games.
-            </p>
-          </div>
-        </div>
+        <section className="blog-hero">
+          <span className="blog-hero-eyebrow">
+            <NewspaperIcon size={14} />
+            <span>Field Notes &amp; Ballpark Guides</span>
+          </span>
+          <h1>The Shadium Blog</h1>
+          <p className="blog-hero-lead">
+            Engine-checked ballpark shade guides and practical tips for finding shaded seats
+            and staying comfortable at MLB games.
+          </p>
+        </section>
 
         <div className="blog-layout">
           <div className="blog-main">
@@ -65,17 +72,23 @@ export default function BlogPage() {
                 </div>
               ) : (
                 posts.map((post) => (
-                  <article key={post.slug} className="blog-card rounded-xl border bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+                  <article key={post.slug} className="blog-card">
                     {post.image && (
                       <Link href={`/blog/${post.slug}`} className="blog-card-image">
                         <img src={post.image} alt={post.title} loading="lazy" />
                       </Link>
                     )}
-                    <div className="blog-card-content p-4 md:p-5 stack">
+                    <div className="blog-card-content">
                       <div className="blog-meta">
-                        <span className="blog-category">{post.category}</span>
-                        <span className="blog-date">{post.date}</span>
-                        <span className="blog-reading-time">{post.readingTime}</span>
+                        <span className="blog-category">{post.category.replace(/-/g, ' ')}</span>
+                        <span className="blog-meta-item">
+                          <CalendarIcon size={13} />
+                          <span>{post.date}</span>
+                        </span>
+                        <span className="blog-meta-item">
+                          <ClockIcon size={13} />
+                          <span>{post.readingTime}</span>
+                        </span>
                       </div>
                       <h2>
                         <Link href={`/blog/${post.slug}`}>{post.title}</Link>
@@ -89,7 +102,8 @@ export default function BlogPage() {
                         ))}
                       </div>
                       <Link href={`/blog/${post.slug}`} className="read-more">
-                        Read More →
+                        <span>Read More</span>
+                        <ArrowRightIcon size={15} />
                       </Link>
                     </div>
                   </article>
@@ -99,27 +113,32 @@ export default function BlogPage() {
           </div>
 
           <aside className="blog-sidebar">
-            <div className="sidebar-widget rounded-xl border bg-white p-4 md:p-5 shadow-sm stack">
-              <h3>Categories</h3>
+            <div className="sidebar-widget">
+              <h2>Categories</h2>
               <ul className="category-list">
                 <li>
-                  <Link href="/blog">All Posts</Link>
+                  <Link href="/blog">
+                    <span>All Posts</span>
+                    <ChevronRightIcon size={14} />
+                  </Link>
                 </li>
                 {categories.map((category) => (
                   <li key={category}>
                     <Link href={`/blog/category/${category}`}>
-                      {categoryLabel(category)}
+                      <span>{categoryLabel(category)}</span>
+                      <ChevronRightIcon size={14} />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="sidebar-widget cta-widget rounded-xl border bg-blue-50 p-4 md:p-5 shadow-sm stack">
-              <h3>Find Your Shaded Seat</h3>
+            <div className="sidebar-widget cta-widget">
+              <h2>Find Your Shaded Seat</h2>
               <p>Pick your ballpark and game to see every section in sun or shade, inning by inning.</p>
               <Link href="/" className="cta-button">
-                Check Shade Now →
+                <span>Check Shade Now</span>
+                <ArrowRightIcon size={15} />
               </Link>
             </div>
           </aside>

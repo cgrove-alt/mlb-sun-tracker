@@ -7,6 +7,12 @@ import { ModernButton } from '../src/components/ModernButton';
 import { useGlobalPrivacyControl } from '../hooks/useGlobalPrivacyControl';
 import { cookieConsent } from '../utils/cookies';
 import { useHapticFeedback } from '../src/hooks/useHapticFeedback';
+import {
+  AlertTriangleIcon,
+  CheckIcon,
+  ShieldCheckIcon,
+  XIcon,
+} from '../src/components/Icons';
 
 interface CookiePreferences {
   necessary: boolean;
@@ -261,13 +267,31 @@ const CookieBannerModern: React.FC = () => {
 
   if (showGPCNotice) {
     return (
-      <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-full animate-slide-up" role="status">
-        <div className="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-3 sm:p-4 shadow-lg backdrop-blur-sm">
-          <div className="flex items-start gap-2 sm:gap-3">
-            <span className="text-xl sm:text-2xl" aria-hidden="true">🛡️</span>
+      <div
+        className="fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-full animate-slide-up"
+        role="status"
+      >
+        <div
+          className="bg-paper border border-ink-200 rounded-[var(--radius-lg)] p-4 shadow-elevated"
+          style={{
+            backgroundColor: 'var(--paper)',
+            borderColor: 'var(--conf-high-border)',
+            boxShadow: 'var(--shadow-md)',
+          }}
+        >
+          <div className="flex items-start gap-3">
+            <span
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full shrink-0"
+              style={{ backgroundColor: 'var(--conf-high-bg)', color: 'var(--conf-high-ink)' }}
+              aria-hidden="true"
+            >
+              <ShieldCheckIcon size={18} />
+            </span>
             <div>
-              <p className="font-semibold text-green-900 mb-0.5 sm:mb-1 text-sm sm:text-base">Privacy Preserved</p>
-              <p className="text-xs sm:text-sm text-green-800">
+              <p className="font-display font-semibold text-ink-900 mb-0.5 text-sm">
+                Privacy Preserved
+              </p>
+              <p className="text-xs text-ink-700 mb-0">
                 We&apos;ve honored your Global Privacy Control signal.
               </p>
             </div>
@@ -283,29 +307,51 @@ const CookieBannerModern: React.FC = () => {
     <>
       {/* Main Banner */}
       {showBanner && !showPreferences && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 p-2 sm:p-4 animate-slide-up" role="region" aria-label="Cookie consent">
-          <div className="mx-auto max-w-7xl">
-            <div className="bg-white/95 backdrop-blur-md border-2 border-ink-200 rounded-xl sm:rounded-2xl shadow-2xl p-3 sm:p-5">
-              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-2.5 sm:gap-5">
-                <div className="flex-1">
-                  <p className="text-base sm:text-lg font-bold text-ink-900 mt-0 mb-1 hidden sm:flex items-center gap-2">
-                    <span aria-hidden="true">🍪</span> We value your privacy
+        <div
+          className="fixed bottom-0 left-0 right-0 z-50 p-3 sm:p-4"
+          role="region"
+          aria-label="Cookie consent"
+        >
+          <div className="mx-auto max-w-5xl">
+            <div
+              className="bg-white border p-4 sm:p-5"
+              style={{
+                backgroundColor: '#ffffff',
+                borderColor: 'var(--ui-border)',
+                borderRadius: 'var(--radius-lg)',
+                boxShadow: 'var(--shadow-md)',
+              }}
+            >
+              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-5">
+                <div className="flex-1 min-w-0">
+                  <p className="font-display text-sm sm:text-base font-bold text-ink-900 mt-0 mb-1 hidden sm:flex items-center gap-2">
+                    <span
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full shrink-0"
+                      style={{ backgroundColor: 'var(--brand-100)', color: 'var(--brand-700)' }}
+                      aria-hidden="true"
+                    >
+                      <ShieldCheckIcon size={16} />
+                    </span>
+                    We value your privacy
                   </p>
                   <p className="text-xs sm:text-sm text-ink-700 mb-0">
-                    We use cookies to enhance your experience.{' '}
-                    <Link href="/cookies" className="text-primary-700 hover:text-primary-800 underline">
+                    We use cookies to measure performance and improve seat-shade tools.{' '}
+                    <Link
+                      href="/cookies"
+                      className="text-brand-700 hover:text-brand-900 underline underline-offset-2 font-medium"
+                    >
                       Cookie Policy
                     </Link>
                   </p>
                 </div>
 
-                <div className="flex flex-row w-full lg:w-auto gap-2 sm:gap-3">
+                <div className="flex flex-row w-full lg:w-auto gap-2 sm:gap-2.5 shrink-0">
                   <ModernButton
                     type="button"
                     onClick={openPreferences}
                     variant="ghost"
                     size="sm"
-                    className="flex-1 lg:flex-none text-xs sm:text-sm"
+                    className="flex-1 lg:flex-none text-xs sm:text-sm !rounded-[var(--radius-md)]"
                   >
                     Manage
                   </ModernButton>
@@ -314,7 +360,7 @@ const CookieBannerModern: React.FC = () => {
                     onClick={handleRejectAll}
                     variant="secondary"
                     size="sm"
-                    className="flex-1 lg:flex-none text-xs sm:text-sm"
+                    className="flex-1 lg:flex-none text-xs sm:text-sm !border !border-ink-300 !rounded-[var(--radius-md)]"
                   >
                     Reject
                   </ModernButton>
@@ -323,7 +369,7 @@ const CookieBannerModern: React.FC = () => {
                     onClick={handleAcceptAll}
                     variant="primary"
                     size="sm"
-                    className="flex-1 lg:flex-none text-xs sm:text-sm"
+                    className="flex-1 lg:flex-none text-xs sm:text-sm !bg-none !bg-brand-700 hover:!bg-brand-800 !shadow-xs !rounded-[var(--radius-md)]"
                   >
                     Accept
                   </ModernButton>
@@ -338,7 +384,7 @@ const CookieBannerModern: React.FC = () => {
       {showPreferences && (
         <>
           <div
-            className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-[#0B1F3A]/50 backdrop-blur-sm z-40"
             onClick={() => closePreferences(false)}
             aria-hidden="true"
           />
@@ -349,36 +395,95 @@ const CookieBannerModern: React.FC = () => {
               aria-modal="true"
               aria-labelledby="cookie-prefs-title"
               tabIndex={-1}
-              className="bg-white/95 backdrop-blur-md border-2 border-ink-200 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto pointer-events-auto"
+              className="border max-w-2xl w-full max-h-[90vh] overflow-y-auto pointer-events-auto"
+              style={{
+                backgroundColor: 'var(--paper)',
+                borderColor: 'var(--ui-border)',
+                borderRadius: 'var(--radius-lg)',
+                boxShadow: 'var(--shadow-md)',
+              }}
             >
               <div className="p-6">
-                <h2 id="cookie-prefs-title" className="text-2xl font-bold text-ink-900 mb-4 mt-0">
-                  Cookie Preferences
-                </h2>
+                <div className="flex items-start justify-between gap-4 mb-5">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full shrink-0"
+                      style={{ backgroundColor: 'var(--brand-100)', color: 'var(--brand-700)' }}
+                      aria-hidden="true"
+                    >
+                      <ShieldCheckIcon size={18} />
+                    </span>
+                    <h2
+                      id="cookie-prefs-title"
+                      className="font-display text-xl sm:text-2xl font-bold text-ink-900 m-0"
+                    >
+                      Cookie Preferences
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => closePreferences(false)}
+                    aria-label="Close cookie preferences"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ink-200 bg-ink-50 text-ink-700 hover:bg-brand-50 hover:text-brand-900 transition-colors cursor-pointer shrink-0"
+                  >
+                    <XIcon size={18} />
+                  </button>
+                </div>
 
                 {!cookiesAvailable && (
-                  <div className="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                    <p className="text-sm text-amber-900">
-                      ⚠️ Cookies appear to be disabled in your browser.
-                      Your preferences will be saved locally but may not persist across sessions.
+                  <div
+                    className="mb-4 p-3.5 border rounded-[var(--radius-md)] flex items-start gap-2.5"
+                    style={{
+                      backgroundColor: 'var(--conf-med-bg)',
+                      borderColor: 'var(--conf-med-border)',
+                      color: 'var(--conf-med-ink)',
+                    }}
+                  >
+                    <AlertTriangleIcon size={18} className="shrink-0 mt-0.5" />
+                    <p className="text-sm m-0" style={{ color: 'var(--conf-med-ink)' }}>
+                      Cookies appear to be disabled in your browser. Your preferences will be saved locally but may not persist across sessions.
                     </p>
                   </div>
                 )}
 
                 {isGPCSupported && isGPCEnabled && (
-                  <div className="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg">
-                    <p className="text-sm text-green-900">
-                      ✓ Global Privacy Control detected. We&apos;re respecting your privacy signal.
+                  <div
+                    className="mb-4 p-3.5 border rounded-[var(--radius-md)] flex items-start gap-2.5"
+                    style={{
+                      backgroundColor: 'var(--conf-high-bg)',
+                      borderColor: 'var(--conf-high-border)',
+                      color: 'var(--conf-high-ink)',
+                    }}
+                  >
+                    <CheckIcon size={18} className="shrink-0 mt-0.5" />
+                    <p className="text-sm m-0" style={{ color: 'var(--conf-high-ink)' }}>
+                      Global Privacy Control detected. We&apos;re respecting your privacy signal.
                     </p>
                   </div>
                 )}
 
-                <div className="space-y-4">
+                <div className="space-y-3.5">
                   {/* Necessary Cookies */}
-                  <div className="p-4 bg-ink-50 rounded-lg">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-semibold text-ink-900 m-0">Necessary Cookies</h3>
-                      <span className="text-sm text-ink-700 bg-ink-200 px-2 py-1 rounded font-medium">Always Active</span>
+                  <div
+                    className="p-4 border rounded-[var(--radius-md)]"
+                    style={{
+                      backgroundColor: 'var(--paper-soft)',
+                      borderColor: 'var(--ui-border)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-1.5">
+                      <h3 className="font-display font-semibold text-base text-ink-900 m-0">
+                        Necessary Cookies
+                      </h3>
+                      <span
+                        className="text-xs px-2.5 py-1 rounded-full font-semibold"
+                        style={{
+                          backgroundColor: 'var(--brand-100)',
+                          color: 'var(--brand-900)',
+                        }}
+                      >
+                        Always Active
+                      </span>
                     </div>
                     <p className="text-sm text-ink-700 mb-0">
                       Essential for the website to function properly. These cannot be disabled.
@@ -386,9 +491,17 @@ const CookieBannerModern: React.FC = () => {
                   </div>
 
                   {/* Performance Cookies */}
-                  <div className="p-4 bg-white border border-ink-200 rounded-lg">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-semibold text-ink-900 m-0">Performance Cookies</h3>
+                  <div
+                    className="p-4 border rounded-[var(--radius-md)]"
+                    style={{
+                      backgroundColor: 'var(--paper)',
+                      borderColor: 'var(--ui-border)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-1.5">
+                      <h3 className="font-display font-semibold text-base text-ink-900 m-0">
+                        Performance Cookies
+                      </h3>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <span className="sr-only">Enable performance cookies</span>
                         <input
@@ -398,7 +511,7 @@ const CookieBannerModern: React.FC = () => {
                           onChange={(e) => setPreferences({ ...preferences, performance: e.target.checked })}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-ink-200 peer-focus-visible:outline-none peer-focus-visible:ring-4 peer-focus-visible:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                        <div className="w-11 h-6 bg-ink-300 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-ink-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-700"></div>
                       </label>
                     </div>
                     <p className="text-sm text-ink-700 mb-0">
@@ -407,9 +520,17 @@ const CookieBannerModern: React.FC = () => {
                   </div>
 
                   {/* Functional Cookies */}
-                  <div className="p-4 bg-white border border-ink-200 rounded-lg">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-semibold text-ink-900 m-0">Functional Cookies</h3>
+                  <div
+                    className="p-4 border rounded-[var(--radius-md)]"
+                    style={{
+                      backgroundColor: 'var(--paper)',
+                      borderColor: 'var(--ui-border)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-1.5">
+                      <h3 className="font-display font-semibold text-base text-ink-900 m-0">
+                        Functional Cookies
+                      </h3>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <span className="sr-only">Enable functional cookies</span>
                         <input
@@ -419,7 +540,7 @@ const CookieBannerModern: React.FC = () => {
                           onChange={(e) => setPreferences({ ...preferences, functional: e.target.checked })}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-ink-200 peer-focus-visible:outline-none peer-focus-visible:ring-4 peer-focus-visible:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                        <div className="w-11 h-6 bg-ink-300 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-ink-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-700"></div>
                       </label>
                     </div>
                     <p className="text-sm text-ink-700 mb-0">
@@ -428,12 +549,13 @@ const CookieBannerModern: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex justify-end gap-3 mt-6 pt-6 border-t border-ink-200">
+                <div className="flex justify-end gap-3 mt-6 pt-5 border-t border-ink-200">
                   <ModernButton
                     type="button"
                     onClick={() => closePreferences(true)}
                     variant="ghost"
                     size="md"
+                    className="!rounded-[var(--radius-md)]"
                   >
                     Cancel
                   </ModernButton>
@@ -442,6 +564,7 @@ const CookieBannerModern: React.FC = () => {
                     onClick={handleSavePreferences}
                     variant="primary"
                     size="md"
+                    className="!bg-none !bg-brand-700 hover:!bg-brand-800 !shadow-xs !rounded-[var(--radius-md)]"
                   >
                     Save Preferences
                   </ModernButton>

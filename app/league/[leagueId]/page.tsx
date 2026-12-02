@@ -13,6 +13,15 @@ import {
   SITE_URL,
   SITE_WEBSITE_ID,
 } from '../../../src/utils/pageMetadata';
+import {
+  ArrowRightIcon,
+  BaseballIcon,
+  CalendarIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  FootballIcon,
+  StadiumIcon,
+} from '../../../src/components/Icons';
 import LeagueClient from './LeagueClient';
 
 function to12Hour(time: string): string {
@@ -68,6 +77,12 @@ export async function generateMetadata({ params }: LeaguePageProps): Promise<Met
     path: `/league/${normalizedSlug}`,
     hasSegmentOgImage: true,
   });
+}
+
+function LeagueBadgeIcon({ leagueKey, size = 18 }: { leagueKey: string; size?: number }) {
+  if (leagueKey === 'NFL') return <FootballIcon size={size} />;
+  if (leagueKey === 'MLB') return <BaseballIcon size={size} />;
+  return <StadiumIcon size={size} />;
 }
 
 export default async function LeaguePage({ params }: LeaguePageProps) {
@@ -141,46 +156,72 @@ export default async function LeaguePage({ params }: LeaguePageProps) {
   const isFootball = league.sport === 'football';
 
   return (
-    <div className="league-page">
+    <div className="min-h-screen bg-canvas">
       <SafeSchema schema={collectionJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
-      <div className="container mx-auto px-4 py-8">
-        <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:underline">Home</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/stadiums" className="hover:underline">All Stadiums</Link>
-          <span aria-hidden="true">/</span>
-          <span>{league.name}</span>
+
+      <div className="max-w-[1200px] mx-auto px-5 pt-6 pb-16">
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
+          <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <Link href="/stadiums" className="font-medium hover:text-brand-700 hover:underline">All Stadiums</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <span className="font-semibold text-ink-900">{league.name}</span>
         </nav>
 
-        <div className="flex min-w-0 items-center justify-between py-4 mb-6">
-          <div className="min-w-0">
-            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] break-words">
+        {/* Unified Stadium Shade Navy Hero Band */}
+        <section
+          className="relative overflow-hidden rounded-[20px] px-6 py-9 md:px-10 md:py-11 mb-10 text-white shadow-elevated"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
+          }}
+        >
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-white/15 border border-white/20 text-amber-100 mb-4">
+              <LeagueBadgeIcon leagueKey={leagueKey} size={14} />
+              <span>{leagueKey} Directory</span>
+            </span>
+            <h1 className="font-display text-balance font-extrabold tracking-tight text-white text-[clamp(1.85rem,3.4vw,2.75rem)] leading-[1.12] mb-3">
               {league.name} Stadium Shade Guide
             </h1>
-            <p className="text-base text-ink-700 mt-2 max-w-prose">
+            <p className="text-base md:text-lg text-slate-100 leading-relaxed max-w-2xl">
               {leagueShadeSummary(leagueKey, `all ${venues.length}`)}
             </p>
           </div>
-        </div>
-        <div className="rounded-xl border bg-blue-50 p-4 md:p-5 shadow-sm mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 text-sm">
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-7 pt-6 border-t border-white/15">
             <div>
-              <strong>Sport:</strong> {titleCase(league.sport)}
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-300">Sport</div>
+              <div className="font-display text-lg font-bold text-white mt-0.5">{titleCase(league.sport)}</div>
             </div>
             <div>
-              <strong>Season:</strong> {league.season.start} – {league.season.end}
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-300">Season</div>
+              <div className="font-display text-lg font-bold text-white mt-0.5">
+                {league.season.start} – {league.season.end}
+              </div>
             </div>
             <div>
-              <strong>Venues:</strong> {leagueKey === 'NFL' ? `${venues.length} teams (30 stadiums)` : `${venues.length} stadiums`}
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-300">Coverage</div>
+              <div className="font-display text-lg font-bold text-white tabular-nums mt-0.5">
+                {leagueKey === 'NFL' ? `${venues.length} teams (30 stadiums)` : `${venues.length} stadiums`}
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <section aria-labelledby="league-venues-heading">
-          <h2 id="league-venues-heading" className="text-2xl font-semibold mb-4">
-            Browse {league.name} Venues
-          </h2>
+        <section aria-labelledby="league-venues-heading" className="mb-12">
+          <div className="mb-5">
+            <h2
+              id="league-venues-heading"
+              className="font-display text-2xl font-extrabold tracking-tight text-ink-900"
+            >
+              Browse {league.name} Venues
+            </h2>
+            <p className="text-sm text-ink-600 mt-1">
+              Filter by city, team, roof type, or capacity to jump straight to any stadium&apos;s sun guide.
+            </p>
+          </div>
           <LeagueClient
             leagueName={league.name}
             showLevelFilter={leagueKey === 'MiLB'}
@@ -197,63 +238,103 @@ export default async function LeaguePage({ params }: LeaguePageProps) {
           />
         </section>
 
-        <section className="mb-8 mt-10">
-          <h2 className="text-2xl font-semibold mb-4">
-            {titleCase(league.sport)} Shade Tips
-          </h2>
-          <div className="rounded-xl border bg-gray-50 p-4 md:p-5 shadow-sm">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              <div>
-                <h3 className="text-lg font-semibold mb-2">Best Game Times for Shade</h3>
-                <ul className="space-y-1">
-                  {league.typicalGameTimes.map((time: string) => (
-                    <li key={time} className="text-ink-700">
-                      {to12Hour(time)} — {
-                        parseInt(time.split(':')[0], 10) < 15
-                          ? 'Day game (highest sun exposure)'
-                          : parseInt(time.split(':')[0], 10) < 18
-                          ? 'Late afternoon (longer shadows across the bowl)'
-                          : 'Evening / prime time (minimal sun; sets early or before kickoff)'
-                      }
-                    </li>
-                  ))}
-                </ul>
+        <section className="mb-12 pt-8 border-t border-slate-200">
+          <div className="mb-5">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink-900">
+              {titleCase(league.sport)} Shade Tips
+            </h2>
+            <p className="text-sm text-ink-600 mt-1">
+              How start time and solar season change shadow angles across {leagueKey} venues.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="bg-white rounded-[14px] border border-slate-200 p-6 shadow-card">
+              <div className="inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-brand-50 text-brand-700 mb-3">
+                <ClockIcon size={19} />
               </div>
+              <h3 className="font-display text-lg font-bold text-brand-900 mb-3">
+                Best Game Times for Shade
+              </h3>
+              <ul className="space-y-2.5 text-sm leading-relaxed">
+                {league.typicalGameTimes.map((time: string) => (
+                  <li key={time} className="text-ink-700">
+                    <span className="font-semibold text-ink-900 tabular-nums">{to12Hour(time)}</span> —{' '}
+                    {parseInt(time.split(':')[0], 10) < 15
+                      ? 'Day game (highest sun exposure)'
+                      : parseInt(time.split(':')[0], 10) < 18
+                        ? 'Late afternoon (longer shadows across the bowl)'
+                        : 'Evening / prime time (minimal sun; sets early or before kickoff)'}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              <div>
-                <h3 className="text-lg font-semibold mb-2">Season Considerations</h3>
-                {isFootball ? (
-                  <ul className="space-y-1">
-                    <li className="text-ink-700">Early season (September): Highest sun angle and warmest afternoon kickoffs</li>
-                    <li className="text-ink-700">Mid-season (October–November): Lower sun angle throws longer shadows across sidelines</li>
-                    <li className="text-ink-700">Late season (December–February): Lowest sun angle of the year; direct sun can be welcome in cold weather</li>
-                  </ul>
-                ) : (
-                  <ul className="space-y-1">
-                    <li className="text-ink-700">Early season ({league.season.start}): Lower sun angle brings earlier shade</li>
-                    <li className="text-ink-700">Mid-season (June–August): Highest sun angle and peak UV exposure</li>
-                    <li className="text-ink-700">Late season ({league.season.end}): Lower sun angle improves natural stand shade</li>
-                  </ul>
-                )}
+            <div className="bg-white rounded-[14px] border border-slate-200 p-6 shadow-card">
+              <div className="inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-sun-50 text-sun-700 mb-3">
+                <CalendarIcon size={19} />
               </div>
+              <h3 className="font-display text-lg font-bold text-brand-900 mb-3">
+                Season Considerations
+              </h3>
+              {isFootball ? (
+                <ul className="space-y-2.5 text-sm leading-relaxed">
+                  <li className="text-ink-700">
+                    <strong className="text-ink-900">Early season (September):</strong> Highest sun angle and warmest afternoon kickoffs.
+                  </li>
+                  <li className="text-ink-700">
+                    <strong className="text-ink-900">Mid-season (October–November):</strong> Lower sun angle throws longer shadows across sidelines.
+                  </li>
+                  <li className="text-ink-700">
+                    <strong className="text-ink-900">Late season (December–February):</strong> Lowest sun angle of the year; direct sun can be welcome in cold weather.
+                  </li>
+                </ul>
+              ) : (
+                <ul className="space-y-2.5 text-sm leading-relaxed">
+                  <li className="text-ink-700">
+                    <strong className="text-ink-900">Early season ({league.season.start}):</strong> Lower sun angle brings earlier shade.
+                  </li>
+                  <li className="text-ink-700">
+                    <strong className="text-ink-900">Mid-season (June–August):</strong> Highest sun angle and peak UV exposure.
+                  </li>
+                  <li className="text-ink-700">
+                    <strong className="text-ink-900">Late season ({league.season.end}):</strong> Lower sun angle improves natural stand shade.
+                  </li>
+                </ul>
+              )}
             </div>
           </div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-4">Other Leagues</h2>
-          <div className="flex flex-wrap gap-4">
+        <section className="pt-8 border-t border-slate-200">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink-900 mb-4">
+            Other Leagues
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {getAllLeagues()
               .filter((l) => l !== leagueKey)
               .map((otherLeague) => {
                 const otherLeagueInfo = getLeagueInfo(otherLeague);
+                const otherCount = getVenuesByLeague(otherLeague).length;
                 return (
                   <Link
                     key={otherLeague}
                     href={`/league/${otherLeague.toLowerCase()}`}
-                    className="px-4 py-2 bg-blue-100 text-blue-800 rounded-lg hover:bg-blue-200 transition-colors"
+                    className="group flex items-center justify-between gap-4 bg-white rounded-[14px] border border-slate-200 px-5 py-4 shadow-card hover:border-brand-600 hover:-translate-y-0.5 transition-all"
                   >
-                    {otherLeagueInfo?.name}
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] bg-brand-50 text-brand-700 shrink-0">
+                        <LeagueBadgeIcon leagueKey={otherLeague} size={19} />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="font-display font-bold text-brand-900 text-base truncate">
+                          {otherLeagueInfo?.name}
+                        </div>
+                        <div className="text-xs font-medium text-ink-600 tabular-nums">
+                          {otherCount} {otherLeague === 'NFL' ? 'team guides' : 'venues'}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRightIcon size={17} className="text-brand-700 shrink-0 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 );
               })}

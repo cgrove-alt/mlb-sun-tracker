@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { SafeSchema } from '../../../components/SafeSchema';
 import { buildPageMetadata, SITE_URL } from '../../../src/utils/pageMetadata';
+import { ArrowRightIcon, ChevronRightIcon, SunIcon } from '../../../src/components/Icons';
 
 const howToJsonLd = {
   '@context': 'https://schema.org',
@@ -20,7 +21,7 @@ const howToJsonLd = {
       '@type': 'HowToStep',
       position: 2,
       name: 'Pick a Shaded Section for Your Park and Game',
-      text: 'Use The Shadium\'s map for your exact stadium, date, and start time. Rows under a deck or roof stay shaded all game, and each park\'s orientation determines which stands shade first as the afternoon sun moves west.',
+      text: "Use The Shadium's map for your exact stadium, date, and start time. Rows under a deck or roof stay shaded all game, and each park's orientation determines which stands shade first as the afternoon sun moves west.",
     },
     {
       '@type': 'HowToStep',
@@ -69,36 +70,44 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function AvoidSunBaseballGamesPage() {
   return (
-    <div className="guide-page">
+    <div className="min-h-screen bg-canvas">
       <SafeSchema schema={howToJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
-      <div className="guide-container">
-        <nav className="flex flex-wrap items-center gap-3 text-sm text-ink-700 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:underline">Home</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/guide" className="hover:underline">Guides</Link>
-          <span aria-hidden="true">/</span>
-          <span>Avoid Sun at Baseball Games</span>
+      <div className="max-w-[860px] mx-auto px-5 pt-6 pb-16">
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
+          <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <Link href="/guide" className="font-medium hover:text-brand-700 hover:underline">Guides</Link>
+          <ChevronRightIcon size={14} className="text-ink-500" />
+          <span className="font-semibold text-ink-900">Avoid Sun at Baseball Games</span>
         </nav>
 
-        <div className="flex min-w-0 items-center justify-between py-4 mb-6">
-          <div className="min-w-0">
-            <h1 className="text-balance font-semibold text-ink-800 text-[clamp(1.75rem,2vw+1rem,2.5rem)] break-words">
+        <section
+          className="relative overflow-hidden rounded-[20px] px-6 py-9 md:px-10 md:py-11 mb-8 text-white shadow-elevated"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
+          }}
+        >
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-white/15 border border-white/20 text-amber-100 mb-4">
+              <SunIcon size={14} />
+              <span>Sun Safety Guide</span>
+            </span>
+            <h1 className="font-display text-balance font-extrabold tracking-tight text-white text-[clamp(1.85rem,3.6vw,2.65rem)] leading-[1.12] mb-3">
               How to Avoid Sun at Baseball Games
             </h1>
-            <p className="text-base text-ink-700 mt-2 max-w-prose">
+            <p className="text-base md:text-[1.0625rem] text-slate-100 leading-relaxed m-0">
               Spending 2.5 to 3 hours in direct sunlight at a summer day game can lead to sunburn, dehydration,
               and heat exhaustion. Here&apos;s your complete guide to staying safe and comfortable.
             </p>
           </div>
-        </div>
+        </section>
 
-        <article className="prose prose-slate max-w-prose stack">
+        <article className="guide-prose bg-white rounded-[14px] border border-slate-200 p-6 md:p-8 shadow-card mb-8">
           <section>
             <h2>The Sun Exposure Challenge</h2>
-            <p>
-              Baseball games are uniquely challenging for sun protection:
-            </p>
+            <p>Baseball games are uniquely challenging for sun protection:</p>
             <ul>
               <li>MLB games average about 2 hours 38 minutes, plus pregame arrival and batting practice</li>
               <li>Most open-air stadiums have limited overhead roof coverage</li>
@@ -171,7 +180,7 @@ export default function AvoidSunBaseballGamesPage() {
               <li>Aisle seats allow easier movement to covered concourses</li>
               <li>Back rows of lower and club decks sit under the deck above and shade earliest</li>
               <li>Outfield bleachers usually have zero overhead cover during day games</li>
-              <li>Compare all 30 MLB parks in our <Link href="/guide/best-shaded-seats-mlb">MLB Shaded Seats Comparison Table</Link></li>
+              <li>Compare all 30 MLB parks in our <Link href="/guide/best-shaded-seats-mlb" className="text-brand-700 font-medium hover:underline">MLB Shaded Seats Comparison Table</Link></li>
             </ul>
           </section>
 
@@ -226,26 +235,38 @@ export default function AvoidSunBaseballGamesPage() {
             </ul>
           </section>
 
-          <div className="cta-section">
-            <h2>Plan Your Shaded Experience</h2>
-            <p>
-              Don&apos;t let sun exposure ruin your baseball experience. Use The Shadium to find shaded
-              seats for any MLB game.
-            </p>
-            <Link href="/" className="cta-btn">
-              Find Shaded Seats Now →
-            </Link>
-          </div>
-
           <section>
             <h2>Related Guides</h2>
             <ul>
-              <li><Link href="/guide/best-shaded-seats-mlb">Best Shaded Seats at MLB Ballparks</Link></li>
-              <li><Link href="/guide/how-to-find-shaded-seats">How to Find Shaded Seats</Link></li>
-              <li><Link href="/guide">View All Guides</Link></li>
+              <li><Link href="/guide/best-shaded-seats-mlb" className="text-brand-700 font-medium hover:underline">Best Shaded Seats at MLB Ballparks</Link></li>
+              <li><Link href="/guide/how-to-find-shaded-seats" className="text-brand-700 font-medium hover:underline">How to Find Shaded Seats</Link></li>
+              <li><Link href="/guide" className="text-brand-700 font-medium hover:underline">View All Guides</Link></li>
             </ul>
           </section>
         </article>
+
+        <section
+          className="rounded-[20px] p-8 md:p-10 text-center text-white shadow-elevated"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 85% at 88% -8%, rgba(245, 158, 11, 0.2), transparent 62%), linear-gradient(135deg, #0b1f3a 0%, #102f57 52%, #15437d 100%)',
+          }}
+        >
+          <h2 className="font-display text-2xl font-extrabold text-white mt-0 mb-2.5">
+            Plan Your Shaded Experience
+          </h2>
+          <p className="text-slate-200 max-w-lg mx-auto mb-6">
+            Don&apos;t let sun exposure ruin your baseball experience. Use The Shadium to find shaded
+            seats for any MLB game.
+          </p>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-white text-brand-900 font-semibold text-sm hover:bg-brand-50 transition-colors shadow-sm"
+          >
+            <span>Find Shaded Seats Now</span>
+            <ArrowRightIcon size={16} />
+          </Link>
+        </section>
       </div>
     </div>
   );

@@ -4,16 +4,19 @@ import React from 'react';
 import { StadiumGuide } from '../data/stadiumGuides';
 import { getUnifiedVenueById } from '../data/unifiedVenues';
 import {
+  CheckIcon,
   ClockIcon,
-  SunIcon,
   CloudIcon,
   DropletIcon,
+  HelpCircleIcon,
+  SunIcon,
 } from './Icons';
 import StadiumTitleBlock from './StadiumTitleBlock';
 import { StadiumTitleData } from './StadiumTitleBlock';
 import { FidelityNotice } from './FidelityNotice';
 import type { KickoffSunSides } from '../utils/nflSunSide';
 import { isFieldAxisMeasured } from '../data/nflOrientationMeasurements';
+import { MILB_FIELD_DIRECTIONS } from '../data/milbOrientationMeasurements';
 import { ShadeAnswer } from './ShadeAnswer';
 import { VenueGameLookup } from './VenueGameLookup';
 import './StadiumGuide.css';
@@ -47,6 +50,15 @@ const some = (list?: unknown[]) => Boolean(list?.length);
 
 const hasStreetAddress = (addr?: string) => Boolean(addr && /^\d+\s|^One\s/i.test(addr.trim()));
 
+function hasMeasuredOrientation(id: string, league: 'MLB' | 'NFL' | 'MiLB'): boolean {
+  if (league === 'NFL') return isFieldAxisMeasured(id);
+  if (league === 'MiLB') {
+    const dir = MILB_FIELD_DIRECTIONS[id];
+    return dir ? dir.method !== 'unverified' : true;
+  }
+  return true;
+}
+
 const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
   stadiumId,
   guide,
@@ -71,7 +83,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
               quickFacts: {
                 location: { city: venue.city, state: venue.state },
                 capacity: venue.capacity,
-                orientation: venue.league !== 'NFL' || isFieldAxisMeasured(venue.id) ? venue.orientation : undefined,
+                orientation: hasMeasuredOrientation(venue.id, venue.league) ? venue.orientation : undefined,
                 roofType: venue.roof ?? 'open',
                 yearBuilt: venue.opened,
                 timezone: venue.timezone,
@@ -90,12 +102,17 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
         {some(faqs) && (
           <section className="guide-section" aria-labelledby="venue-faq-title">
             <h2 id="venue-faq-title">Frequently Asked Questions</h2>
-            {faqs.map((item) => (
-              <div key={item.question} style={{ marginBottom: '1rem' }}>
-                <h3>{item.question}</h3>
-                <p>{item.answer}</p>
-              </div>
-            ))}
+            <div className="faq-list">
+              {faqs.map((item) => (
+                <article key={item.question} className="faq-card">
+                  <h3 className="faq-question">
+                    <HelpCircleIcon size={17} className="faq-icon" />
+                    <span>{item.question}</span>
+                  </h3>
+                  <p className="faq-answer">{item.answer}</p>
+                </article>
+              ))}
+            </div>
           </section>
         )}
       </div>
@@ -118,7 +135,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
         state: venue?.state ?? (guide.neighborhood.name.split(',')[1]?.trim() || ''),
       },
       capacity: venue?.capacity ?? guide.capacity,
-      orientation: venue && (venue.league !== 'NFL' || isFieldAxisMeasured(venue.id)) ? venue.orientation : undefined,
+      orientation: venue && hasMeasuredOrientation(venue.id, venue.league) ? venue.orientation : undefined,
       roofType: venue?.roof ?? 'open',
       yearBuilt: venue?.opened ?? guide.opened,
       timezone: venue?.timezone,
@@ -191,9 +208,9 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
                 <div key={idx} className="weather-month">
                   <h3>{pattern.month}</h3>
                   <div className="weather-stats">
-                    <span><SunIcon size={16} /> {pattern.avgTemp}°F</span>
-                    <span><DropletIcon size={16} /> {pattern.avgHumidity}%</span>
-                    <span><CloudIcon size={16} /> {pattern.rainChance}% rain</span>
+                    <span><SunIcon size={15} /> {pattern.avgTemp}°F</span>
+                    <span><DropletIcon size={15} /> {pattern.avgHumidity}%</span>
+                    <span><CloudIcon size={15} /> {pattern.rainChance}% rain</span>
                   </div>
                   <p className="conditions">{pattern.typicalConditions}</p>
                 </div>
@@ -236,9 +253,11 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
               <div className="tips-grid">
                 {guide.seatingGuide.tips.map((tip, idx) => (
                   <div key={idx} className={`tip-card ${tip.category}`}>
-                    <h4>{tip.section}</h4>
+                    <div className="tip-card-head">
+                      <h4>{tip.section}</h4>
+                      <span className="category-badge">{tip.category}</span>
+                    </div>
                     <p>{tip.tip}</p>
-                    <span className="category-badge">{tip.category}</span>
                   </div>
                 ))}
               </div>
@@ -325,8 +344,16 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
                     <div className="lot-details">
                       <span>Distance: {lot.distance}</span>
                       <span>Price: {lot.price}</span>
-                      {lot.covered && <span>✓ Covered</span>}
-                      {lot.shadedSpots && <span>✓ Shaded spots</span>}
+                      {lot.covered && (
+                        <span className="lot-pill">
+                          <CheckIcon size={13} /> Covered
+                        </span>
+                      )}
+                      {lot.shadedSpots && (
+                        <span className="lot-pill">
+                          <CheckIcon size={13} /> Shaded spots
+                        </span>
+                      )}
                     </div>
                     {lot.tip && <p className="tip">{lot.tip}</p>}
                   </div>
@@ -374,14 +401,14 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
           <h3>Typical Game Day Schedule</h3>
           <ul>
             {guide.gameDay.typicalSchedule.gatesOpen && (
-              <li><ClockIcon size={16} /> Gates Open: {guide.gameDay.typicalSchedule.gatesOpen}</li>
+              <li><ClockIcon size={15} /> Gates Open: {guide.gameDay.typicalSchedule.gatesOpen}</li>
             )}
             <li>
-              <ClockIcon size={16} /> {venue?.league === 'NFL' ? 'Kickoff' : 'First Pitch'}:{' '}
+              <ClockIcon size={15} /> {venue?.league === 'NFL' ? 'Kickoff' : 'First Pitch'}:{' '}
               {guide.gameDay.typicalSchedule.firstPitch}
             </li>
             {venue?.league !== 'NFL' && guide.gameDay.typicalSchedule.battingPractice && (
-              <li><ClockIcon size={16} /> Batting Practice: {guide.gameDay.typicalSchedule.battingPractice}</li>
+              <li><ClockIcon size={15} /> Batting Practice: {guide.gameDay.typicalSchedule.battingPractice}</li>
             )}
           </ul>
         </div>
@@ -522,12 +549,17 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
       {some(faqs) && (
         <section className="guide-section" aria-labelledby="venue-faq-title">
           <h2 id="venue-faq-title">Frequently Asked Questions</h2>
-          {faqs.map((item) => (
-            <div key={item.question} style={{ marginBottom: '1.25rem' }}>
-              <h3>{item.question}</h3>
-              <p>{item.answer}</p>
-            </div>
-          ))}
+          <div className="faq-list">
+            {faqs.map((item) => (
+              <article key={item.question} className="faq-card">
+                <h3 className="faq-question">
+                  <HelpCircleIcon size={17} className="faq-icon" />
+                  <span>{item.question}</span>
+                </h3>
+                <p className="faq-answer">{item.answer}</p>
+              </article>
+            ))}
+          </div>
         </section>
       )}
     </div>

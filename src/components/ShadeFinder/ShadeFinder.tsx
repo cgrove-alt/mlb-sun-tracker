@@ -1,34 +1,58 @@
 'use client';
 
 /**
- * The fan-facing shade finder: pick a stadium, pick a game, see every section
- * colored Shaded / Partial / Sun at each half hour of the game, find your own
- * section, compare two sections side by side, and share a link to it.
+ * The fan-facing MLB shade finder: pick a stadium and game, scrub half-hour
+ * inning stops, inspect every section on the deck-separated Architectural Bowl
+ * Map or Spatial Section Grid, view a live Lidar 2D row cross-section for any
+ * selected section, compare two sections side by side, and share a link.
  */
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import styles from './ShadeFinder.module.css';
 import type { DetailedSection } from '../../types/stadium-complete';
 import { mlbApi, type MLBGame } from '../../services/mlbApi';
 import { getStadiumSections } from '../../data/stadium-data-aggregator';
 import { parkGameShade } from '../../utils/parkShade';
-import { inningAt, type SectionGameShade } from '../../utils/gameShade';
+import {
+  computeSectionCrossSection,
+  inningAt,
+  type SectionGameShade,
+} from '../../utils/gameShade';
 import type { ShadeStatus } from '../../utils/shadeEngine';
 import { stadiumLocalToUTC } from '../../utils/stadiumTime';
 import { compassPoint } from '../../utils/compass';
 import {
+  AlertTriangleIcon,
+  CalendarIcon,
+  CheckIcon,
+  ClockIcon,
+  GridIcon,
+  InfoIcon,
+  LayersIcon,
+  MoonIcon,
+  RoofFixedIcon,
+  SearchIcon,
+  ShadeHalfIcon,
+  ShareIcon,
+  StadiumIcon,
+  SunIcon,
+  XIcon,
+} from '../Icons';
+import ArchitecturalBowlMap from './ArchitecturalBowlMap';
+import SectionCrossSection from './SectionCrossSection';
+import SpatialSectionGrid from './SpatialSectionGrid';
+import {
   bestSections,
+  bowlPolarToXY,
   buildShareUrl,
-  compassVectorInMapFrame,
   defaultSummerGameDate,
   findSection,
   formatClock,
   formatGameOption,
-  layoutSeatMap,
   matchesSectionFilter,
   meanShade,
   parseShareParams,
   rankSections,
-  zoomedViewBox,
+  relativeBearingFromCF,
   type SectionFilter,
   type ShareParams,
 } from './finderModel';
@@ -52,10 +76,13 @@ interface ShadeFinderProps {
   lockedStadiumId?: string;
 }
 
+type ViewMode = 'map' | 'grid';
+
 const CUSTOM = 'custom';
 const STATUS_LABEL: Record<ShadeStatus, string> = { shaded: 'Shaded', partial: 'Partial shade', sun: 'Sun' };
 const STATUS_SHORT: Record<ShadeStatus, string> = { shaded: 'Shade', partial: 'Part', sun: 'Sun' };
 const CONFIDENCE_LABEL = { high: 'High confidence', medium: 'Medium confidence', low: 'Low confidence' } as const;
+const CONFIDENCE_SHORT = { high: 'High', medium: 'Med', low: 'Low' } as const;
 const TIME_PRESETS = [
   { value: '13:05', label: '1:05 PM' },
   { value: '16:05', label: '4:05 PM' },
@@ -70,11 +97,15 @@ const FILTER_OPTIONS: Array<{ id: SectionFilter; label: string }> = [
   { id: 'third-base', label: '3B Side' },
   { id: 'outfield', label: 'Outfield' },
 ];
-const ZOOM_LEVELS = [1, 1.5, 2.25] as const;
+const STEP_INNING_STOPS = ['1st', '2nd–3rd', '4th', '6th', '7th–8th', '9th', 'End'] as const;
 
 const dateIn = (timeZone: string, when: Date = new Date()) =>
   new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(when);
 const ASSUMED_FIRST_PITCH = '13:05';
+
+function shortClock(clock: string): string {
+  return clock.replace(/\s?[AP]M$/i, '');
+}
 
 export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps) {
   const uid = useId();
@@ -89,12 +120,12 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
   const [tbdPreviewTime, setTbdPreviewTime] = useState(ASSUMED_FIRST_PITCH);
   const [sections, setSections] = useState<DetailedSection[] | null>(null);
   const [step, setStep] = useState(0);
+  const [viewMode, setViewMode] = useState<ViewMode>('map');
+  const [activeDeckId, setActiveDeckId] = useState<string>('all');
   const [selectedId, setSelectedId] = useState<string>();
   const [compareId, setCompareId] = useState<string>();
-  const [hoveredId, setHoveredId] = useState<string>();
   const [sectionFilter, setSectionFilter] = useState<SectionFilter>('all');
   const [showAllSections, setShowAllSections] = useState(false);
-  const [zoomIdx, setZoomIdx] = useState(0);
   const [query, setQuery] = useState('');
   const [queryError, setQueryError] = useState('');
   const [shareNote, setShareNote] = useState('');
@@ -125,10 +156,10 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
     setSections(null);
     setGameKey('');
     setStep(0);
+    setActiveDeckId('all');
     setCompareId(undefined);
     setSectionFilter('all');
     setShowAllSections(false);
-    setZoomIdx(0);
     setOffseasonPreview(false);
     setAssumedStart(false);
     mlbApi.getUpcomingHomeGames(parkId)
@@ -217,30 +248,28 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
     () => (park && sections && sections.length && firstPitch ? parkGameShade(park, sections, firstPitch, park.precisionDeg) : null),
     [park, sections, firstPitch],
   );
-  const layout = useMemo(
-    () => (park && sections && sections.length ? layoutSeatMap(sections, park.orientation) : null),
-    [park, sections],
-  );
   const byId = useMemo(() => new Map((result?.sections ?? []).map((s) => [s.sectionId, s])), [result]);
-  const tileById = useMemo(() => new Map((layout?.tiles ?? []).map((t) => [t.id, t])), [layout]);
-  const ratedTileIds = useMemo(
-    () => (layout ? layout.tiles.filter((t) => byId.has(t.id)).map((t) => t.id) : []),
-    [layout, byId],
-  );
-  const [focusedTileId, setFocusedTileId] = useState<string | undefined>(undefined);
-  const tileRefs = useRef<Record<string, SVGPolygonElement | null>>({});
-  const activeTabTileId =
-    focusedTileId && byId.has(focusedTileId)
-      ? focusedTileId
-      : selectedId && byId.has(selectedId)
-        ? selectedId
-        : ratedTileIds[0];
+  const sectionById = useMemo(() => new Map((sections ?? []).map((s) => [s.id, s])), [sections]);
+
+  // Normalized polar positions matching ArchitecturalBowlMap's coordinate frame for side filters.
+  const filterPosById = useMemo(() => {
+    const map = new Map<string, { cx: number; cy: number }>();
+    if (!park || !sections) return map;
+    for (const sec of sections) {
+      const rel = relativeBearingFromCF(sec, park.orientation);
+      const theta = ((rel % 360) + 360) % 360;
+      const [cx, cy] = bowlPolarToXY(0.78, theta);
+      map.set(sec.id, { cx, cy });
+    }
+    return map;
+  }, [park, sections]);
+
   const best = useMemo(() => (result ? bestSections(result.sections, 5) : []), [result]);
   const rankedAll = useMemo(() => (result ? rankSections(result.sections) : []), [result]);
-  const filteredRanked = useMemo(() => {
-    if (!layout) return rankedAll;
-    return rankedAll.filter((s) => matchesSectionFilter(s, tileById.get(s.sectionId), layout.wall, sectionFilter));
-  }, [rankedAll, layout, tileById, sectionFilter]);
+  const filteredRanked = useMemo(
+    () => rankedAll.filter((s) => matchesSectionFilter(s, filterPosById.get(s.sectionId), 0.44, sectionFilter)),
+    [rankedAll, filterPosById, sectionFilter],
+  );
 
   const shadedSectionCount = useMemo(
     () => (result ? result.sections.filter((s) => s.tier !== 'suite' && s.tier !== 'wheelchair' && meanShade(s) >= 0.5).length : 0),
@@ -249,24 +278,23 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
 
   const selected = (selectedId ? byId.get(selectedId) : undefined) as (SectionGameShade & { rowSummary?: string }) | undefined;
   const compared = (compareId ? byId.get(compareId) : undefined) as (SectionGameShade & { rowSummary?: string }) | undefined;
-  const hovered = hoveredId ? byId.get(hoveredId) : undefined;
   const sunDown = result ? result.sun.every((s) => s.altitudeDeg <= 0) : false;
+  const currentSun = result?.sun[step];
 
-  const zoom = ZOOM_LEVELS[zoomIdx];
-  const selectedTile = selectedId ? tileById.get(selectedId) : undefined;
-  const activeViewBox = useMemo(() => {
-    if (!layout) return '';
-    return zoomedViewBox(layout.bounds, zoom, selectedTile?.cx, selectedTile?.cy);
-  }, [layout, zoom, selectedTile]);
+  const selectedDetailSection = selected ? sectionById.get(selected.sectionId) : undefined;
+  const crossSection = useMemo(
+    () => (park && selectedDetailSection && currentSun
+      ? computeSectionCrossSection(park, selectedDetailSection, currentSun)
+      : null),
+    [park, selectedDetailSection, currentSun],
+  );
 
-  // A section picked on the map, in the list or by search: its card, right
-  // under the map, scrolls into view (on a phone it is often below the screen).
+  // A section picked on the map, in the grid, in the list, or by search scrolls its card into view.
   const cardRef = useRef<HTMLDivElement>(null);
   const [cardRequest, setCardRequest] = useState(0);
   const choose = (id: string) => {
     userInteractedRef.current = true;
     setSelectedId(id);
-    setFocusedTileId(id);
     setShareNote('');
     setShareFallbackUrl('');
     setQueryError('');
@@ -316,42 +344,15 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
     }
   };
 
-  const handleTileKeyDown = (e: KeyboardEvent<SVGPolygonElement>, id: string, rated: boolean) => {
-    if (!rated) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      choose(id);
-      return;
-    }
-    if (ratedTileIds.length < 2) return;
-    const idx = ratedTileIds.indexOf(id);
-    if (idx < 0) return;
-    let nextIdx: number | null = null;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      nextIdx = (idx + 1) % ratedTileIds.length;
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      nextIdx = (idx - 1 + ratedTileIds.length) % ratedTileIds.length;
-    } else if (e.key === 'Home') {
-      nextIdx = 0;
-    } else if (e.key === 'End') {
-      nextIdx = ratedTileIds.length - 1;
-    }
-    if (nextIdx !== null) {
-      e.preventDefault();
-      const nextId = ratedTileIds[nextIdx];
-      setFocusedTileId(nextId);
-      tileRefs.current[nextId]?.focus();
-    }
-  };
-
-  const clockAt = (i: number) => (firstPitch && park ? formatClock(new Date(firstPitch.getTime() + i * 30 * 60000), park.timezone) : '');
+  const stepClockLabels = useMemo(
+    () => Array.from({ length: 7 }, (_, i) => (
+      firstPitch && park ? formatClock(new Date(firstPitch.getTime() + i * 30 * 60000), park.timezone) : ''
+    )),
+    [firstPitch, park],
+  );
+  const clockAt = (i: number) => stepClockLabels[i] ?? '';
   const inningLabel = (i: number) => inningAt(i * 30)?.replace(/^the /, '') ?? 'end of game';
   const best0 = best[0];
-  const currentSun = result?.sun[step];
-  const sunVec = currentSun && park && currentSun.altitudeDeg > 0
-    ? compassVectorInMapFrame(currentSun.azimuthDeg, park.orientation)
-    : null;
-  const northVec = park ? compassVectorInMapFrame(0, park.orientation) : null;
 
   // Sections shown in the ranked list: filtered (or best/all depending on filter & toggle).
   const listSections = useMemo(() => {
@@ -364,12 +365,24 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
 
   const totalListCount = sectionFilter === 'all' ? rankedAll.length : filteredRanked.length;
 
+  const verdictIcon = park?.roof === 'fixed'
+    ? <RoofFixedIcon size={18} />
+    : sunDown
+      ? <MoonIcon size={18} />
+      : best0 || shadedSectionCount > 0
+        ? <ShadeHalfIcon size={18} />
+        : <SunIcon size={18} />;
+
   return (
     <section className={styles.finder} aria-label="Shade finder">
+      {/* Workspace Controls Bar */}
       <div className={styles.pickers}>
         {!lockedStadiumId && (
           <label className={styles.field}>
-            <span className={styles.label}>Stadium</span>
+            <span className={styles.label}>
+              <StadiumIcon size={14} className={styles.labelIcon} />
+              Stadium
+            </span>
             <select
               className={styles.select}
               value={stadiumId}
@@ -390,7 +403,10 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
         )}
         {park && (
           <label className={styles.field}>
-            <span className={styles.label}>Game</span>
+            <span className={styles.label}>
+              <CalendarIcon size={14} className={styles.labelIcon} />
+              Game
+            </span>
             <select
               className={styles.select}
               value={gameKey}
@@ -418,7 +434,10 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
           <>
             <div className={styles.customRow}>
               <label className={styles.field}>
-                <span className={styles.label}>Date</span>
+                <span className={styles.label}>
+                  <CalendarIcon size={14} className={styles.labelIcon} />
+                  Date
+                </span>
                 <input
                   className={styles.input}
                   type="date"
@@ -432,7 +451,10 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
                 />
               </label>
               <label className={styles.field}>
-                <span className={styles.label}>First pitch (local time)</span>
+                <span className={styles.label}>
+                  <ClockIcon size={14} className={styles.labelIcon} />
+                  First pitch (local time)
+                </span>
                 <input
                   className={styles.input}
                   type="time"
@@ -446,24 +468,26 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
                 />
               </label>
             </div>
-            <div className={styles.presetRow} role="group" aria-label="Quick start time presets">
+            <div className={styles.presetRow}>
               <span className={styles.presetLabel}>Quick start:</span>
-              {TIME_PRESETS.map((preset) => (
-                <button
-                  key={preset.value}
-                  type="button"
-                  className={`${styles.presetBtn} ${customTime === preset.value ? styles.presetBtnActive : ''}`}
-                  aria-pressed={customTime === preset.value}
-                  onClick={() => {
-                    userInteractedRef.current = true;
-                    setCustomTime(preset.value);
-                    setAssumedStart(false);
-                    setOffseasonPreview(false);
-                  }}
-                >
-                  {preset.label}
-                </button>
-              ))}
+              <div className={styles.segmentedGroup} role="group" aria-label="Quick start time presets">
+                {TIME_PRESETS.map((preset) => (
+                  <button
+                    key={preset.value}
+                    type="button"
+                    className={`${styles.presetBtn} ${customTime === preset.value ? styles.presetBtnActive : ''}`}
+                    aria-pressed={customTime === preset.value}
+                    onClick={() => {
+                      userInteractedRef.current = true;
+                      setCustomTime(preset.value);
+                      setAssumedStart(false);
+                      setOffseasonPreview(false);
+                    }}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </>
         )}
@@ -472,82 +496,126 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
       {!park && <p className={styles.hint}>Pick a stadium to see which seats are in the shade.</p>}
       {park && gamesFailed && (
         <p className={styles.notice} role="alert">
-          Couldn&apos;t load the schedule.{' '}
-          <button type="button" className={styles.linkButton} onClick={() => setAttempt((n) => n + 1)}>Try again</button>
-          {' '}or pick any date and time above.
+          <AlertTriangleIcon size={16} className={styles.noticeIcon} />
+          <span>
+            Couldn&apos;t load the schedule.{' '}
+            <button type="button" className={styles.linkButton} onClick={() => setAttempt((n) => n + 1)}>Try again</button>
+            {' '}or pick any date and time above.
+          </span>
         </p>
       )}
       {park && offseasonPreview && gameKey === CUSTOM && (
         <p className={`${styles.notice} ${styles.noticeInfo}`} role="status">
-          No upcoming MLB games scheduled — previewing a typical summer day game, or pick any date &amp; time above.
+          <InfoIcon size={16} className={styles.noticeIcon} />
+          <span>No upcoming MLB games scheduled — previewing a typical summer day game, or pick any date &amp; time above.</span>
         </p>
       )}
       {park && assumedStart && gameKey === CUSTOM && (
-        <p className={styles.notice}>MLB hasn&apos;t set start times for the next home games yet, so this shows a 1:05 PM start. Change the date or time above.</p>
+        <p className={styles.notice}>
+          <ClockIcon size={16} className={styles.noticeIcon} />
+          <span>MLB hasn&apos;t set start times for the next home games yet, so this shows a 1:05 PM start. Change the date or time above.</span>
+        </p>
       )}
       {park && isTbdSelected && (
         <div className={styles.notice} role="status">
+          <ClockIcon size={16} className={styles.noticeIcon} />
           <span>MLB hasn&apos;t set the start time for this game yet. Preview a typical start time:</span>
-          {TIME_PRESETS.map((preset) => (
-            <button
-              key={preset.value}
-              type="button"
-              className={`${styles.presetBtn} ${tbdPreviewTime === preset.value ? styles.presetBtnActive : ''}`}
-              aria-pressed={tbdPreviewTime === preset.value}
-              onClick={() => {
-                userInteractedRef.current = true;
-                setTbdPreviewTime(preset.value);
-                setStep(0);
-              }}
-            >
-              {preset.label}
-            </button>
-          ))}
+          <div className={styles.segmentedGroup} role="group" aria-label="TBD game preview times">
+            {TIME_PRESETS.map((preset) => (
+              <button
+                key={preset.value}
+                type="button"
+                className={`${styles.presetBtn} ${tbdPreviewTime === preset.value ? styles.presetBtnActive : ''}`}
+                aria-pressed={tbdPreviewTime === preset.value}
+                onClick={() => {
+                  userInteractedRef.current = true;
+                  setTbdPreviewTime(preset.value);
+                  setStep(0);
+                }}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
         </div>
       )}
       {park && (!sections || (firstPitch && !result)) && !gamesFailed && <p className={styles.hint}>Working out the shade…</p>}
 
-      {park && result && layout && (
+      {park && result && sections && (
         <>
-          <div className={styles.answer}>
-            {park.roof === 'fixed' ? (
-              <p><strong>{park.name} has a fixed roof:</strong> every seat is out of the sun.</p>
-            ) : sunDown ? (
-              <p><strong>Night game:</strong> the sun is down by first pitch, so every seat is out of the sun.</p>
-            ) : best0 ? (
-              <p>
-                <strong>Best bet:</strong> Section {best0.sectionId}, {best0.tierLabel}:{' '}
-                {best0.sentence.includes(': ') ? best0.sentence.slice(best0.sentence.indexOf(': ') + 2) : best0.sentence}
-              </p>
-            ) : shadedSectionCount > 0 ? (
-              <p>
-                <strong>Early estimate:</strong> {shadedSectionCount} sections show shade for this game, though
-                confidence is low until {park.name}&apos;s decks are fully profiled. Tap any section or browse the list below.
-              </p>
-            ) : (
-              <p>Most of the park is in the sun for this game.</p>
-            )}
+          {/* Executive Shade Verdict Strip */}
+          <div className={styles.verdictStrip}>
+            <span className={styles.verdictBadge} aria-hidden="true">
+              {verdictIcon}
+            </span>
+            <div className={styles.verdictBody}>
+              {park.roof === 'fixed' ? (
+                <p><strong>{park.name} has a fixed roof:</strong> every seat is out of the sun.</p>
+              ) : sunDown ? (
+                <p><strong>Night game:</strong> the sun is down by first pitch, so every seat is out of the sun.</p>
+              ) : best0 ? (
+                <div className={styles.verdictHeadlineRow}>
+                  <p>
+                    <strong>Best bet:</strong> Section {best0.sectionId}, {best0.tierLabel}:{' '}
+                    {best0.sentence.includes(': ') ? best0.sentence.slice(best0.sentence.indexOf(': ') + 2) : best0.sentence}
+                  </p>
+                  <span className={`${styles.pill} ${styles[best0.confidence]}`}>
+                    {CONFIDENCE_LABEL[best0.confidence]}
+                  </span>
+                </div>
+              ) : shadedSectionCount > 0 ? (
+                <p>
+                  <strong>Early estimate:</strong> {shadedSectionCount} sections show shade for this game, though
+                  confidence is low until {park.name}&apos;s decks are fully profiled. Tap any section or browse the list below.
+                </p>
+              ) : (
+                <p>Most of the park is in the sun for this game.</p>
+              )}
+            </div>
           </div>
+
           {park.roof === 'retractable' && (
-            <p className={styles.notice}>The roof can close. If it does, every seat is in the shade; the map shows it open.</p>
+            <p className={styles.notice}>
+              <InfoIcon size={16} className={styles.noticeIcon} />
+              <span>The roof can close. If it does, every seat is in the shade; the map shows it open.</span>
+            </p>
           )}
           {!result.profiled && park.roof !== 'fixed' && (
-            <p className={styles.notice}>Early estimate: we haven&apos;t measured this ballpark&apos;s decks and roof yet, so treat these colors as a rough guide.</p>
+            <p className={styles.notice}>
+              <AlertTriangleIcon size={16} className={styles.noticeIcon} />
+              <span>Early estimate: we haven&apos;t measured this ballpark&apos;s decks and roof yet, so treat these colors as a rough guide.</span>
+            </p>
           )}
 
-          <div className={styles.timeRow}>
+          {/* Apple-Weather Inning / Sun Timeline Scrubber */}
+          <div className={styles.timelinePanel}>
             <div className={styles.timeHeader}>
               <label htmlFor={`${uid}-time`} className={styles.timeLabel}>
-                {clockAt(step)} · {step === 6 ? 'end of game' : `about the ${inningLabel(step)}`}
+                <span className={styles.timeClock}>{clockAt(step)}</span>
+                <span className={styles.timeDot} aria-hidden="true">·</span>
+                <span className={styles.timeInning}>
+                  {step === 6 ? 'End of game' : `About the ${inningLabel(step)}`}
+                </span>
               </label>
               {currentSun && (
-                <span className={styles.sunCue}>
-                  {currentSun.altitudeDeg > 0
-                    ? `☀️ Sun from ${compassPoint(currentSun.azimuthDeg)} · ${Math.round(currentSun.altitudeDeg)}° high`
-                    : '🌙 Sun is below horizon'}
+                <span
+                  className={`${styles.solarPill} ${currentSun.altitudeDeg > 0 ? styles.solarPillDay : styles.solarPillNight}`}
+                >
+                  {currentSun.altitudeDeg > 0 ? (
+                    <>
+                      <SunIcon size={14} className={styles.solarIcon} />
+                      <span>{compassPoint(currentSun.azimuthDeg)} · {Math.round(currentSun.altitudeDeg)}°</span>
+                    </>
+                  ) : (
+                    <>
+                      <MoonIcon size={14} />
+                      <span>Below horizon</span>
+                    </>
+                  )}
                 </span>
               )}
             </div>
+
             <input
               id={`${uid}-time`}
               className={styles.slider}
@@ -559,181 +627,111 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
               aria-valuetext={`${clockAt(step)}, ${inningLabel(step)}`}
               onChange={(e) => setStep(Number(e.target.value))}
             />
+
+            <div className={styles.inningStops} role="group" aria-label="Jump to half-hour game stop">
+              {STEP_INNING_STOPS.map((stopLabel, i) => (
+                <button
+                  key={stopLabel}
+                  type="button"
+                  className={`${styles.inningStopBtn} ${step === i ? styles.inningStopActive : ''}`}
+                  aria-pressed={step === i}
+                  aria-label={`Jump to ${clockAt(i)}, ${i === 6 ? 'end of game' : inningLabel(i)}`}
+                  onClick={() => setStep(i)}
+                >
+                  <span className={styles.stopInning}>{stopLabel}</span>
+                  <span className={styles.stopTime}>{shortClock(clockAt(i))}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className={styles.mapToolbar}>
-            <span className={styles.hoverReadout} aria-live="polite">
-              {hovered
-                ? `Section ${hovered.sectionId} (${hovered.tierLabel}): ${STATUS_LABEL[hovered.samples[step].status]}`
-                : 'Tap or select any section on the map'}
-            </span>
-            <div className={styles.zoomControls} role="group" aria-label="Seat map zoom">
+          {/* View Switcher (Bowl Map | Section Grid) */}
+          <div className={styles.viewBar}>
+            <div className={styles.viewSwitcher} role="group" aria-label="Seat visualization view">
               <button
                 type="button"
-                className={styles.zoomBtn}
-                aria-label="Zoom out seat map"
-                disabled={zoomIdx === 0}
-                onClick={() => setZoomIdx((z) => Math.max(0, z - 1))}
+                className={`${styles.viewBtn} ${viewMode === 'map' ? styles.viewBtnActive : ''}`}
+                aria-pressed={viewMode === 'map'}
+                onClick={() => setViewMode('map')}
               >
-                −
+                <LayersIcon size={15} />
+                <span>Bowl Map</span>
               </button>
               <button
                 type="button"
-                className={styles.zoomBtn}
-                aria-label="Reset seat map zoom"
-                disabled={zoomIdx === 0}
-                onClick={() => setZoomIdx(0)}
+                className={`${styles.viewBtn} ${viewMode === 'grid' ? styles.viewBtnActive : ''}`}
+                aria-pressed={viewMode === 'grid'}
+                onClick={() => setViewMode('grid')}
               >
-                {zoom === 1 ? '1×' : 'Reset'}
-              </button>
-              <button
-                type="button"
-                className={styles.zoomBtn}
-                aria-label="Zoom in seat map"
-                disabled={zoomIdx === ZOOM_LEVELS.length - 1}
-                onClick={() => setZoomIdx((z) => Math.min(ZOOM_LEVELS.length - 1, z + 1))}
-              >
-                +
+                <GridIcon size={15} />
+                <span>Section Grid</span>
               </button>
             </div>
           </div>
 
-          <svg
-            className={styles.map}
-            viewBox={activeViewBox}
-            role="group"
-            aria-label={`${park.name} seat map colored by shade at ${clockAt(step)}`}
-          >
-            <path d={layout.grassPath} className={styles.grass} />
-            <path d={layout.dirtPath} className={styles.dirt} />
+          {/* Option A Architectural Blueprint Visualization */}
+          {viewMode === 'map' ? (
+            <ArchitecturalBowlMap
+              park={park}
+              sections={sections}
+              shadeById={byId}
+              sunPath={result.sun}
+              step={step}
+              clockLabel={clockAt(step)}
+              stepClockLabels={stepClockLabels}
+              selectedId={selectedId}
+              compareId={compareId}
+              sectionFilter={sectionFilter}
+              activeDeckId={activeDeckId}
+              onActiveDeckChange={setActiveDeckId}
+              onSelectSection={choose}
+            />
+          ) : (
+            <SpatialSectionGrid
+              park={park}
+              sections={sections}
+              shadeById={byId}
+              step={step}
+              selectedId={selectedId}
+              compareId={compareId}
+              activeDeckId={activeDeckId}
+              onActiveDeckChange={setActiveDeckId}
+              onSelectSection={choose}
+            />
+          )}
 
-            {/* Field orientation labels: Home, 1B, 3B, LF, CF, RF */}
-            {layout.fieldLabels.map((lbl) => (
-              <text
-                key={lbl.key}
-                x={lbl.x}
-                y={lbl.y}
-                fontSize={layout.wall * 0.095}
-                className={styles.fieldLabel}
-                aria-hidden="true"
-              >
-                {lbl.text}
-              </text>
-            ))}
-
-            {/* Selected and compared sections drawn last so their outlines stay crisp above neighbours. */}
-            {[...layout.tiles]
-              .sort((a, b) => {
-                const rank = (id: string) => (id === selectedId ? 2 : id === compareId ? 1 : 0);
-                return rank(a.id) - rank(b.id);
-              })
-              .map((t) => {
-                const s = byId.get(t.id);
-                const status = s ? s.samples[step].status : 'none';
-                const matches = !s || sectionFilter === 'all' || matchesSectionFilter(s, t, layout.wall, sectionFilter);
-                const tileClasses = [
-                  styles.tile,
-                  styles[status],
-                  selectedId === t.id ? styles.selected : '',
-                  compareId === t.id && compareId !== selectedId ? styles.compared : '',
-                  !matches && selectedId !== t.id && compareId !== t.id ? styles.tileDimmed : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ');
-                return (
-                  <polygon
-                    key={t.id}
-                    ref={s ? (el) => {
-                      if (el) tileRefs.current[t.id] = el;
-                      else delete tileRefs.current[t.id];
-                    } : undefined}
-                    points={t.cell.map(([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`).join(' ')}
-                    className={tileClasses}
-                    role={s ? 'button' : undefined}
-                    tabIndex={s ? (t.id === activeTabTileId ? 0 : -1) : undefined}
-                    aria-label={s ? `Section ${t.id}, ${s.tierLabel}: ${STATUS_LABEL[s.samples[step].status]}` : undefined}
-                    aria-pressed={s ? selectedId === t.id : undefined}
-                    onClick={() => { if (s) choose(t.id); }}
-                    onKeyDown={(e) => handleTileKeyDown(e, t.id, Boolean(s))}
-                    onMouseEnter={() => { if (s) setHoveredId(t.id); }}
-                    onMouseLeave={() => setHoveredId((prev) => (prev === t.id ? undefined : prev))}
-                    onFocus={() => {
-                      if (s) {
-                        setHoveredId(t.id);
-                        setFocusedTileId(t.id);
-                      }
-                    }}
-                    onBlur={() => setHoveredId((prev) => (prev === t.id ? undefined : prev))}
-                  >
-                    <title>{s ? `Section ${t.id}: ${STATUS_LABEL[s.samples[step].status]}` : `${t.id}: not rated`}</title>
-                  </polygon>
-                );
-              })}
-
-            {/* Live sun direction marker & ray on bowl perimeter */}
-            {sunVec && (() => {
-              const cx = layout.bounds.minX + layout.bounds.width / 2;
-              const cy = layout.bounds.minY + layout.bounds.height / 2;
-              const rOuter = Math.min(layout.bounds.width, layout.bounds.height) * 0.46;
-              const rInner = rOuter * 0.80;
-              const sx = cx + sunVec.dx * rOuter;
-              const sy = cy + sunVec.dy * rOuter;
-              const ex = cx + sunVec.dx * rInner;
-              const ey = cy + sunVec.dy * rInner;
-              const sunRadius = Math.min(layout.bounds.width, layout.bounds.height) * 0.028;
-              return (
-                <g aria-hidden="true">
-                  <line x1={sx} y1={sy} x2={ex} y2={ey} className={styles.sunRay} />
-                  <circle cx={sx} cy={sy} r={sunRadius} className={styles.sunDisc} />
-                </g>
-              );
-            })()}
-
-            {/* Compact North indicator */}
-            {northVec && (() => {
-              const nx = layout.bounds.minX + layout.bounds.width - layout.bounds.width * 0.06;
-              const ny = layout.bounds.minY + layout.bounds.height * 0.07;
-              const len = layout.bounds.width * 0.032;
-              return (
-                <g aria-hidden="true">
-                  <line
-                    x1={nx - northVec.dx * len * 0.5}
-                    y1={ny - northVec.dy * len * 0.5}
-                    x2={nx + northVec.dx * len}
-                    y2={ny + northVec.dy * len}
-                    stroke="#374151"
-                    strokeWidth="2px"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  <text
-                    x={nx + northVec.dx * len * 1.65}
-                    y={ny + northVec.dy * len * 1.65}
-                    fontSize={layout.wall * 0.085}
-                    className={styles.compassText}
-                  >
-                    N
-                  </text>
-                </g>
-              );
-            })()}
-          </svg>
-
-          <ul className={styles.legend} aria-label="Map key">
-            <li><span className={`${styles.swatch} ${styles.shaded}`} />Shaded</li>
-            <li><span className={`${styles.swatch} ${styles.partial}`} />Partial shade</li>
-            <li><span className={`${styles.swatch} ${styles.sun}`} />Sun</li>
-            <li><span className={`${styles.swatch} ${styles.none}`} />Not rated</li>
-          </ul>
-
+          {/* Selected Section Answer Card + Live Lidar 2D Row Cross-Section */}
           {selected && (
             <div ref={cardRef} className={styles.card}>
-              <p className={styles.cardTitle}>{selected.sentence}</p>
-              <p className={styles.cardMeta}>
-                {selected.tierLabel} · <span className={`${styles.pill} ${styles[selected.confidence]}`}>{CONFIDENCE_LABEL[selected.confidence]}</span>
-              </p>
+              <div className={styles.cardHeader}>
+                <div className={styles.cardHeadingGroup}>
+                  <p className={styles.cardTitle}>{selected.sentence}</p>
+                  <p className={styles.cardMeta}>
+                    <span>{selected.tierLabel}</span>
+                    <span className={styles.metaDot} aria-hidden="true">·</span>
+                    <span className={`${styles.pill} ${styles[selected.confidence]}`}>
+                      {CONFIDENCE_LABEL[selected.confidence]}
+                    </span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className={styles.closeCardBtn}
+                  aria-label="Close section details"
+                  onClick={() => setSelectedId(undefined)}
+                >
+                  <XIcon size={16} />
+                </button>
+              </div>
+
+              {crossSection && (
+                <SectionCrossSection data={crossSection} clockLabel={clockAt(step)} />
+              )}
+
               {selected.rowSummary && (
                 <p className={styles.rowSummary}>{selected.rowSummary}</p>
               )}
+
               <ol className={styles.strip} aria-label="Shade through the game (tap a time to jump map)">
                 {selected.samples.map((sample, i) => (
                   <li key={sample.minutesFromStart}>
@@ -751,8 +749,12 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
                   </li>
                 ))}
               </ol>
+
               <div className={styles.shareRow}>
-                <button type="button" className={styles.button} onClick={share}>Share this section</button>
+                <button type="button" className={styles.button} onClick={share}>
+                  <ShareIcon size={15} />
+                  <span>Share this section</span>
+                </button>
                 <button
                   type="button"
                   className={`${styles.button} ${styles.buttonSecondary}`}
@@ -764,13 +766,21 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
                     }
                   }}
                 >
-                  {compareId === selected.sectionId
-                    ? 'Pinned for comparison'
-                    : compareId
-                      ? `Replace Sec ${compareId} pin`
-                      : 'Compare section'}
+                  <LayersIcon size={15} />
+                  <span>
+                    {compareId === selected.sectionId
+                      ? 'Pinned for comparison'
+                      : compareId
+                        ? `Replace Sec ${compareId} pin`
+                        : 'Compare section'}
+                  </span>
                 </button>
-                <span className={styles.shareNote} role="status">{shareNote}</span>
+                {shareNote && (
+                  <span className={styles.shareNote} role="status">
+                    {!shareFallbackUrl && <CheckIcon size={14} />}
+                    <span>{shareNote}</span>
+                  </span>
+                )}
               </div>
               {shareFallbackUrl && (
                 <div className={styles.shareFallback}>
@@ -787,7 +797,10 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
             </div>
           )}
           {selectedId && !selected && (
-            <p className={styles.notice}>Section {selectedId} isn&apos;t rated (standing room or a table area).</p>
+            <p className={styles.notice}>
+              <InfoIcon size={16} className={styles.noticeIcon} />
+              <span>Section {selectedId} isn&apos;t rated (standing room or a table area).</span>
+            </p>
           )}
 
           {/* Side-by-side 2-section comparison */}
@@ -815,12 +828,16 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
                     { sec: selected, isWinner: winner === 'b', pct: Math.round(bAvg * 100) },
                   ].map(({ sec, isWinner, pct }) => (
                     <div key={sec.sectionId} className={`${styles.compareCol} ${isWinner ? styles.compareWinner : ''}`}>
-                      <p className={styles.cardTitle}>
-                        Section {sec.sectionId}
+                      <p className={styles.compareColTitle}>
+                        <span>Section {sec.sectionId}</span>
                         {isWinner && <span className={styles.compareWinnerTag}>More shade</span>}
                       </p>
                       <p className={styles.cardMeta}>
-                        {sec.tierLabel} · ~{pct}% avg shade · {CONFIDENCE_LABEL[sec.confidence]}
+                        <span>{sec.tierLabel}</span>
+                        <span className={styles.metaDot} aria-hidden="true">·</span>
+                        <span className={styles.tabular}>~{pct}% avg shade</span>
+                        <span className={styles.metaDot} aria-hidden="true">·</span>
+                        <span>{CONFIDENCE_LABEL[sec.confidence]}</span>
                       </p>
                       <ol className={styles.strip} aria-label={`Section ${sec.sectionId} shade timeline`}>
                         {sec.samples.map((sample, i) => (
@@ -847,34 +864,44 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
 
           {compared && (!selected || compared.sectionId === selected.sectionId) && (
             <p className={`${styles.notice} ${styles.noticeInfo}`} role="status">
-              Section {compared.sectionId} pinned for comparison — tap any other section to compare side by side.{' '}
-              <button type="button" className={styles.linkButton} onClick={() => setCompareId(undefined)}>Cancel</button>
+              <InfoIcon size={16} className={styles.noticeIcon} />
+              <span>
+                Section {compared.sectionId} pinned for comparison — tap any other section to compare side by side.{' '}
+                <button type="button" className={styles.linkButton} onClick={() => setCompareId(undefined)}>Cancel</button>
+              </span>
             </p>
           )}
 
+          {/* Direct Section Lookup */}
           <form className={styles.search} onSubmit={onFind}>
             <label htmlFor={`${uid}-find`} className={styles.label}>Find your section</label>
             <div className={styles.searchRow}>
-              <input
-                id={`${uid}-find`}
-                className={styles.input}
-                value={query}
-                inputMode="text"
-                autoComplete="off"
-                placeholder={best0?.sectionId ?? '214A'}
-                aria-describedby={`${uid}-find-error`}
-                onChange={(e) => { setQuery(e.target.value); setQueryError(''); }}
-              />
-              <button type="submit" className={styles.button}>Find</button>
+              <div className={styles.searchInputWrap}>
+                <SearchIcon size={16} className={styles.searchIcon} />
+                <input
+                  id={`${uid}-find`}
+                  className={styles.searchInput}
+                  value={query}
+                  inputMode="text"
+                  autoComplete="off"
+                  placeholder={best0?.sectionId ?? '214A'}
+                  aria-describedby={`${uid}-find-error`}
+                  onChange={(e) => { setQuery(e.target.value); setQueryError(''); }}
+                />
+              </div>
+              <button type="submit" className={styles.findBtn}>Find</button>
             </div>
             <p id={`${uid}-find-error`} className={styles.error} role="status">{queryError}</p>
           </form>
 
+          {/* Compact Filter Pills & Sparkbar Ranked List */}
           {park.roof !== 'fixed' && !sunDown && rankedAll.length > 0 && (
             <div className={styles.best}>
               <div className={styles.bestHeader}>
                 <h3 className={styles.bestTitle}>
-                  {sectionFilter === 'all' && !showAllSections ? 'Most shade this game' : `Sections ranked by shade (${totalListCount})`}
+                  {sectionFilter === 'all' && !showAllSections
+                    ? 'Most shade this game'
+                    : `Sections ranked by shade (${totalListCount})`}
                 </h3>
               </div>
 
@@ -896,17 +923,45 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
               </div>
 
               {listSections.length > 0 ? (
-                <ul style={{ marginTop: '10px' }}>
-                  {listSections.map((s) => (
-                    <li key={s.sectionId}>
-                      <button type="button" className={styles.bestItem} onClick={() => choose(s.sectionId)}>
-                        <span>Section {s.sectionId} · {s.tierLabel}</span>
-                        <span className={styles.bestConfidence}>
-                          {STATUS_SHORT[s.samples[step].status]} now · {CONFIDENCE_LABEL[s.confidence]}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
+                <ul className={styles.rankedList}>
+                  {listSections.map((s) => {
+                    const currentStatus = s.samples[step]?.status ?? 'shaded';
+                    const isActive = selectedId === s.sectionId;
+                    return (
+                      <li key={s.sectionId}>
+                        <button
+                          type="button"
+                          className={`${styles.bestItem} ${isActive ? styles.bestItemActive : ''}`}
+                          onClick={() => choose(s.sectionId)}
+                        >
+                          <span className={styles.bestIdentity}>
+                            <span className={styles.bestSecCode}>Section {s.sectionId}</span>
+                            <span className={styles.bestTier}>{s.tierLabel}</span>
+                          </span>
+                          <span className={styles.bestRight}>
+                            <span
+                              className={styles.sparkbar}
+                              aria-hidden="true"
+                              title={`7-step shade timeline (${Math.round(meanShade(s) * 100)}% avg)`}
+                            >
+                              {s.samples.map((sample, idx) => (
+                                <span
+                                  key={sample.minutesFromStart}
+                                  className={`${styles.sparkCell} ${styles[sample.status]} ${idx === step ? styles.sparkCellNow : ''}`}
+                                />
+                              ))}
+                            </span>
+                            <span className={`${styles.statusChip} ${styles[`status_${currentStatus}`]}`}>
+                              {STATUS_SHORT[currentStatus]}
+                            </span>
+                            <span className={`${styles.pill} ${styles.pillCompact} ${styles[s.confidence]}`}>
+                              {CONFIDENCE_SHORT[s.confidence]}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               ) : (
                 <p className={styles.hint}>No rated sections match this filter at {park.name}.</p>

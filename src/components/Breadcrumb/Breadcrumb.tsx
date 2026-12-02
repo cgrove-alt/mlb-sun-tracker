@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ChevronRightIcon } from '../Icons';
 import styles from './Breadcrumb.module.css';
 
 export interface BreadcrumbItem {
@@ -17,7 +18,7 @@ export default function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
     <nav className={`${styles.nav} ${className}`.trim()} aria-label="Breadcrumb">
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
-        
+
         return (
           <React.Fragment key={index}>
             {item.href && !isLast ? (
@@ -29,7 +30,11 @@ export default function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
                 {item.label}
               </span>
             )}
-            {!isLast && <span className={styles.sep} aria-hidden="true">/</span>}
+            {!isLast && (
+              <span className={styles.sep} aria-hidden="true">
+                <ChevronRightIcon size={13} />
+              </span>
+            )}
           </React.Fragment>
         );
       })}

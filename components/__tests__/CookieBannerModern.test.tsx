@@ -9,14 +9,15 @@ beforeEach(() => {
 });
 
 describe('CookieBannerModern dialog and checkbox accessibility', () => {
-  it('renders an accessible modal dialog with labeled checkboxes and closes on Escape', () => {
-    render(<CookieBannerModern />);
+  it('renders an accessible modal dialog with labeled checkboxes, SVG icons (zero emojis), and closes on Escape', () => {
+    const { container } = render(<CookieBannerModern />);
     act(() => {
       (window as unknown as { showCookiePreferences?: () => void }).showCookiePreferences?.();
     });
 
     const dialog = screen.getByRole('dialog', { name: 'Cookie Preferences' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(container.textContent).not.toMatch(/[🛡️🍪⚠️]/u);
 
     const perf = screen.getByRole('checkbox', { name: /Enable performance cookies/i });
     const func = screen.getByRole('checkbox', { name: /Enable functional cookies/i });

@@ -1,46 +1,93 @@
-/* Stadium Title Block - Complete Design System */
+/* Editorial Stadium Title Block — Architectural Sports-Tech System */
 
 .titleBlock {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 24px;
-  margin-bottom: 24px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  gap: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  background: var(--paper, #FFFFFF);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(11, 31, 58, 0.05));
   position: relative;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Breadcrumb Wrapper */
 .breadcrumbWrapper {
-  margin-bottom: 8px;
+  margin-bottom: 2px;
 }
 
 .breadcrumb {
-  font-size: 14px;
-  color: #6b7280;
+  font-size: 13px;
 }
 
 /* Badge Row */
 .badgeRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
-/* Purpose Badge */
+/* Purpose Badge — Slate-Navy (12.2:1 / 9.86:1 on white, enforced by tokenContrast.test.ts) */
 .purposeBadge {
   display: inline-flex;
   align-items: center;
-  padding: 6px 12px;
-  background: linear-gradient(135deg, var(--accent-600) 0%, var(--success) 100%);
-  border-radius: 20px;
-  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
-  transition: transform 0.2s ease;
+  padding: 5px 11px;
+  background: linear-gradient(135deg, #0F3566 0%, #15437D 100%);
+  border-radius: var(--radius-full, 9999px);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(11, 31, 58, 0.08));
+}
+
+.purposeText {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* League Chip */
+.league {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: var(--radius-full, 9999px);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.leagueMlb {
+  color: var(--league-mlb-ink, #0B1F3A);
+  background: var(--league-mlb-bg, #E8F1FC);
+}
+
+.leagueNfl {
+  color: var(--league-nfl-ink, #14532D);
+  background: var(--league-nfl-bg, #DCFCE7);
+}
+
+.leagueMilb {
+  color: var(--league-milb-ink, #78350F);
+  background: var(--league-milb-bg, #FEF3C7);
+}
+
+.leagueIcon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 
 /* Game Indicator */
@@ -48,53 +95,24 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  background: #fef3c7;
-  border: 1px solid #fbbf24;
-  border-radius: 20px;
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  padding: 4px 10px;
+  background: var(--sun-50, #FFFBEB);
+  border: 1px solid var(--conf-med-border, #FDE68A);
+  border-radius: var(--radius-full, 9999px);
 }
 
-.liveIcon {
-  font-size: 10px;
-  animation: blink 1.5s ease-in-out infinite;
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--error, #DC2626);
+  display: inline-block;
 }
 
 .gameText {
   font-size: 12px;
   font-weight: 600;
-  color: #92400e;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-@keyframes blink {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.3;
-  }
-}
-
-.purposeBadge:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 6px rgba(59, 130, 246, 0.25);
-}
-
-.purposeText {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #ffffff;
-  text-transform: uppercase;
+  color: var(--conf-med-ink, #854D0E);
 }
 
 /* Title Row with Controls */
@@ -102,57 +120,91 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 16px;
+  gap: 12px 16px;
+}
+
+.headingGroup {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 /* Stadium Name - Primary Title */
 .stadiumName {
-  font-size: 36px;
+  font-family: var(--font-family-display, inherit);
+  font-size: 32px;
   font-weight: 800;
-  line-height: 1.2;
-  color: #111827;
+  line-height: 1.15;
+  color: var(--ink-900, #0B1220);
   margin: 0;
-  letter-spacing: -0.02em;
-  flex: 1;
+  letter-spacing: -0.03em;
 }
 
-/* Interactive Controls */
+/* Team Subtitle */
+.teamInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 15.5px;
+  color: var(--ink-600, #475569);
+}
+
+.teamName {
+  font-weight: 600;
+  color: var(--ink-700, #334155);
+}
+
+.separator {
+  color: var(--border-strong, #94A3B8);
+  user-select: none;
+}
+
+.division {
+  color: var(--ink-600, #475569);
+  font-size: 14.5px;
+}
+
+/* Ghost Icon Controls */
 .controls {
   display: flex;
   gap: 8px;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .controlButton {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  color: #6b7280;
-  font-size: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  background: var(--paper, #FFFFFF);
+  color: var(--ink-700, #334155);
   cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   position: relative;
 }
 
 .controlButton:hover {
-  background: #f3f4f6;
-  border-color: #d1d5db;
-  transform: scale(1.05);
+  background: var(--paper-soft, #F1F5F9);
+  border-color: var(--border-strong, #94A3B8);
+  color: var(--brand-700, #15437D);
 }
 
-.controlButton:active {
-  transform: scale(0.95);
+.controlButton:focus-visible {
+  outline: 2.5px solid var(--accent-600, #1D569E);
+  outline-offset: 2px;
 }
 
-.controlButton.favorited {
-  color: #fbbf24;
-  background: #fef3c7;
-  border-color: #fbbf24;
+.controlButtonActive {
+  background: var(--brand-50, #F3F8FE);
+  border-color: var(--brand-600, #1D569E);
+  color: var(--brand-700, #15437D);
 }
 
 /* Share Menu */
@@ -162,247 +214,192 @@
 
 .shareMenu {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 6px);
   right: 0;
-  margin-top: 8px;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  background: var(--paper, #FFFFFF);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: var(--shadow-md, 0 8px 24px -4px rgba(11, 31, 58, 0.12));
   overflow: hidden;
   z-index: 50;
-  min-width: 120px;
+  min-width: 176px;
+  padding: 4px;
 }
 
 .shareMenu button {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: 100%;
-  padding: 8px 12px;
+  padding: 8px 10px;
   text-align: left;
-  font-size: 14px;
-  color: #374151;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-800, #1B2432);
   background: none;
   border: none;
+  border-radius: var(--radius-sm, 6px);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background-color 120ms ease, color 120ms ease;
 }
 
 .shareMenu button:hover {
-  background: #f3f4f6;
+  background: var(--brand-50, #F3F8FE);
+  color: var(--brand-700, #15437D);
+}
+
+.shareMenu button:focus-visible {
+  outline: 2px solid var(--accent-600, #1D569E);
+  outline-offset: -2px;
 }
 
 .copyToast {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 12px;
-  font-weight: 600;
-  color: #0f5132;
-  background: #dcfce7;
-  border: 1px solid #86efac;
-  border-radius: 999px;
+  font-weight: 700;
+  color: var(--conf-high-ink, #14532D);
+  background: var(--conf-high-bg, #DCFCE7);
+  border: 1px solid var(--conf-high-border, #BBF7D0);
+  border-radius: var(--radius-full, 9999px);
   padding: 4px 10px;
   white-space: nowrap;
 }
 
-.detailCardTitle {
-  font-size: 14px;
-  font-weight: 600;
-  color: #374151;
-  margin: 0 0 12px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* Expandable Section */
-.expandedSection {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid #e5e7eb;
-  animation: slideDown 0.3s ease-out;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    max-height: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    max-height: 500px;
-    transform: translateY(0);
-  }
-}
-
-.detailsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-}
-
-.detailCard {
-  background: #f9fafb;
-  border-radius: 8px;
-  padding: 16px;
-  border: 1px solid #e5e7eb;
-}
-
-.detailCard h3 {
-  font-size: 14px;
-  font-weight: 600;
-  color: #374151;
-  margin: 0 0 12px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.detailsList {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-}
-
-.detailsList dt {
-  font-size: 12px;
-  color: #6b7280;
-  font-weight: 500;
-}
-
-.detailsList dd {
-  font-size: 14px;
-  color: #111827;
-  margin: 0 0 8px 0;
-  font-weight: 600;
-}
-
-/* Team Information */
-.teamInfo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 18px;
-  color: #6b7280;
-  margin-top: -8px;
-}
-
-.teamName {
-  font-weight: 500;
-  color: #374151;
-}
-
-.separator {
-  color: #d1d5db;
-  user-select: none;
-}
-
-.league {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 600;
-  color: #4b5563; /* 6.9:1 on #f3f4f6; #6b7280 was 4.4:1 */
-  background: #f3f4f6;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 14px;
-}
-
-.leagueIcon {
-  font-size: 12px;
-  line-height: 1;
-}
-
-.division {
-  color: #6b7280;
-  font-size: 16px;
-}
-
-/* Quick Facts - Metadata Pills */
+/* Quick Facts - Hairline Spec Chips */
 .quickFacts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 6px 8px;
+  margin-top: 2px;
 }
 
 .factPill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 20px;
-  transition: all 0.2s ease;
-}
-
-.factPill:hover {
-  background: #f3f4f6;
-  border-color: #d1d5db;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 5px 11px;
+  background: var(--paper-soft, #F1F5F9);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  border-radius: var(--radius-full, 9999px);
 }
 
 .factIcon {
-  font-size: 14px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  color: var(--brand-700, #15437D);
+  flex-shrink: 0;
 }
 
 .factText {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  color: #374151;
+  color: var(--ink-800, #1B2432);
   white-space: nowrap;
 }
 
-/* Enhanced Info Row */
+/* Expandable Section */
+.expandedSection {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ui-border, #E2E8F0);
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.detailCard {
+  background: var(--paper-soft, #F1F5F9);
+  border-radius: var(--radius-md, 10px);
+  padding: 14px 16px;
+  border: 1px solid var(--ui-border, #E2E8F0);
+}
+
+.detailCardTitle {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-600, #475569);
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.detailsList {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.detailsList dt {
+  font-size: 12px;
+  color: var(--ink-600, #475569);
+  font-weight: 500;
+}
+
+.detailsList dd {
+  font-size: 13.5px;
+  color: var(--ink-900, #0B1220);
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.detailsList dd:last-child {
+  margin-bottom: 0;
+}
+
+/* Optional Enhanced Info Cards */
 .enhancedInfo {
   display: flex;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 4px;
   flex-wrap: wrap;
 }
 
-/* Weather Card */
 .weatherCard {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
-  border-radius: 12px;
-  border: 1px solid #fbbf24;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--sun-50, #FFFBEB);
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--conf-med-border, #FDE68A);
 }
 
 .weatherIcon {
-  font-size: 24px;
+  display: inline-flex;
+  color: var(--sun-700, #B45309);
 }
 
 .weatherDetails {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .temperature {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
-  color: #92400e;
+  color: var(--viz-sun-ink, #8A4506);
 }
 
 .condition {
   font-size: 12px;
-  color: #78350f;
+  color: var(--conf-med-ink, #854D0E);
   font-weight: 500;
 }
 
-/* Shade Card */
 .shadeCard {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 16px;
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  border-radius: 12px;
-  border: 1px solid #60a5fa;
+  padding: 10px 14px;
+  background: var(--brand-50, #F3F8FE);
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--brand-100, #E8F1FC);
 }
 
 .shadeIndicator {
@@ -412,31 +409,31 @@
 }
 
 .shadePercentage {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
-  color: #1e40af;
+  color: var(--brand-900, #0B1F3A);
 }
 
 .shadeLabel {
-  font-size: 11px;
+  font-size: 10.5px;
   text-transform: uppercase;
-  color: #1e3a8a;
-  font-weight: 600;
+  color: var(--brand-700, #15437D);
+  font-weight: 700;
   letter-spacing: 0.05em;
 }
 
 .shadeSections {
   font-size: 13px;
-  color: #1e40af;
+  color: var(--viz-shaded-ink, #0E3A6B);
   padding-left: 12px;
-  border-left: 2px solid #93c5fd;
+  border-left: 2px solid var(--brand-100, #E8F1FC);
 }
 
-/* Action Buttons */
+/* Optional Action Buttons */
 .actionButtons {
   display: flex;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 6px;
   flex-wrap: wrap;
 }
 
@@ -444,39 +441,32 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  color: white;
-  border: none;
-  border-radius: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  background: var(--brand-700, #15437D);
+  color: #ffffff;
+  border: 1px solid var(--brand-700, #15437D);
+  border-radius: var(--radius-md, 10px);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .actionButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
-}
-
-.actionButton:active {
-  transform: translateY(0);
+  background: var(--brand-800, #102F57);
+  border-color: var(--brand-800, #102F57);
 }
 
 .secondaryButton {
-  background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
-  color: #374151;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: var(--paper, #FFFFFF);
+  color: var(--ink-800, #1B2432);
+  border-color: var(--border-control, #CBD5E1);
 }
 
 .secondaryButton:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.buttonIcon {
-  font-size: 16px;
+  background: var(--paper-soft, #F1F5F9);
+  border-color: var(--border-strong, #94A3B8);
 }
 
 .buttonText {
@@ -484,31 +474,18 @@
   font-weight: 600;
 }
 
-/* Screen Reader Only */
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
 /* Compact Mode */
-.compact .titleBlock {
-  padding: 16px;
-  gap: 12px;
+.compact {
+  padding: 14px 16px;
+  gap: 10px;
 }
 
 .compact .stadiumName {
-  font-size: 28px;
+  font-size: 26px;
 }
 
 .compact .teamInfo {
-  font-size: 16px;
+  font-size: 14.5px;
 }
 
 .compact .quickFacts {
@@ -516,124 +493,82 @@
 }
 
 .compact .factPill {
-  padding: 6px 10px;
+  padding: 4px 9px;
 }
 
 .compact .factText {
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
-/* Tablet Styles (768px - 1024px) */
+/* Tablet */
 @media (min-width: 768px) and (max-width: 1024px) {
   .titleBlock {
-    padding: 20px;
+    padding: 18px 20px;
   }
 
   .stadiumName {
-    font-size: 32px;
-  }
-
-  .teamInfo {
-    font-size: 17px;
-  }
-
-  .quickFacts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 10px;
+    font-size: 28px;
   }
 }
 
-/* Mobile Styles (max-width: 767px) */
+/* Mobile — Compact above-the-fold height (preserves §56 & visual-local.spec.ts) */
 @media (max-width: 767px) {
   .titleBlock {
-    padding: 16px;
-    gap: 12px;
-    border-radius: 8px;
-    margin-bottom: 16px;
+    padding: 14px 16px;
+    gap: 10px;
+    border-radius: var(--radius-md, 10px);
+    margin-bottom: 12px;
   }
 
-  /* The badge keeps its own width, as on desktop: stretched across the
-     card it looked like a button. */
   .badgeRow {
-    gap: 8px;
+    gap: 6px;
   }
 
-  .purposeText {
-    font-size: 11px;
-  }
-
-  /* Title Row - keep controls inline and wrap gracefully on mobile */
   .titleRow {
     flex-direction: row;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
+    align-items: flex-start;
+    gap: 8px 10px;
   }
 
-  /* Stadium Name - Responsive */
   .stadiumName {
-    font-size: 28px;
+    font-size: 26px;
     line-height: 1.15;
     min-width: 0;
   }
 
-  /* Controls - keep compact beside title */
-  .controls {
-    flex-shrink: 0;
-  }
-
-  .controlButton {
-    width: 40px;
-    height: 40px;
-  }
-
-  /* Team Info - Stack on very small screens */
   .teamInfo {
-    font-size: 16px;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .league {
-    font-size: 13px;
-    padding: 2px 6px;
-  }
-
-  /* Quick facts wrap as pills, icon beside the text, as on desktop. (A
-     2 x 2 grid of tall cards pushed the shade finder below the first
-     screen.) */
-  .quickFacts {
-    gap: 6px;
-    margin-top: 4px;
-  }
-
-  .factPill {
-    padding: 6px 10px;
-    gap: 6px;
-  }
-
-  .factIcon {
     font-size: 14px;
   }
 
-  .factText {
-    font-size: 13px;
+  .division {
+    font-size: 13.5px;
   }
 
-  /* Enhanced Info - Stack cards */
+  .controlButton {
+    width: 38px;
+    height: 38px;
+  }
+
+  .quickFacts {
+    gap: 5px 6px;
+    margin-top: 0;
+  }
+
+  .factPill {
+    padding: 4px 9px;
+    gap: 5px;
+  }
+
+  .factText {
+    font-size: 12.5px;
+  }
+
   .enhancedInfo {
     flex-direction: column;
     gap: 8px;
   }
 
-  .weatherCard,
-  .shadeCard {
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* Action Buttons - Full width */
   .actionButtons {
     flex-direction: column;
     gap: 8px;
@@ -645,7 +580,6 @@
   }
 }
 
-/* Very Small Mobile (max-width: 380px) */
 @media (max-width: 380px) {
   .titleBlock {
     padding: 12px;
@@ -654,48 +588,26 @@
   .stadiumName {
     font-size: 24px;
   }
-
-  .teamInfo {
-    font-size: 14px;
-  }
-
 }
 
-/* Light theme only — stale prefers-color-scheme: dark block removed so OS dark mode stays readable. */
-
-/* Print Styles */
 @media print {
   .titleBlock {
     box-shadow: none;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #cbd5e1;
     break-inside: avoid;
   }
 
   .purposeBadge {
-    background: #f3f4f6;
-    color: #111827;
+    background: #f1f5f9;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
 
   .purposeText {
-    color: #111827;
-  }
-
-  .factPill {
-    background: white;
-    border: 1px solid #d1d5db;
+    color: #0b1220;
   }
 }
 
-/* Focus Styles for Accessibility */
-.purposeBadge:focus-visible,
-.factPill:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-/* High Contrast Mode */
 @media (prefers-contrast: more) {
   .titleBlock {
     border: 2px solid #000000;
