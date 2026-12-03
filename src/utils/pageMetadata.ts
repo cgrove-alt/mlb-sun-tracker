@@ -38,10 +38,84 @@ export function canonicalUrl(pathname: string): string {
 }
 
 /**
- * Keep stadium <title> concise (<= ~60 chars where practical) while targeting
- * "Shaded Seats at [Stadium]" + team name when it fits cleanly.
+ * Physical venues shared by multiple teams across MLB, NFL, and MiLB.
+ * Kept static (not derived from unifiedVenues) so client components such as
+ * StadiumTitleBlock never pull the full 182-venue dataset into initial JS.
  */
-export function formatStadiumTitle(stadiumName: string, teamName?: string): string {
+export const SHARED_VENUE_NAMES: ReadonlySet<string> = new Set([
+  'metlife stadium',
+  'sofi stadium',
+  'roger dean chevrolet stadium',
+  'sutter health park',
+]);
+
+const MULTI_WORD_NICKNAMES = [
+  'Red Sox',
+  'White Sox',
+  'Blue Jays',
+  'River Cats',
+  'Sea Dogs',
+  'Flying Squirrels',
+  'Flying Tigers',
+  'Timber Rattlers',
+  'Cannon Ballers',
+  'Mud Hens',
+  'Storm Chasers',
+  'Space Cowboys',
+  'Sod Poodles',
+  'Yard Goats',
+  'Trash Pandas',
+  'Blue Wahoos',
+  'Wind Surge',
+  'Sky Carp',
+  'Hot Rods',
+  'Red Wings',
+  'Jumbo Shrimp',
+  'Fightin Phils',
+  'Blue Rocks',
+  'Dust Devils',
+  'Tower Buzzers',
+];
+
+export function isSharedVenueName(stadiumName: string): boolean {
+  return SHARED_VENUE_NAMES.has(stadiumName.trim().toLowerCase());
+}
+
+export function shortTeamName(teamName: string): string {
+  const trimmed = teamName.trim();
+  for (const nickname of MULTI_WORD_NICKNAMES) {
+    if (trimmed === nickname || trimmed.endsWith(` ${nickname}`)) {
+      return nickname;
+    }
+  }
+  const parts = trimmed.split(/\s+/);
+  return parts[parts.length - 1] || trimmed;
+}
+
+/**
+ * Keep stadium <title> concise (<= ~60-65 chars where practical) while targeting
+ * "Shaded Seats at [Stadium]" + team name when it fits cleanly. Shared venues
+ * always retain a team differentiator so co-tenant pairs never emit identical
+ * <title> tags.
+ */
+export function formatStadiumTitle(
+  stadiumName: string,
+  teamName?: string,
+  options?: { sharedVenue?: boolean },
+): string {
+  const isShared = options?.sharedVenue ?? isSharedVenueName(stadiumName);
+
+  if (teamName && isShared) {
+    const shortTeam = shortTeamName(teamName);
+    const withShortTeam = `Shaded Seats at ${stadiumName} (${shortTeam}) | ${SITE_NAME}`;
+    if (withShortTeam.length <= 65) return withShortTeam;
+
+    const compactWithShortTeam = `${stadiumName} (${shortTeam}) Shade | ${SITE_NAME}`;
+    if (compactWithShortTeam.length <= 65) return compactWithShortTeam;
+
+    return `${stadiumName} (${shortTeam}) | ${SITE_NAME}`;
+  }
+
   const withTeam = teamName
     ? `Shaded Seats at ${stadiumName} - ${teamName} | ${SITE_NAME}`
     : `Shaded Seats at ${stadiumName} | ${SITE_NAME}`;
@@ -51,6 +125,38 @@ export function formatStadiumTitle(stadiumName: string, teamName?: string): stri
   if (base.length <= 65) return base;
 
   return `${stadiumName} Shade Guide | ${SITE_NAME}`;
+}
+
+/**
+ * Concise OpenGraph/Twitter title for a venue page. Shared venues include a
+ * short team differentiator so co-tenant pairs never share an identical og:title.
+ */
+export function formatStadiumOgTitle(
+  stadiumName: string,
+  teamName?: string,
+  options?: { sharedVenue?: boolean },
+): string {
+  const isShared = options?.sharedVenue ?? isSharedVenueName(stadiumName);
+  if (teamName && isShared) {
+    return `Shaded Seats at ${stadiumName} (${shortTeamName(teamName)}) | ${SITE_NAME}`;
+  }
+  return `Shaded Seats at ${stadiumName} | ${SITE_NAME}`;
+}
+
+/**
+ * Visible <h1> heading for a venue page. Shared venues append the short team
+ * nickname so co-tenant pages never emit identical <h1> tags.
+ */
+export function formatStadiumHeading(
+  stadiumName: string,
+  teamName?: string,
+  options?: { sharedVenue?: boolean },
+): string {
+  const isShared = options?.sharedVenue ?? isSharedVenueName(stadiumName);
+  if (teamName && isShared) {
+    return `${stadiumName} (${shortTeamName(teamName)})`;
+  }
+  return stadiumName;
 }
 
 export interface PageMetadataOptions {

@@ -6,7 +6,14 @@ import { dayGameShadeSides, shadeSides } from '../../../src/utils/shadeSide';
 import { stadiumLocalToUTC } from '../../../src/utils/stadiumTime';
 import { compassPoint } from '../../../src/utils/compass';
 import { SafeSchema } from '../../../components/SafeSchema';
-import { buildPageMetadata, SITE_URL } from '../../../src/utils/pageMetadata';
+import { SHADE_DATA_VERIFIED_ISO, SHADE_DATA_VERIFIED_LABEL } from '../../../src/data/shadeDataVerified';
+import {
+  buildPageMetadata,
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_URL,
+} from '../../../src/utils/pageMetadata';
 import {
   ArrowRightIcon,
   ChevronRightIcon,
@@ -48,50 +55,49 @@ const breadcrumbJsonLd = {
   ],
 };
 
-const howToJsonLd = {
+const PAGE_URL = `${SITE_URL}/guide/best-shaded-seats-mlb`;
+
+const articleJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: 'How to Find the Best Shaded Seats at an MLB Ballpark',
-  description: 'Find the seats that stay in the shade for your game at any MLB ballpark.',
-  totalTime: 'PT5M',
-  step: [
-    {
-      '@type': 'HowToStep',
-      position: 1,
-      name: 'Pick Your Park and Game',
-      text: "Open your ballpark's page on The Shadium and pick your game. The map shows every section in sun or shade, every half hour, labelled by inning.",
-    },
-    {
-      '@type': 'HowToStep',
-      position: 2,
-      name: 'Look for Covered Rows',
-      text: 'Rows under a deck or roof stay shaded all game. They show as shaded on the map even when the sun is high.',
-    },
-    {
-      '@type': 'HowToStep',
-      position: 3,
-      name: 'Pick the Side With the Sun Behind It',
-      text: 'In the afternoon the sun moves to the west, so the stands with the sun behind them shade first, from the back rows forward.',
-    },
-    {
-      '@type': 'HowToStep',
-      position: 4,
-      name: 'Check the Most-Shade List',
-      text: 'The map lists the sections with the most shade over your game, one from each seating area, leaving out Low-confidence answers.',
-    },
-    {
-      '@type': 'HowToStep',
-      position: 5,
-      name: 'Read the Confidence Label',
-      text: "Each section's answer is labelled High, Medium or Low confidence. If shade matters, prefer a section labelled High.",
-    },
-    {
-      '@type': 'HowToStep',
-      position: 6,
-      name: 'Plan for the Roof',
-      text: 'At retractable-roof parks the map shows the roof open. With it closed, every seat is shaded; teams decide on the day.',
-    },
+  '@type': 'Article',
+  headline: 'Best Shaded Seats at All 30 MLB Ballparks',
+  description:
+    'Side-by-side shade comparison for every MLB ballpark: roof type, field orientation, which side shades first at 1 PM and 4 PM starts, and covered seating tiers.',
+  image: [DEFAULT_OG_IMAGE],
+  url: PAGE_URL,
+  datePublished: '2025-04-01',
+  dateModified: SHADE_DATA_VERIFIED_ISO,
+  author: { '@type': 'Organization', '@id': SITE_ORG_ID, name: SITE_NAME, url: SITE_URL },
+  publisher: {
+    '@type': 'Organization',
+    '@id': SITE_ORG_ID,
+    name: SITE_NAME,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo512.png`, width: 512, height: 512 },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+};
+
+const datasetJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `All ${MLB_STADIUMS.length} MLB Ballparks Shade & Orientation Comparison Dataset`,
+  description:
+    'NREL Solar Position Algorithm and surveyed compass orientation comparison for all 30 Major League Baseball ballparks, including roof type, field bearing, 1:05 PM and 4:05 PM earliest-shading sides, and covered seating tiers.',
+  url: PAGE_URL,
+  creator: { '@type': 'Organization', '@id': SITE_ORG_ID, name: SITE_NAME, url: SITE_URL },
+  dateModified: SHADE_DATA_VERIFIED_ISO,
+  isAccessibleForFree: true,
+  variableMeasured: [
+    'Ballpark roof type',
+    'Home-plate-to-center-field compass orientation (degrees)',
+    '1:05 PM earliest-shading side',
+    '4:05 PM earliest-shading side',
+    'Covered and overhang seating tiers',
   ],
+  spatialCoverage: {
+    '@type': 'Place',
+    name: 'United States and Canada (all 30 MLB ballparks)',
+  },
 };
 
 function RoofPill({ roof }: { roof: Stadium['roof'] }) {
@@ -180,7 +186,8 @@ export default function BestShadedSeatsMLBPage() {
 
   return (
     <div className="min-h-screen bg-canvas">
-      <SafeSchema schema={howToJsonLd} />
+      <SafeSchema schema={articleJsonLd} />
+      <SafeSchema schema={datasetJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
       <div className="max-w-[1160px] mx-auto px-5 pt-6 pb-16">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
@@ -210,6 +217,12 @@ export default function BestShadedSeatsMLBPage() {
               Where the shade falls depends on each ballpark&apos;s compass orientation, roof, overhangs,
               and game start time. Compare all {MLB_STADIUMS.length} MLB ballparks below, then open your
               park&apos;s page to see every section in sun or shade for your exact game.
+            </p>
+            <p className="mt-4 mb-0 text-xs text-slate-200 tabular-nums">
+              Shade dataset last verified:{' '}
+              <time dateTime={SHADE_DATA_VERIFIED_ISO} className="font-semibold text-white">
+                {SHADE_DATA_VERIFIED_LABEL}
+              </time>
             </p>
           </div>
         </section>

@@ -4,6 +4,7 @@ import React, { useState, useCallback, useEffect, useId, useRef } from 'react';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import { StadiumTitleBlockProps } from './StadiumTitleBlock.types';
 import { compassPoint } from '../../utils/compass';
+import { formatStadiumHeading } from '../../utils/pageMetadata';
 import {
   BaseballIcon,
   CalendarIcon,
@@ -286,7 +287,7 @@ const StadiumTitleBlock: React.FC<StadiumTitleBlockProps> = ({
 
       <div className={styles.titleRow}>
         <div className={styles.headingGroup}>
-          <h1 className={styles.stadiumName}>{stadium.name}</h1>
+          <h1 className={styles.stadiumName}>{formatStadiumHeading(stadium.name, team.name)}</h1>
           <div className={styles.teamInfo}>
             <span className={styles.teamName}>{team.name}</span>
             {team.division && (

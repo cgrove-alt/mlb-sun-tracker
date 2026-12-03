@@ -12,6 +12,7 @@ import { stadiumLocalToUTC } from '../../../src/utils/stadiumTime';
 import { statusFor } from '../../../src/utils/shadeEngine';
 import { dayGameShadeSides } from '../../../src/utils/shadeSide';
 import { compassPoint } from '../../../src/utils/compass';
+import { shortTeamName } from '../../../src/utils/pageMetadata';
 import type { Confidence, SectionGameShade } from '../../../src/utils/gameShade';
 import type { KickoffSunSides } from '../../../src/utils/nflSunSide';
 
@@ -31,6 +32,7 @@ export interface MlbSsrShadeSummary {
   dayShadeSides: string[];
   summaryParagraph: string;
   metaDescription: string;
+  articleDescription: string;
   windows: MlbShadeWindowRow[];
 }
 
@@ -173,6 +175,20 @@ function computeWindowRow(
   };
 }
 
+function pickMetaCandidate(candidates: readonly string[], maxLen = 155): string {
+  for (const candidate of candidates) {
+    if (candidate.length <= maxLen) return candidate;
+  }
+  return candidates[candidates.length - 1];
+}
+
+function inlineSentenceClause(text: string): string {
+  if (/^(Partial shade|Minimal open-air shade|Brief early-inning|Few sections|Every section)\b/.test(text)) {
+    return text.charAt(0).toLowerCase() + text.slice(1);
+  }
+  return text;
+}
+
 export function computeMlbSsrShadeSummary(
   stadium: Stadium,
   sections: readonly DetailedSection[],
@@ -201,26 +217,54 @@ export function computeMlbSsrShadeSummary(
     : dayShadeSides.length === 1
     ? `the ${dayShadeSides[0]}`
     : 'covered rows under upper decks and roofs';
+  const shadeVerb = dayShadeSides.length === 1 ? 'shades' : 'shade';
+  const shortTeam = shortTeamName(stadium.team);
 
   let summaryParagraph: string;
   let metaDescription: string;
+  let articleDescription: string;
 
   if (isDome) {
     summaryParagraph = `${stadium.name} (${stadium.city}, ${stadium.state}) has a permanent fixed roof, keeping every seat for ${stadium.team} home games out of direct sunlight at any start time.`;
-    metaDescription = `${stadium.name} has a fixed roof shading every seat for ${stadium.team} games. Check sections, layout, and game-day tips on The Shadium.`;
+    articleDescription = summaryParagraph;
+    metaDescription = pickMetaCandidate([
+      `${stadium.name} has a fixed roof shading every seat for ${stadium.team} games. Check sections, layout, and game-day tips on The Shadium.`,
+      `${stadium.name} (${shortTeam}) has a fixed roof shading every seat. Check sections, layout, and game-day tips on The Shadium.`,
+      `${stadium.name} (${shortTeam}) has a fixed roof shading every seat at any start time.`,
+    ]);
   } else {
     const roofLead = isRetractable
       ? `${stadium.name} has a retractable roof — when closed every seat is shaded, and when open `
       : `${stadium.name} faces ${direction} (${stadium.orientation}° from home plate to center field), so `;
 
-    const dayBest = windows[0].shadedSummary;
-    summaryParagraph = `${roofLead}for summer day games ${sidePhrase} generally shade earliest as the sun moves west. In a typical ${REFERENCE_SUMMER_LABEL} 1:05 PM start, the shadiest options include ${dayBest}. For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific ${stadium.team} home game above for inning-by-inning section shade.`;
+    const dayBestInline = inlineSentenceClause(windows[0].shadedSummary);
+    summaryParagraph = `${roofLead}for summer day games ${sidePhrase} generally ${shadeVerb} earliest as the sun moves west. In a typical ${REFERENCE_SUMMER_LABEL} 1:05 PM start, the shadiest options include ${dayBestInline}. For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific ${stadium.team} home game above for inning-by-inning section shade.`;
 
-    const shortSide = dayShadeSides[0] ? `${dayShadeSides[0]} shades earliest for day games.` : 'Covered rows stay shaded all game.';
-    const rawDesc = isRetractable
-      ? `Shaded seats at ${stadium.name}: roof closed shades all seats; when open, ${shortSide} Pick any ${stadium.team} game for section-by-section shade.`
-      : `Shaded seats at ${stadium.name} (${stadium.team}): ${shortSide} Pick any home game to see every section in sun or shade, inning by inning.`;
-    metaDescription = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 157).replace(/\s+\S*$/, '') + '...';
+    articleDescription = isRetractable
+      ? `Shaded seats at ${stadium.name} (${stadium.team}): roof closed shades every seat; when open, ${sidePhrase} ${shadeVerb} earliest for day games. Check any ${stadium.team} home game to see every section in sun or shade, inning by inning.`
+      : `Shaded seats at ${stadium.name} (${stadium.team}): ${sidePhrase} ${shadeVerb} earliest for day games. Check any ${stadium.team} home game to see every section in sun or shade, inning by inning.`;
+
+    if (isRetractable) {
+      const shortLead = dayShadeSides[0]
+        ? `${dayShadeSides[0]} shades earliest`
+        : 'covered rows stay shaded';
+      metaDescription = pickMetaCandidate([
+        `Shaded seats at ${stadium.name} (${stadium.team}): full shade with roof closed; when open, ${shortLead}. Check by inning.`,
+        `Shaded seats at ${stadium.name} (${shortTeam}): full shade with roof closed; when open, ${shortLead}. Check by inning.`,
+        `${stadium.name} (${shortTeam}): roof closed shades all; when open, ${shortLead}. Check shade by inning.`,
+        `${stadium.name} (${shortTeam}): roof closed shades all; when open, ${shortLead}.`,
+      ]);
+    } else {
+      const shortSide = dayShadeSides[0]
+        ? `${dayShadeSides[0]} shades earliest for day games.`
+        : 'covered rows stay shaded all game.';
+      metaDescription = pickMetaCandidate([
+        `Shaded seats at ${stadium.name} (${stadium.team}): ${shortSide} Check section shade by inning.`,
+        `Shaded seats at ${stadium.name} (${shortTeam}): ${shortSide} Check section shade by inning.`,
+        `${stadium.name} (${shortTeam}): ${shortSide} Check section shade by inning.`,
+        `${stadium.name} (${shortTeam}): ${shortSide}`,
+      ]);
+    }
   }
 
   return {
@@ -229,6 +273,7 @@ export function computeMlbSsrShadeSummary(
     dayShadeSides,
     summaryParagraph,
     metaDescription,
+    articleDescription,
     windows,
   };
 }
@@ -239,6 +284,10 @@ export function buildMlbStadiumFaqs(stadium: Stadium, summary: MlbSsrShadeSummar
   const sideText = summary.dayShadeSides.length
     ? `the ${summary.dayShadeSides.join(' and ')}`
     : 'rows beneath upper decks and roofs';
+  const shadeVerb = summary.dayShadeSides.length === 1 ? 'shades' : 'shade';
+  const dayBestInline = inlineSentenceClause(summary.windows[0].shadedSummary);
+  const daySunInline = inlineSentenceClause(summary.windows[0].sunExposedSummary);
+  const nightShadeInline = inlineSentenceClause(summary.windows[2].shadedSummary);
 
   return [
     {
@@ -246,20 +295,20 @@ export function buildMlbStadiumFaqs(stadium: Stadium, summary: MlbSsrShadeSummar
       answer: isDome
         ? `${stadium.name} has a fixed roof, so every seat is out of direct sun for any ${stadium.team} game.`
         : isRetractable
-        ? `When ${stadium.name}'s retractable roof is closed, every seat is shaded. With the roof open for a summer 1:05 PM start, the shadiest areas include ${summary.windows[0].shadedSummary}. Pick your specific game above for inning-by-inning section shade.`
-        : `For a summer 1:05 PM game at ${stadium.name}, ${sideText} shade earliest and the shadiest areas include ${summary.windows[0].shadedSummary}. Pick your specific ${stadium.team} home game above to check any section inning by inning.`,
+        ? `When ${stadium.name}'s retractable roof is closed, every seat is shaded. With the roof open for a summer 1:05 PM start, the shadiest areas include ${dayBestInline}. Pick your specific game above for inning-by-inning section shade.`
+        : `For a summer 1:05 PM game at ${stadium.name}, ${sideText} ${shadeVerb} earliest and the shadiest areas include ${dayBestInline}. Pick your specific ${stadium.team} home game above to check any section inning by inning.`,
     },
     {
       question: `Which sections at ${stadium.name} stay in the sun during day games?`,
       answer: isDome
         ? `No seats at ${stadium.name} receive direct outdoor sunlight because the seating bowl is fully enclosed by a fixed roof.`
-        : `For a typical mid-July 1:05 PM game at ${stadium.name}, the most sun-exposed open areas include ${summary.windows[0].sunExposedSummary}. Later 4:05 PM starts shift shade further across the stands as the sun drops.`,
+        : `For a typical mid-July 1:05 PM game at ${stadium.name}, the most sun-exposed open areas include ${daySunInline}. Later 4:05 PM starts shift shade further across the stands as the sun drops.`,
     },
     {
       question: `How does shade change for 4:05 PM and 7:05 PM games at ${stadium.name}?`,
       answer: isDome
         ? `Start time does not affect sun exposure inside ${stadium.name} because of its fixed roof.`
-        : `At a 4:05 PM start, the sun is lower in the west: ${summary.windows[1].shadedSummary}. At a 7:05 PM night game, ${summary.windows[2].shadedSummary}.`,
+        : `At a 4:05 PM start, the sun is lower in the west: ${summary.windows[1].shadedSummary}. At a 7:05 PM night game, ${nightShadeInline}.`,
     },
     {
       question: `Are rows under upper decks and roofs modeled at ${stadium.name}?`,
@@ -308,7 +357,8 @@ export function buildNonMlbStadiumFaqs(
       ? `With the retractable roof closed, every seat at ${venue.name} is shaded. When open, choose seats under an upper-deck overhang or club cover, and check your specific game time in the lookup tool above.`
       : `Seats under upper-deck overhangs and club canopies stay out of the sun longest at ${venue.name}. Use the game lookup above to check sun angles for your kickoff.`;
   } else if (milbShadeSides.length > 0) {
-    bestShadeAnswer = `For a typical 1:05 PM day game at ${venue.name}, the ${milbShadeSides.join(' and ')} tend to shade first based on the ballpark's compass orientation (${compassPoint(venue.orientation)}). Pick your ${venue.team} game above to check evening or afternoon sun.`;
+    const tendVerb = milbShadeSides.length === 1 ? 'tends' : 'tend';
+    bestShadeAnswer = `For a typical 1:05 PM day game at ${venue.name}, the ${milbShadeSides.join(' and ')} ${tendVerb} to shade first based on the ballpark's compass orientation (${compassPoint(venue.orientation)}). Pick your ${venue.team} game above to check evening or afternoon sun.`;
   } else {
     bestShadeAnswer = `For daytime ${venue.team} games at ${venue.name}, the sun sits behind the outfield for much of the afternoon, so seats under a roof, press-box overhang, or covered concourse provide the most reliable shade.`;
   }

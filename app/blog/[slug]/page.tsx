@@ -82,6 +82,22 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     ],
   };
 
+  const isOrgAuthor =
+    !post.author || post.author === SITE_NAME || post.author === `${SITE_NAME} Team`;
+
+  const authorNode = isOrgAuthor
+    ? {
+        '@type': 'Organization',
+        '@id': SITE_ORG_ID,
+        name: SITE_NAME,
+        url: SITE_URL,
+      }
+    : {
+        '@type': 'Person',
+        name: post.author,
+        worksFor: { '@id': SITE_ORG_ID },
+      };
+
   const blogPostingJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -90,12 +106,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     image: [postImage],
     datePublished: post.dateISO,
     dateModified: post.dateModifiedISO || post.dateISO,
-    author: {
-      '@type': 'Organization',
-      '@id': SITE_ORG_ID,
-      name: post.author || SITE_NAME,
-      url: SITE_URL,
-    },
+    author: authorNode,
     publisher: {
       '@type': 'Organization',
       '@id': SITE_ORG_ID,

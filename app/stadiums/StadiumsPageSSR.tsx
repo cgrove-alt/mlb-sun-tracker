@@ -55,12 +55,18 @@ const collectionJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'All Stadium Sun Guides',
-  description: `Shaded-seat guides and game-by-game sun maps across ${VENUE_COUNT} MLB, NFL, and MiLB sports venues.`,
+  description: `Directory of ${VENUE_COUNT} MLB, NFL, and MiLB stadium sun and shade guides, featuring all ${MLB_COUNT} Major League Baseball ballparks plus league hubs for ${NFL_COUNT} NFL team guides and ${MILB_COUNT} Minor League Baseball parks.`,
   url: `${SITE_URL}/stadiums`,
   isPartOf: { '@id': SITE_WEBSITE_ID },
+  hasPart: LEAGUES.map((league) => ({
+    '@type': 'CollectionPage',
+    name: `${league.label} (${league.name}) Stadium Shade Guides`,
+    url: `${SITE_URL}/league/${league.id}`,
+  })),
   mainEntity: {
     '@type': 'ItemList',
-    name: 'MLB, NFL & MiLB Stadium Shade Guides',
+    name: `Featured MLB Ballpark Shade Guides (All ${MLB_STADIUMS.length} Parks)`,
+    description: `All ${MLB_STADIUMS.length} Major League Baseball ballparks listed on this directory page by division.`,
     numberOfItems: MLB_STADIUMS.length,
     itemListElement: MLB_STADIUMS.map((stadium, index) => ({
       '@type': 'ListItem',

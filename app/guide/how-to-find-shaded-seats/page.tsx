@@ -1,53 +1,70 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { SafeSchema } from '../../../components/SafeSchema';
-import { buildPageMetadata, SITE_URL } from '../../../src/utils/pageMetadata';
+import { SHADE_DATA_VERIFIED_ISO } from '../../../src/data/shadeDataVerified';
+import {
+  buildPageMetadata,
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_URL,
+} from '../../../src/utils/pageMetadata';
 import { ArrowRightIcon, ChevronRightIcon, CompassIcon } from '../../../src/components/Icons';
 
-const howToJsonLd = {
+const PAGE_URL = `${SITE_URL}/guide/how-to-find-shaded-seats`;
+
+const GUIDE_FAQS = [
+  {
+    question: 'Do shaded seats cost more?',
+    answer:
+      'Not necessarily. Shade depends on time of day and stadium orientation, not ticket pricing. An expensive field-level seat can be in the sun all game while a cheaper one under a deck is shaded.',
+  },
+  {
+    question: 'How accurate are shade predictions?',
+    answer:
+      "The sun's position is calculated with NREL's Solar Position Algorithm. At 24 MLB parks the stands, decks and roofs are measured from USGS lidar scans, and each section's answer carries a High, Medium or Low confidence label.",
+    linkHref: '/how-it-works',
+    linkPrefix: ' See ',
+    linkLabel: 'how it works',
+  },
+  {
+    question: 'What if my section gets partial shade?',
+    answer:
+      'The map marks a section Partial shade when only some of its rows are shaded at that point in the game. Tap the section to see how its shade changes through the game.',
+  },
+] as const;
+
+const articleJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: 'How to Find Shaded Seats at Baseball Games',
-  description: 'A step-by-step guide to finding seats in the shade at MLB stadiums so you can avoid sun exposure and stay comfortable during baseball games.',
-  totalTime: 'PT5M',
-  step: [
-    {
-      '@type': 'HowToStep',
-      position: 1,
-      name: 'Check Your Game Time',
-      text: 'Day games (1–4 PM starts) have the most direct sun exposure. Evening games (6–7 PM starts) are easier to shade-plan because the sun is lower. Knowing your start time is the first input for finding shaded seats.',
+  '@type': 'Article',
+  headline: 'How to Find Shaded Seats at Baseball Games',
+  description:
+    'Complete guide to finding seats in the shade at MLB stadiums. Learn how to avoid sun exposure, pick the best shaded sections, and stay cool during baseball games.',
+  image: [DEFAULT_OG_IMAGE],
+  url: PAGE_URL,
+  datePublished: '2025-04-01',
+  dateModified: SHADE_DATA_VERIFIED_ISO,
+  author: { '@type': 'Organization', '@id': SITE_ORG_ID, name: SITE_NAME, url: SITE_URL },
+  publisher: {
+    '@type': 'Organization',
+    '@id': SITE_ORG_ID,
+    name: SITE_NAME,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo512.png`, width: 512, height: 512 },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: GUIDE_FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
     },
-    {
-      '@type': 'HowToStep',
-      position: 2,
-      name: "Know Your Stadium's Orientation",
-      text: 'Every MLB ballpark is built at a different compass angle. The orientation determines which side of the stadium gets afternoon shade. The Shadium works this out for every section of every MLB park.',
-    },
-    {
-      '@type': 'HowToStep',
-      position: 3,
-      name: 'Consider the Season',
-      text: "The sun's arc changes through the season: it is highest in June, so the shade is shortest then and reaches further in April and September.",
-    },
-    {
-      '@type': 'HowToStep',
-      position: 4,
-      name: 'Look for Covered Rows',
-      text: "Rows under a deck or roof stay shaded all game. A level's name doesn't tell you which rows are covered; the map does.",
-    },
-    {
-      '@type': 'HowToStep',
-      position: 5,
-      name: "Don't Rely on a Base-Side Rule",
-      text: 'Which side shades first depends on the park and the start time. In the afternoon the stands with the sun behind them shade first, and the decks and roofs decide how far the shade reaches.',
-    },
-    {
-      '@type': 'HowToStep',
-      position: 6,
-      name: 'Check Your Section on the Map',
-      text: 'Pick your stadium and game at theshadium.com. The map shows every section in sun or shade through the game, inning by inning, with a High, Medium or Low confidence label.',
-    },
-  ],
+  })),
 };
 
 const breadcrumbJsonLd = {
@@ -56,7 +73,7 @@ const breadcrumbJsonLd = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
     { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_URL}/guide` },
-    { '@type': 'ListItem', position: 3, name: 'How to Find Shaded Seats', item: `${SITE_URL}/guide/how-to-find-shaded-seats` },
+    { '@type': 'ListItem', position: 3, name: 'How to Find Shaded Seats', item: PAGE_URL },
   ],
 };
 
@@ -71,7 +88,8 @@ export const metadata: Metadata = buildPageMetadata({
 export default function HowToFindShadedSeatsPage() {
   return (
     <div className="min-h-screen bg-canvas">
-      <SafeSchema schema={howToJsonLd} />
+      <SafeSchema schema={articleJsonLd} />
+      <SafeSchema schema={faqJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
       <div className="max-w-[860px] mx-auto px-5 pt-6 pb-16">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
@@ -174,24 +192,23 @@ export default function HowToFindShadedSeatsPage() {
           <section>
             <h2>Frequently Asked Questions</h2>
 
-            <h3>Do shaded seats cost more?</h3>
-            <p>
-              Not necessarily. Shade depends on time of day and stadium orientation, not ticket pricing.
-              An expensive field-level seat can be in the sun all game while a cheaper one under a deck is shaded.
-            </p>
-
-            <h3>How accurate are shade predictions?</h3>
-            <p>
-              The sun&apos;s position is calculated with NREL&apos;s Solar Position Algorithm. At 24 MLB parks the stands, decks and roofs are measured
-              from USGS lidar scans, and each section&apos;s answer carries a High, Medium or Low confidence label.
-              See <Link href="/how-it-works" className="text-brand-700 font-medium hover:underline">how it works</Link>.
-            </p>
-
-            <h3>What if my section gets partial shade?</h3>
-            <p>
-              The map marks a section Partial shade when only some of its rows are shaded at that point in the
-              game. Tap the section to see how its shade changes through the game.
-            </p>
+            {GUIDE_FAQS.map((item) => (
+              <div key={item.question}>
+                <h3>{item.question}</h3>
+                <p>
+                  {item.answer}
+                  {'linkHref' in item && (
+                    <>
+                      {item.linkPrefix}
+                      <Link href={item.linkHref} className="text-brand-700 font-medium hover:underline">
+                        {item.linkLabel}
+                      </Link>
+                      .
+                    </>
+                  )}
+                </p>
+              </div>
+            ))}
           </section>
         </article>
 

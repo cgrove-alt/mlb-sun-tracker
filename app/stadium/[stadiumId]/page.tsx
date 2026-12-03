@@ -15,6 +15,8 @@ import { SHADE_DATA_VERIFIED_ISO } from '../../../src/data/shadeDataVerified';
 import ComprehensiveStadiumGuide from '../../../src/components/ComprehensiveStadiumGuide';
 import { ShadeDataVerified } from '../../../src/components/ShadeDataVerified';
 import { getStadiumSectionProvenance } from '../../../src/data/stadiumSectionProvenance';
+import { getStadiumStructure } from '../../../src/data/stadiumStructures';
+import { getOrientationProvenance } from '../../../src/data/stadiumOrientationProvenance';
 import { RelatedStadiums } from '../../../src/components/RelatedStadiums';
 import { SafeSchema } from '../../../components/SafeSchema';
 import StadiumPageSSR from './StadiumPageSSR';
@@ -24,7 +26,9 @@ import { isFieldAxisMeasured } from '../../../src/data/nflOrientationMeasurement
 import {
   addressCountryForState,
   buildPageMetadata,
+  formatStadiumOgTitle,
   formatStadiumTitle,
+  shortTeamName,
   SITE_NAME,
   SITE_ORG_ID,
   SITE_URL,
@@ -55,7 +59,14 @@ export async function generateStaticParams() {
   return Array.from(ids).map((stadiumId) => ({ stadiumId }));
 }
 
-function buildNonMlbMetaDescription(venue: NonNullable<ReturnType<typeof getUnifiedVenueById>>): string {
+function pickMetaDescription(candidates: readonly string[], maxLen = 155): string {
+  for (const candidate of candidates) {
+    if (candidate.length <= maxLen) return candidate;
+  }
+  return candidates[candidates.length - 1];
+}
+
+function buildNonMlbArticleDescription(venue: NonNullable<ReturnType<typeof getUnifiedVenueById>>): string {
   if (venue.roof === 'fixed') {
     if (venue.roofTranslucency === 'translucent-open-sides') {
       return `${venue.name} (${venue.team}) has a translucent ETFE canopy with open sides. Check sun glare notes, seating layout, and game-day tips on The Shadium.`;
@@ -83,10 +94,98 @@ function buildNonMlbMetaDescription(venue: NonNullable<ReturnType<typeof getUnif
     return `Sun and shade guide for ${venue.team} games at ${venue.name}. Check kickoff sun angles, roof notes, and seating tips on The Shadium.`;
   }
   const sides = dayGameShadeSides(venue);
+  const tendVerb = sides.length === 1 ? 'tends' : 'tend';
   const sideText = sides.length
-    ? `the ${sides.join(' and ')} tend to shade first for day games`
+    ? `the ${sides.join(' and ')} ${tendVerb} to shade first for day games`
     : 'seats under overhangs or canopies offer the surest day-game shade';
   return `Shaded seats at ${venue.name} (${venue.team}): ${sideText}. Check any game date and start time on The Shadium.`;
+}
+
+function buildNonMlbMetaDescription(venue: NonNullable<ReturnType<typeof getUnifiedVenueById>>): string {
+  const shortTeam = shortTeamName(venue.team);
+
+  if (venue.roof === 'fixed') {
+    if (venue.roofTranslucency === 'translucent-open-sides') {
+      return pickMetaDescription([
+        `${venue.name} (${venue.team}) has an open-sided translucent ETFE roof. Check sun glare notes, seating layout, and game-day tips.`,
+        `${venue.name} (${shortTeam}) has an open-sided translucent ETFE roof. Check sun glare notes, seating layout, and game-day tips.`,
+        `${venue.name} (${shortTeam}) has an open-sided translucent ETFE roof. Check glare notes and seating tips.`,
+      ]);
+    }
+    if (venue.roofTranslucency === 'translucent') {
+      return pickMetaDescription([
+        `${venue.name} (${venue.team}) has a translucent ETFE roof. Check diffused daylight, glare notes, and game-day seating tips.`,
+        `${venue.name} (${shortTeam}) has a translucent ETFE roof. Check diffused daylight, glare notes, and game-day seating tips.`,
+        `${venue.name} (${shortTeam}) has a translucent ETFE roof. Check daylight and glare notes.`,
+      ]);
+    }
+    return pickMetaDescription([
+      `${venue.name} (${venue.team}) has a fixed roof covering the seating bowl. Check sun notes, seating layout, and game-day tips.`,
+      `${venue.name} (${shortTeam}) has a fixed roof covering the seating bowl. Check sun notes, seating layout, and game-day tips.`,
+      `${venue.name} (${shortTeam}) has a fixed roof covering the seating bowl.`,
+    ]);
+  }
+
+  if (venue.league === 'NFL') {
+    if (isFieldAxisMeasured(venue.id)) {
+      const { early, late, hostsEarlySlot, earlyLabel, lateLabel } = kickoffSunSides(venue);
+      const primary = hostsEarlySlot === false ? late : early;
+      const slotLabel = hostsEarlySlot === false
+        ? (lateLabel ?? earlyLabel ?? 'afternoon')
+        : (earlyLabel ?? '1:00 PM');
+      const sideClause = primary.clear
+        ? `${primary.shadedSideline} sideline shades first at ${slotLabel}`
+        : `overhang seats shade best at ${slotLabel}`;
+
+      if (venue.roof === 'retractable') {
+        const roofLead = venue.sunGlareNote
+          ? 'Roof closed blocks overhead sun; open, '
+          : 'Roof closed shades all; open, ';
+        return pickMetaDescription([
+          `${venue.name} (${venue.team}): ${roofLead}${sideClause}. Check any kickoff time.`,
+          `${venue.name} (${shortTeam}): ${roofLead}${sideClause}. Check any kickoff time.`,
+          `${venue.name} (${shortTeam}): ${roofLead}${sideClause}.`,
+        ]);
+      }
+
+      return pickMetaDescription([
+        `Shaded seats at ${venue.name} (${venue.team}): ${sideClause}. Check any kickoff date and time.`,
+        `${venue.name} (${venue.team}): ${sideClause}. Check any kickoff date and time.`,
+        `${venue.name} (${shortTeam}): ${sideClause}. Check any kickoff date and time.`,
+        `${venue.name} (${shortTeam}): ${sideClause}.`,
+      ]);
+    }
+
+    return pickMetaDescription([
+      `Sun and shade guide for ${venue.team} games at ${venue.name}. Check kickoff sun angles, roof notes, and seating tips on The Shadium.`,
+      `Sun and shade guide for ${venue.team} at ${venue.name}. Check kickoff sun angles, roof notes, and seating tips.`,
+      `Sun and shade guide for ${shortTeam} at ${venue.name}. Check kickoff sun angles and seating tips.`,
+    ]);
+  }
+
+  const sides = dayGameShadeSides(venue);
+  const fullSideText = sides.length === 1
+    ? `the ${sides[0]} shades first for day games`
+    : sides.length > 1
+    ? `the ${sides.join(' and ')} shade first for day games`
+    : 'overhang and canopy rows offer the surest day-game shade';
+  const shortSideText = sides.length > 0
+    ? `the ${sides[0]} shades first for day games`
+    : 'overhang rows offer the surest day-game shade';
+
+  return pickMetaDescription([
+    `Shaded seats at ${venue.name} (${venue.team}): ${fullSideText}. Check any game date and start time.`,
+    `${venue.name} (${venue.team}): ${fullSideText}. Check any game date and time.`,
+    `${venue.name} (${shortTeam}): ${fullSideText}. Check any game date and time.`,
+    `${venue.name} (${shortTeam}): ${shortSideText}. Check any game date and time.`,
+    `${venue.name} (${shortTeam}): ${shortSideText}.`,
+  ]);
+}
+
+function latestIsoDate(...dates: Array<string | undefined>): string | undefined {
+  const valid = dates.filter((d): d is string => Boolean(d && /^\d{4}-\d{2}-\d{2}$/.test(d)));
+  if (!valid.length) return undefined;
+  return valid.sort()[valid.length - 1];
 }
 
 export async function generateMetadata({ params }: StadiumPageProps): Promise<Metadata> {
@@ -101,7 +200,7 @@ export async function generateMetadata({ params }: StadiumPageProps): Promise<Me
 
     return buildPageMetadata({
       title,
-      ogTitle: `Shaded Seats at ${stadium.name} | ${SITE_NAME}`,
+      ogTitle: formatStadiumOgTitle(stadium.name, stadium.team),
       description: summary.metaDescription,
       path: `/stadium/${stadium.id}`,
       ogType: 'article',
@@ -133,7 +232,7 @@ export async function generateMetadata({ params }: StadiumPageProps): Promise<Me
 
   return buildPageMetadata({
     title,
-    ogTitle: `Shaded Seats at ${venue.name} | ${SITE_NAME}`,
+    ogTitle: formatStadiumOgTitle(venue.name, venue.team),
     description,
     path: `/stadium/${venue.id}`,
     ogType: 'article',
@@ -215,7 +314,6 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
     name: v.name,
     alternateName: `${v.team} Home Venue`,
     description: `${v.name} is the home venue of the ${v.team}, located in ${v.city}, ${v.state}.`,
-    sport: v.sport,
     url,
     image: ogImageUrl,
     address: {
@@ -229,6 +327,36 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
       : {}),
     ...(v.capacity ? { maximumAttendeeCapacity: v.capacity } : {}),
     ...(wikipedia ? { sameAs: [wikipedia] } : {}),
+  };
+
+  const leagueFullName =
+    v.league === 'MLB'
+      ? 'Major League Baseball'
+      : v.league === 'NFL'
+        ? 'National Football League'
+        : v.league === 'MiLB'
+          ? 'Minor League Baseball'
+          : undefined;
+
+  const team: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'SportsTeam',
+    '@id': `${url}#team`,
+    name: v.team,
+    sport: v.sport,
+    homeLocation: {
+      '@type': 'StadiumOrArena',
+      '@id': stadiumNodeId,
+      name: v.name,
+    },
+    ...(leagueFullName
+      ? {
+          memberOf: {
+            '@type': 'SportsOrganization',
+            name: leagueFullName,
+          },
+        }
+      : {}),
   };
 
   const faq: Record<string, unknown> = {
@@ -261,7 +389,7 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
     ],
   };
 
-  return [article, stadium, faq, breadcrumb];
+  return [article, stadium, team, faq, breadcrumb];
 }
 
 export default async function StadiumPage({ params }: StadiumPageProps) {
@@ -308,7 +436,7 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
       latitude: venue.latitude,
       longitude: venue.longitude,
       capacity: venue.capacity,
-      description: buildNonMlbMetaDescription(venue),
+      description: buildNonMlbArticleDescription(venue),
       dateModified: SHADE_DATA_VERIFIED_ISO,
       faqs,
     });
@@ -345,7 +473,11 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
   const guide = getStadiumGuide(stadium.id) || getStadiumGuide(stadiumId);
   const shadeSummary = computeMlbSsrShadeSummary(stadium, detailedSections);
   const faqs = buildMlbStadiumFaqs(stadium, shadeSummary);
-  const reviewedOn = getStadiumSectionProvenance(stadium.id)?.reviewedOn;
+  const reviewedOn = latestIsoDate(
+    getStadiumSectionProvenance(stadium.id)?.reviewedOn,
+    getStadiumStructure(stadium.id)?.reviewedOn,
+    getOrientationProvenance(stadium.id)?.lastReviewed,
+  );
 
   const venueSchemas = buildVenueSchemas({
     id: stadium.id,
@@ -358,7 +490,7 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
     latitude: stadium.latitude,
     longitude: stadium.longitude,
     capacity: stadium.capacity,
-    description: shadeSummary.metaDescription,
+    description: shadeSummary.articleDescription,
     dateModified: reviewedOn ?? SHADE_DATA_VERIFIED_ISO,
     faqs,
   });

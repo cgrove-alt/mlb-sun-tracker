@@ -1,53 +1,36 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { SafeSchema } from '../../../components/SafeSchema';
-import { buildPageMetadata, SITE_URL } from '../../../src/utils/pageMetadata';
+import { SHADE_DATA_VERIFIED_ISO } from '../../../src/data/shadeDataVerified';
+import {
+  buildPageMetadata,
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_URL,
+} from '../../../src/utils/pageMetadata';
 import { ArrowRightIcon, ChevronRightIcon, SunIcon } from '../../../src/components/Icons';
 
-const howToJsonLd = {
+const PAGE_URL = `${SITE_URL}/guide/avoid-sun-baseball-games`;
+
+const articleJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: 'How to Avoid Sun at Baseball Games',
-  description: 'A complete guide to sun protection and staying comfortable during MLB baseball games, including how to choose shaded seats and what gear to bring.',
-  totalTime: 'PT10M',
-  step: [
-    {
-      '@type': 'HowToStep',
-      position: 1,
-      name: 'Choose Your Game Time Wisely',
-      text: 'Evening games (7 PM) have minimal sun exposure. Late afternoon starts (4 PM) see shade spread across the stands as the sun drops. Day games (1 PM) have the highest sun angle and require the most planning.',
-    },
-    {
-      '@type': 'HowToStep',
-      position: 2,
-      name: 'Pick a Shaded Section for Your Park and Game',
-      text: "Use The Shadium's map for your exact stadium, date, and start time. Rows under a deck or roof stay shaded all game, and each park's orientation determines which stands shade first as the afternoon sun moves west.",
-    },
-    {
-      '@type': 'HowToStep',
-      position: 3,
-      name: 'Check the UV Index and Weather Forecast',
-      text: 'A UV index above 3 requires sun protection. Cloud cover can provide natural relief, while high heat and humidity raise heat-illness risk even in partial shade.',
-    },
-    {
-      '@type': 'HowToStep',
-      position: 4,
-      name: 'Pack Essential Sun Protection Gear',
-      text: 'Bring SPF 30+ broad-spectrum sunscreen, a wide-brimmed hat, UV-blocking sunglasses, breathable light clothing, and a stadium-approved water bottle. Apply sunscreen 30 minutes before first pitch.',
-    },
-    {
-      '@type': 'HowToStep',
-      position: 5,
-      name: 'Reapply Sunscreen Every 2 Hours',
-      text: 'Sunscreen wears off with sweat and time. Reapply every 2 hours — roughly once around the middle innings of a 2.5-to-3-hour baseball game — and drink water consistently.',
-    },
-    {
-      '@type': 'HowToStep',
-      position: 6,
-      name: 'Take Shade Breaks on the Concourse',
-      text: 'Between innings, covered concourses and indoor team stores offer full shade and airflow. Use these breaks to cool down, reapply sunscreen, and rehydrate.',
-    },
-  ],
+  '@type': 'Article',
+  headline: 'How to Avoid Sun at Baseball Games',
+  description:
+    'Essential tips for avoiding sun exposure at baseball stadiums. Learn how to stay cool, pick shaded seats for your game, and protect yourself at MLB ballparks.',
+  image: [DEFAULT_OG_IMAGE],
+  url: PAGE_URL,
+  datePublished: '2025-04-01',
+  dateModified: SHADE_DATA_VERIFIED_ISO,
+  author: { '@type': 'Organization', '@id': SITE_ORG_ID, name: SITE_NAME, url: SITE_URL },
+  publisher: {
+    '@type': 'Organization',
+    '@id': SITE_ORG_ID,
+    name: SITE_NAME,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo512.png`, width: 512, height: 512 },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
 };
 
 const breadcrumbJsonLd = {
@@ -56,7 +39,7 @@ const breadcrumbJsonLd = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
     { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_URL}/guide` },
-    { '@type': 'ListItem', position: 3, name: 'Avoid Sun at Baseball Games', item: `${SITE_URL}/guide/avoid-sun-baseball-games` },
+    { '@type': 'ListItem', position: 3, name: 'Avoid Sun at Baseball Games', item: PAGE_URL },
   ],
 };
 
@@ -71,7 +54,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function AvoidSunBaseballGamesPage() {
   return (
     <div className="min-h-screen bg-canvas">
-      <SafeSchema schema={howToJsonLd} />
+      <SafeSchema schema={articleJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
       <div className="max-w-[860px] mx-auto px-5 pt-6 pb-16">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">

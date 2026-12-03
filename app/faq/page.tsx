@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { SafeSchema } from '../../components/SafeSchema';
+import { SHADE_DATA_VERIFIED_ISO, SHADE_DATA_VERIFIED_LABEL } from '../../src/data/shadeDataVerified';
 import { VENUE_COUNT, MLB_COUNT, MILB_COUNT, NFL_COUNT } from '../../src/data/venueCount';
 import { buildPageMetadata, SITE_URL } from '../../src/utils/pageMetadata';
 import { ArrowRightIcon, ChevronRightIcon, HelpCircleIcon } from '../../src/components/Icons';
@@ -130,6 +131,7 @@ const faqs = [
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  dateModified: SHADE_DATA_VERIFIED_ISO,
   mainEntity: faqs.flatMap((category) =>
     category.questions.map((item) => ({
       '@type': 'Question',
@@ -181,6 +183,12 @@ export default function FAQPage() {
             <p className="text-base md:text-[1.0625rem] text-slate-100 leading-relaxed m-0">
               Everything you need to know about finding seats in the shade across
               MLB, MiLB, and NFL venues and using The Shadium to plan a cooler visit.
+            </p>
+            <p className="mt-4 mb-0 text-xs text-slate-200 tabular-nums">
+              Last updated:{' '}
+              <time dateTime={SHADE_DATA_VERIFIED_ISO} className="font-semibold text-white">
+                {SHADE_DATA_VERIFIED_LABEL}
+              </time>
             </p>
           </div>
         </section>
