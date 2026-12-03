@@ -8,7 +8,7 @@ import { test, expect } from '@playwright/test';
 const PAGES: Array<{ path: string; h1: string; text?: string }> = [
   { path: '/', h1: 'Will your seats be in the shade?' },
   { path: '/stadium/yankees', h1: 'Yankee Stadium', text: 'Shade for your game' },
-  { path: '/stadium/metlife-stadium-jets', h1: 'MetLife Stadium' },
+  { path: '/stadium/metlife-stadium-jets', h1: 'MetLife Stadium (Jets)' },
   { path: '/stadium/las-vegas-aviators', h1: 'Las Vegas Ballpark' },
   { path: '/league/mlb', h1: 'Major League Baseball Stadium Shade Guide' },
   { path: '/stadiums', h1: 'All Stadium Sun Guides' },
