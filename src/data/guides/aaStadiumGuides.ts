@@ -8,139 +8,100 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1997,
     capacity: 7630,
     overview: {
-      description: 'Canal Park in Akron, Ohio, is the home of the Akron RubberDucks, Guardians AA affiliate. This updated facility maintains its classic charm with a capacity of 7630 fans.',
+      description: 'Home to the Akron RubberDucks (Cleveland Guardians Double-A affiliate), Canal Park has welcomed fans in Akron, Ohio since 1997. The open-air natural grass ballpark seats 7,630 and sees shifting sun exposure across spring, summer, and late-season dates. Home plate faces north (354° via aerial orthophoto measurements), meaning seats behind home plate and the third-base side tend to shade first at 1:05 PM before the lowering afternoon sun shifts earliest shade to the third-base side through 4:05 PM and 7:05 PM games. Seasonal sun shifts distinctly at 41.1°N: crisp April starts (57° midday sun) often favor sun-warmed seats, whereas July and August day games (69°) reward shaded rows. Mid-July sunset arrives around 8:54 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September sunset shifts earlier to about 7:38 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Guardians AA affiliate since 2000',
-        'Renovated Classic facility',
-        'Akron landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Cleveland Guardians',
+        'Opened in 1997 with 7,630 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '354° (north) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Webster',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
+      uniqueFeatures: ['Located in Akron, Ohio (41.08°N)', 'Mid-July sunset around 8:54 PM with 69° midday sun altitude'],
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['Seating behind home plate', 'Third base side'],
+        afternoon: ['Third base side'],
+        evening: ['Third base side']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate and along the third-base side',
+        '7:05 PM starts favor the third-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Webster team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 152 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '190',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'Seats behind home plate and the third-base side have the sun at their backs for 1:05 PM games at this 354° (north) ballpark, shading earliest from the upper rows forward.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'During 7:05 PM twilight innings (July sunset near 8:54 PM), the third-base side stays out of direct western glare earliest while stands across the field face the setting sun.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 57° in April to 69° in July at 41.1°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Cincinnati chili', 'Pierogies', 'Stadium mustard', 'Buckeye candy'],
-      local: ['Cincinnati chili', 'Pierogies', 'Stadium mustard', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Great Lakes', 'Platform', "Fat Head's", 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
-        localBreweries: ['Great Lakes', 'Platform', "Fat Head's"]
+        localBreweries: ['Great Lakes', 'Platform', 'Fat Head\'s']
       }
     },
     parking: {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Akron RubberDucks game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Akron RubberDucks authentic gear', 'Webster merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Websters Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -159,1854 +120,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Walk around the park before the game', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Webster', description: 'Giant rubber duck with attitude appears pregame', category: 'family' },
-        { title: 'Try the Cincinnati chili', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Akron, sunset runs near 8:54 PM in mid-July, and by mid-September sunset shifts earlier to about 7:38 PM, limiting evening sun to the opening couple of innings—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 41.1°N, midday sun climbs from 57° in April to 69° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Canal Park\'s 354° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Canal Park bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Akron area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Akron, OH',
+      description: 'Located in Akron, Ohio, Canal Park hosts Akron RubberDucks home games from April through September. Allow extra arrival time on summer weekends and check game-day forecast and sun angles before choosing seats.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Akron, Ohio',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Akron'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 1997, event: 'Stadium opens' },
-        { year: 2000, event: 'Guardians affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 1997,
+          event: 'Canal Park opens in Akron, OH'
+        }
       ],
-      traditions: [
-        { name: 'Webster race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Webster', description: 'Giant rubber duck with attitude' },
-      bestExperiences: ['Meeting Webster', 'Fireworks shows', 'Trying Cincinnati chili', 'Rivalry games'],
-      traditions: ['Webster antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Akron, Ohio',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Walk around the park before the game',
-        'Join the fan club',
-        'Best Cincinnati chili at Section 117',
-        'Pregame happy hour'
-      ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Park entrance sign',
-        'Picnic area pregame',
-        'Webster meet and greet location'
-      ],
-      photoSpots: [
-        'Park entrance sign',
-        'With Webster at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
-  'richmond-flying-squirrels': {
-    id: 'richmond-flying-squirrels',
-    name: 'The Diamond',
-    team: 'Richmond Flying Squirrels',
-    opened: 1985,
-    capacity: 9560,
-    overview: {
-      description: 'The Diamond in Richmond, Virginia, is the home of the Richmond Flying Squirrels, Giants AA affiliate. This historic venue offers nostalgic baseball with a capacity of 9560 fans.',
-      highlights: [
-        'Giants AA affiliate since 2000',
-        'Historic facility',
-        'Richmond landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Nutzy',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['Suite level', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Club level overhang', 'Suites and club seats'],
-      shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Club level'],
-        indoorAreas: ['Nutzy team store', 'Club lounge'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: []
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Champions Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
-        },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 191 }
-        ]
-      },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '239',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['Virginia ham', 'Peanuts', 'Brunswick stew', 'Apple cider donuts'],
-      local: ['Virginia ham', 'Peanuts', 'Brunswick stew', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
-      alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
-        wine: true,
-        cocktails: false,
-        localBreweries: ['Local craft beer']
-      }
-    },
-    parking: {
-      lots: [],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '90 minutes early'
-      },
-      {
-        name: 'VIP Entrance',
-        location: 'Club level access',
-        bestFor: ['Premium seating', 'Season ticket holders'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Richmond Flying Squirrels authentic gear', 'Nutzy merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Club level'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Multiple locations', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Nutzys Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['All levels via elevators'],
-        entrance: 'Main gate accessible',
-        elevators: ['Multiple locations']
-      },
-      assistiveListening: false,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Nutzy', description: 'Energetic flying squirrel appears pregame', category: 'family' },
-        { title: 'Try the Virginia ham', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '90 minutes early',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Richmond area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: 'Richmond, Virginia',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Heavy on game days',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Common postgame',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 1985, event: 'Stadium opens' },
-        { year: 2000, event: 'Giants affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Attendance record set' }
-      ],
-      traditions: [
-        { name: 'Nutzy race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Electric on weekends',
-      mascot: { name: 'Nutzy', description: 'Energetic flying squirrel' },
-      bestExperiences: ['Meeting Nutzy', 'Fireworks shows', 'Trying Virginia ham', 'Rivalry games'],
-      traditions: ['Nutzy antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Virginia ham at Section 114',
-        'Pregame happy hour'
-      ],
-      avoidThese: [
-        'Parking lot traffic postgame',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Nutzy meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Nutzy at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
-  'harrisburg-senators': {
-    id: 'harrisburg-senators',
-    name: 'FNB Field',
-    team: 'Harrisburg Senators',
-    opened: 1987,
-    capacity: 6187,
-    overview: {
-      description: 'FNB Field in Harrisburg, Pennsylvania, is the home of the Harrisburg Senators, Nationals AA affiliate. This historic venue offers nostalgic baseball with a capacity of 6187 fans.',
-      highlights: [
-        'Nationals AA affiliate since 2000',
-        'Historic facility',
-        'Harrisburg landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Rascal',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
-      shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Rascal team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: []
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
-        },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 123 }
-        ]
-      },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '154',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Whoopie pies'],
-      local: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
-      alcohol: {
-        beer: ['Yuengling', 'Victory', 'Troegs', 'Domestic options'],
-        wine: true,
-        cocktails: false,
-        localBreweries: ['Yuengling', 'Victory', 'Troegs']
-      }
-    },
-    parking: {
-      lots: [],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Harrisburg Senators authentic gear', 'Rascal merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Rascals Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['All levels via elevators'],
-        entrance: 'Main gate accessible',
-        elevators: ['Main entrance']
-      },
-      assistiveListening: false,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Rascal', description: 'Mischievous raccoon appears pregame', category: 'family' },
-        { title: 'Try the Cheesesteaks', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Harrisburg area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: 'Harrisburg, Pennsylvania',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 1987, event: 'Stadium opens' },
-        { year: 2000, event: 'Nationals affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
-      ],
-      traditions: [
-        { name: 'Rascal race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Rascal', description: 'Mischievous raccoon' },
-      bestExperiences: ['Meeting Rascal', 'Fireworks shows', 'Trying Cheesesteaks', 'Rivalry games'],
-      traditions: ['Rascal antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Cheesesteaks at Section 104',
-        'Early bird specials'
-      ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Rascal meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Rascal at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
-  'bowie-baysox': {
-    id: 'bowie-baysox',
-    name: 'Prince George\'s Stadium',
-    team: 'Chesapeake Baysox',
-    opened: 2000,
-    capacity: 10000,
-    overview: {
-      description: 'Prince George\'s Stadium in Bowie, Maryland, is the home of the Bowie Baysox, Orioles AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10000 fans.',
-      highlights: [
-        'Orioles AA affiliate since 2000',
-        'Modern facility',
-        'Bowie landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Louie',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['Suite level', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Club level overhang', 'Suites and club seats'],
-      shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Club level'],
-        indoorAreas: ['Louie team store', 'Club lounge'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: []
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Champions Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
-        },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 200 }
-        ]
-      },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '250',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['Crab cakes', 'Old Bay fries', 'Pit beef sandwiches', 'Natty Boh beer'],
-      local: ['Crab cakes', 'Old Bay fries', 'Pit beef sandwiches', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
-      alcohol: {
-        beer: ['Flying Dog', 'Heavy Seas', 'Union Craft', 'Domestic options'],
-        wine: true,
-        cocktails: false,
-        localBreweries: ['Flying Dog', 'Heavy Seas', 'Union Craft']
-      }
-    },
-    parking: {
-      lots: [],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '90 minutes early'
-      },
-      {
-        name: 'VIP Entrance',
-        location: 'Club level access',
-        bestFor: ['Premium seating', 'Season ticket holders'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Bowie Baysox authentic gear', 'Louie merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Club level'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Multiple locations', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Louies Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['All levels via elevators'],
-        entrance: 'All gates ADA compliant',
-        elevators: ['Multiple locations']
-      },
-      assistiveListening: true,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Louie', description: 'Friendly Chesapeake Bay mascot appears pregame', category: 'family' },
-        { title: 'Try the Crab cakes', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '90 minutes early',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Bowie area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: 'Bowie, Maryland',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Heavy on game days',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Common postgame',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 2000, event: 'Stadium opens' },
-        { year: 2001, event: 'Orioles affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Attendance record set' }
-      ],
-      traditions: [
-        { name: 'Louie race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Electric on weekends',
-      mascot: { name: 'Louie', description: 'Friendly Chesapeake Bay mascot' },
-      bestExperiences: ['Meeting Louie', 'Fireworks shows', 'Trying Crab cakes', 'Rivalry games'],
-      traditions: ['Louie antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Crab cakes at Section 118',
-        'Pregame happy hour'
-      ],
-      avoidThese: [
-        'Parking lot traffic postgame',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Louie meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Louie at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
-  'portland-sea-dogs': {
-    id: 'portland-sea-dogs',
-    name: 'Hadlock Field',
-    team: 'Portland Sea Dogs',
-    opened: 1994,
-    capacity: 7368,
-    overview: {
-      description: 'Hadlock Field in Portland, Maine, is the home of the Portland Sea Dogs, Red Sox AA affiliate. This updated facility maintains its classic charm with a capacity of 7368 fans.',
-      highlights: [
-        'Red Sox AA affiliate since 2000',
-        'Renovated Classic facility',
-        'Portland landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Slugger',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
-      shadeTips: [
-        'Bring layers for cool evening games',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Slugger team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: []
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
-        },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 147 }
-        ]
-      },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '184',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['Lobster rolls', 'Blueberry pie', 'Whoopie pies', 'Sea Dog beer'],
-      local: ['Lobster rolls', 'Blueberry pie', 'Whoopie pies', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
-      alcohol: {
-        beer: ['Allagash', 'Sea Dog', 'Shipyard', 'Domestic options'],
-        wine: true,
-        cocktails: false,
-        localBreweries: ['Allagash', 'Sea Dog', 'Shipyard']
-      }
-    },
-    parking: {
-      lots: [],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Portland Sea Dogs authentic gear', 'Slugger merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Sluggers Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['All levels via elevators'],
-        entrance: 'Main gate accessible',
-        elevators: ['Main entrance']
-      },
-      assistiveListening: false,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Slugger', description: 'Baseball-playing seal appears pregame', category: 'family' },
-        { title: 'Try the Lobster rolls', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Portland area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: 'Portland, Maine',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 1994, event: 'Stadium opens' },
-        { year: 2000, event: 'Red Sox affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
-      ],
-      traditions: [
-        { name: 'Slugger race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Slugger', description: 'Baseball-playing seal' },
-      bestExperiences: ['Meeting Slugger', 'Fireworks shows', 'Trying Lobster rolls', 'Rivalry games'],
-      traditions: ['Slugger antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Lobster rolls at Section 112',
-        'Pregame happy hour'
-      ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Slugger meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Slugger at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
-  'somerset-patriots': {
-    id: 'somerset-patriots',
-    name: 'TD Bank Ballpark',
-    team: 'Somerset Patriots',
-    opened: 1999,
-    capacity: 6100,
-    overview: {
-      description: 'TD Bank Ballpark in Bridgewater, New Jersey, is the home of the Somerset Patriots, Yankees AA affiliate. This updated facility maintains its classic charm with a capacity of 6100 fans.',
-      highlights: [
-        'Yankees AA affiliate since 2000',
-        'Renovated Classic facility',
-        'Bridgewater landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Sparkee',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
-      shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Sparkee team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: []
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
-        },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 122 }
-        ]
-      },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '152',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['Pork roll sandwiches', 'Salt water taffy', 'Disco fries', 'Italian hot dogs'],
-      local: ['Pork roll sandwiches', 'Salt water taffy', 'Disco fries', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
-      alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
-        wine: true,
-        cocktails: false,
-        localBreweries: ['Local craft beer']
-      }
-    },
-    parking: {
-      lots: [],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Somerset Patriots authentic gear', 'Sparkee merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Sparkees Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['All levels via elevators'],
-        entrance: 'Main gate accessible',
-        elevators: ['Main entrance']
-      },
-      assistiveListening: false,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Walk around the park before the game', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Sparkee', description: 'Patriotic mascot appears pregame', category: 'family' },
-        { title: 'Try the Pork roll sandwiches', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Bridgewater area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: 'Bridgewater, New Jersey',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 1999, event: 'Stadium opens' },
-        { year: 2000, event: 'Yankees affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
-      ],
-      traditions: [
-        { name: 'Sparkee race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Sparkee', description: 'Patriotic mascot' },
-      bestExperiences: ['Meeting Sparkee', 'Fireworks shows', 'Trying Pork roll sandwiches', 'Rivalry games'],
-      traditions: ['Sparkee antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Walk around the park before the game',
-        'Join the fan club',
-        'Best Pork roll sandwiches at Section 115',
-        'Early bird specials'
-      ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Park entrance sign',
-        'Picnic area pregame',
-        'Sparkee meet and greet location'
-      ],
-      photoSpots: [
-        'Park entrance sign',
-        'With Sparkee at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
-  'new-hampshire-fisher-cats': {
-    id: 'new-hampshire-fisher-cats',
-    name: 'Delta Dental Stadium',
-    team: 'New Hampshire Fisher Cats',
-    opened: 2005,
-    capacity: 6500,
-    overview: {
-      description: 'Delta Dental Stadium in Manchester, New Hampshire, is the home of the New Hampshire Fisher Cats, Blue Jays AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6500 fans.',
-      highlights: [
-        'Blue Jays AA affiliate since 2005',
-        'Modern facility',
-        'Manchester landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Fungo',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2025, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
-      shadeTips: [
-        'Bring layers for cool evening games',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Fungo team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: []
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
-        },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 130 }
-        ]
-      },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '162',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['Apple cider donuts', 'Maple syrup items', 'Chowder', 'White Mountain beer'],
-      local: ['Apple cider donuts', 'Maple syrup items', 'Chowder', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
-      alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
-        wine: true,
-        cocktails: false,
-        localBreweries: ['Local craft beer']
-      }
-    },
-    parking: {
-      lots: [],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['New Hampshire Fisher Cats authentic gear', 'Fungo merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Fungos Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['All levels via elevators'],
-        entrance: 'All gates ADA compliant',
-        elevators: ['Main entrance']
-      },
-      assistiveListening: true,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Fungo', description: 'Athletic fisher cat appears pregame', category: 'family' },
-        { title: 'Try the Apple cider donuts', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Manchester area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: 'Manchester, New Hampshire',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 2005, event: 'Stadium opens' },
-        { year: 2006, event: 'Blue Jays affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
-      ],
-      traditions: [
-        { name: 'Fungo race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Fungo', description: 'Athletic fisher cat' },
-      bestExperiences: ['Meeting Fungo', 'Fireworks shows', 'Trying Apple cider donuts', 'Rivalry games'],
-      traditions: ['Fungo antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Apple cider donuts at Section 110',
-        'Early bird specials'
-      ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Fungo meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Fungo at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
-  'erie-seawolves': {
-    id: 'erie-seawolves',
-    name: 'UPMC Park',
-    team: 'Erie SeaWolves',
-    opened: 1995,
-    capacity: 6000,
-    overview: {
-      description: 'UPMC Park in Erie, Pennsylvania, is the home of the Erie SeaWolves, Tigers AA affiliate. This updated facility maintains its classic charm with a capacity of 6000 fans.',
-      highlights: [
-        'Tigers AA affiliate since 2000',
-        'Renovated Classic facility',
-        'Erie landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of C. Wolf',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Upper rows'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Limited coverage', 'Picnic pavilions'],
-      shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['C. Wolf team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
-      monthlyPatterns: []
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
-        },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 120 }
-        ]
-      },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '150',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Whoopie pies'],
-      local: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
-      alcohol: {
-        beer: ['Yuengling', 'Victory', 'Troegs', 'Domestic options'],
-        wine: false,
-        cocktails: false,
-        localBreweries: ['Yuengling', 'Victory', 'Troegs']
-      }
-    },
-    parking: {
-      lots: [],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Erie SeaWolves authentic gear', 'C. Wolf merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'C. Wolfs Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['All levels via elevators'],
-        entrance: 'Main gate accessible',
-        elevators: ['Main entrance']
-      },
-      assistiveListening: false,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Walk around the park before the game', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet C. Wolf', description: 'Seafaring wolf character appears pregame', category: 'family' },
-        { title: 'Try the Cheesesteaks', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Erie area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: 'Erie, Pennsylvania',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 1995, event: 'Stadium opens' },
-        { year: 2000, event: 'Tigers affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
-      ],
-      traditions: [
-        { name: 'C. Wolf race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'C. Wolf', description: 'Seafaring wolf character' },
-      bestExperiences: ['Meeting C. Wolf', 'Fireworks shows', 'Trying Cheesesteaks', 'Rivalry games'],
-      traditions: ['C. Wolf antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Walk around the park before the game',
-        'Join the fan club',
-        'Best Cheesesteaks at Section 101',
-        'Early bird specials'
-      ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Park entrance sign',
-        'Picnic area pregame',
-        'C. Wolf meet and greet location'
-      ],
-      photoSpots: [
-        'Park entrance sign',
-        'With C. Wolf at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
+        'For 1:05 PM day starts at Canal Park (354° north), seats behind home plate and the third-base side shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:54 PM in mid-July'
+      ],
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 69°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'altoona-curve': {
@@ -2016,91 +202,78 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1999,
     capacity: 7210,
     overview: {
-      description: 'Peoples Natural Gas Field in Altoona, Pennsylvania, is the home of the Altoona Curve, Pirates AA affiliate. This updated facility maintains its classic charm with a capacity of 7210 fans.',
+      description: 'The Altoona Curve (Double-A affiliate of the Pittsburgh Pirates) play their home schedule at Peoples Natural Gas Field in Altoona, Pennsylvania, a 7,210-capacity open-air natural grass ballpark that opened in 1999. With home plate facing south (172°, verified via aerial orthophoto measurements), the first-base side keeps the sun at its back from afternoon first pitch into 7:05 PM twilight innings, shading ahead of stands across the infield. Mid-latitude sun geometry (40.5°N) gives Altoona steep 70° summer day-game angles with tight shadows in July, easing into broader shade coverage during spring and September dates. Mid-July sunset arrives around 8:40 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September dusk arrives near 7:25 PM, leaving only a brief window of twilight before stadium lights take over.',
       highlights: [
-        'Pirates AA affiliate since 2000',
-        'Renovated Classic facility',
-        'Altoona landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Pittsburgh Pirates',
+        'Opened in 1999 with 7,210 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '172° (south) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Steamer',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Altoona, Pennsylvania (40.47°N)',
+        'Mid-July sunset around 8:40 PM with 70° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['First base side'],
+        afternoon: ['First base side'],
+        evening: ['First base side']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor the first-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Steamer team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 144 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '180',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize the first-base side and higher covered rows where the 172° (south) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor the first-base side for twilight glare relief before midsummer sunset around 8:40 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 58° in April to 70° in July at 40.5°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Whoopie pies'],
-      local: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Yuengling', 'Victory', 'Troegs', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Yuengling', 'Victory', 'Troegs']
@@ -2110,45 +283,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Altoona Curve game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Altoona Curve authentic gear', 'Steamer merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Steamers Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -2167,97 +317,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Steamer', description: 'Railroad-themed mascot appears pregame', category: 'family' },
-        { title: 'Try the Cheesesteaks', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Altoona, sunset runs near 8:40 PM in mid-July, and by mid-September dusk arrives near 7:25 PM, leaving only a brief window of twilight before stadium lights take over—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 40.5°N, midday sun climbs from 58° in April to 70° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Peoples Natural Gas Field\'s 172° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Peoples Natural Gas Field bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Altoona area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Altoona, PA',
+      description: 'Altoona Curve home dates bring fans to Altoona, Pennsylvania across a five-month Double-A calendar. Factor in Eastern Time twilight hours and midsummer heat when picking afternoon versus evening tickets.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Altoona, Pennsylvania',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Altoona'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 1999, event: 'Stadium opens' },
-        { year: 2000, event: 'Pirates affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 1999,
+          event: 'Peoples Natural Gas Field opens in Altoona, PA'
+        }
       ],
-      traditions: [
-        { name: 'Steamer race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Steamer', description: 'Railroad-themed mascot' },
-      bestExperiences: ['Meeting Steamer', 'Fireworks shows', 'Trying Cheesesteaks', 'Rivalry games'],
-      traditions: ['Steamer antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Altoona, Pennsylvania',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Cheesesteaks at Section 117',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Peoples Natural Gas Field (172° south), the first-base side shades earliest from the upper rows forward',
+        'Mid-July sunset arrives around 8:40 PM in Altoona, giving summer evening games over an hour of low western sun before dusk'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Steamer meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Steamer at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 70°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'binghamton-rumble-ponies': {
@@ -2267,91 +399,78 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 1992,
     capacity: 6012,
     overview: {
-      description: 'Mirabito Stadium in Binghamton, New York, is the home of the Binghamton Rumble Ponies, Mets AA affiliate. This updated facility maintains its classic charm with a capacity of 6012 fans.',
+      description: 'Home to the Binghamton Rumble Ponies (New York Mets Double-A affiliate), Mirabito Stadium has welcomed fans in Binghamton, New York since 1992. The open-air natural grass ballpark seats 6,012 and sees shifting sun exposure across spring, summer, and late-season dates. Measured at 32° (north-northeast) via aerial orthophoto measurements, shade at Mirabito Stadium begins behind home plate at 1:05 PM, broadens into the third-base side for 4:05 PM late-afternoon games, and leaves the third-base side with the sun at its back for 7:05 PM starts. Mid-latitude sun geometry (42.1°N) gives Binghamton steep 69° summer day-game angles with tight shadows in July, easing into broader shade coverage during spring and September dates. Mid-July sunset arrives around 8:34 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September dusk arrives near 7:16 PM, leaving only a brief window of twilight before stadium lights take over.',
       highlights: [
-        'Mets AA affiliate since 2000',
-        'Renovated Classic facility',
-        'Binghamton landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the New York Mets',
+        'Opened in 1992 with 6,012 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '32° (north-northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Rowdy',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Binghamton, New York (42.10°N)',
+        'Mid-July sunset around 8:34 PM with 69° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['Seating behind home plate'],
+        afternoon: ['Third base side', 'Seating behind home plate'],
+        evening: ['Third base side']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Rowdy team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 120 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '150',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing north-northeast (32°), seats behind home plate get first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'The third-base side keeps the lowering western sun at its back during 7:05 PM starts until sunset around 8:34 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 57° in April to 69° in July at 42.1°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
-      signature: ["Nathan's hot dogs", 'New York pizza', 'Knishes', 'Black and white cookies'],
-      local: ["Nathan's hot dogs", 'New York pizza', 'Knishes', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
+      signature: ['Nathan\'s hot dogs', 'New York pizza', 'Knishes', 'Black and white cookies'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Brooklyn Brewery', 'Blue Point', 'Southern Tier', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Brooklyn Brewery', 'Blue Point', 'Southern Tier']
@@ -2361,45 +480,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Binghamton Rumble Ponies game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Binghamton Rumble Ponies authentic gear', 'Rowdy merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Rowdys Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -2418,438 +514,554 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Rowdy', description: 'Spirited carousel horse appears pregame', category: 'family' },
-        { title: 'Try the Nathan\'s hot dogs', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Binghamton, sunset runs near 8:34 PM in mid-July, and by mid-September dusk arrives near 7:16 PM, leaving only a brief window of twilight before stadium lights take over—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 42.1°N, midday sun climbs from 57° in April to 69° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Mirabito Stadium\'s 32° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Mirabito Stadium bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Binghamton area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Binghamton, NY',
+      description: 'Located in Binghamton, New York, Mirabito Stadium hosts Binghamton Rumble Ponies home games from April through September. Allow extra arrival time on summer weekends and check game-day forecast and sun angles before choosing seats.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Binghamton, New York',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Binghamton'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 1992, event: 'Stadium opens' },
-        { year: 2000, event: 'Mets affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 1992,
+          event: 'Mirabito Stadium opens in Binghamton, NY'
+        }
       ],
-      traditions: [
-        { name: 'Rowdy race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Rowdy', description: 'Spirited carousel horse' },
-      bestExperiences: ['Meeting Rowdy', 'Fireworks shows', 'Trying Nathan\'s hot dogs', 'Rivalry games'],
-      traditions: ['Rowdy antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Binghamton, New York',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Nathan\'s hot dogs at Section 118',
-        'Early bird specials'
+        'For 1:05 PM day starts at Mirabito Stadium (32° north-northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:34 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Rowdy meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Rowdy at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 69°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
-  'hartford-yard-goats': {
-    id: 'hartford-yard-goats',
-    name: 'Dunkin Park',
-    team: 'Hartford Yard Goats',
-    opened: 2017,
-    capacity: 6121,
+  'bowie-baysox': {
+    id: 'bowie-baysox',
+    name: 'Prince George\'s Stadium',
+    team: 'Chesapeake Baysox',
+    opened: 1994,
+    capacity: 10000,
     overview: {
-      description: 'Dunkin Park in Hartford, Connecticut, is the home of the Hartford Yard Goats, Rockies AA affiliate. This brand new facility features modern amenities with a capacity of 6121 fans.',
+      description: 'Located in Bowie, Maryland, Prince George\'s Stadium serves as the Double-A home ballpark for the Chesapeake Baysox, an affiliate of the Baltimore Orioles. Built in 1994 with seating for 10,000 fans on a natural grass diamond, it plays entirely open to the sky. Home plate faces north-northeast (25° via aerial orthophoto measurements), meaning seats behind home plate tend to shade first at 1:05 PM before the lowering afternoon sun shifts earliest shade to the third-base side through 4:05 PM and 7:05 PM games. At 38.9°N in the Northeast and Mid-Atlantic, midsummer midday sun rises near 72° while April starts sit closer to 60°, shifting sharply from cool spring afternoons to warm July day games. Mid-July sunset arrives around 8:29 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September dusk arrives near 7:18 PM, leaving only a brief window of twilight before stadium lights take over.',
       highlights: [
-        'Rockies AA affiliate since 2017',
-        'State-Of-The-Art facility',
-        'Hartford landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Baltimore Orioles',
+        'Opened in 1994 with 10,000 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '25° (north-northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Chompers and Chew Chew',
-        'Craft beer garden',
-        'Kids zone and playground'
+        'Located in Bowie, Maryland (38.95°N)',
+        'Mid-July sunset around 8:29 PM with 72° midday sun altitude'
       ],
-      renovations: [
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['Seating behind home plate'],
+        afternoon: ['Third base side'],
+        evening: ['Third base side']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['360-degree concourse', 'Limited areas'],
-        indoorAreas: ['Chompers and Chew Chew team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'First aid stations']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['All-inclusive food and drinks', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Rooftop Deck', description: 'Standing room with bar', capacity: 122 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Drink rails', 'Outfield bar'],
-      partyAreas: [
-        {
-          name: 'Beer Garden',
-          capacity: '153',
-          description: 'Craft beer focus',
-          amenities: ['Local beer selection', 'Reserved seating', 'TVs and games']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Rooftop', tip: 'Social atmosphere', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize seats behind home plate and higher covered rows where the 25° (north-northeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor the third-base side for twilight glare relief before midsummer sunset around 8:29 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 60° in April to 72° in July at 38.9°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
-      signature: ['New Haven pizza', 'Steamed cheeseburgers', 'Hot lobster rolls'],
-      local: ['New Haven pizza', 'Steamed cheeseburgers', 'Hot lobster rolls', 'Local craft selections'],
-      healthy: ['Veggie wraps', 'Fresh salads', 'Gluten-free options'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Dedicated GF stand'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      signature: ['Crab cakes', 'Old Bay fries', 'Pit beef sandwiches', 'Natty Boh beer'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Two Roads', 'New England Brewing', 'Thomas Hooker', 'Domestic options'],
+        beer: [],
         wine: true,
-        cocktails: true,
-        localBreweries: ['Two Roads', 'New England Brewing', 'Thomas Hooker']
+        cocktails: false,
+        localBreweries: ['Flying Dog', 'Heavy Seas', 'Union Craft']
       }
     },
     parking: {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Use parking apps'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Dedicated pickup zone',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Chesapeake Baysox game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Home Plate Plaza',
-        location: 'Plaza entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Team Store Plaza', exclusive: ['Hartford Yard Goats authentic gear', 'Chompers and Chew Chew merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['All restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: true, network: 'StadiumWiFi' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Chompers and Chew Chews Playground',
-          location: 'Left field corner',
-          activities: ['Interactive games', 'Speed pitch', 'Face painting']
-        }
-      ]
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
         available: true,
         sections: ['All levels via elevators'],
         entrance: 'All gates ADA compliant',
-        elevators: ['Main entrance']
+        elevators: ['Multiple locations']
       },
       assistiveListening: true,
-      signageAndBraille: true,
+      signageAndBraille: false,
       serviceAnimals: true,
       companionSeats: true,
       accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['All stands'],
+      accessibleConcessions: ['Main concourse'],
       parkingSpaces: '20+ designated spots'
     },
     gameDay: {
       tips: [
-        { title: 'Walk around the park before the game', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Chompers and Chew Chew', description: 'Goat duo appears pregame', category: 'family' },
-        { title: 'Try the New Haven pizza', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:29 PM; by mid-September dusk arrives near 7:18 PM, leaving only a brief window of twilight before stadium lights take over.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 38.9°N, midday sun climbs from 60° in April to 72° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Prince George\'s Stadium\'s 25° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Drones'],
-        metalDetectors: true,
+        allowedBags: 'Check official Prince George\'s Stadium bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Hartford area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Local breweries', 'Food trucks', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Craft beer bars'],
-      radius: 'Short drive'
+      name: 'Bowie, MD',
+      description: 'Set in Bowie, Maryland, Prince George\'s Stadium is an open-air Double-A venue where local seasonal weather and Eastern Time sunset timing shape ballpark comfort from spring openers through September.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
-      address: 'Hartford, Connecticut',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      address: 'Bowie, Maryland',
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Bowie'
       },
       rideShare: {
-        pickupZone: 'Dedicated zone',
-        dropoffZone: 'Plaza entrance',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2017, event: 'Stadium opens' },
-        { year: 2018, event: 'Rockies affiliation established' },
-        { year: 2022, event: 'First championship' },
+        {
+          year: 1994,
+          event: 'Prince George\'s Stadium opens in Bowie, MD'
+        }
       ],
-      traditions: [
-        { name: 'Chompers and Chew Chew race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Chompers and Chew Chew', description: 'Goat duo' },
-      bestExperiences: ['Meeting Chompers and Chew Chew', 'Fireworks shows', 'Trying New Haven pizza', 'Rivalry games'],
-      traditions: ['Chompers and Chew Chew antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Bowie, Maryland',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Walk around the park before the game',
-        'Download the app for deals',
-        'Best New Haven pizza at Section 104',
-        'Early bird specials'
+        'For 1:05 PM day starts at Prince George\'s Stadium (25° north-northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:29 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Craft beer garden',
-        'Park entrance sign',
-        'Standing room bar area',
-        'Chompers and Chew Chew meet and greet location'
-      ],
-      photoSpots: [
-        'Park entrance sign',
-        'With Chompers and Chew Chew at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Happy hour deals',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 72°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
-  'reading-fightin-phils': {
-    id: 'reading-fightin-phils',
-    name: 'FirstEnergy Stadium',
-    team: 'Reading Fightin Phils',
-    opened: 1951,
-    capacity: 9000,
+  'erie-seawolves': {
+    id: 'erie-seawolves',
+    name: 'UPMC Park',
+    team: 'Erie SeaWolves',
+    opened: 1995,
+    capacity: 6000,
     overview: {
-      description: 'FirstEnergy Stadium in Reading, Pennsylvania, is the home of the Reading Fightin Phils, Phillies AA affiliate. This historic venue offers nostalgic baseball with a capacity of 9000 fans.',
+      description: 'Located in Erie, Pennsylvania, UPMC Park serves as the Double-A home ballpark for the Erie SeaWolves, an affiliate of the Detroit Tigers. Built in 1995 with seating for 6,000 fans on a natural grass diamond, it plays entirely open to the sky. Based on aerial orthophoto measurements showing a 17° (north-northeast) field axis, early-afternoon shade starts behind home plate at 1:05 PM and favors the third-base side across late-afternoon (4:05 PM) and evening (7:05 PM) first pitches. At 42.1°N in the Northeast and Mid-Atlantic, midsummer midday sun rises near 68° while April starts sit closer to 57°, shifting sharply from cool spring afternoons to warm July day games. Because midsummer sunset holds until about 8:51 PM, early innings of 7:05 PM games still catch low-angle glare across exposed stands, whereas by mid-September sunset shifts earlier to about 7:33 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Phillies AA affiliate since 2000',
-        'Historic facility',
-        'Reading landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Detroit Tigers',
+        'Opened in 1995 with 6,000 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '17° (north-northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Historic ballpark',
-        'Home of Change-Up',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Erie, Pennsylvania (42.13°N)',
+        'Mid-July sunset around 8:51 PM with 68° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['Suite level', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['Seating behind home plate'],
+        afternoon: ['Third base side'],
+        evening: ['Third base side']
       },
-      coveredSeating: ['Club level overhang', 'Suites and club seats'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Find shade under stands',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Club level'],
-        indoorAreas: ['Change-Up team store', 'Club lounge'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Champions Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 180 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '225',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing north-northeast (17°), seats behind home plate get first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'The third-base side keeps the lowering western sun at its back during 7:05 PM starts until sunset around 8:51 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 57° in April to 68° in July at 42.1°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Whoopie pies'],
-      local: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Yuengling', 'Victory', 'Troegs', 'Domestic options'],
+        beer: [],
+        wine: false,
+        cocktails: false,
+        localBreweries: ['Yuengling', 'Victory', 'Troegs']
+      }
+    },
+    parking: {
+      lots: [],
+      streetParking: {
+        available: false,
+        restrictions: 'Check official Erie SeaWolves game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
+      }
+    },
+    gates: [],
+    amenities: {
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
+    },
+    accessibility: {
+      wheelchairAccess: {
+        available: true,
+        sections: ['All levels via elevators'],
+        entrance: 'Main gate accessible',
+        elevators: ['Main entrance']
+      },
+      assistiveListening: false,
+      signageAndBraille: false,
+      serviceAnimals: true,
+      companionSeats: true,
+      accessibleRestrooms: ['Every level'],
+      accessibleConcessions: ['Main concourse'],
+      parkingSpaces: '20+ designated spots'
+    },
+    gameDay: {
+      tips: [
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:51 PM; by mid-September sunset shifts earlier to about 7:33 PM, limiting evening sun to the opening couple of innings.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 42.1°N, midday sun climbs from 57° in April to 68° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across UPMC Park\'s 17° field orientation.',
+          category: 'arrival'
+        }
+      ],
+      typicalSchedule: {
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM',
+        rushHours: ['30 minutes before first pitch']
+      },
+      security: {
+        allowedBags: 'Check official UPMC Park bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: false,
+        clearBagPolicy: false
+      }
+    },
+    neighborhood: {
+      name: 'Erie, PA',
+      description: 'Set in Erie, Pennsylvania, UPMC Park is an open-air Double-A venue where local seasonal weather and Eastern Time sunset timing shape ballpark comfort from spring openers through September.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
+    },
+    transportation: {
+      address: 'Erie, Pennsylvania',
+      publicTransit: {},
+      driving: {
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Erie'
+      },
+      rideShare: {
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
+      }
+    },
+    history: {
+      timeline: [
+        {
+          year: 1995,
+          event: 'UPMC Park opens in Erie, PA'
+        }
+      ],
+      traditions: [],
+      retired: []
+    },
+    fanExperience: {
+      atmosphere: 'Double-A minor league ballpark in Erie, Pennsylvania',
+      bestExperiences: [],
+      traditions: []
+    },
+    proTips: {
+      insiderTips: [
+        'For 1:05 PM day starts at UPMC Park (17° north-northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:51 PM in mid-July'
+      ],
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 68°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
+    }
+  },
+  'harrisburg-senators': {
+    id: 'harrisburg-senators',
+    name: 'FNB Field',
+    team: 'Harrisburg Senators',
+    opened: 1987,
+    capacity: 6187,
+    overview: {
+      description: 'FNB Field in Harrisburg, Pennsylvania is the 6,187-seat open-air home of the Harrisburg Senators, Double-A affiliate of the Washington Nationals. Opened in 1987 with a natural grass field, the ballpark hosts Double-A baseball from April through September. Oriented at 175° (south) from home plate to center field per aerial orthophoto measurements, FNB Field keeps the sun behind the first-base side across both 1:05 PM day games and 7:05 PM evening starts, making those sections the earliest to move into shade. At 40.3°N in the Northeast and Mid-Atlantic, midsummer midday sun rises near 70° while April starts sit closer to 59°, shifting sharply from cool spring afternoons to warm July day games. Because midsummer sunset holds until about 8:33 PM, early innings of 7:05 PM games still catch low-angle glare across exposed stands, whereas by mid-September dusk arrives near 7:19 PM, leaving only a brief window of twilight before stadium lights take over.',
+      highlights: [
+        'Double-A affiliate of the Washington Nationals',
+        'Opened in 1987 with 6,187 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '175° (south) home-to-center-field orientation verified via aerial orthophoto measurements'
+      ],
+      uniqueFeatures: [
+        'Located in Harrisburg, Pennsylvania (40.26°N)',
+        'Mid-July sunset around 8:33 PM with 70° midday sun altitude'
+      ],
+      renovations: []
+    },
+    shadeGuide: {
+      bestShadedSections: {
+        morning: ['First base side'],
+        afternoon: ['First base side'],
+        evening: ['First base side']
+      },
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
+      shadeTips: [
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor the first-base side before twilight'
+      ],
+      sunProtection: {
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
+      },
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
+      monthlyPatterns: []
+    },
+    seatingGuide: {
+      premiumSeating: {
+        clubs: [],
+        suites: {
+          levels: [],
+          amenities: []
+        },
+        specialAreas: []
+      },
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
+      tips: [
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing south (175°), the first-base side gets first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'The first-base side keeps the lowering western sun at its back during 7:05 PM starts until sunset around 8:33 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 59° in April to 70° in July at 40.3°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
+      ]
+    },
+    concessions: {
+      signature: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Whoopie pies'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
+      alcohol: {
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Yuengling', 'Victory', 'Troegs']
@@ -2859,45 +1071,810 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Harrisburg Senators game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '90 minutes early'
-      },
-      {
-        name: 'VIP Entrance',
-        location: 'Club level access',
-        bestFor: ['Premium seating', 'Season ticket holders'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Reading Fightin Phils authentic gear', 'Change-Up merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Club level'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Multiple locations', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
+    },
+    accessibility: {
+      wheelchairAccess: {
+        available: true,
+        sections: ['All levels via elevators'],
+        entrance: 'Main gate accessible',
+        elevators: ['Main entrance']
+      },
+      assistiveListening: false,
+      signageAndBraille: false,
+      serviceAnimals: true,
+      companionSeats: true,
+      accessibleRestrooms: ['Every level'],
+      accessibleConcessions: ['Main concourse'],
+      parkingSpaces: '20+ designated spots'
+    },
+    gameDay: {
+      tips: [
         {
-          name: 'Change-Ups Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Batting cages', 'Face painting']
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:33 PM; by mid-September dusk arrives near 7:19 PM, leaving only a brief window of twilight before stadium lights take over.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 40.3°N, midday sun climbs from 59° in April to 70° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across FNB Field\'s 175° field orientation.',
+          category: 'arrival'
+        }
+      ],
+      typicalSchedule: {
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM',
+        rushHours: ['30 minutes before first pitch']
+      },
+      security: {
+        allowedBags: 'Check official FNB Field bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: false,
+        clearBagPolicy: false
+      }
+    },
+    neighborhood: {
+      name: 'Harrisburg, PA',
+      description: 'FNB Field sits in Harrisburg, Pennsylvania (40.26°N). Plan arrival around local traffic and seasonal Pennsylvania weather—especially midday UV during summer day starts and dusk cooling after evening first pitch.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
+    },
+    transportation: {
+      address: 'Harrisburg, Pennsylvania',
+      publicTransit: {},
+      driving: {
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Harrisburg'
+      },
+      rideShare: {
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
+      }
+    },
+    history: {
+      timeline: [
+        {
+          year: 1987,
+          event: 'FNB Field opens in Harrisburg, PA'
+        }
+      ],
+      traditions: [],
+      retired: []
+    },
+    fanExperience: {
+      atmosphere: 'Double-A minor league ballpark in Harrisburg, Pennsylvania',
+      bestExperiences: [],
+      traditions: []
+    },
+    proTips: {
+      insiderTips: [
+        'For 1:05 PM day starts at FNB Field (175° south), the first-base side shades earliest from the upper rows forward',
+        'Mid-July sunset arrives around 8:33 PM in Harrisburg, giving summer evening games over an hour of low western sun before dusk'
+      ],
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 70°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
+    }
+  },
+  'hartford-yard-goats': {
+    id: 'hartford-yard-goats',
+    name: 'Dunkin\' Park',
+    team: 'Hartford Yard Goats',
+    opened: 2017,
+    capacity: 6121,
+    overview: {
+      description: 'The Hartford Yard Goats (Double-A affiliate of the Colorado Rockies) play their home schedule at Dunkin\' Park in Hartford, Connecticut, a 6,121-capacity open-air natural grass ballpark that opened in 2017. Based on aerial orthophoto measurements showing a 103° (east-southeast) field axis, early-afternoon shade starts along the first-base side and behind home plate at 1:05 PM and favors seats behind home plate across late-afternoon (4:05 PM) and evening (7:05 PM) first pitches. Mid-latitude sun geometry (41.8°N) gives Hartford steep 69° summer day-game angles with tight shadows in July, easing into broader shade coverage during spring and September dates. Plan for evening glare in peak summer when sunset stays as late as 8:21 PM; by mid-September sunset drops to 7:03 PM, placing 7:05 PM games under lights right from first pitch.',
+      highlights: [
+        'Double-A affiliate of the Colorado Rockies',
+        'Opened in 2017 with 6,121 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '103° (east-southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
+      ],
+      uniqueFeatures: [
+        'Located in Hartford, Connecticut (41.77°N)',
+        'Mid-July sunset around 8:21 PM with 69° midday sun altitude'
+      ],
+      renovations: []
+    },
+    shadeGuide: {
+      bestShadedSections: {
+        morning: ['First base side', 'Seating behind home plate'],
+        afternoon: ['Seating behind home plate'],
+        evening: ['Seating behind home plate']
+      },
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
+      shadeTips: [
+        '1:05 PM day games shade earliest along the first-base side and behind home plate',
+        '7:05 PM starts favor seats behind home plate before twilight'
+      ],
+      sunProtection: {
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
+      },
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
+      monthlyPatterns: []
+    },
+    seatingGuide: {
+      premiumSeating: {
+        clubs: [],
+        suites: {
+          levels: [],
+          amenities: []
+        },
+        specialAreas: []
+      },
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
+      tips: [
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing east-southeast (103°), the first-base side and seats behind home plate get first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Seats behind home plate keep the lowering western sun at their backs during 7:05 PM starts until sunset around 8:21 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 57° in April to 69° in July at 41.8°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
         }
       ]
+    },
+    concessions: {
+      signature: ['New Haven pizza', 'Steamed cheeseburgers', 'Hot lobster rolls'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
+      alcohol: {
+        beer: [],
+        wine: true,
+        cocktails: true,
+        localBreweries: ['Two Roads', 'New England Brewing', 'Thomas Hooker']
+      }
+    },
+    parking: {
+      lots: [],
+      streetParking: {
+        available: false,
+        restrictions: 'Check official Hartford Yard Goats game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
+      }
+    },
+    gates: [],
+    amenities: {
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: true,
+        network: 'StadiumWiFi'
+      },
+      chargingStations: [],
+      kidZones: []
+    },
+    accessibility: {
+      wheelchairAccess: {
+        available: true,
+        sections: ['All levels via elevators'],
+        entrance: 'All gates ADA compliant',
+        elevators: ['Main entrance']
+      },
+      assistiveListening: true,
+      signageAndBraille: true,
+      serviceAnimals: true,
+      companionSeats: true,
+      accessibleRestrooms: ['Every level'],
+      accessibleConcessions: ['All stands'],
+      parkingSpaces: '20+ designated spots'
+    },
+    gameDay: {
+      tips: [
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Hartford, sunset runs near 8:21 PM in mid-July, and by mid-September sunset drops to 7:03 PM, placing 7:05 PM games under lights right from first pitch—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 41.8°N, midday sun climbs from 57° in April to 69° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Dunkin\' Park\'s 103° field orientation.',
+          category: 'arrival'
+        }
+      ],
+      typicalSchedule: {
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM',
+        rushHours: ['30 minutes before first pitch']
+      },
+      security: {
+        allowedBags: 'Check official Dunkin\' Park bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: true,
+        clearBagPolicy: false
+      }
+    },
+    neighborhood: {
+      name: 'Hartford, CT',
+      description: 'Hartford Yard Goats home dates bring fans to Hartford, Connecticut across a five-month Double-A calendar. Factor in Eastern Time twilight hours and midsummer heat when picking afternoon versus evening tickets.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
+    },
+    transportation: {
+      address: 'Hartford, Connecticut',
+      publicTransit: {},
+      driving: {
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Hartford'
+      },
+      rideShare: {
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
+      }
+    },
+    history: {
+      timeline: [
+        {
+          year: 2017,
+          event: 'Dunkin\' Park opens in Hartford, CT'
+        }
+      ],
+      traditions: [],
+      retired: []
+    },
+    fanExperience: {
+      atmosphere: 'Double-A minor league ballpark in Hartford, Connecticut',
+      bestExperiences: [],
+      traditions: []
+    },
+    proTips: {
+      insiderTips: [
+        'For 1:05 PM day starts at Dunkin\' Park (103° east-southeast), the first-base side and seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate while sunset holds until roughly 8:21 PM in mid-July'
+      ],
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 69°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
+    }
+  },
+  'new-hampshire-fisher-cats': {
+    id: 'new-hampshire-fisher-cats',
+    name: 'Delta Dental Stadium',
+    team: 'New Hampshire Fisher Cats',
+    opened: 2005,
+    capacity: 7500,
+    overview: {
+      description: 'The New Hampshire Fisher Cats (Double-A affiliate of the Toronto Blue Jays) play their home schedule at Delta Dental Stadium in Manchester, New Hampshire, a 7,500-capacity open-air natural grass ballpark that opened in 2005. Measured at 38° (northeast) via aerial orthophoto measurements, shade at Delta Dental Stadium begins behind home plate at 1:05 PM, broadens into the third-base side for 4:05 PM late-afternoon games, and leaves the third-base side with the sun at its back for 7:05 PM starts. Mid-latitude sun geometry (43.0°N) gives Manchester steep 68° summer day-game angles with tight shadows in July, easing into broader shade coverage during spring and September dates. Because midsummer sunset holds until about 8:19 PM, early innings of 7:05 PM games still catch low-angle glare across exposed stands, whereas by mid-September sunset drops to 6:59 PM, placing 7:05 PM games under lights right from first pitch.',
+      highlights: [
+        'Double-A affiliate of the Toronto Blue Jays',
+        'Opened in 2005 with 7,500 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '38° (northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
+      ],
+      uniqueFeatures: [
+        'Located in Manchester, New Hampshire (42.98°N)',
+        'Mid-July sunset around 8:19 PM with 68° midday sun altitude'
+      ],
+      renovations: []
+    },
+    shadeGuide: {
+      bestShadedSections: {
+        morning: ['Seating behind home plate'],
+        afternoon: ['Third base side', 'Seating behind home plate'],
+        evening: ['Third base side']
+      },
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
+      shadeTips: [
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side before twilight'
+      ],
+      sunProtection: {
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
+      },
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
+      monthlyPatterns: []
+    },
+    seatingGuide: {
+      premiumSeating: {
+        clubs: [],
+        suites: {
+          levels: [],
+          amenities: []
+        },
+        specialAreas: []
+      },
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
+      tips: [
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize seats behind home plate and higher covered rows where the 38° (northeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor the third-base side for twilight glare relief before midsummer sunset around 8:19 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 56° in April to 68° in July at 43.0°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
+      ]
+    },
+    concessions: {
+      signature: ['Apple cider donuts', 'Maple syrup items', 'Chowder', 'White Mountain beer'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
+      alcohol: {
+        beer: [],
+        wine: true,
+        cocktails: false,
+        localBreweries: ['Local craft beer']
+      }
+    },
+    parking: {
+      lots: [],
+      streetParking: {
+        available: false,
+        restrictions: 'Check official New Hampshire Fisher Cats game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
+      }
+    },
+    gates: [],
+    amenities: {
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
+    },
+    accessibility: {
+      wheelchairAccess: {
+        available: true,
+        sections: ['All levels via elevators'],
+        entrance: 'All gates ADA compliant',
+        elevators: ['Main entrance']
+      },
+      assistiveListening: true,
+      signageAndBraille: false,
+      serviceAnimals: true,
+      companionSeats: true,
+      accessibleRestrooms: ['Every level'],
+      accessibleConcessions: ['Main concourse'],
+      parkingSpaces: '20+ designated spots'
+    },
+    gameDay: {
+      tips: [
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Manchester, sunset runs near 8:19 PM in mid-July, and by mid-September sunset drops to 6:59 PM, placing 7:05 PM games under lights right from first pitch—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 43.0°N, midday sun climbs from 56° in April to 68° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Delta Dental Stadium\'s 38° field orientation.',
+          category: 'arrival'
+        }
+      ],
+      typicalSchedule: {
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM',
+        rushHours: ['30 minutes before first pitch']
+      },
+      security: {
+        allowedBags: 'Check official Delta Dental Stadium bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: false,
+        clearBagPolicy: false
+      }
+    },
+    neighborhood: {
+      name: 'Manchester, NH',
+      description: 'New Hampshire Fisher Cats home dates bring fans to Manchester, New Hampshire across a five-month Double-A calendar. Factor in Eastern Time twilight hours and midsummer heat when picking afternoon versus evening tickets.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
+    },
+    transportation: {
+      address: 'Manchester, New Hampshire',
+      publicTransit: {},
+      driving: {
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Manchester'
+      },
+      rideShare: {
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
+      }
+    },
+    history: {
+      timeline: [
+        {
+          year: 2005,
+          event: 'Delta Dental Stadium opens in Manchester, NH'
+        }
+      ],
+      traditions: [],
+      retired: []
+    },
+    fanExperience: {
+      atmosphere: 'Double-A minor league ballpark in Manchester, New Hampshire',
+      bestExperiences: [],
+      traditions: []
+    },
+    proTips: {
+      insiderTips: [
+        'For 1:05 PM day starts at Delta Dental Stadium (38° northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:19 PM in mid-July'
+      ],
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 68°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
+    }
+  },
+  'portland-sea-dogs': {
+    id: 'portland-sea-dogs',
+    name: 'Delta Dental Park at Hadlock Field',
+    team: 'Portland Sea Dogs',
+    opened: 1994,
+    capacity: 7368,
+    overview: {
+      description: 'The Portland Sea Dogs (Double-A affiliate of the Boston Red Sox) play their home schedule at Delta Dental Park at Hadlock Field in Portland, Maine, a 7,368-capacity open-air natural grass ballpark that opened in 1994. With a measured 14° (north-northeast) home-to-center-field bearing from aerial orthophoto measurements, 1:05 PM day games at Delta Dental Park at Hadlock Field shade earliest behind home plate and along the third-base side, then shift as the sun tracks west so the third-base side gains earlier relief for 4:05 PM and 7:05 PM starts. Mid-latitude sun geometry (43.7°N) gives Portland steep 67° summer day-game angles with tight shadows in July, easing into broader shade coverage during spring and September dates. Plan for evening glare in peak summer when sunset stays as late as 8:17 PM; by mid-September sunset drops to 6:54 PM, placing 7:05 PM games under lights right from first pitch.',
+      highlights: [
+        'Double-A affiliate of the Boston Red Sox',
+        'Opened in 1994 with 7,368 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '14° (north-northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
+      ],
+      uniqueFeatures: [
+        'Located in Portland, Maine (43.66°N)',
+        'Mid-July sunset around 8:17 PM with 67° midday sun altitude'
+      ],
+      renovations: []
+    },
+    shadeGuide: {
+      bestShadedSections: {
+        morning: ['Seating behind home plate', 'Third base side'],
+        afternoon: ['Third base side'],
+        evening: ['Third base side']
+      },
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
+      shadeTips: [
+        '1:05 PM day games shade earliest behind home plate and along the third-base side',
+        '7:05 PM starts favor the third-base side before twilight'
+      ],
+      sunProtection: {
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
+      },
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
+      monthlyPatterns: []
+    },
+    seatingGuide: {
+      premiumSeating: {
+        clubs: [],
+        suites: {
+          levels: [],
+          amenities: []
+        },
+        specialAreas: []
+      },
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
+      tips: [
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize seats behind home plate and the third-base side and higher covered rows where the 14° (north-northeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor the third-base side for twilight glare relief before midsummer sunset around 8:17 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 55° in April to 67° in July at 43.7°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
+      ]
+    },
+    concessions: {
+      signature: ['Lobster rolls', 'Blueberry pie', 'Whoopie pies', 'Sea Dog beer'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
+      alcohol: {
+        beer: [],
+        wine: true,
+        cocktails: false,
+        localBreweries: ['Allagash', 'Sea Dog', 'Shipyard']
+      }
+    },
+    parking: {
+      lots: [],
+      streetParking: {
+        available: false,
+        restrictions: 'Check official Portland Sea Dogs game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
+      }
+    },
+    gates: [],
+    amenities: {
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
+    },
+    accessibility: {
+      wheelchairAccess: {
+        available: true,
+        sections: ['All levels via elevators'],
+        entrance: 'Main gate accessible',
+        elevators: ['Main entrance']
+      },
+      assistiveListening: false,
+      signageAndBraille: false,
+      serviceAnimals: true,
+      companionSeats: true,
+      accessibleRestrooms: ['Every level'],
+      accessibleConcessions: ['Main concourse'],
+      parkingSpaces: '20+ designated spots'
+    },
+    gameDay: {
+      tips: [
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Portland, sunset runs near 8:17 PM in mid-July, and by mid-September sunset drops to 6:54 PM, placing 7:05 PM games under lights right from first pitch—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 43.7°N, midday sun climbs from 55° in April to 67° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Delta Dental Park at Hadlock Field\'s 14° field orientation.',
+          category: 'arrival'
+        }
+      ],
+      typicalSchedule: {
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM',
+        rushHours: ['30 minutes before first pitch']
+      },
+      security: {
+        allowedBags: 'Check official Delta Dental Park at Hadlock Field bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: false,
+        clearBagPolicy: false
+      }
+    },
+    neighborhood: {
+      name: 'Portland, ME',
+      description: 'Portland Sea Dogs home dates bring fans to Portland, Maine across a five-month Double-A calendar. Factor in Eastern Time twilight hours and midsummer heat when picking afternoon versus evening tickets.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
+    },
+    transportation: {
+      address: 'Portland, Maine',
+      publicTransit: {},
+      driving: {
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Portland'
+      },
+      rideShare: {
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
+      }
+    },
+    history: {
+      timeline: [
+        {
+          year: 1994,
+          event: 'Delta Dental Park at Hadlock Field opens in Portland, ME'
+        }
+      ],
+      traditions: [],
+      retired: []
+    },
+    fanExperience: {
+      atmosphere: 'Double-A minor league ballpark in Portland, Maine',
+      bestExperiences: [],
+      traditions: []
+    },
+    proTips: {
+      insiderTips: [
+        'For 1:05 PM day starts at Delta Dental Park at Hadlock Field (14° north-northeast), seats behind home plate and the third-base side shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:17 PM in mid-July'
+      ],
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 67°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
+    }
+  },
+  'reading-fightin-phils': {
+    id: 'reading-fightin-phils',
+    name: 'FirstEnergy Stadium',
+    team: 'Reading Fightin Phils',
+    opened: 1951,
+    capacity: 9000,
+    overview: {
+      description: 'FirstEnergy Stadium in Reading, Pennsylvania is the 9,000-seat open-air home of the Reading Fightin Phils, Double-A affiliate of the Philadelphia Phillies. Opened in 1951 with a natural grass field, the ballpark hosts Double-A baseball from April through September. Home plate at FirstEnergy Stadium faces northeast (39°, confirmed by aerial orthophoto measurements), placing early 1:05 PM shade behind home plate, extending across the third-base side by 4:05 PM, and favoring the third-base side during 7:05 PM twilight innings. At 40.4°N in the Northeast and Mid-Atlantic, midsummer midday sun rises near 70° while April starts sit closer to 59°, shifting sharply from cool spring afternoons to warm July day games. Plan for evening glare in peak summer when sunset stays as late as 8:29 PM; by mid-September dusk arrives near 7:15 PM, leaving only a brief window of twilight before stadium lights take over.',
+      highlights: [
+        'Double-A affiliate of the Philadelphia Phillies',
+        'Opened in 1951 with 9,000 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '39° (northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
+      ],
+      uniqueFeatures: [
+        'Located in Reading, Pennsylvania (40.37°N)',
+        'Mid-July sunset around 8:29 PM with 70° midday sun altitude'
+      ],
+      renovations: []
+    },
+    shadeGuide: {
+      bestShadedSections: {
+        morning: ['Seating behind home plate'],
+        afternoon: ['Third base side', 'Seating behind home plate'],
+        evening: ['Third base side']
+      },
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
+      shadeTips: [
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side before twilight'
+      ],
+      sunProtection: {
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
+      },
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
+      monthlyPatterns: []
+    },
+    seatingGuide: {
+      premiumSeating: {
+        clubs: [],
+        suites: {
+          levels: [],
+          amenities: []
+        },
+        specialAreas: []
+      },
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
+      tips: [
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize seats behind home plate and higher covered rows where the 39° (northeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor the third-base side for twilight glare relief before midsummer sunset around 8:29 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 59° in April to 70° in July at 40.4°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
+      ]
+    },
+    concessions: {
+      signature: ['Cheesesteaks', 'Soft pretzels', 'Yuengling beer', 'Whoopie pies'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
+      alcohol: {
+        beer: [],
+        wine: true,
+        cocktails: false,
+        localBreweries: ['Yuengling', 'Victory', 'Troegs']
+      }
+    },
+    parking: {
+      lots: [],
+      streetParking: {
+        available: false,
+        restrictions: 'Check official Reading Fightin Phils game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
+      }
+    },
+    gates: [],
+    amenities: {
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -2916,191 +1893,354 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Change-Up', description: 'Ostrich mascot appears pregame', category: 'family' },
-        { title: 'Try the Cheesesteaks', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:29 PM; by mid-September dusk arrives near 7:15 PM, leaving only a brief window of twilight before stadium lights take over.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 40.4°N, midday sun climbs from 59° in April to 70° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across FirstEnergy Stadium\'s 39° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '90 minutes early',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official FirstEnergy Stadium bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Reading area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Reading, PA',
+      description: 'FirstEnergy Stadium sits in Reading, Pennsylvania (40.37°N). Plan arrival around local traffic and seasonal Pennsylvania weather—especially midday UV during summer day starts and dusk cooling after evening first pitch.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Reading, Pennsylvania',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Heavy on game days',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Reading'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Common postgame',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 1951, event: 'Stadium opens' },
-        { year: 2000, event: 'Phillies affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Attendance record set' }
+        {
+          year: 1951,
+          event: 'FirstEnergy Stadium opens in Reading, PA'
+        }
       ],
-      traditions: [
-        { name: 'Change-Up race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Electric on weekends',
-      mascot: { name: 'Change-Up', description: 'Ostrich mascot' },
-      bestExperiences: ['Meeting Change-Up', 'Fireworks shows', 'Trying Cheesesteaks', 'Rivalry games'],
-      traditions: ['Change-Up antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Reading, Pennsylvania',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Cheesesteaks at Section 114',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at FirstEnergy Stadium (39° northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:29 PM in mid-July'
       ],
-      avoidThese: [
-        'Parking lot traffic postgame',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Change-Up meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Change-Up at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 70°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
-  'biloxi-shuckers': {
-    id: 'biloxi-shuckers',
-    name: 'MGM Park',
-    team: 'Biloxi Shuckers',
-    opened: 2015,
-    capacity: 6067,
+  'richmond-flying-squirrels': {
+    id: 'richmond-flying-squirrels',
+    name: 'CarMax Park',
+    team: 'Richmond Flying Squirrels',
+    opened: 2026,
+    capacity: 12134,
     overview: {
-      description: 'MGM Park in Biloxi, Mississippi, is the home of the Biloxi Shuckers, Brewers AA affiliate. This brand new facility features modern amenities with a capacity of 6067 fans.',
+      description: 'CarMax Park in Richmond, Virginia opened in 2026 as the 12,134-seat open-air home of the Richmond Flying Squirrels, Double-A affiliate of the San Francisco Giants in the Eastern League. Designed with a natural grass field, it marks a modern new era for professional baseball in Virginia\'s capital. Because CarMax Park opened in 2026 and its home-plate-to-center-field compass axis is still pending post-construction aerial survey, the surest daytime sun relief comes from rows tucked beneath upper overhangs or shaded concourse areas rather than guessing a foul-line side. At 37.6°N across the Southeast, July midday sun reaches about 73°, keeping overhead shadows compact while summer humidity makes shaded seating noticeably cooler than exposed rows. Mid-July sunset arrives around 8:28 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September dusk arrives near 7:20 PM, leaving only a brief window of twilight before stadium lights take over.',
       highlights: [
-        'Brewers AA affiliate since 2015',
-        'State-Of-The-Art facility',
-        'Biloxi landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the San Francisco Giants',
+        'Opened in 2026 in Richmond, VA (12,134 capacity)',
+        'Open-air ballpark with a natural grass playing surface',
+        'Home-plate-to-center-field compass axis pending post-construction aerial survey'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Schooner and Bixie',
-        'Craft beer garden',
-        'Kids zone and playground'
+        'Located in Richmond, Virginia (37.57°N)',
+        'Mid-July sunset around 8:28 PM with 73° midday solar altitude'
       ],
-      renovations: [
-        { year: 2025, description: 'Seating improvements' },
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: [],
+        afternoon: [],
+        evening: []
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Rows beneath upper overhangs and roof canopies', 'Covered concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        'Field orientation for CarMax Park is pending post-construction aerial survey; rely on covered overhang seating for daytime games',
+        'Use the game-time lookup above for exact local sunset timing'
       ],
       sunProtection: {
-        shadedConcourses: ['360-degree concourse', 'Limited areas'],
-        indoorAreas: ['Schooner and Bixie team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'First aid stations']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store and enclosed concourse spaces'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered lower-bowl rows during midsummer midday sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['All-inclusive food and drinks', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Rooftop Deck', description: 'Standing room with bar', capacity: 121 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Drink rails', 'Outfield bar'],
-      partyAreas: [
-        {
-          name: 'Beer Garden',
-          capacity: '151',
-          description: 'Craft beer focus',
-          amenities: ['Local beer selection', 'Reserved seating', 'TVs and games']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Rooftop', tip: 'Social atmosphere', category: 'experience' }
+        {
+          section: 'Covered Overhang Rows',
+          tip: 'Because CarMax Park\'s compass axis is still pending aerial survey after opening in 2026, upper rows beneath roof or press-box overhangs offer the most dependable shade for 1:05 PM day games.',
+          category: 'shade'
+        },
+        {
+          section: 'Evening Start Timing',
+          tip: 'Summer sunset in Richmond stays as late as 8:28 PM in mid-July, so bring sunglasses for early innings of 7:05 PM starts before shade spreads naturally across the bowl.',
+          category: 'view'
+        }
       ]
     },
     concessions: {
-      signature: ['BBQ ribs', "Catfish po'boys", 'Fried green tomatoes', 'Sweet tea'],
-      local: ['BBQ ribs', "Catfish po'boys", 'Fried green tomatoes', 'Local craft selections'],
-      healthy: ['Veggie wraps', 'Fresh salads', 'Gluten-free options'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Dedicated GF stand'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      signature: [],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
+        wine: false,
+        cocktails: false,
+        localBreweries: []
+      }
+    },
+    parking: {
+      lots: [],
+      streetParking: {
+        available: false,
+        restrictions: 'Check official Richmond Flying Squirrels game-day parking guidance before arriving',
+        tip: 'Arrive early for weekend and holiday dates'
+      }
+    },
+    gates: [],
+    amenities: {
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: true,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
+    },
+    accessibility: {
+      wheelchairAccess: {
+        available: true,
+        sections: ['ADA seating across seating bowl'],
+        entrance: 'Main gates',
+        elevators: ['Available to upper concourse/suite levels where present']
+      },
+      assistiveListening: true,
+      signageAndBraille: true,
+      serviceAnimals: true,
+      companionSeats: true,
+      accessibleRestrooms: ['Main concourse'],
+      accessibleConcessions: ['Main concourse'],
+      parkingSpaces: 'Accessible spaces in ballpark parking areas'
+    },
+    gameDay: {
+      tips: [
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:28 PM; by mid-September dusk arrives near 7:20 PM, leaving only a brief window of twilight before stadium lights take over.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 73° in Richmond; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Check the venue lookup above for local sunset timing and prioritize covered seating while CarMax Park\'s post-construction aerial orientation survey is pending.',
+          category: 'arrival'
+        }
+      ],
+      typicalSchedule: {
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM or 7:05 PM (check schedule for afternoon starts)',
+        rushHours: ['30 minutes before first pitch']
+      },
+      security: {
+        allowedBags: 'Check official CarMax Park bag policy before game day',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: true,
+        clearBagPolicy: true
+      }
+    },
+    neighborhood: {
+      name: 'Central Richmond, VA',
+      description: 'CarMax Park sits in central Richmond, Virginia, hosting Eastern League baseball from April through September amid humid mid-Atlantic summers and warm early-evening starts.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
+    },
+    transportation: {
+      address: 'Richmond, Virginia',
+      publicTransit: {},
+      driving: {
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow game-day signage into Richmond'
+      },
+      rideShare: {
+        pickupZone: 'Near main ballpark entrance',
+        dropoffZone: 'Near main ballpark entrance',
+        surgePricing: 'Possible immediately after games'
+      }
+    },
+    history: {
+      timeline: [
+        {
+          year: 2026,
+          event: 'CarMax Park opens in Richmond, VA'
+        }
+      ],
+      traditions: [],
+      retired: []
+    },
+    fanExperience: {
+      atmosphere: 'Double-A minor league baseball in Richmond, Virginia',
+      bestExperiences: [],
+      traditions: []
+    },
+    proTips: {
+      insiderTips: [
+        'Prioritize covered rows beneath structural overhangs for 1:05 PM day games while CarMax Park\'s post-construction orientation survey is pending',
+        'Mid-July sunset in Richmond arrives around 8:28 PM, so sunglasses help during the opening innings of summer night starts'
+      ],
+      avoidThese: ['Uncovered sun-exposed seats without hat and sunscreen during 73° midsummer midday sun'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
+    }
+  },
+  'somerset-patriots': {
+    id: 'somerset-patriots',
+    name: 'TD Bank Ballpark',
+    team: 'Somerset Patriots',
+    opened: 1999,
+    capacity: 6100,
+    overview: {
+      description: 'Located in Bridgewater, New Jersey, TD Bank Ballpark serves as the Double-A home ballpark for the Somerset Patriots, an affiliate of the New York Yankees. Built in 1999 with seating for 6,100 fans on a natural grass diamond, it plays entirely open to the sky. Home plate at TD Bank Ballpark faces southeast (125°, confirmed by aerial orthophoto measurements), placing early 1:05 PM shade along the first-base side, extending across seats behind home plate by 4:05 PM, and favoring seats behind home plate during 7:05 PM twilight innings. At 40.6°N in the Northeast and Mid-Atlantic, midsummer midday sun rises near 70° while April starts sit closer to 58°, shifting sharply from cool spring afternoons to warm July day games. Mid-July sunset arrives around 8:24 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September dusk arrives near 7:10 PM, leaving only a brief window of twilight before stadium lights take over.',
+      highlights: [
+        'Double-A affiliate of the New York Yankees',
+        'Opened in 1999 with 6,100 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '125° (southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
+      ],
+      uniqueFeatures: [
+        'Located in Bridgewater, New Jersey (40.56°N)',
+        'Mid-July sunset around 8:24 PM with 70° midday sun altitude'
+      ],
+      renovations: []
+    },
+    shadeGuide: {
+      bestShadedSections: {
+        morning: ['First base side'],
+        afternoon: ['Seating behind home plate', 'First base side'],
+        evening: ['Seating behind home plate']
+      },
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
+      shadeTips: [
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor seats behind home plate before twilight'
+      ],
+      sunProtection: {
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
+      },
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
+      monthlyPatterns: []
+    },
+    seatingGuide: {
+      premiumSeating: {
+        clubs: [],
+        suites: {
+          levels: [],
+          amenities: []
+        },
+        specialAreas: []
+      },
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
+      tips: [
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize the first-base side and higher covered rows where the 125° (southeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor seats behind home plate for twilight glare relief before midsummer sunset around 8:24 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 58° in April to 70° in July at 40.6°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
+      ]
+    },
+    concessions: {
+      signature: ['Pork roll sandwiches', 'Salt water taffy', 'Disco fries', 'Italian hot dogs'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
+      alcohol: {
+        beer: [],
         wine: true,
-        cocktails: true,
+        cocktails: false,
         localBreweries: ['Local craft beer']
       }
     },
@@ -3108,154 +2248,113 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Use parking apps'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Dedicated pickup zone',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Somerset Patriots game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Home Plate Plaza',
-        location: 'Plaza entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Team Store Plaza', exclusive: ['Biloxi Shuckers authentic gear', 'Schooner and Bixie merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['All restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: true, network: 'StadiumWiFi' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Schooner and Bixies Playground',
-          location: 'Left field corner',
-          activities: ['Interactive games', 'Speed pitch', 'Face painting']
-        }
-      ]
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
         available: true,
         sections: ['All levels via elevators'],
-        entrance: 'All gates ADA compliant',
+        entrance: 'Main gate accessible',
         elevators: ['Main entrance']
       },
-      assistiveListening: true,
-      signageAndBraille: true,
+      assistiveListening: false,
+      signageAndBraille: false,
       serviceAnimals: true,
       companionSeats: true,
       accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['All stands'],
+      accessibleConcessions: ['Main concourse'],
       parkingSpaces: '20+ designated spots'
     },
     gameDay: {
       tips: [
-        { title: 'Walk around the park before the game', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Schooner and Bixie', description: 'Oyster characters appears pregame', category: 'family' },
-        { title: 'Try the BBQ ribs', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:24 PM; by mid-September dusk arrives near 7:10 PM, leaving only a brief window of twilight before stadium lights take over.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 40.6°N, midday sun climbs from 58° in April to 70° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across TD Bank Ballpark\'s 125° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Drones'],
-        metalDetectors: true,
+        allowedBags: 'Check official TD Bank Ballpark bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Biloxi area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Local breweries', 'Food trucks', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Craft beer bars'],
-      radius: 'Short drive'
+      name: 'Bridgewater, NJ',
+      description: 'Set in Bridgewater, New Jersey, TD Bank Ballpark is an open-air Double-A venue where local seasonal weather and Eastern Time sunset timing shape ballpark comfort from spring openers through September.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
-      address: 'Biloxi, Mississippi',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      address: 'Bridgewater, New Jersey',
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Bridgewater'
       },
       rideShare: {
-        pickupZone: 'Dedicated zone',
-        dropoffZone: 'Plaza entrance',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2015, event: 'Stadium opens' },
-        { year: 2016, event: 'Brewers affiliation established' },
-        { year: 2020, event: 'First championship' },
-        { year: 2025, event: 'Fan experience upgrades' }
+        {
+          year: 1999,
+          event: 'TD Bank Ballpark opens in Bridgewater, NJ'
+        }
       ],
-      traditions: [
-        { name: 'Schooner and Bixie race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Schooner and Bixie', description: 'Oyster characters' },
-      bestExperiences: ['Meeting Schooner and Bixie', 'Fireworks shows', 'Trying BBQ ribs', 'Rivalry games'],
-      traditions: ['Schooner and Bixie antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Bridgewater, New Jersey',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Walk around the park before the game',
-        'Download the app for deals',
-        'Best BBQ ribs at Section 118',
-        'Early bird specials'
+        'For 1:05 PM day starts at TD Bank Ballpark (125° southeast), the first-base side shades earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate while sunset holds until roughly 8:24 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Craft beer garden',
-        'Park entrance sign',
-        'Standing room bar area',
-        'Schooner and Bixie meet and greet location'
-      ],
-      photoSpots: [
-        'Park entrance sign',
-        'With Schooner and Bixie at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Happy hour deals',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 70°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'birmingham-barons': {
@@ -3265,89 +2364,78 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2013,
     capacity: 8500,
     overview: {
-      description: 'Regions Field in Birmingham, Alabama, is the home of the Birmingham Barons, White Sox AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8500 fans.',
+      description: 'Home to the Birmingham Barons (Chicago White Sox Double-A affiliate), Regions Field has welcomed fans in Birmingham, Alabama since 2013. The open-air natural grass ballpark seats 8,500 and sees shifting sun exposure across spring, summer, and late-season dates. Home plate faces east-southeast (104° via aerial orthophoto measurements), meaning seats behind home plate and the first-base side tend to shade first at 1:05 PM before the lowering afternoon sun shifts earliest shade to seats behind home plate through 4:05 PM and 7:05 PM games. Warm southeastern humidity amplifies direct sun during Birmingham afternoon games, where July sun angles peak near 77° compared with a gentler 65° in April. Plan for evening glare in peak summer when sunset stays as late as 7:55 PM; by mid-September sunset drops to 6:56 PM, placing 7:05 PM games under lights right from first pitch.',
       highlights: [
-        'White Sox AA affiliate since 2013',
-        'Modern facility',
-        'Birmingham landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Chicago White Sox',
+        'Opened in 2013 with 8,500 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '104° (east-southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Biscuit',
-        'Craft beer garden',
-        'Kids zone and playground'
+        'Located in Birmingham, Alabama (33.51°N)',
+        'Mid-July sunset around 7:55 PM with 77° midday sun altitude'
       ],
-      renovations: [
-        { year: 2023, description: 'Seating improvements' },
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['Suite level', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['Seating behind home plate', 'First base side'],
+        afternoon: ['Seating behind home plate'],
+        evening: ['Seating behind home plate']
       },
-      coveredSeating: ['Club level overhang', 'Suites and club seats'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate and along the first-base side',
+        '7:05 PM starts favor seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['360-degree concourse', 'Club level'],
-        indoorAreas: ['Biscuit team store', 'Club lounge'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Champions Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Standing room with bar', capacity: 170 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Concourse', 'Outfield bar'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '212',
-          description: 'All-inclusive packages',
-          amenities: ['Local beer selection', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing east-southeast (104°), seats behind home plate and the first-base side get first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Seats behind home plate keep the lowering western sun at their backs during 7:05 PM starts until sunset around 7:55 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 65° in April to 77° in July at 33.5°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['BBQ pulled pork', 'Fried chicken', 'Banana pudding', 'Sweet home fries'],
-      local: ['BBQ pulled pork', 'Fried chicken', 'Banana pudding', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Gluten-free options'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Local craft beer']
@@ -3357,45 +2445,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Birmingham Barons game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Home Plate Plaza',
-        location: 'Plaza entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '90 minutes early'
-      },
-      {
-        name: 'VIP Entrance',
-        location: 'Club level access',
-        bestFor: ['Premium seating', 'Season ticket holders'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Team Store Plaza', exclusive: ['Birmingham Barons authentic gear', 'Biscuit merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Club level'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Multiple locations', 'Concourse'],
-      wifi: { available: true, network: 'StadiumWiFi' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Biscuits Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: true,
+        network: 'StadiumWiFi'
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -3414,193 +2479,162 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Biscuit', description: 'Southern biscuit character appears pregame', category: 'family' },
-        { title: 'Try the BBQ pulled pork', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Birmingham, sunset runs near 7:55 PM in mid-July, and by mid-September sunset drops to 6:56 PM, placing 7:05 PM games under lights right from first pitch—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 77° in Birmingham; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Regions Field\'s 104° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '90 minutes early',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Regions Field bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: true,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Birmingham area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Local breweries', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Craft beer bars'],
-      radius: 'Short drive'
+      name: 'Birmingham, AL',
+      description: 'Located in Birmingham, Alabama, Regions Field hosts Birmingham Barons home games from April through September. Allow extra arrival time on summer weekends and check game-day forecast and sun angles before choosing seats.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Birmingham, Alabama',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Heavy on game days',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Birmingham'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Common postgame',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2013, event: 'Stadium opens' },
-        { year: 2014, event: 'White Sox affiliation established' },
-        { year: 2018, event: 'First championship' },
-        { year: 2023, event: 'Attendance record set' }
+        {
+          year: 2013,
+          event: 'Regions Field opens in Birmingham, AL'
+        }
       ],
-      traditions: [
-        { name: 'Biscuit race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Electric on weekends',
-      mascot: { name: 'Biscuit', description: 'Southern biscuit character' },
-      bestExperiences: ['Meeting Biscuit', 'Fireworks shows', 'Trying BBQ pulled pork', 'Rivalry games'],
-      traditions: ['Biscuit antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Birmingham, Alabama',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best BBQ pulled pork at Section 118',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Regions Field (104° east-southeast), seats behind home plate and the first-base side shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate while sunset holds until roughly 7:55 PM in mid-July'
       ],
-      avoidThese: [
-        'Parking lot traffic postgame',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Standing room bar area',
-        'Biscuit meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Biscuit at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 77°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
-  'chattanooga-lookouts': {
-    id: 'chattanooga-lookouts',
-    name: 'AT&T Field',
-    team: 'Chattanooga Lookouts',
-    opened: 2000,
-    capacity: 6340,
+  'biloxi-shuckers': {
+    id: 'biloxi-shuckers',
+    name: 'Keesler Federal Park',
+    team: 'Biloxi Shuckers',
+    opened: 2015,
+    capacity: 6000,
     overview: {
-      description: 'AT&T Field in Chattanooga, Tennessee, is the home of the Chattanooga Lookouts, Reds AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 6340 fans.',
+      description: 'Home to the Biloxi Shuckers (Milwaukee Brewers Double-A affiliate), Keesler Federal Park has welcomed fans in Biloxi, Mississippi since 2015. The open-air natural grass ballpark seats 6,000 and sees shifting sun exposure across spring, summer, and late-season dates. Measured at 135° (southeast) via aerial orthophoto measurements, shade at Keesler Federal Park begins along the first-base side at 1:05 PM, broadens into seats behind home plate for 4:05 PM late-afternoon games, and leaves seats behind home plate with the sun at their backs for 7:05 PM starts. At 30.4°N, midday summer sun climbs to roughly 80° overhead, compressing roof shadows and pairing high UV with humid Gulf and subtropical heat. Mid-July sunset arrives around 7:57 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September sunset drops to 7:03 PM, placing 7:05 PM games under lights right from first pitch.',
       highlights: [
-        'Reds AA affiliate since 2000',
-        'Modern facility',
-        'Chattanooga landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Milwaukee Brewers',
+        'Opened in 2015 with 6,000 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '135° (southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Looie',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Biloxi, Mississippi (30.40°N)',
+        'Mid-July sunset around 7:57 PM with 80° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['First base side'],
+        afternoon: ['Seating behind home plate', 'First base side'],
+        evening: ['Seating behind home plate']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Looie team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 126 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '158',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'The first-base side has the sun at its back for 1:05 PM games at this 135° (southeast) ballpark, shading earliest from the upper rows forward.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'During 7:05 PM twilight innings (July sunset near 7:57 PM), seats behind home plate stay out of direct western glare earliest while stands across the field face the setting sun.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 68° in April to 80° in July at 30.4°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
-      signature: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', "Jack Daniel's items"],
-      local: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      signature: ['BBQ ribs', 'Catfish po\'boys', 'Fried green tomatoes', 'Sweet tea'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: true,
-        cocktails: false,
+        cocktails: true,
         localBreweries: ['Local craft beer']
       }
     },
@@ -3608,45 +2642,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Biloxi Shuckers game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Chattanooga Lookouts authentic gear', 'Looie merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Looies Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: true,
+        network: 'StadiumWiFi'
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -3656,106 +2667,477 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
         elevators: ['Main entrance']
       },
       assistiveListening: true,
-      signageAndBraille: false,
+      signageAndBraille: true,
       serviceAnimals: true,
       companionSeats: true,
       accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['Main concourse'],
+      accessibleConcessions: ['All stands'],
       parkingSpaces: '20+ designated spots'
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Looie', description: 'Mountain character appears pregame', category: 'family' },
-        { title: 'Try the Nashville hot chicken', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Biloxi, sunset runs near 7:57 PM in mid-July, and by mid-September sunset drops to 7:03 PM, placing 7:05 PM games under lights right from first pitch—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 80° in Biloxi; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Keesler Federal Park\'s 135° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
+        allowedBags: 'Check official Keesler Federal Park bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: true,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Chattanooga area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Biloxi, MS',
+      description: 'Located in Biloxi, Mississippi, Keesler Federal Park hosts Biloxi Shuckers home games from April through September. Allow extra arrival time on summer weekends and check game-day forecast and sun angles before choosing seats.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
-      address: 'Chattanooga, Tennessee',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      address: 'Biloxi, Mississippi',
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Biloxi'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2000, event: 'Stadium opens' },
-        { year: 2001, event: 'Reds affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 2015,
+          event: 'Keesler Federal Park opens in Biloxi, MS'
+        }
       ],
-      traditions: [
-        { name: 'Looie race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Looie', description: 'Mountain character' },
-      bestExperiences: ['Meeting Looie', 'Fireworks shows', 'Trying Nashville hot chicken', 'Rivalry games'],
-      traditions: ['Looie antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Biloxi, Mississippi',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Nashville hot chicken at Section 119',
-        'Early bird specials'
+        'For 1:05 PM day starts at Keesler Federal Park (135° southeast), the first-base side shades earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate while sunset holds until roughly 7:57 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 80°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
+    }
+  },
+  'chattanooga-lookouts': {
+    id: 'chattanooga-lookouts',
+    name: 'Erlanger Park',
+    team: 'Chattanooga Lookouts',
+    opened: 2026,
+    capacity: 6340,
+    overview: {
+      description: 'Erlanger Park in Chattanooga, Tennessee opened in 2026 as the 6,340-seat open-air home of the Chattanooga Lookouts, Double-A affiliate of the Cincinnati Reds in the Southern League. Featuring a natural grass field in Chattanooga\'s South Broad district, the new ballpark brings modern Southern League amenities to the Tennessee Valley. The exact home-to-center-field orientation for Erlanger Park has not yet been measured on post-construction aerial imagery, so fans attending day games should prioritize covered seating beneath structural overhangs. Midsummer 1:05 PM sun climbs near 73° in Chattanooga, so daytime comfort depends heavily on sitting back under structural cover before shadows stretch out in late afternoon. Because midsummer sunset holds until about 8:53 PM, early innings of 7:05 PM games still catch low-angle glare across exposed stands, whereas by mid-September sunset shifts earlier to about 7:50 PM, limiting evening sun to the opening couple of innings.',
+      highlights: [
+        'Double-A affiliate of the Cincinnati Reds',
+        'Opened in 2026 in Chattanooga, TN (6,340 capacity)',
+        'Open-air ballpark with a natural grass playing surface',
+        'Home-plate-to-center-field compass axis pending post-construction aerial survey'
       ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Looie meet and greet location'
+      uniqueFeatures: [
+        'Located in Chattanooga, Tennessee (35.03°N)',
+        'Mid-July sunset around 8:53 PM with 73° midday solar altitude'
       ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Looie at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
+      renovations: []
+    },
+    shadeGuide: {
+      bestShadedSections: {
+        morning: [],
+        afternoon: [],
+        evening: []
+      },
+      coveredSeating: ['Rows beneath upper overhangs and roof canopies', 'Covered concourse areas'],
+      shadeTips: [
+        'Field orientation for Erlanger Park is pending post-construction aerial survey; rely on covered overhang seating for daytime games',
+        'Use the game-time lookup above for exact local sunset timing'
       ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
+      sunProtection: {
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store and enclosed concourse spaces'],
+        sunscreenStations: ['Guest services']
+      },
+      worstSunExposure: ['Uncovered lower-bowl rows during midsummer midday sun'],
+      monthlyPatterns: []
+    },
+    seatingGuide: {
+      premiumSeating: {
+        clubs: [],
+        suites: {
+          levels: [],
+          amenities: []
+        },
+        specialAreas: []
+      },
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
+      tips: [
+        {
+          section: 'Covered Overhang Rows',
+          tip: 'Because Erlanger Park\'s compass axis is still pending aerial survey after opening in 2026, upper rows beneath roof or press-box overhangs offer the most dependable shade for 1:05 PM day games.',
+          category: 'shade'
+        },
+        {
+          section: 'Evening Start Timing',
+          tip: 'Summer sunset in Chattanooga stays as late as 8:53 PM in mid-July, so bring sunglasses for early innings of 7:05 PM starts before shade spreads naturally across the bowl.',
+          category: 'view'
+        }
       ]
+    },
+    concessions: {
+      signature: [],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
+      alcohol: {
+        beer: [],
+        wine: false,
+        cocktails: false,
+        localBreweries: []
+      }
+    },
+    parking: {
+      lots: [],
+      streetParking: {
+        available: false,
+        restrictions: 'Check official Chattanooga Lookouts game-day parking guidance before arriving',
+        tip: 'Arrive early for weekend and holiday dates'
+      }
+    },
+    gates: [],
+    amenities: {
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: true,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
+    },
+    accessibility: {
+      wheelchairAccess: {
+        available: true,
+        sections: ['ADA seating across seating bowl'],
+        entrance: 'Main gates',
+        elevators: ['Available to upper concourse/suite levels where present']
+      },
+      assistiveListening: true,
+      signageAndBraille: true,
+      serviceAnimals: true,
+      companionSeats: true,
+      accessibleRestrooms: ['Main concourse'],
+      accessibleConcessions: ['Main concourse'],
+      parkingSpaces: 'Accessible spaces in ballpark parking areas'
+    },
+    gameDay: {
+      tips: [
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Chattanooga, sunset runs near 8:53 PM in mid-July, and by mid-September sunset shifts earlier to about 7:50 PM, limiting evening sun to the opening couple of innings—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 73° in Chattanooga; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Check the venue lookup above for local sunset timing and prioritize covered seating while Erlanger Park\'s post-construction aerial orientation survey is pending.',
+          category: 'arrival'
+        }
+      ],
+      typicalSchedule: {
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM or 7:05 PM (check schedule for afternoon starts)',
+        rushHours: ['30 minutes before first pitch']
+      },
+      security: {
+        allowedBags: 'Check official Erlanger Park bag policy before game day',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: true,
+        clearBagPolicy: true
+      }
+    },
+    neighborhood: {
+      name: 'South Broad, Chattanooga, TN',
+      description: 'Erlanger Park anchors Chattanooga\'s South Broad area along the Tennessee Valley, where humid southeastern summers and a late Eastern Time sunset keep evening sunlight active deep into 7:05 PM starts.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
+    },
+    transportation: {
+      address: 'Chattanooga, Tennessee',
+      publicTransit: {},
+      driving: {
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow game-day signage into Chattanooga'
+      },
+      rideShare: {
+        pickupZone: 'Near main ballpark entrance',
+        dropoffZone: 'Near main ballpark entrance',
+        surgePricing: 'Possible immediately after games'
+      }
+    },
+    history: {
+      timeline: [
+        {
+          year: 2026,
+          event: 'Erlanger Park opens in Chattanooga, TN'
+        }
+      ],
+      traditions: [],
+      retired: []
+    },
+    fanExperience: {
+      atmosphere: 'Double-A minor league baseball in Chattanooga, Tennessee',
+      bestExperiences: [],
+      traditions: []
+    },
+    proTips: {
+      insiderTips: [
+        'Prioritize covered rows beneath structural overhangs for 1:05 PM day games while Erlanger Park\'s post-construction orientation survey is pending',
+        'Mid-July sunset in Chattanooga arrives around 8:53 PM, so sunglasses help during the opening innings of summer night starts'
+      ],
+      avoidThese: ['Uncovered sun-exposed seats without hat and sunscreen during 73° midsummer midday sun'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
+    }
+  },
+  'columbus-clingstones': {
+    id: 'columbus-clingstones',
+    name: 'Synovus Park',
+    team: 'Columbus Clingstones',
+    opened: 2025,
+    capacity: 5000,
+    overview: {
+      description: 'Synovus Park in Columbus, Georgia opened in 2025 as the renovated 5,000-seat open-air home of the Columbus Clingstones, Double-A affiliate of the Atlanta Braves in the Southern League. With a natural grass field near the Chattahoochee River, the ballpark brings Double-A baseball back to west-central Georgia. With a measured 88° (east) home-to-center-field bearing from Sentinel-2 satellite imagery, 1:05 PM day games at Synovus Park shade earliest along the first-base side and behind home plate, then shift as the sun tracks west so seats behind home plate gain earlier relief for 4:05 PM and 7:05 PM starts. Midsummer 1:05 PM sun climbs near 75° in Columbus, so daytime comfort depends heavily on sitting back under structural cover before shadows stretch out in late afternoon. Because midsummer sunset holds until about 8:46 PM, early innings of 7:05 PM games still catch low-angle glare across exposed stands, whereas by mid-September sunset shifts earlier to about 7:48 PM, limiting evening sun to the opening couple of innings.',
+      highlights: [
+        'Double-A affiliate of the Atlanta Braves',
+        'Opened in 2025 in Columbus, GA (5,000 capacity)',
+        'Open-air ballpark with a natural grass playing surface',
+        'Measured 88° (east) home-to-center-field orientation via Sentinel-2 satellite imagery'
+      ],
+      uniqueFeatures: [
+        'Located in Columbus, Georgia (32.45°N)',
+        'Mid-July sunset around 8:46 PM with 75° midday solar altitude'
+      ],
+      renovations: []
+    },
+    shadeGuide: {
+      bestShadedSections: {
+        morning: ['First base side', 'Seating behind home plate'],
+        afternoon: ['Seating behind home plate'],
+        evening: ['Seating behind home plate']
+      },
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
+      shadeTips: [
+        '1:05 PM day games shade earliest along the first-base side and behind home plate',
+        '7:05 PM starts favor seats behind home plate before twilight'
+      ],
+      sunProtection: {
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
+      },
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
+      monthlyPatterns: []
+    },
+    seatingGuide: {
+      premiumSeating: {
+        clubs: [],
+        suites: {
+          levels: [],
+          amenities: []
+        },
+        specialAreas: []
+      },
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
+      tips: [
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize the first-base side and seats behind home plate and higher covered rows where the 88° (east) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor seats behind home plate for twilight glare relief before midsummer sunset around 8:46 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 65° in April to 75° in July at 32.5°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
+      ]
+    },
+    concessions: {
+      signature: [],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
+      alcohol: {
+        beer: [],
+        wine: false,
+        cocktails: false,
+        localBreweries: []
+      }
+    },
+    parking: {
+      lots: [],
+      streetParking: {
+        available: false,
+        restrictions: 'Check official Columbus Clingstones game-day parking guidance before arriving',
+        tip: 'Arrive early for weekend and holiday dates'
+      }
+    },
+    gates: [],
+    amenities: {
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: true,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
+    },
+    accessibility: {
+      wheelchairAccess: {
+        available: true,
+        sections: ['ADA seating across seating bowl'],
+        entrance: 'Main gates',
+        elevators: ['Available to upper concourse/suite levels where present']
+      },
+      assistiveListening: true,
+      signageAndBraille: true,
+      serviceAnimals: true,
+      companionSeats: true,
+      accessibleRestrooms: ['Main concourse'],
+      accessibleConcessions: ['Main concourse'],
+      parkingSpaces: 'Accessible spaces in ballpark parking areas'
+    },
+    gameDay: {
+      tips: [
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Columbus, sunset runs near 8:46 PM in mid-July, and by mid-September sunset shifts earlier to about 7:48 PM, limiting evening sun to the opening couple of innings—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 75° in Columbus; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Synovus Park\'s 88° field orientation.',
+          category: 'arrival'
+        }
+      ],
+      typicalSchedule: {
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM or 7:05 PM (check schedule for afternoon starts)',
+        rushHours: ['30 minutes before first pitch']
+      },
+      security: {
+        allowedBags: 'Check official Synovus Park bag policy before game day',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: true,
+        clearBagPolicy: true
+      }
+    },
+    neighborhood: {
+      name: 'Columbus, GA',
+      description: 'Synovus Park sits near the Chattahoochee Riverfront in Columbus, Georgia, where Deep South summer heat and humidity reward shaded daytime seats and evening starts near the western edge of Eastern Time.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
+    },
+    transportation: {
+      address: 'Columbus, Georgia',
+      publicTransit: {},
+      driving: {
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow game-day signage into Columbus'
+      },
+      rideShare: {
+        pickupZone: 'Near main ballpark entrance',
+        dropoffZone: 'Near main ballpark entrance',
+        surgePricing: 'Possible immediately after games'
+      }
+    },
+    history: {
+      timeline: [
+        {
+          year: 2025,
+          event: 'Synovus Park opens in Columbus, GA'
+        }
+      ],
+      traditions: [],
+      retired: []
+    },
+    fanExperience: {
+      atmosphere: 'Double-A minor league baseball in Columbus, Georgia',
+      bestExperiences: [],
+      traditions: []
+    },
+    proTips: {
+      insiderTips: [
+        'For 1:05 PM day starts at Synovus Park (88° east), the first-base side and seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate while sunset holds until roughly 8:46 PM in mid-July'
+      ],
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 75°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'montgomery-biscuits': {
@@ -3765,91 +3147,78 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2004,
     capacity: 7000,
     overview: {
-      description: 'Riverwalk Stadium in Montgomery, Alabama, is the home of the Montgomery Biscuits, Rays AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7000 fans.',
+      description: 'Home to the Montgomery Biscuits (Tampa Bay Rays Double-A affiliate), Riverwalk Stadium has welcomed fans in Montgomery, Alabama since 2004. The open-air natural grass ballpark seats 7,000 and sees shifting sun exposure across spring, summer, and late-season dates. Based on aerial orthophoto measurements showing a 14° (north-northeast) field axis, early-afternoon shade starts along the third-base side and behind home plate at 1:05 PM and favors the third-base side across late-afternoon (4:05 PM) and evening (7:05 PM) first pitches. Midsummer 1:05 PM sun climbs near 78° in Montgomery, so daytime comfort depends heavily on sitting back under structural cover before shadows stretch out in late afternoon. Because midsummer sunset holds until about 7:51 PM, early innings of 7:05 PM games still catch low-angle glare across exposed stands, whereas by mid-September sunset drops to 6:53 PM, placing 7:05 PM games under lights right from first pitch.',
       highlights: [
-        'Rays AA affiliate since 2004',
-        'Modern facility',
-        'Montgomery landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Tampa Bay Rays',
+        'Opened in 2004 with 7,000 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '14° (north-northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Big Mo',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Montgomery, Alabama (32.38°N)',
+        'Mid-July sunset around 7:51 PM with 78° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2024, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['Third base side', 'Seating behind home plate'],
+        afternoon: ['Third base side'],
+        evening: ['Third base side']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest along the third-base side and behind home plate',
+        '7:05 PM starts favor the third-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Big Mo team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 140 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '175',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing north-northeast (14°), the third-base side and seats behind home plate get first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'The third-base side keeps the lowering western sun at its back during 7:05 PM starts until sunset around 7:51 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 66° in April to 78° in July at 32.4°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['BBQ pulled pork', 'Fried chicken', 'Banana pudding', 'Sweet home fries'],
-      local: ['BBQ pulled pork', 'Fried chicken', 'Banana pudding', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Local craft beer']
@@ -3859,45 +3228,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Montgomery Biscuits game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Montgomery Biscuits authentic gear', 'Big Mo merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Big Mos Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -3916,97 +3262,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Big Mo', description: 'Giant biscuit with butter pat appears pregame', category: 'family' },
-        { title: 'Try the BBQ pulled pork', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Montgomery, sunset runs near 7:51 PM in mid-July, and by mid-September sunset drops to 6:53 PM, placing 7:05 PM games under lights right from first pitch—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 78° in Montgomery; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Riverwalk Stadium\'s 14° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Riverwalk Stadium bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Montgomery area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Walk the riverfront'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Montgomery, AL',
+      description: 'Located in Montgomery, Alabama, Riverwalk Stadium hosts Montgomery Biscuits home games from April through September. Allow extra arrival time on summer weekends and check game-day forecast and sun angles before choosing seats.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Montgomery, Alabama',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Montgomery'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2004, event: 'Stadium opens' },
-        { year: 2005, event: 'Rays affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 2004,
+          event: 'Riverwalk Stadium opens in Montgomery, AL'
+        }
       ],
-      traditions: [
-        { name: 'Big Mo race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Big Mo', description: 'Giant biscuit with butter pat' },
-      bestExperiences: ['Meeting Big Mo', 'Fireworks shows', 'Trying BBQ pulled pork', 'Rivalry games'],
-      traditions: ['Big Mo antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Montgomery, Alabama',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best BBQ pulled pork at Section 109',
-        'Early bird specials'
+        'For 1:05 PM day starts at Riverwalk Stadium (14° north-northeast), the third-base side and seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 7:51 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Big Mo meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Big Mo at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 78°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'pensacola-blue-wahoos': {
@@ -4016,89 +3344,78 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2012,
     capacity: 5038,
     overview: {
-      description: 'Blue Wahoos Stadium in Pensacola, Florida, is the home of the Pensacola Blue Wahoos, Marlins AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5038 fans.',
+      description: 'Blue Wahoos Stadium in Pensacola, Florida is the 5,038-seat open-air home of the Pensacola Blue Wahoos, Double-A affiliate of the Miami Marlins. Opened in 2012 with a natural grass field, the ballpark hosts Double-A baseball from April through September. With a measured 124° (southeast) home-to-center-field bearing from aerial orthophoto measurements, 1:05 PM day games at Blue Wahoos Stadium shade earliest along the first-base side, then shift as the sun tracks west so seats behind home plate gain earlier relief for 4:05 PM and 7:05 PM starts. In Pensacola\'s humid subtropical summer, a steep 80° midsummer noon sun angle limits early-afternoon shade to deeper covered rows. Plan for evening glare in peak summer when sunset stays as late as 7:50 PM; by mid-September sunset drops to 6:56 PM, placing 7:05 PM games under lights right from first pitch.',
       highlights: [
-        'Marlins AA affiliate since 2012',
-        'Modern facility',
-        'Pensacola landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Miami Marlins',
+        'Opened in 2012 with 5,038 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '124° (southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Kazoo',
-        'Craft beer garden',
-        'Kids zone and playground'
+        'Located in Pensacola, Florida (30.40°N)',
+        'Mid-July sunset around 7:50 PM with 80° midday sun altitude'
       ],
-      renovations: [
-        { year: 2022, description: 'Seating improvements' },
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Upper rows'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['First base side'],
+        afternoon: ['Seating behind home plate'],
+        evening: ['Seating behind home plate']
       },
-      coveredSeating: ['Limited coverage', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Shade is essential for day games in the heat',
-        'Covered concourse provides relief',
-        'Night games recommended in summer',
-        'Sunscreen essential'
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['360-degree concourse', 'Limited areas'],
-        indoorAreas: ['Kazoo team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Standing room with bar', capacity: 100 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'Outfield bar'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '125',
-          description: 'All-inclusive packages',
-          amenities: ['Local beer selection', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'The first-base side has the sun at its back for 1:05 PM games at this 124° (southeast) ballpark, shading earliest from the upper rows forward.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'During 7:05 PM twilight innings (July sunset near 7:50 PM), seats behind home plate stay out of direct western glare earliest while stands across the field face the setting sun.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 68° in April to 80° in July at 30.4°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Cuban sandwiches', 'Key lime pie', 'Conch fritters', 'Grouper sandwiches'],
-      local: ['Cuban sandwiches', 'Key lime pie', 'Conch fritters', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Gluten-free options'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: false,
         cocktails: false,
         localBreweries: ['Local craft beer']
@@ -4108,45 +3425,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Pensacola Blue Wahoos game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Home Plate Plaza',
-        location: 'Plaza entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Team Store Plaza', exclusive: ['Pensacola Blue Wahoos authentic gear', 'Kazoo merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: true, network: 'StadiumWiFi' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Kazoos Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: true,
+        network: 'StadiumWiFi'
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -4165,97 +3459,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Kazoo', description: 'Blue wahoo fish appears pregame', category: 'family' },
-        { title: 'Try the Cuban sandwiches', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 7:50 PM; by mid-September sunset drops to 6:56 PM, placing 7:05 PM games under lights right from first pitch.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 80° in Pensacola; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Blue Wahoos Stadium\'s 124° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Blue Wahoos Stadium bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: true,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Pensacola area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Local breweries', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Craft beer bars'],
-      radius: 'Short drive'
+      name: 'Pensacola, FL',
+      description: 'Blue Wahoos Stadium sits in Pensacola, Florida (30.40°N). Plan arrival around local traffic and seasonal Florida weather—especially midday UV during summer day starts and dusk cooling after evening first pitch.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Pensacola, Florida',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Pensacola'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2012, event: 'Stadium opens' },
-        { year: 2013, event: 'Marlins affiliation established' },
-        { year: 2017, event: 'First championship' },
-        { year: 2022, event: 'Fan experience upgrades' }
+        {
+          year: 2012,
+          event: 'Blue Wahoos Stadium opens in Pensacola, FL'
+        }
       ],
-      traditions: [
-        { name: 'Kazoo race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Kazoo', description: 'Blue wahoo fish' },
-      bestExperiences: ['Meeting Kazoo', 'Fireworks shows', 'Trying Cuban sandwiches', 'Rivalry games'],
-      traditions: ['Kazoo antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Pensacola, Florida',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Cuban sandwiches at Section 112',
-        'Early bird specials'
+        'For 1:05 PM day starts at Blue Wahoos Stadium (124° southeast), the first-base side shades earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate while sunset holds until roughly 7:50 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Standing room bar area',
-        'Kazoo meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Kazoo at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 80°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'rocket-city-trash-pandas': {
@@ -4265,89 +3541,78 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2020,
     capacity: 7500,
     overview: {
-      description: 'Toyota Field in Madison, Alabama, is the home of the Rocket City Trash Pandas, Angels AA affiliate. This brand new facility features modern amenities with a capacity of 7500 fans.',
+      description: 'Located in Madison, Alabama, Toyota Field serves as the Double-A home ballpark for the Rocket City Trash Pandas, an affiliate of the Los Angeles Angels. Built in 2020 with seating for 7,500 fans on a natural grass diamond, it plays entirely open to the sky. Home plate faces east-southeast (121° via aerial orthophoto measurements), meaning the first-base side tends to shade first at 1:05 PM before the lowering afternoon sun shifts earliest shade to seats behind home plate through 4:05 PM and 7:05 PM games. At 34.7°N across the Southeast, July midday sun reaches about 76°, keeping overhead shadows compact while summer humidity makes shaded seating noticeably cooler than exposed rows. Mid-July sunset arrives around 7:58 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September sunset drops to 6:56 PM, placing 7:05 PM games under lights right from first pitch.',
       highlights: [
-        'Angels AA affiliate since 2020',
-        'State-Of-The-Art facility',
-        'Madison landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Los Angeles Angels',
+        'Opened in 2020 with 7,500 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '121° (east-southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Sprocket',
-        'Craft beer garden',
-        'Kids zone and playground'
+        'Located in Madison, Alabama (34.68°N)',
+        'Mid-July sunset around 7:58 PM with 76° midday sun altitude'
       ],
-      renovations: [
-        { year: 2040, description: 'Premium areas upgrade' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['First base side'],
+        afternoon: ['Seating behind home plate'],
+        evening: ['Seating behind home plate']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['360-degree concourse', 'Limited areas'],
-        indoorAreas: ['Sprocket team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'First aid stations']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['All-inclusive food and drinks', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Rooftop Deck', description: 'Standing room with bar', capacity: 150 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Drink rails', 'Outfield bar'],
-      partyAreas: [
-        {
-          name: 'Beer Garden',
-          capacity: '187',
-          description: 'Craft beer focus',
-          amenities: ['Local beer selection', 'Reserved seating', 'TVs and games']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Rooftop', tip: 'Social atmosphere', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize the first-base side and higher covered rows where the 121° (east-southeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor seats behind home plate for twilight glare relief before midsummer sunset around 7:58 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 64° in April to 76° in July at 34.7°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['BBQ pulled pork', 'Fried chicken', 'Banana pudding', 'Sweet home fries'],
-      local: ['BBQ pulled pork', 'Fried chicken', 'Banana pudding', 'Local craft selections'],
-      healthy: ['Veggie wraps', 'Fresh salads', 'Gluten-free options'],
-      vegetarian: ['Beyond burgers', 'Pizza', 'Cauliflower wings'],
-      glutenFree: ['Dedicated GF stand'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: true,
         localBreweries: ['Local craft beer']
@@ -4357,45 +3622,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Use parking apps'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Dedicated pickup zone',
-        bicycle: 'Bike valet'
+        restrictions: 'Check official Rocket City Trash Pandas game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Home Plate Plaza',
-        location: 'Plaza entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Team Store Plaza', exclusive: ['Rocket City Trash Pandas authentic gear', 'Sprocket merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['All restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: true, network: 'StadiumWiFi' },
-      chargingStations: ['Throughout concourse'],
-      kidZones: [
-        {
-          name: 'Sprockets Playground',
-          location: 'Beyond outfield',
-          activities: ['Interactive games', 'Speed pitch', 'Face painting']
-        }
-      ]
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: true,
+        network: 'StadiumWiFi'
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -4414,598 +3656,276 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Sprocket', description: 'Space raccoon appears pregame', category: 'family' },
-        { title: 'Try the BBQ pulled pork', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 7:58 PM; by mid-September sunset drops to 6:56 PM, placing 7:05 PM games under lights right from first pitch.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 76° in Madison; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Toyota Field\'s 121° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Clear bags only',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Drones'],
+        allowedBags: 'Check official Toyota Field bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: true,
         clearBagPolicy: true
       }
     },
     neighborhood: {
-      name: 'Madison area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Local breweries', 'Food trucks', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Craft beer bars'],
-      radius: 'Short drive'
+      name: 'Madison, AL',
+      description: 'Set in Madison, Alabama, Toyota Field is an open-air Double-A venue where local seasonal weather and Central Time sunset timing shape ballpark comfort from spring openers through September.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Madison, Alabama',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Madison'
       },
       rideShare: {
-        pickupZone: 'Dedicated zone',
-        dropoffZone: 'Plaza entrance',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2020, event: 'Stadium opens' },
-        { year: 2021, event: 'Angels affiliation established' },
-        { year: 2025, event: 'First championship' },
+        {
+          year: 2020,
+          event: 'Toyota Field opens in Madison, AL'
+        }
       ],
-      traditions: [
-        { name: 'Sprocket race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Sprocket', description: 'Space raccoon' },
-      bestExperiences: ['Meeting Sprocket', 'Fireworks shows', 'Trying BBQ pulled pork', 'Rivalry games'],
-      traditions: ['Sprocket antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Madison, Alabama',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Download the app for deals',
-        'Best BBQ pulled pork at Section 114',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Toyota Field (121° east-southeast), the first-base side shades earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate while sunset holds until roughly 7:58 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Craft beer garden',
-        'Stadium entrance plaza',
-        'Standing room bar area',
-        'Sprocket meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Sprocket at Kids zone',
-        'Sunset from upper deck',
-        'Instagram wall'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Happy hour deals',
-        'Season memberships'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 76°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
-  'tennessee-smokies': {
-    id: 'tennessee-smokies',
-    name: 'Smokies Stadium',
-    team: 'Tennessee Smokies',
-    opened: 2000,
-    capacity: 8000,
+  'knoxville-smokies': {
+    id: 'knoxville-smokies',
+    name: 'Covenant Health Park',
+    team: 'Knoxville Smokies',
+    opened: 2025,
+    capacity: 7000,
     overview: {
-      description: 'Smokies Stadium in Kodak, Tennessee, is the home of the Tennessee Smokies, Cubs AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8000 fans.',
+      description: 'Covenant Health Park in downtown Knoxville, Tennessee opened in 2025 as the 7,000-seat open-air home of the Knoxville Smokies, Double-A affiliate of the Chicago Cubs in the Southern League. Built with a natural grass playing surface in Knoxville\'s Old City district, it returned minor league baseball to the heart of Knoxville. Home plate faces southeast (142° via Sentinel-2 satellite imagery), meaning the first-base side tends to shade first at 1:05 PM before the lowering afternoon sun shifts earliest shade to seats behind home plate and the first-base side through 4:05 PM and 7:05 PM games. At 36.0°N across the Southeast, July midday sun reaches about 73°, keeping overhead shadows compact while summer humidity makes shaded seating noticeably cooler than exposed rows. Mid-July sunset arrives around 8:50 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September sunset shifts earlier to about 7:45 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Cubs AA affiliate since 2000',
-        'Modern facility',
-        'Kodak landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Chicago Cubs',
+        'Opened in 2025 in Knoxville, TN (7,000 capacity)',
+        'Open-air ballpark with a natural grass playing surface',
+        'Measured 142° (southeast) home-to-center-field orientation via Sentinel-2 satellite imagery'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Homer',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Knoxville, Tennessee (35.97°N)',
+        'Mid-July sunset around 8:50 PM with 73° midday solar altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['First base side'],
+        afternoon: ['First base side', 'Seating behind home plate'],
+        evening: ['Seating behind home plate', 'First base side']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor seats behind home plate and the first-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Homer team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 160 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '200',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing southeast (142°), the first-base side gets first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Seats behind home plate and the first-base side keep the lowering western sun at their backs during 7:05 PM starts until sunset around 8:50 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 62° in April to 73° in July at 36.0°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
-      signature: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', "Jack Daniel's items"],
-      local: ['Nashville hot chicken', 'BBQ nachos', 'Moon pies', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      signature: [],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
-        wine: true,
+        beer: [],
+        wine: false,
         cocktails: false,
-        localBreweries: ['Local craft beer']
+        localBreweries: []
       }
     },
     parking: {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Knoxville Smokies game-day parking guidance before arriving',
+        tip: 'Arrive early for weekend and holiday dates'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Tennessee Smokies authentic gear', 'Homer merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Homers Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: true,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
         available: true,
-        sections: ['All levels via elevators'],
-        entrance: 'All gates ADA compliant',
-        elevators: ['Main entrance']
+        sections: ['ADA seating across seating bowl'],
+        entrance: 'Main gates',
+        elevators: ['Available to upper concourse/suite levels where present']
       },
       assistiveListening: true,
-      signageAndBraille: false,
+      signageAndBraille: true,
       serviceAnimals: true,
       companionSeats: true,
-      accessibleRestrooms: ['Every level'],
+      accessibleRestrooms: ['Main concourse'],
       accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
+      parkingSpaces: 'Accessible spaces in ballpark parking areas'
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Homer', description: 'Friendly bear appears pregame', category: 'family' },
-        { title: 'Try the Nashville hot chicken', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
-      ],
-      typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
-      },
-      security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
-      }
-    },
-    neighborhood: {
-      name: 'Kodak area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
-    },
-    transportation: {
-      address: 'Kodak, Tennessee',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
-      driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
-      },
-      rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
-      }
-    },
-    history: {
-      timeline: [
-        { year: 2000, event: 'Stadium opens' },
-        { year: 2001, event: 'Cubs affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
-      ],
-      traditions: [
-        { name: 'Homer race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
-    },
-    fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Homer', description: 'Friendly bear' },
-      bestExperiences: ['Meeting Homer', 'Fireworks shows', 'Trying Nashville hot chicken', 'Rivalry games'],
-      traditions: ['Homer antics', 'Rally traditions', 'Thursday specials']
-    },
-    proTips: {
-      insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Nashville hot chicken at Section 116',
-        'Pregame happy hour'
-      ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Homer meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Homer at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
-    }
-  },
-  'mississippi-braves': {
-    id: 'mississippi-braves',
-    name: 'Trustmark Park',
-    team: 'Mississippi Braves',
-    opened: 2005,
-    capacity: 8480,
-    overview: {
-      description: 'Trustmark Park in Pearl, Mississippi, is the home of the Mississippi Braves, Braves AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 8480 fans.',
-      highlights: [
-        'Braves AA affiliate since 2005',
-        'Modern facility',
-        'Pearl landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
-      ],
-      uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Peavey',
-        'Classic concessions',
-        'Kids zone and playground'
-      ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2025, description: 'Video board installation' }
-      ]
-    },
-    shadeGuide: {
-      bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['Suite level', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
-      },
-      coveredSeating: ['Club level overhang', 'Suites and club seats'],
-      shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
-      ],
-      sunProtection: {
-        shadedConcourses: ['Main concourse', 'Club level'],
-        indoorAreas: ['Peavey team store', 'Club lounge'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
-      },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
-      monthlyPatterns: []
-    },
-    seatingGuide: {
-      premiumSeating: {
-        clubs: [
-          {
-            name: 'Champions Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
-        suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Knoxville, sunset runs near 8:50 PM in mid-July, and by mid-September sunset shifts earlier to about 7:45 PM, limiting evening sun to the opening couple of innings—adjust hat and sunglasses plans by month.',
+          category: 'weather'
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 169 }
-        ]
-      },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
         {
-          name: 'Picnic Pavilion',
-          capacity: '212',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
-      tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
-      ]
-    },
-    concessions: {
-      signature: ['BBQ ribs', "Catfish po'boys", 'Fried green tomatoes', 'Sweet tea'],
-      local: ['BBQ ribs', "Catfish po'boys", 'Fried green tomatoes', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
-      alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
-        wine: true,
-        cocktails: false,
-        localBreweries: ['Local craft beer']
-      }
-    },
-    parking: {
-      lots: [],
-      streetParking: {
-        available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
-      }
-    },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '90 minutes early'
-      },
-      {
-        name: 'VIP Entrance',
-        location: 'Club level access',
-        bestFor: ['Premium seating', 'Season ticket holders'],
-        openTime: 'With main gates'
-      }
-    ],
-    amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Mississippi Braves authentic gear', 'Peavey merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Club level'],
-      babyChanging: ['Family restrooms'],
-      atms: ['Multiple locations', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 73° in Knoxville; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
         {
-          name: 'Peaveys Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Covenant Health Park\'s 142° field orientation.',
+          category: 'arrival'
         }
-      ]
-    },
-    accessibility: {
-      wheelchairAccess: {
-        available: true,
-        sections: ['All levels via elevators'],
-        entrance: 'All gates ADA compliant',
-        elevators: ['Multiple locations']
-      },
-      assistiveListening: true,
-      signageAndBraille: false,
-      serviceAnimals: true,
-      companionSeats: true,
-      accessibleRestrooms: ['Every level'],
-      accessibleConcessions: ['Main concourse'],
-      parkingSpaces: '20+ designated spots'
-    },
-    gameDay: {
-      tips: [
-        { title: 'Walk around the park before the game', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Peavey', description: 'Native American-themed mascot appears pregame', category: 'family' },
-        { title: 'Try the BBQ ribs', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
       ],
       typicalSchedule: {
-        gatesOpen: '90 minutes early',
-        battingPractice: 'Select dates',
-        firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        gatesOpen: '1 hour before first pitch',
+        firstPitch: '6:35 PM or 7:05 PM (check schedule for afternoon starts)',
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
-        metalDetectors: false,
-        clearBagPolicy: false
+        allowedBags: 'Check official Covenant Health Park bag policy before game day',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
+        metalDetectors: true,
+        clearBagPolicy: true
       }
     },
     neighborhood: {
-      name: 'Pearl area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Old City, Downtown Knoxville, TN',
+      description: 'Covenant Health Park anchors Knoxville\'s Old City and downtown corridor in East Tennessee, combining walkable urban access with warm, humid Tennessee Valley summers and late Eastern Time sunsets.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
-      address: 'Pearl, Mississippi',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      address: 'Knoxville, Tennessee',
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Heavy on game days',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow game-day signage into Knoxville'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Common postgame',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main ballpark entrance',
+        dropoffZone: 'Near main ballpark entrance',
+        surgePricing: 'Possible immediately after games'
       }
     },
     history: {
       timeline: [
-        { year: 2005, event: 'Stadium opens' },
-        { year: 2006, event: 'Braves affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Attendance record set' }
+        {
+          year: 2025,
+          event: 'Covenant Health Park opens in Knoxville, TN'
+        }
       ],
-      traditions: [
-        { name: 'Peavey race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Electric on weekends',
-      mascot: { name: 'Peavey', description: 'Native American-themed mascot' },
-      bestExperiences: ['Meeting Peavey', 'Fireworks shows', 'Trying BBQ ribs', 'Rivalry games'],
-      traditions: ['Peavey antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league baseball in Knoxville, Tennessee',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Walk around the park before the game',
-        'Join the fan club',
-        'Best BBQ ribs at Section 109',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Covenant Health Park (142° southeast), the first-base side shades earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate and the first-base side while sunset holds until roughly 8:50 PM in mid-July'
       ],
-      avoidThese: [
-        'Parking lot traffic postgame',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Park entrance sign',
-        'Picnic area pregame',
-        'Peavey meet and greet location'
-      ],
-      photoSpots: [
-        'Park entrance sign',
-        'With Peavey at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 73°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'amarillo-sod-poodles': {
@@ -5013,90 +3933,80 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     name: 'HODGETOWN',
     team: 'Amarillo Sod Poodles',
     opened: 2019,
-    capacity: 7279,
+    capacity: 6631,
     overview: {
-      description: 'HODGETOWN in Amarillo, Texas, is the home of the Amarillo Sod Poodles, Diamondbacks AA affiliate. This brand new facility features modern amenities with a capacity of 7279 fans.',
+      description: 'HODGETOWN in Amarillo, Texas is the 6,631-seat open-air home of the Amarillo Sod Poodles, Double-A affiliate of the Arizona Diamondbacks. Opened in 2019 with a natural grass field, the ballpark hosts Double-A baseball from April through September. Home plate at HODGETOWN faces northeast (54°, verified via aerial orthophoto measurements), putting early shade behind home plate through both 1:05 PM and 4:05 PM starts before expanding to the third-base side and seats behind home plate during 7:05 PM twilight innings. Sitting around 3,605 feet above sea level in a dry western climate brings sharper UV intensity under 72° midsummer sun and crisp temperature drops once dusk settles in. Plan for evening glare in peak summer when sunset stays as late as 9:00 PM; by mid-September sunset shifts earlier to about 7:56 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Diamondbacks AA affiliate since 2019',
-        'State-Of-The-Art facility',
-        'Amarillo landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Arizona Diamondbacks',
+        'Opened in 2019 with 6,631 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '54° (northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Ruckus',
-        'Craft beer garden',
-        'Kids zone and playground'
+        'Located in Amarillo, Texas (35.21°N)',
+        'Mid-July sunset around 9:00 PM with 72° midday sun altitude'
       ],
-      renovations: [
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 7pm']
+        morning: ['Seating behind home plate'],
+        afternoon: ['Seating behind home plate'],
+        evening: ['Third base side', 'Seating behind home plate']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Shade is essential for day games in the heat',
-        'Covered concourse provides relief',
-        'Night games recommended in summer',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side and seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['360-degree concourse', 'Limited areas'],
-        indoorAreas: ['Ruckus team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'First aid stations']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['All-inclusive food and drinks', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Rooftop Deck', description: 'Standing room with bar', capacity: 145 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Drink rails', 'Outfield bar'],
-      partyAreas: [
-        {
-          name: 'Beer Garden',
-          capacity: '181',
-          description: 'Craft beer focus',
-          amenities: ['Local beer selection', 'Reserved seating', 'TVs and games']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Rooftop', tip: 'Social atmosphere', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize seats behind home plate and higher covered rows where the 54° (northeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor the third-base side and seats behind home plate for twilight glare relief before midsummer sunset around 9:00 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 62° in April to 72° in July at 35.2°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Shiner Bock beer'],
-      local: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Local craft selections'],
-      healthy: ['Veggie wraps', 'Fresh salads', 'Gluten-free options'],
-      vegetarian: ['Beyond burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Dedicated GF stand'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Shiner', 'Karbach', 'Saint Arnold', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: true,
         localBreweries: ['Shiner', 'Karbach', 'Saint Arnold']
@@ -5106,45 +4016,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Use parking apps'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Dedicated pickup zone',
-        bicycle: 'Bike valet'
+        restrictions: 'Check official Amarillo Sod Poodles game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Home Plate Plaza',
-        location: 'Plaza entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Team Store Plaza', exclusive: ['Amarillo Sod Poodles authentic gear', 'Ruckus merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
-      babyChanging: ['All restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: true, network: 'StadiumWiFi' },
-      chargingStations: ['Throughout concourse'],
-      kidZones: [
-        {
-          name: 'Ruckuss Playground',
-          location: 'Beyond outfield',
-          activities: ['Interactive games', 'Speed pitch', 'Face painting']
-        }
-      ]
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: true,
+        network: 'StadiumWiFi'
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -5163,96 +4050,80 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Ruckus', description: 'Prairie dog appears pregame', category: 'family' },
-        { title: 'Try the Brisket', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 9:00 PM; by mid-September sunset shifts earlier to about 7:56 PM, limiting evening sun to the opening couple of innings.',
+          category: 'weather'
+        },
+        {
+          title: 'High-Altitude UV (3,605 ft)',
+          description: 'At 3,605 feet elevation, direct midday sun feels noticeably stronger during afternoon starts, while evening air cools rapidly once the sun drops.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across HODGETOWN\'s 54° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Drones'],
+        allowedBags: 'Check official HODGETOWN bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: true,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Amarillo area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Local breweries', 'Food trucks', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Craft beer bars'],
-      radius: 'Short drive'
+      name: 'Amarillo, TX',
+      description: 'HODGETOWN sits in Amarillo, Texas (35.21°N). Plan arrival around local traffic and seasonal Texas weather—especially midday UV during summer day starts and dusk cooling after evening first pitch.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Amarillo, Texas',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Amarillo'
       },
       rideShare: {
-        pickupZone: 'Dedicated zone',
-        dropoffZone: 'Plaza entrance',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2019, event: 'Stadium opens' },
-        { year: 2020, event: 'Diamondbacks affiliation established' },
-        { year: 2024, event: 'First championship' },
+        {
+          year: 2019,
+          event: 'HODGETOWN opens in Amarillo, TX'
+        }
       ],
-      traditions: [
-        { name: 'Ruckus race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Ruckus', description: 'Prairie dog' },
-      bestExperiences: ['Meeting Ruckus', 'Fireworks shows', 'Trying Brisket', 'Rivalry games'],
-      traditions: ['Ruckus antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Amarillo, Texas',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Download the app for deals',
-        'Best Brisket at Section 117',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at HODGETOWN (54° northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side and seats behind home plate while sunset holds until roughly 9:00 PM in mid-July',
+        'Pack a light layer for night games at 3,605 ft elevation—temperatures drop quickly once the sun sets'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Craft beer garden',
-        'Stadium entrance plaza',
-        'Standing room bar area',
-        'Ruckus meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Ruckus at Kids zone',
-        'Sunset from upper deck',
-        'Instagram wall'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Happy hour deals',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 72°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'arkansas-travelers': {
@@ -5260,92 +4131,80 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     name: 'Dickey-Stephens Park',
     team: 'Arkansas Travelers',
     opened: 2007,
-    capacity: 7480,
+    capacity: 7200,
     overview: {
-      description: 'Dickey-Stephens Park in North Little Rock, Arkansas, is the home of the Arkansas Travelers, Mariners AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7480 fans.',
+      description: 'Dickey-Stephens Park in North Little Rock, Arkansas is the 7,200-seat open-air home of the Arkansas Travelers, Double-A affiliate of the Seattle Mariners. Opened in 2007 with a natural grass field, the ballpark hosts Double-A baseball from April through September. Home plate faces southeast (146° via aerial orthophoto measurements), meaning the first-base side tends to shade first at 1:05 PM before the lowering afternoon sun shifts earliest shade to seats behind home plate and the first-base side through 4:05 PM and 7:05 PM games. At 34.8°N across the Southeast, July midday sun reaches about 76°, keeping overhead shadows compact while summer humidity makes shaded seating noticeably cooler than exposed rows. Mid-July sunset arrives around 8:20 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September dusk arrives near 7:18 PM, leaving only a brief window of twilight before stadium lights take over.',
       highlights: [
-        'Mariners AA affiliate since 2007',
-        'Modern facility',
-        'North Little Rock landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Seattle Mariners',
+        'Opened in 2007 with 7,200 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '146° (southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Ace',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in North Little Rock, Arkansas (34.76°N)',
+        'Mid-July sunset around 8:20 PM with 76° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2022, description: 'Concourse and concessions renovation' },
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['First base side'],
+        afternoon: ['First base side', 'Seating behind home plate'],
+        evening: ['Seating behind home plate', 'First base side']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor seats behind home plate and the first-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Ace team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 149 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '187',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing southeast (146°), the first-base side gets first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Seats behind home plate and the first-base side keep the lowering western sun at their backs during 7:05 PM starts until sunset around 8:20 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 64° in April to 76° in July at 34.8°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Cheese dip', 'Fried catfish', 'Possum pie', 'BBQ beef'],
-      local: ['Cheese dip', 'Fried catfish', 'Possum pie', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Local craft beer']
@@ -5355,45 +4214,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Arkansas Travelers game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Arkansas Travelers authentic gear', 'Ace merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Aces Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -5412,97 +4248,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Walk around the park before the game', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Ace', description: 'Traveler mascot appears pregame', category: 'family' },
-        { title: 'Try the Cheese dip', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:20 PM; by mid-September dusk arrives near 7:18 PM, leaving only a brief window of twilight before stadium lights take over.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 76° in North Little Rock; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Dickey-Stephens Park\'s 146° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Dickey-Stephens Park bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'North Little Rock area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'North Little Rock, AR',
+      description: 'Dickey-Stephens Park sits in North Little Rock, Arkansas (34.76°N). Plan arrival around local traffic and seasonal Arkansas weather—especially midday UV during summer day starts and dusk cooling after evening first pitch.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'North Little Rock, Arkansas',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in North Little Rock'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2007, event: 'Stadium opens' },
-        { year: 2008, event: 'Mariners affiliation established' },
-        { year: 2012, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 2007,
+          event: 'Dickey-Stephens Park opens in North Little Rock, AR'
+        }
       ],
-      traditions: [
-        { name: 'Ace race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Ace', description: 'Traveler mascot' },
-      bestExperiences: ['Meeting Ace', 'Fireworks shows', 'Trying Cheese dip', 'Rivalry games'],
-      traditions: ['Ace antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in North Little Rock, Arkansas',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Walk around the park before the game',
-        'Join the fan club',
-        'Best Cheese dip at Section 117',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Dickey-Stephens Park (146° southeast), the first-base side shades earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate and the first-base side while sunset holds until roughly 8:20 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Park entrance sign',
-        'Picnic area pregame',
-        'Ace meet and greet location'
-      ],
-      photoSpots: [
-        'Park entrance sign',
-        'With Ace at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 76°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'corpus-christi-hooks': {
@@ -5510,93 +4328,80 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     name: 'Whataburger Field',
     team: 'Corpus Christi Hooks',
     opened: 2005,
-    capacity: 5368,
+    capacity: 7014,
     overview: {
-      description: 'Whataburger Field in Corpus Christi, Texas, is the home of the Corpus Christi Hooks, Astros AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 5368 fans.',
+      description: 'Home to the Corpus Christi Hooks (Houston Astros Double-A affiliate), Whataburger Field has welcomed fans in Corpus Christi, Texas since 2005. The open-air natural grass ballpark seats 7,014 and sees shifting sun exposure across spring, summer, and late-season dates. Measured at 44° (northeast) via aerial orthophoto measurements, shade at Whataburger Field begins behind home plate at 1:05 PM, broadens into the third-base side for 4:05 PM late-afternoon games, and leaves the third-base side with the sun at its back for 7:05 PM starts. Southern latitude (27.8°N) pushes July 1:05 PM sun altitude near 80°, keeping shadows tight under overhangs until late afternoon. Because midsummer sunset holds until about 8:26 PM, early innings of 7:05 PM games still catch low-angle glare across exposed stands, whereas by mid-September sunset shifts earlier to about 7:36 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Astros AA affiliate since 2005',
-        'Modern facility',
-        'Corpus Christi landmark',
-        'Family-friendly atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Houston Astros',
+        'Opened in 2005 with 7,014 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '44° (northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Rusty and Honey',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Corpus Christi, Texas (27.81°N)',
+        'Mid-July sunset around 8:26 PM with 80° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2025, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Upper rows'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 7pm']
+        morning: ['Seating behind home plate'],
+        afternoon: ['Third base side', 'Seating behind home plate'],
+        evening: ['Third base side']
       },
-      coveredSeating: ['Limited coverage', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Shade is essential for day games in the heat',
-        'Covered concourse provides relief',
-        'Night games recommended in summer',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Rusty and Honey team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 107 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '134',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize seats behind home plate and higher covered rows where the 44° (northeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor the third-base side for twilight glare relief before midsummer sunset around 8:26 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 70° in April to 80° in July at 27.8°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Shiner Bock beer'],
-      local: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Shiner', 'Karbach', 'Saint Arnold', 'Domestic options'],
+        beer: [],
         wine: false,
         cocktails: false,
         localBreweries: ['Shiner', 'Karbach', 'Saint Arnold']
@@ -5606,45 +4411,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Corpus Christi Hooks game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Corpus Christi Hooks authentic gear', 'Rusty and Honey merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Rusty and Honeys Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -5663,97 +4445,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Rusty and Honey', description: 'Hook characters appears pregame', category: 'family' },
-        { title: 'Try the Brisket', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Corpus Christi, sunset runs near 8:26 PM in mid-July, and by mid-September sunset shifts earlier to about 7:36 PM, limiting evening sun to the opening couple of innings—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 80° in Corpus Christi; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Whataburger Field\'s 44° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Whataburger Field bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Corpus Christi area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Corpus Christi, TX',
+      description: 'Located in Corpus Christi, Texas, Whataburger Field hosts Corpus Christi Hooks home games from April through September. Allow extra arrival time on summer weekends and check game-day forecast and sun angles before choosing seats.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Corpus Christi, Texas',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Corpus Christi'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2005, event: 'Stadium opens' },
-        { year: 2006, event: 'Astros affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 2005,
+          event: 'Whataburger Field opens in Corpus Christi, TX'
+        }
       ],
-      traditions: [
-        { name: 'Rusty and Honey race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Rusty and Honey', description: 'Hook characters' },
-      bestExperiences: ['Meeting Rusty and Honey', 'Fireworks shows', 'Trying Brisket', 'Rivalry games'],
-      traditions: ['Rusty and Honey antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Corpus Christi, Texas',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Brisket at Section 119',
-        'Early bird specials'
+        'For 1:05 PM day starts at Whataburger Field (44° northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:26 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Rusty and Honey meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Rusty and Honey at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 80°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'frisco-roughriders': {
@@ -5763,142 +4527,103 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2003,
     capacity: 10316,
     overview: {
-      description: 'Riders Field in Frisco, Texas, is the home of the Frisco RoughRiders, Rangers AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10316 fans.',
+      description: 'Located in Frisco, Texas, Riders Field serves as the Double-A home ballpark for the Frisco RoughRiders, an affiliate of the Texas Rangers. Built in 2003 with seating for 10,316 fans on a natural grass diamond, it plays entirely open to the sky. Home plate faces northeast (46° via aerial orthophoto measurements), meaning seats behind home plate tend to shade first at 1:05 PM before the lowering afternoon sun shifts earliest shade to the third-base side and seats behind home plate through 4:05 PM and 7:05 PM games. Open plains sunshine climbs near 76° at 1:05 PM in mid-July across Frisco, so summer day games favor shaded rows and hydration while April (65°) brings lower angles and longer shadows. Plan for evening glare in peak summer when sunset stays as late as 8:35 PM; by mid-September sunset shifts earlier to about 7:36 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Rangers AA affiliate since 2003',
-        'Modern facility',
-        'Frisco landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Texas Rangers',
+        'Opened in 2003 with 10,316 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '46° (northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Deuce',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Frisco, Texas (33.10°N)',
+        'Mid-July sunset around 8:35 PM with 76° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['Suite level', 'Behind home plate upper'],
-        evening: ['Most seats after 7pm']
+        morning: ['Seating behind home plate'],
+        afternoon: ['Seating behind home plate', 'Third base side'],
+        evening: ['Third base side', 'Seating behind home plate']
       },
-      coveredSeating: ['Club level overhang', 'Suites and club seats'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Shade is essential for day games in the heat',
-        'Covered concourse provides relief',
-        'Night games recommended in summer',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side and seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Club level'],
-        indoorAreas: ['Deuce team store', 'Club lounge'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Champions Club',
-            perks: ['Wait service', 'Climate controlled', 'Private entrance'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Two suite levels'],
-          amenities: ['Catering options', 'Private restrooms', 'In-suite attendant']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 206 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '257',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing northeast (46°), seats behind home plate get first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'The third-base side and seats behind home plate keep the lowering western sun at their backs during 7:05 PM starts until sunset around 8:35 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 65° in April to 76° in July at 33.1°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Shiner Bock beer'],
-      local: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Shiner', 'Karbach', 'Saint Arnold', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Shiner', 'Karbach', 'Saint Arnold']
       }
     },
     parking: {
-      lots: [
-        { name: 'VIP Lot', distance: '50 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Light rail'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Frisco RoughRiders game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '90 minutes early'
-      },
-      {
-        name: 'VIP Entrance',
-        location: 'Club level access',
-        bestFor: ['Premium seating', 'Season ticket holders'],
-        openTime: '2 hours early'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Frisco RoughRiders authentic gear', 'Deuce merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Club level'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Multiple locations', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Deuces Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -5917,97 +4642,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Deuce', description: 'Bull rider character appears pregame', category: 'family' },
-        { title: 'Try the Brisket', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:35 PM; by mid-September sunset shifts earlier to about 7:36 PM, limiting evening sun to the opening couple of innings.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 33.1°N, midday sun climbs from 65° in April to 76° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Riders Field\'s 46° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '90 minutes early',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Riders Field bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Frisco area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Frisco, TX',
+      description: 'Set in Frisco, Texas, Riders Field is an open-air Double-A venue where local seasonal weather and Central Time sunset timing shape ballpark comfort from spring openers through September.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Frisco, Texas',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Heavy on game days',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Frisco'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Common postgame',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2003, event: 'Stadium opens' },
-        { year: 2004, event: 'Rangers affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Attendance record set' }
+        {
+          year: 2003,
+          event: 'Riders Field opens in Frisco, TX'
+        }
       ],
-      traditions: [
-        { name: 'Deuce race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Electric on weekends',
-      mascot: { name: 'Deuce', description: 'Bull rider character' },
-      bestExperiences: ['Meeting Deuce', 'Fireworks shows', 'Trying Brisket', 'Rivalry games'],
-      traditions: ['Deuce antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Frisco, Texas',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Brisket at Section 102',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Riders Field (46° northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side and seats behind home plate while sunset holds until roughly 8:35 PM in mid-July'
       ],
-      avoidThese: [
-        'Parking lot traffic postgame',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Deuce meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Deuce at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 76°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'midland-rockhounds': {
@@ -6015,93 +4722,80 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     name: 'Momentum Bank Ballpark',
     team: 'Midland RockHounds',
     opened: 2002,
-    capacity: 4999,
+    capacity: 6669,
     overview: {
-      description: 'Momentum Bank Ballpark in Midland, Texas, is the home of the Midland RockHounds, Athletics AA affiliate. This contemporary ballpark combines modern conveniences with intimate seating for 4999 fans.',
+      description: 'The Midland RockHounds (Double-A affiliate of the Athletics) play their home schedule at Momentum Bank Ballpark in Midland, Texas, a 6,669-capacity open-air natural grass ballpark that opened in 2002. Measured at 120° (east-southeast) via aerial orthophoto measurements, shade at Momentum Bank Ballpark begins along the first-base side at 1:05 PM, broadens into seats behind home plate for 4:05 PM late-afternoon games, and leaves seats behind home plate with the sun at their backs for 7:05 PM starts. At roughly 2,784 feet elevation, thin dry air intensifies direct sun during Midland afternoon games before evenings cool rapidly after sunset. Plan for evening glare in peak summer when sunset stays as late as 8:53 PM; by mid-September sunset shifts earlier to about 7:56 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Athletics AA affiliate since 2002',
-        'Modern facility',
-        'Midland landmark',
-        'Family-friendly atmosphere',
-        'Intimate setting'
+        'Double-A affiliate of the Athletics',
+        'Opened in 2002 with 6,669 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '120° (east-southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Rocky',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Midland, Texas (31.99°N)',
+        'Mid-July sunset around 8:53 PM with 74° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Upper rows'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 7pm']
+        morning: ['First base side'],
+        afternoon: ['Seating behind home plate', 'First base side'],
+        evening: ['Seating behind home plate']
       },
-      coveredSeating: ['Limited coverage', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Shade is essential for day games in the heat',
-        'Covered concourse provides relief',
-        'Night games recommended in summer',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Rocky team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['General admission', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 99 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Bleacher seats', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '124',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Bleachers', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing east-southeast (120°), the first-base side gets first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Seats behind home plate keep the lowering western sun at their backs during 7:05 PM starts until sunset around 8:53 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 65° in April to 74° in July at 32.0°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Shiner Bock beer'],
-      local: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Shiner', 'Karbach', 'Saint Arnold', 'Domestic options'],
+        beer: [],
         wine: false,
         cocktails: false,
         localBreweries: ['Shiner', 'Karbach', 'Saint Arnold']
@@ -6111,45 +4805,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Midland RockHounds game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Midland RockHounds authentic gear', 'Rocky merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Rockys Playground',
-          location: 'Left field corner',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -6168,97 +4839,80 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Walk around the park before the game', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Rocky', description: 'Rock hound dog appears pregame', category: 'family' },
-        { title: 'Try the Brisket', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Midland, sunset runs near 8:53 PM in mid-July, and by mid-September sunset shifts earlier to about 7:56 PM, limiting evening sun to the opening couple of innings—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'High-Altitude UV (2,784 ft)',
+          description: 'At 2,784 feet elevation, direct midday sun feels noticeably stronger during afternoon starts, while evening air cools rapidly once the sun drops.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Momentum Bank Ballpark\'s 120° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Momentum Bank Ballpark bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Midland area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Midland, TX',
+      description: 'Midland RockHounds home dates bring fans to Midland, Texas across a five-month Double-A calendar. Factor in Central Time twilight hours and midsummer heat when picking afternoon versus evening tickets.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Midland, Texas',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Midland'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2002, event: 'Stadium opens' },
-        { year: 2003, event: 'Athletics affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 2002,
+          event: 'Momentum Bank Ballpark opens in Midland, TX'
+        }
       ],
-      traditions: [
-        { name: 'Rocky race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Rocky', description: 'Rock hound dog' },
-      bestExperiences: ['Meeting Rocky', 'Fireworks shows', 'Trying Brisket', 'Rivalry games'],
-      traditions: ['Rocky antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Midland, Texas',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Walk around the park before the game',
-        'Join the fan club',
-        'Best Brisket at Section 109',
-        'Early bird specials'
+        'For 1:05 PM day starts at Momentum Bank Ballpark (120° east-southeast), the first-base side shades earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate while sunset holds until roughly 8:53 PM in mid-July',
+        'Pack a light layer for night games at 2,784 ft elevation—temperatures drop quickly once the sun sets'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Park entrance sign',
-        'Picnic area pregame',
-        'Rocky meet and greet location'
-      ],
-      photoSpots: [
-        'Park entrance sign',
-        'With Rocky at Kids zone',
-        'Team logo at entrance',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Bleacher seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 74°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'northwest-arkansas-naturals': {
@@ -6266,92 +4920,80 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     name: 'Arvest Ballpark',
     team: 'Northwest Arkansas Naturals',
     opened: 2008,
-    capacity: 7492,
+    capacity: 7305,
     overview: {
-      description: 'Arvest Ballpark in Springdale, Arkansas, is the home of the Northwest Arkansas Naturals, Royals AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7492 fans.',
+      description: 'Home to the Northwest Arkansas Naturals (Kansas City Royals Double-A affiliate), Arvest Ballpark has welcomed fans in Springdale, Arkansas since 2008. The open-air natural grass ballpark seats 7,305 and sees shifting sun exposure across spring, summer, and late-season dates. Based on aerial orthophoto measurements showing a 57° (east-northeast) field axis, early-afternoon shade starts behind home plate at 1:05 PM and favors the third-base side and seats behind home plate across late-afternoon (4:05 PM) and evening (7:05 PM) first pitches. At 36.2°N across the Southeast, July midday sun reaches about 74°, keeping overhead shadows compact while summer humidity makes shaded seating noticeably cooler than exposed rows. Mid-July sunset arrives around 8:31 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September sunset shifts earlier to about 7:26 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Royals AA affiliate since 2008',
-        'Modern facility',
-        'Springdale landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Kansas City Royals',
+        'Opened in 2008 with 7,305 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '57° (east-northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Strike',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Springdale, Arkansas (36.16°N)',
+        'Mid-July sunset around 8:31 PM with 74° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2023, description: 'Concourse and concessions renovation' },
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['Seating behind home plate'],
+        afternoon: ['Seating behind home plate', 'Third base side'],
+        evening: ['Third base side', 'Seating behind home plate']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side and seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Limited areas'],
-        indoorAreas: ['Strike team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 149 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '187',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'With home plate pointing east-northeast (57°), seats behind home plate get first access to afternoon shade during 1:05 PM games, especially beneath overhead cover.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'The third-base side and seats behind home plate keep the lowering western sun at their backs during 7:05 PM starts until sunset around 8:31 PM in mid-July.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 63° in April to 74° in July at 36.2°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Cheese dip', 'Fried catfish', 'Possum pie', 'BBQ beef'],
-      local: ['Cheese dip', 'Fried catfish', 'Possum pie', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Local craft beer']
@@ -6361,45 +5003,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Northwest Arkansas Naturals game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Northwest Arkansas Naturals authentic gear', 'Strike merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Strikes Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -6418,191 +5037,160 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Walk around the park before the game', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Strike', description: 'Sasquatch appears pregame', category: 'family' },
-        { title: 'Try the Cheese dip', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'In Springdale, sunset runs near 8:31 PM in mid-July, and by mid-September sunset shifts earlier to about 7:26 PM, limiting evening sun to the opening couple of innings—adjust hat and sunglasses plans by month.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 74° in Springdale; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Arvest Ballpark\'s 57° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Arvest Ballpark bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Springdale area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Springdale, AR',
+      description: 'Located in Springdale, Arkansas, Arvest Ballpark hosts Northwest Arkansas Naturals home games from April through September. Allow extra arrival time on summer weekends and check game-day forecast and sun angles before choosing seats.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Springdale, Arkansas',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Springdale'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2008, event: 'Stadium opens' },
-        { year: 2009, event: 'Royals affiliation established' },
-        { year: 2013, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 2008,
+          event: 'Arvest Ballpark opens in Springdale, AR'
+        }
       ],
-      traditions: [
-        { name: 'Strike race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Strike', description: 'Sasquatch' },
-      bestExperiences: ['Meeting Strike', 'Fireworks shows', 'Trying Cheese dip', 'Rivalry games'],
-      traditions: ['Strike antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Springdale, Arkansas',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Walk around the park before the game',
-        'Join the fan club',
-        'Best Cheese dip at Section 110',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Arvest Ballpark (57° east-northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side and seats behind home plate while sunset holds until roughly 8:31 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Park entrance sign',
-        'Picnic area pregame',
-        'Strike meet and greet location'
-      ],
-      photoSpots: [
-        'Park entrance sign',
-        'With Strike at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 74°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'san-antonio-missions': {
     id: 'san-antonio-missions',
-    name: 'Nelson W. Wolff Stadium',
+    name: 'Nelson W. Wolff Municipal Stadium',
     team: 'San Antonio Missions',
     opened: 1994,
     capacity: 9200,
     overview: {
-      description: 'Nelson W. Wolff Stadium in San Antonio, Texas, is the home of the San Antonio Missions, Padres AA affiliate. This updated facility maintains its classic charm with a capacity of 9200 fans.',
+      description: 'Nelson W. Wolff Municipal Stadium in San Antonio, Texas is the 9,200-seat open-air home of the San Antonio Missions, Double-A affiliate of the San Diego Padres. Opened in 1994 with a natural grass field, the ballpark hosts Double-A baseball from April through September. Home plate at Nelson W. Wolff Municipal Stadium faces southeast (134°, confirmed by aerial orthophoto measurements), placing early 1:05 PM shade along the first-base side, extending across seats behind home plate by 4:05 PM, and favoring seats behind home plate during 7:05 PM twilight innings. Southern latitude (29.4°N) pushes July 1:05 PM sun altitude near 78°, keeping shadows tight under overhangs until late afternoon. Because midsummer sunset holds until about 8:34 PM, early innings of 7:05 PM games still catch low-angle glare across exposed stands, whereas by mid-September sunset shifts earlier to about 7:41 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Padres AA affiliate since 2000',
-        'Renovated Classic facility',
-        'San Antonio landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the San Diego Padres',
+        'Opened in 1994 with 9,200 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '134° (southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Ballapeno',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in San Antonio, Texas (29.41°N)',
+        'Mid-July sunset around 8:34 PM with 78° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2023, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['Suite level', 'Behind home plate upper'],
-        evening: ['Most seats after 7pm']
+        morning: ['First base side'],
+        afternoon: ['Seating behind home plate', 'First base side'],
+        evening: ['Seating behind home plate']
       },
-      coveredSeating: ['Club level overhang', 'Suites and club seats'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Shade is essential for day games in the heat',
-        'Find shade under stands',
-        'Night games recommended in summer',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Club level'],
-        indoorAreas: ['Ballapeno team store', 'Club lounge'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'Field level seats'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Champions Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 184 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '230',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'The first-base side has the sun at its back for 1:05 PM games at this 134° (southeast) ballpark, shading earliest from the upper rows forward.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'During 7:05 PM twilight innings (July sunset near 8:34 PM), seats behind home plate stay out of direct western glare earliest while stands across the field face the setting sun.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 68° in April to 78° in July at 29.4°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Shiner Bock beer'],
-      local: ['Brisket', 'Tex-Mex nachos', 'Frito pie', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Ice cream'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Shiner', 'Karbach', 'Saint Arnold', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Shiner', 'Karbach', 'Saint Arnold']
@@ -6612,45 +5200,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official San Antonio Missions game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'General admission'],
-        openTime: '90 minutes early'
-      },
-      {
-        name: 'VIP Entrance',
-        location: 'Club level access',
-        bestFor: ['Premium seating', 'Season ticket holders'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['San Antonio Missions authentic gear', 'Ballapeno merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Club level'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Multiple locations', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Ballapenos Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Batting cages', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -6669,97 +5234,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Ballapeno', description: 'Jalapeño pepper appears pregame', category: 'family' },
-        { title: 'Try the Brisket', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:34 PM; by mid-September sunset shifts earlier to about 7:41 PM, limiting evening sun to the opening couple of innings.',
+          category: 'weather'
+        },
+        {
+          title: 'Peak Heat & Humidity Prep',
+          description: 'July midday sun climbs near 78° in San Antonio; bring sunscreen, breathable layers, and water for afternoon starts when overhead shadows stay shortest.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Nelson W. Wolff Municipal Stadium\'s 134° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '90 minutes early',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Nelson W. Wolff Municipal Stadium bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'San Antonio area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'San Antonio, TX',
+      description: 'Nelson W. Wolff Municipal Stadium sits in San Antonio, Texas (29.41°N). Plan arrival around local traffic and seasonal Texas weather—especially midday UV during summer day starts and dusk cooling after evening first pitch.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'San Antonio, Texas',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Heavy on game days',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in San Antonio'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Common postgame',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 1994, event: 'Stadium opens' },
-        { year: 2000, event: 'Padres affiliation begins' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Attendance record set' }
+        {
+          year: 1994,
+          event: 'Nelson W. Wolff Municipal Stadium opens in San Antonio, TX'
+        }
       ],
-      traditions: [
-        { name: 'Ballapeno race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Electric on weekends',
-      mascot: { name: 'Ballapeno', description: 'Jalapeño pepper' },
-      bestExperiences: ['Meeting Ballapeno', 'Fireworks shows', 'Trying Brisket', 'Rivalry games'],
-      traditions: ['Ballapeno antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in San Antonio, Texas',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Brisket at Section 115',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Nelson W. Wolff Municipal Stadium (134° southeast), the first-base side shades earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward seats behind home plate while sunset holds until roughly 8:34 PM in mid-July'
       ],
-      avoidThese: [
-        'Parking lot traffic postgame',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Ballapeno meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Ballapeno at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 78°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'springfield-cardinals': {
@@ -6767,144 +5314,105 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     name: 'Hammons Field',
     team: 'Springfield Cardinals',
     opened: 2004,
-    capacity: 10486,
+    capacity: 7986,
     overview: {
-      description: 'Hammons Field in Springfield, Missouri, is the home of the Springfield Cardinals, Cardinals AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 10486 fans.',
+      description: 'Hammons Field in Springfield, Missouri is the 7,986-seat open-air home of the Springfield Cardinals, Double-A affiliate of the St. Louis Cardinals. Opened in 2004 with a natural grass field, the ballpark hosts Double-A baseball from April through September. Home plate at Hammons Field faces northeast (46°, confirmed by aerial orthophoto measurements), placing early 1:05 PM shade behind home plate, extending across the third-base side by 4:05 PM, and favoring the third-base side during 7:05 PM twilight innings. Open plains sunshine climbs near 73° at 1:05 PM in mid-July across Springfield, so summer day games favor shaded rows and hydration while April (62°) brings lower angles and longer shadows. Mid-July sunset arrives around 8:30 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September dusk arrives near 7:23 PM, leaving only a brief window of twilight before stadium lights take over.',
       highlights: [
-        'Cardinals AA affiliate since 2004',
-        'Modern facility',
-        'Springfield landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the St. Louis Cardinals',
+        'Opened in 2004 with 7,986 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '46° (northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Louie',
-        'Classic concessions',
-        'Kids zone and playground'
+        'Located in Springfield, Missouri (37.21°N)',
+        'Mid-July sunset around 8:30 PM with 73° midday sun altitude'
       ],
-      renovations: [
-        { year: 2018, description: 'LED lighting upgrade' },
-        { year: 2020, description: 'Concourse and concessions renovation' },
-        { year: 2024, description: 'Video board installation' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['Suite level', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['Seating behind home plate'],
+        afternoon: ['Seating behind home plate', 'Third base side'],
+        evening: ['Third base side']
       },
-      coveredSeating: ['Club level overhang', 'Suites and club seats'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['Main concourse', 'Club level'],
-        indoorAreas: ['Louie team store', 'Club lounge'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Champions Club',
-            perks: ['Wait service', 'Climate controlled', 'Private entrance'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Two suite levels'],
-          amenities: ['Catering options', 'Private restrooms', 'In-suite attendant']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Group area', capacity: 209 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Concourse', 'First base line'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '262',
-          description: 'All-inclusive packages',
-          amenities: ['Buffet', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'Seats behind home plate have the sun at their backs for 1:05 PM games at this 46° (northeast) ballpark, shading earliest from the upper rows forward.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'During 7:05 PM twilight innings (July sunset near 8:30 PM), the third-base side stays out of direct western glare earliest while stands across the field face the setting sun.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 62° in April to 73° in July at 37.2°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['St. Louis ribs', 'Toasted ravioli', 'Gooey butter cake', 'Budweiser'],
-      local: ['St. Louis ribs', 'Toasted ravioli', 'Gooey butter cake', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Fruit cups'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Local craft beer']
       }
     },
     parking: {
-      lots: [
-        { name: 'VIP Lot', distance: '50 yards', price: '$5', shadedSpots: false, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: 'Free', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Light rail'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Springfield Cardinals game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Main Gate',
-        location: 'Home plate entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '90 minutes early'
-      },
-      {
-        name: 'VIP Entrance',
-        location: 'Club level access',
-        bestFor: ['Premium seating', 'Season ticket holders'],
-        openTime: '2 hours early'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Main concourse', exclusive: ['Springfield Cardinals authentic gear', 'Louie merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Club level'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Multiple locations', 'Concourse'],
-      wifi: { available: false, network: '' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Louies Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: false,
+        network: ''
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -6923,97 +5431,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Louie', description: 'Red bird appears pregame', category: 'family' },
-        { title: 'Try the St. Louis ribs', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:30 PM; by mid-September dusk arrives near 7:23 PM, leaving only a brief window of twilight before stadium lights take over.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 37.2°N, midday sun climbs from 62° in April to 73° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Hammons Field\'s 46° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '90 minutes early',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official Hammons Field bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: false,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Springfield area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Sports bars', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Local favorites'],
-      radius: 'Short drive'
+      name: 'Springfield, MO',
+      description: 'Hammons Field sits in Springfield, Missouri (37.21°N). Plan arrival around local traffic and seasonal Missouri weather—especially midday UV during summer day starts and dusk cooling after evening first pitch.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Springfield, Missouri',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Heavy on game days',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Springfield'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Common postgame',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2004, event: 'Stadium opens' },
-        { year: 2005, event: 'Cardinals affiliation established' },
-        { year: 2010, event: 'First championship' },
-        { year: 2020, event: 'Attendance record set' }
+        {
+          year: 2004,
+          event: 'Hammons Field opens in Springfield, MO'
+        }
       ],
-      traditions: [
-        { name: 'Louie race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Electric on weekends',
-      mascot: { name: 'Louie', description: 'Red bird' },
-      bestExperiences: ['Meeting Louie', 'Fireworks shows', 'Trying St. Louis ribs', 'Rivalry games'],
-      traditions: ['Louie antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Springfield, Missouri',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best St. Louis ribs at Section 115',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Hammons Field (46° northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:30 PM in mid-July'
       ],
-      avoidThese: [
-        'Parking lot traffic postgame',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Picnic area pregame',
-        'Louie meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Louie at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 73°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'tulsa-drillers': {
@@ -7023,90 +5513,78 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     opened: 2010,
     capacity: 7833,
     overview: {
-      description: 'ONEOK Field in Tulsa, Oklahoma, is the home of the Tulsa Drillers, Dodgers AA affiliate. This contemporary ballpark combines modern conveniences with a capacity of 7833 fans.',
+      description: 'Located in Tulsa, Oklahoma, ONEOK Field serves as the Double-A home ballpark for the Tulsa Drillers, an affiliate of the Los Angeles Dodgers. Built in 2010 with seating for 7,833 fans on a natural grass diamond, it plays entirely open to the sky. Home plate at ONEOK Field faces south-southeast (158°, verified via aerial orthophoto measurements), putting early shade along the first-base side through both 1:05 PM and 4:05 PM starts before expanding to the first-base side and seats behind home plate during 7:05 PM twilight innings. Open plains sunshine climbs near 74° at 1:05 PM in mid-July across Tulsa, so summer day games favor shaded rows and hydration while April (62°) brings lower angles and longer shadows. Mid-July sunset arrives around 8:38 PM, leaving 7:05 PM starts with roughly an hour or more of low western sun; by mid-September sunset shifts earlier to about 7:34 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Dodgers AA affiliate since 2010',
-        'Modern facility',
-        'Tulsa landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Los Angeles Dodgers',
+        'Opened in 2010 with 7,833 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '158° (south-southeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Hornsby',
-        'Craft beer garden',
-        'Kids zone and playground'
+        'Located in Tulsa, Oklahoma (36.16°N)',
+        'Mid-July sunset around 8:38 PM with 74° midday sun altitude'
       ],
-      renovations: [
-        { year: 2020, description: 'Seating improvements' },
-        { year: 2025, description: 'Concourse and concessions renovation' },
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['First base upper deck', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['First base side'],
+        afternoon: ['First base side'],
+        evening: ['First base side', 'Seating behind home plate']
       },
-      coveredSeating: ['Club level overhang', 'Picnic pavilions'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest along the first-base side',
+        '7:05 PM starts favor the first-base side and seats behind home plate before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['360-degree concourse', 'Limited areas'],
-        indoorAreas: ['Hornsby team store', 'Concession stands'],
-        sunscreenStations: ['Guest services', 'Fan assistance']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Home Plate Club',
-            perks: ['Wait service', 'Climate controlled', 'Premium parking'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Suite level'],
-          amenities: ['Catering options', 'Private restrooms', 'HDTV']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Party Deck', description: 'Standing room with bar', capacity: 156 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Kids zone nearby'],
-      standingRoom: ['Concourse', 'Outfield bar'],
-      partyAreas: [
-        {
-          name: 'Picnic Pavilion',
-          capacity: '195',
-          description: 'All-inclusive packages',
-          amenities: ['Local beer selection', 'Reserved seating', 'Covered area']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Upper deck', tip: 'Great for groups', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize the first-base side and higher covered rows where the 158° (south-southeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor the first-base side and seats behind home plate for twilight glare relief before midsummer sunset around 8:38 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 62° in April to 74° in July at 36.2°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Onion burgers', 'Chicken fried steak', 'Fried okra', 'Calf fries'],
-      local: ['Onion burgers', 'Chicken fried steak', 'Fried okra', 'Local craft selections'],
-      healthy: ['Grilled chicken', 'Fresh salads', 'Gluten-free options'],
-      vegetarian: ['Veggie burgers', 'Pizza', 'Nachos'],
-      glutenFree: ['Limited options'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: false,
         localBreweries: ['Local craft beer']
@@ -7116,45 +5594,22 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
       lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Arrive early for best spots'
-      },
-      alternativeTransport: {
-        publicTransit: ['Local bus service'],
-        rideShare: 'Street pickup',
-        bicycle: 'Bike racks'
+        restrictions: 'Check official Tulsa Drillers game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Home Plate Plaza',
-        location: 'Plaza entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '1 hour before first pitch'
-      },
-      {
-        name: 'Side Gate',
-        location: 'First base side',
-        bestFor: ['Premium seating', 'Groups'],
-        openTime: 'With main gates'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Team Store Plaza', exclusive: ['Tulsa Drillers authentic gear', 'Hornsby merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Guest services'],
+      merchandise: [],
+      firstAid: ['Guest services'],
       babyChanging: ['Family restrooms'],
-      atms: ['Main entrance', 'Concourse'],
-      wifi: { available: true, network: 'StadiumWiFi' },
-      chargingStations: ['Club level'],
-      kidZones: [
-        {
-          name: 'Hornsbys Playground',
-          location: 'Beyond outfield',
-          activities: ['Playground', 'Speed pitch', 'Face painting']
-        }
-      ]
+      atms: [],
+      wifi: {
+        available: true,
+        network: 'StadiumWiFi'
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -7173,240 +5628,185 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Hornsby', description: 'Drill bit character appears pregame', category: 'family' },
-        { title: 'Try the Onion burgers', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:38 PM; by mid-September sunset shifts earlier to about 7:34 PM, limiting evening sun to the opening couple of innings.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 36.2°N, midday sun climbs from 62° in April to 74° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across ONEOK Field\'s 158° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '1 hour before',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Small bags',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Professional cameras'],
+        allowedBags: 'Check official ONEOK Field bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: true,
         clearBagPolicy: false
       }
     },
     neighborhood: {
-      name: 'Tulsa area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Local breweries', 'Restaurants', 'Nearby parks'],
-      afterGame: ['Family restaurants', 'Craft beer bars'],
-      radius: 'Short drive'
+      name: 'Tulsa, OK',
+      description: 'Set in Tulsa, Oklahoma, ONEOK Field is an open-air Double-A venue where local seasonal weather and Central Time sunset timing shape ballpark comfort from spring openers through September.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Tulsa, Oklahoma',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Moderate',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Tulsa'
       },
       rideShare: {
-        pickupZone: 'Main gate area',
-        dropoffZone: 'Main gate',
-        surgePricing: 'Occasional',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2010, event: 'Stadium opens' },
-        { year: 2011, event: 'Dodgers affiliation established' },
-        { year: 2015, event: 'First championship' },
-        { year: 2020, event: 'Fan experience upgrades' }
+        {
+          year: 2010,
+          event: 'ONEOK Field opens in Tulsa, OK'
+        }
       ],
-      traditions: [
-        { name: 'Hornsby race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Intimate and friendly',
-      mascot: { name: 'Hornsby', description: 'Drill bit character' },
-      bestExperiences: ['Meeting Hornsby', 'Fireworks shows', 'Trying Onion burgers', 'Rivalry games'],
-      traditions: ['Hornsby antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Tulsa, Oklahoma',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Join the fan club',
-        'Best Onion burgers at Section 116',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at ONEOK Field (158° south-southeast), the first-base side shades earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the first-base side and seats behind home plate while sunset holds until roughly 8:38 PM in mid-July'
       ],
-      avoidThese: [
-        'Long concession lines at peak',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Secret menu at concessions',
-        'Stadium entrance plaza',
-        'Standing room bar area',
-        'Hornsby meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Hornsby at Kids zone',
-        'Sunset from upper deck',
-        'Historic photos display'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Family packs',
-        'Flex plans'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 74°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   },
   'wichita-wind-surge': {
     id: 'wichita-wind-surge',
-    name: 'Riverfront Stadium',
+    name: 'Equity Bank Park',
     team: 'Wichita Wind Surge',
     opened: 2020,
     capacity: 10025,
     overview: {
-      description: 'Riverfront Stadium in Wichita, Kansas, is the home of the Wichita Wind Surge, Twins AA affiliate. This brand new facility features modern amenities with a capacity of 10025 fans.',
+      description: 'Equity Bank Park in Wichita, Kansas is the 10,025-seat open-air home of the Wichita Wind Surge, Double-A affiliate of the Minnesota Twins. Opened in 2020 with a natural grass field, the ballpark hosts Double-A baseball from April through September. Home plate at Equity Bank Park faces northeast (43°, confirmed by aerial orthophoto measurements), placing early 1:05 PM shade behind home plate, extending across the third-base side by 4:05 PM, and favoring the third-base side during 7:05 PM twilight innings. Open plains sunshine climbs near 72° at 1:05 PM in mid-July across Wichita, so summer day games favor shaded rows and hydration while April (61°) brings lower angles and longer shadows. Because midsummer sunset holds until about 8:48 PM, early innings of 7:05 PM games still catch low-angle glare across exposed stands, whereas by mid-September sunset shifts earlier to about 7:40 PM, limiting evening sun to the opening couple of innings.',
       highlights: [
-        'Twins AA affiliate since 2020',
-        'State-Of-The-Art facility',
-        'Wichita landmark',
-        'Great gameday atmosphere',
-        'Spacious concourses'
+        'Double-A affiliate of the Minnesota Twins',
+        'Opened in 2020 with 10,025 seating capacity',
+        'Open-air ballpark with natural grass playing surface',
+        '43° (northeast) home-to-center-field orientation verified via aerial orthophoto measurements'
       ],
       uniqueFeatures: [
-        'Great sightlines from all seats',
-        'Modern amenities',
-        'Home of Surge',
-        'Craft beer garden',
-        'Kids zone and playground'
+        'Located in Wichita, Kansas (37.68°N)',
+        'Mid-July sunset around 8:48 PM with 72° midday sun altitude'
       ],
-      renovations: [
-        { year: 2040, description: 'Premium areas upgrade' }
-      ]
+      renovations: []
     },
     shadeGuide: {
       bestShadedSections: {
-        morning: ['Third base side sections', 'Club level'],
-        afternoon: ['Suite level', 'Behind home plate upper'],
-        evening: ['Most seats after 6:30pm']
+        morning: ['Seating behind home plate'],
+        afternoon: ['Seating behind home plate', 'Third base side'],
+        evening: ['Third base side']
       },
-      coveredSeating: ['Club level overhang', 'Suites and club seats'],
+      coveredSeating: ['Covered upper-row overhangs', 'Shaded concourse areas'],
       shadeTips: [
-        'Check weather forecast before choosing seats',
-        'Covered concourse provides relief',
-        'Afternoon games can be pleasant',
-        'Weather can change quickly'
+        '1:05 PM day games shade earliest behind home plate',
+        '7:05 PM starts favor the third-base side before twilight'
       ],
       sunProtection: {
-        shadedConcourses: ['360-degree concourse', 'Club level'],
-        indoorAreas: ['Surge team store', 'Club lounge'],
-        sunscreenStations: ['Guest services', 'First aid stations']
+        shadedConcourses: ['Main concourse'],
+        indoorAreas: ['Team store', 'Enclosed concourse areas'],
+        sunscreenStations: ['Guest services']
       },
-      worstSunExposure: ['Outfield bleachers', 'First base line lower'],
+      worstSunExposure: ['Uncovered seats facing the afternoon and twilight sun'],
       monthlyPatterns: []
     },
     seatingGuide: {
       premiumSeating: {
-        clubs: [
-          {
-            name: 'Champions Club',
-            perks: ['All-inclusive food and drinks', 'Climate controlled', 'Private entrance'],
-            access: 'Behind home plate'
-          }
-        ],
+        clubs: [],
         suites: {
-          levels: ['Two suite levels'],
-          amenities: ['Catering options', 'Private restrooms', 'In-suite attendant']
+          levels: [],
+          amenities: []
         },
-        specialAreas: [
-          { name: 'Rooftop Deck', description: 'Standing room with bar', capacity: 200 }
-        ]
+        specialAreas: []
       },
-      budgetOptions: ['Lawn seating', 'Standing room', 'Group rates'],
-      familySections: ['Family deck', 'Lower level corners'],
-      standingRoom: ['Drink rails', 'Outfield bar'],
-      partyAreas: [
-        {
-          name: 'Beer Garden',
-          capacity: '250',
-          description: 'Craft beer focus',
-          amenities: ['Local beer selection', 'Reserved seating', 'TVs and games']
-        }
-      ],
+      budgetOptions: [],
+      familySections: [],
+      standingRoom: [],
+      partyAreas: [],
       tips: [
-        { section: 'Behind home plate', tip: 'Best views but most expensive', category: 'view' },
-        { section: 'Lawn', tip: 'Best value for families', category: 'value' },
-        { section: 'Rooftop', tip: 'Social atmosphere', category: 'experience' }
+        {
+          section: '1:05 PM Day Games',
+          tip: 'For 1:05 PM starts, prioritize seats behind home plate and higher covered rows where the 43° (northeast) orientation casts shadows first.',
+          category: 'shade'
+        },
+        {
+          section: '7:05 PM Twilight Games',
+          tip: 'Late-afternoon and 7:05 PM starts favor the third-base side for twilight glare relief before midsummer sunset around 8:48 PM.',
+          category: 'shade'
+        },
+        {
+          section: 'Seasonal Sun Angles',
+          tip: 'Midday sun climbs from roughly 61° in April to 72° in July at 37.7°N, meaning midsummer shadows hug overhangs closely while spring and September games cast deeper shade.',
+          category: 'experience'
+        }
       ]
     },
     concessions: {
       signature: ['Kansas City BBQ', 'Burnt ends', 'Bierocks', 'Boulevard beer'],
-      local: ['Kansas City BBQ', 'Burnt ends', 'Bierocks', 'Local craft selections'],
-      healthy: ['Veggie wraps', 'Fresh salads', 'Gluten-free options'],
-      vegetarian: ['Beyond burgers', 'Pizza', 'Cauliflower wings'],
-      glutenFree: ['Dedicated GF stand'],
-      kidsFriendly: ['Hot dogs', 'Chicken tenders', 'Dippin Dots'],
+      local: [],
+      healthy: [],
+      vegetarian: [],
+      glutenFree: [],
+      kidsFriendly: [],
       alcohol: {
-        beer: ['Local craft beer', 'Domestic options'],
+        beer: [],
         wine: true,
         cocktails: true,
         localBreweries: ['Local craft beer']
       }
     },
     parking: {
-      lots: [
-        { name: 'VIP Lot', distance: '50 yards', price: '$8', shadedSpots: true, covered: false },
-        { name: 'General Parking', distance: '200 yards', price: '$5', shadedSpots: false, covered: false }
-      ],
+      lots: [],
       streetParking: {
         available: false,
-        restrictions: 'Residential permit required',
-        tip: 'Use parking apps'
-      },
-      alternativeTransport: {
-        publicTransit: ['Light rail'],
-        rideShare: 'Dedicated pickup zone',
-        bicycle: 'Bike valet'
+        restrictions: 'Check official Wichita Wind Surge game-day parking details before arrival',
+        tip: 'Arrive early for weekend games'
       }
     },
-    gates: [
-      {
-        name: 'Home Plate Plaza',
-        location: 'Plaza entrance',
-        bestFor: ['All seating', 'ADA accessible'],
-        openTime: '90 minutes early'
-      },
-      {
-        name: 'VIP Entrance',
-        location: 'Club level access',
-        bestFor: ['Premium seating', 'Season ticket holders'],
-        openTime: '2 hours early'
-      }
-    ],
+    gates: [],
     amenities: {
-      merchandise: [
-        { location: 'Team Store Plaza', exclusive: ['Wichita Wind Surge authentic gear', 'Surge merchandise'] }
-      ],
-      firstAid: ['Behind home plate', 'Club level'],
-      babyChanging: ['All restrooms'],
-      atms: ['Multiple locations', 'Concourse'],
-      wifi: { available: true, network: 'StadiumWiFi' },
-      chargingStations: ['Throughout concourse'],
-      kidZones: [
-        {
-          name: 'Surges Playground',
-          location: 'Beyond outfield',
-          activities: ['Interactive games', 'Speed pitch', 'Face painting']
-        }
-      ]
+      merchandise: [],
+      firstAid: ['Guest services'],
+      babyChanging: ['Family restrooms'],
+      atms: [],
+      wifi: {
+        available: true,
+        network: 'StadiumWiFi'
+      },
+      chargingStations: [],
+      kidZones: []
     },
     accessibility: {
       wheelchairAccess: {
@@ -7425,96 +5825,79 @@ export const aaStadiumGuides: Record<string, StadiumGuide> = {
     },
     gameDay: {
       tips: [
-        { title: 'Check out the team store for exclusive merchandise', description: 'Insider tip', category: 'arrival' },
-        { title: 'Meet Surge', description: 'Wind character appears pregame', category: 'family' },
-        { title: 'Try the Kansas City BBQ', description: 'Local favorite', category: 'food' },
-        { title: 'Happy hour', description: 'Thursdays', category: 'experience' }
+        {
+          title: 'Summer vs. Late-Season Sunset',
+          description: 'Pack sunglasses for midsummer evening games when sunset holds until about 8:48 PM; by mid-September sunset shifts earlier to about 7:40 PM, limiting evening sun to the opening couple of innings.',
+          category: 'weather'
+        },
+        {
+          title: 'Spring vs. Midsummer Conditions',
+          description: 'At 37.7°N, midday sun climbs from 61° in April to 72° in July—pack a light jacket for cool spring evenings and sunscreen for summer day games.',
+          category: 'weather'
+        },
+        {
+          title: 'Use the Game-Time Lookup',
+          description: 'Select your exact game date and first-pitch time in the lookup above to track how sun angle shifts across Equity Bank Park\'s 43° field orientation.',
+          category: 'arrival'
+        }
       ],
       typicalSchedule: {
-        gatesOpen: '90 minutes early',
-        battingPractice: 'Select dates',
+        gatesOpen: '1 hour before first pitch',
         firstPitch: '6:35 PM',
-        rushHours: ['30 min before game']
+        rushHours: ['30 minutes before first pitch']
       },
       security: {
-        allowedBags: 'Clear bags only',
-        prohibitedItems: ['Outside food/drinks', 'Weapons', 'Drones'],
+        allowedBags: 'Check official Equity Bank Park bag policy',
+        prohibitedItems: ['Outside glass containers', 'Weapons'],
         metalDetectors: true,
         clearBagPolicy: true
       }
     },
     neighborhood: {
-      name: 'Wichita area',
-      description: 'Suburban location with nearby amenities',
-      beforeGame: ['Local breweries', 'Food trucks', 'Walk the riverfront'],
-      afterGame: ['Family restaurants', 'Craft beer bars'],
-      radius: 'Short drive'
+      name: 'Wichita, KS',
+      description: 'Equity Bank Park sits in Wichita, Kansas (37.68°N). Plan arrival around local traffic and seasonal Kansas weather—especially midday UV during summer day starts and dusk cooling after evening first pitch.',
+      beforeGame: [],
+      afterGame: [],
+      radius: 'Surrounding area'
     },
     transportation: {
       address: 'Wichita, Kansas',
-      publicTransit: {
-        bus: [
-          { routes: ['Local routes'], stops: ['Stadium stop'] }
-        ]
-      },
+      publicTransit: {},
       driving: {
-        majorRoutes: ['Highway access'],
-        typicalTraffic: 'Heavy on game days',
-        bestApproach: 'Follow stadium signs'
+        majorRoutes: [],
+        typicalTraffic: 'Moderate before first pitch',
+        bestApproach: 'Follow ballpark signage in Wichita'
       },
       rideShare: {
-        pickupZone: 'Dedicated zone',
-        dropoffZone: 'Plaza entrance',
-        surgePricing: 'Common postgame',
-        alternativeTip: 'Schedule in advance'
+        pickupZone: 'Near main entrance',
+        dropoffZone: 'Near main entrance',
+        surgePricing: 'Possible postgame'
       }
     },
     history: {
       timeline: [
-        { year: 2020, event: 'Stadium opens' },
-        { year: 2021, event: 'Twins affiliation established' },
-        { year: 2025, event: 'First championship' },
+        {
+          year: 2020,
+          event: 'Equity Bank Park opens in Wichita, KS'
+        }
       ],
-      traditions: [
-        { name: 'Surge race', description: 'Between innings entertainment' },
-        { name: 'Fireworks Fridays', description: 'Summer tradition' }
-      ]
+      traditions: [],
+      retired: []
     },
     fanExperience: {
-      atmosphere: 'Electric on weekends',
-      mascot: { name: 'Surge', description: 'Wind character' },
-      bestExperiences: ['Meeting Surge', 'Fireworks shows', 'Trying Kansas City BBQ', 'Rivalry games'],
-      traditions: ['Surge antics', 'Rally traditions', 'Thursday specials']
+      atmosphere: 'Double-A minor league ballpark in Wichita, Kansas',
+      bestExperiences: [],
+      traditions: []
     },
     proTips: {
       insiderTips: [
-        'Check out the team store for exclusive merchandise',
-        'Download the app for deals',
-        'Best Kansas City BBQ at Section 119',
-        'Pregame happy hour'
+        'For 1:05 PM day starts at Equity Bank Park (43° northeast), seats behind home plate shade earliest from the upper rows forward',
+        'For 7:05 PM evening games, shade shifts toward the third-base side while sunset holds until roughly 8:48 PM in mid-July'
       ],
-      avoidThese: [
-        'Parking lot traffic postgame',
-        'Crowded kids zone on Sundays'
-      ],
-      hiddenGems: [
-        'Craft beer garden',
-        'Stadium entrance plaza',
-        'Standing room bar area',
-        'Surge meet and greet location'
-      ],
-      photoSpots: [
-        'Stadium entrance plaza',
-        'With Surge at Kids zone',
-        'Sunset from upper deck',
-        'Instagram wall'
-      ],
-      bestValue: [
-        'Group packages',
-        'Lawn seats',
-        'Happy hour deals',
-        'Season memberships'
-      ]
+      avoidThese: ['Skipping sun protection during midsummer afternoon games when midday solar altitude reaches 72°'],
+      hiddenGems: [],
+      photoSpots: [],
+      bestValue: []
     }
   }
 };
