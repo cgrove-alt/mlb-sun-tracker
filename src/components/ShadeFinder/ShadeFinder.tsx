@@ -136,10 +136,16 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
   const [assumedStart, setAssumedStart] = useState(false);
   // True while showing an off-season summer preview because no upcoming MLB games exist.
   const [offseasonPreview, setOffseasonPreview] = useState(false);
+  // Client-only flag so SSR static HTML never emits noisy loading text.
+  const [hydrated, setHydrated] = useState(false);
 
   // Only mutate the address bar via history.replaceState after an explicit user interaction,
   // never on initial auto-load (preserves clean canonical URLs for crawlers and initial loads).
   const userInteractedRef = useRef(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   // A shared link opens straight on its game (or custom date/time) and section.
   useEffect(() => {
@@ -373,8 +379,20 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
         ? <ShadeHalfIcon size={18} />
         : <SunIcon size={18} />;
 
+  const awaitingSelection = gameKey === CUSTOM && (!customDate || !customTime);
+  const isLoading = Boolean(
+    park &&
+      !gamesFailed &&
+      !awaitingSelection &&
+      (!games || !sections || (sections.length > 0 && !result)),
+  );
+
   return (
-    <section className={styles.finder} aria-label="Shade finder">
+    <section
+      className={`${styles.finder} ${!park ? styles.finderIdle : ''}`}
+      aria-label="Shade finder"
+      aria-busy={isLoading || undefined}
+    >
       {/* Workspace Controls Bar */}
       <div className={styles.pickers}>
         {!lockedStadiumId && (
@@ -422,7 +440,7 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
                 }
               }}
             >
-              {!games && <option value="">Loading games…</option>}
+              {!games && <option value="">{hydrated ? 'Loading games…' : 'Select a game'}</option>}
               {games?.map((g) => (
                 <option key={g.gamePk} value={String(g.gamePk)}>{formatGameOption(g, park.timezone)}</option>
               ))}
@@ -539,7 +557,18 @@ export default function ShadeFinder({ parks, lockedStadiumId }: ShadeFinderProps
           </div>
         </div>
       )}
-      {park && (!sections || (firstPitch && !result)) && !gamesFailed && <p className={styles.hint}>Working out the shade…</p>}
+      {isLoading && (
+        <div
+          className={styles.loadingSkeleton}
+          role="status"
+          aria-live="polite"
+          aria-label={`Loading ${park?.name ?? 'stadium'} shade map`}
+        >
+          <div className={styles.skeletonBar} aria-hidden="true" />
+          <div className={styles.skeletonTimeline} aria-hidden="true" />
+          <div className={styles.skeletonMap} aria-hidden="true" />
+        </div>
+      )}
 
       {park && result && sections && (
         <>

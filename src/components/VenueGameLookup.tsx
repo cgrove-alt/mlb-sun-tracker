@@ -44,6 +44,14 @@ interface GameChoice {
 }
 
 const CUSTOM_KEY = 'custom';
+// Deterministic seasonal defaults used during SSR and initial client hydration
+// so static HTML never bakes the build date into the DOM (preventing React #418/#425).
+const SSR_DEFAULT_NFL_DATE = EARLY_SEASON_DATE;
+const SSR_DEFAULT_MILB_DATE = '2026-07-15';
+
+function ssrDefaultDateForLeague(league: UnifiedVenue['league']): string {
+  return league === 'NFL' ? SSR_DEFAULT_NFL_DATE : SSR_DEFAULT_MILB_DATE;
+}
 
 function todayInZone(timeZone: string): string {
   try {
@@ -133,7 +141,7 @@ export const VenueGameLookup: React.FC<VenueGameLookupProps> = ({
 
   const [games, setGames] = useState<GameChoice[] | null>(null);
   const [selectedKey, setSelectedKey] = useState<string>(CUSTOM_KEY);
-  const [customDate, setCustomDate] = useState<string>(() => defaultDateForLeague(venue.league, venue.timezone));
+  const [customDate, setCustomDate] = useState<string>(() => ssrDefaultDateForLeague(venue.league));
   const [customTime, setCustomTime] = useState<string>(defaultTime);
   const [hasInteracted, setHasInteracted] = useState(false);
   const hasInteractedRef = useRef(false);
@@ -142,6 +150,14 @@ export const VenueGameLookup: React.FC<VenueGameLookupProps> = ({
     hasInteractedRef.current = true;
     setHasInteracted(true);
   };
+
+  // Switch from the deterministic SSR seasonal date to the visitor's live date
+  // in the venue's timezone after hydration completes.
+  useEffect(() => {
+    if (!hasInteractedRef.current) {
+      setCustomDate(defaultDateForLeague(venue.league, venue.timezone));
+    }
+  }, [venue.id, venue.league, venue.timezone]);
 
   useEffect(() => {
     let cancelled = false;

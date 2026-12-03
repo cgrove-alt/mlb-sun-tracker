@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { VENUE_COUNT } from '../src/data/venueCount';
 import {
@@ -11,8 +11,19 @@ import {
   SunIcon,
 } from '../src/components/Icons';
 
+// Deterministic base year for SSR/initial hydration so static pages never
+// trigger React hydration mismatches across New Year boundaries.
+const BASE_COPYRIGHT_YEAR = 2026;
+
 const FooterModern: React.FC = () => {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState<number>(BASE_COPYRIGHT_YEAR);
+
+  useEffect(() => {
+    const year = new Date().getFullYear();
+    if (year > BASE_COPYRIGHT_YEAR) {
+      setCurrentYear(year);
+    }
+  }, []);
 
   const linkClass =
     'text-sm text-ink-200 visited:text-ink-200 hover:text-white hover:underline underline-offset-4 transition-colors';

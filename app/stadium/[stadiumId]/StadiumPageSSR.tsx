@@ -19,6 +19,8 @@ import {
   DropletIcon,
   HelpCircleIcon,
   HomeIcon,
+  RoofFixedIcon,
+  ShadeHalfIcon,
   ShieldCheckIcon,
   SunIcon,
   UmbrellaIcon,
@@ -77,11 +79,85 @@ export default function StadiumPageSSR({
   const sunscreenCount = amenities?.amenities.filter((a) => a.type === 'sunscreen_kiosk').length ?? 0;
   const familyAreas = amenities?.amenities.filter((a) => a.type === 'family_area') ?? [];
 
+  const dayWindow = shadeSummary.windows[0];
+  const daySides = shadeSummary.dayShadeSides;
+  const daySidePhrase =
+    daySides.length === 2
+      ? `${daySides[0]} and ${daySides[1]}`
+      : daySides.length === 1
+        ? daySides[0]
+        : 'covered rows under upper decks and roofs';
+  const daySideVerb = daySides.length === 1 ? 'shades' : 'shade';
+  const dayStartsWithCaveat = Boolean(dayWindow && /^(Partial shade|Minimal open-air)/i.test(dayWindow.shadedSummary));
+  const daySummaryLower = dayWindow
+    ? `${dayWindow.shadedSummary.charAt(0).toLowerCase()}${dayWindow.shadedSummary.slice(1)}`
+    : '';
+
   return (
     <div className={styles.stadiumSsrPage}>
       <section className={styles.stadiumHero}>
         <div className={styles.container}>
           <StadiumTitleBlock data={titleData} showBreadcrumb={true} />
+        </div>
+      </section>
+
+      {/* Pure server-rendered answer-first shade summary above the interactive finder (matches NFL/MiLB order) */}
+      <section
+        className={styles.answerSection}
+        aria-label={`Where are the shaded seats at ${stadium.name}?`}
+      >
+        <div className={styles.container}>
+          <div className={styles.answerBox}>
+            <span className={styles.answerBadge} aria-hidden="true">
+              {isDome ? <RoofFixedIcon size={18} /> : <ShadeHalfIcon size={18} />}
+            </span>
+            <div className={styles.answerBody}>
+              {isDome ? (
+                <>
+                  <p className={styles.answerLead}>
+                    <strong>{stadium.name}</strong> has a permanent fixed roof, so every seat for{' '}
+                    {stadium.team} home games is out of direct sun at any start time.
+                  </p>
+                  <p className={styles.answerMeta}>
+                    Pick a game below to browse sections, or{' '}
+                    <a href="#ssr-shade-summary-title">view the start-time summary table</a>.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className={styles.answerLead}>
+                    {stadium.roof === 'retractable' ? (
+                      <>
+                        With <strong>{stadium.name}</strong>&apos;s retractable roof closed, every seat is shaded. With
+                        the roof open for summer day games,{' '}
+                      </>
+                    ) : (
+                      <>
+                        For summer day games at <strong>{stadium.name}</strong>,{' '}
+                      </>
+                    )}
+                    {daySides.length > 0 ? (
+                      <>
+                        the <strong>{daySidePhrase}</strong>
+                      </>
+                    ) : (
+                      <strong>{daySidePhrase}</strong>
+                    )}{' '}
+                    generally {daySideVerb} earliest as the sun moves west.
+                    {dayWindow &&
+                      (dayStartsWithCaveat
+                        ? ` In a typical 1:05 PM start, expect ${daySummaryLower}.`
+                        : ` In a typical 1:05 PM start, top shaded tiers include ${dayWindow.shadedSummary}.`)}
+                  </p>
+                  <p className={styles.answerMeta}>
+                    Pick your {stadium.team} game below for inning-by-inning section shade, or{' '}
+                    <a href="#ssr-shade-summary-title">jump to the 1:05, 4:05 &amp; 7:05 PM shade table</a>.{' '}
+                    <Link href="/how-it-works">How we calculate shade</Link>.
+                  </p>
+                </>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -190,62 +266,64 @@ export default function StadiumPageSSR({
         </div>
       </section>
 
-      {/* SVG Sun Protection Tip Grid */}
-      <section className={styles.section} aria-labelledby="sun-tips-title">
-        <div className={styles.container}>
-          <h2 id="sun-tips-title" className={styles.sectionTitle}>Sun Protection Tips for {stadium.name}</h2>
-          <div className={styles.tipsGrid}>
-            <article className={styles.tipCard}>
-              <div className={styles.tipHeader}>
-                <span className={`${styles.tipIconBadge} ${styles.tipBadgeSun}`} aria-hidden="true">
-                  <SunIcon size={18} />
-                </span>
-                <h3>Peak Sun Hours</h3>
-              </div>
-              <p>The sun is strongest between 11 AM and 4 PM. Day games at {stadium.name} get the most sun during these hours.</p>
-            </article>
+      {/* SVG Sun Protection Tip Grid (outdoor & retractable-roof parks only; fixed domes are enclosed) */}
+      {!isDome && (
+        <section className={styles.section} aria-labelledby="sun-tips-title">
+          <div className={styles.container}>
+            <h2 id="sun-tips-title" className={styles.sectionTitle}>Sun Protection Tips for {stadium.name}</h2>
+            <div className={styles.tipsGrid}>
+              <article className={styles.tipCard}>
+                <div className={styles.tipHeader}>
+                  <span className={`${styles.tipIconBadge} ${styles.tipBadgeSun}`} aria-hidden="true">
+                    <SunIcon size={18} />
+                  </span>
+                  <h3>Peak Sun Hours</h3>
+                </div>
+                <p>The sun is strongest between 11 AM and 4 PM. Day games at {stadium.name} get the most sun during these hours.</p>
+              </article>
 
-            <article className={styles.tipCard}>
-              <div className={styles.tipHeader}>
-                <span className={`${styles.tipIconBadge} ${styles.tipBadgeShield}`} aria-hidden="true">
-                  <ShieldCheckIcon size={18} />
-                </span>
-                <h3>Sunscreen Stations</h3>
-              </div>
-              <p>
-                {sunscreenCount
-                  ? `Free sunscreen available at ${sunscreenCount} locations`
-                  : 'Bring your own sunscreen — SPF 30+ recommended'}
-              </p>
-            </article>
+              <article className={styles.tipCard}>
+                <div className={styles.tipHeader}>
+                  <span className={`${styles.tipIconBadge} ${styles.tipBadgeShield}`} aria-hidden="true">
+                    <ShieldCheckIcon size={18} />
+                  </span>
+                  <h3>Sunscreen Stations</h3>
+                </div>
+                <p>
+                  {sunscreenCount
+                    ? `Free sunscreen available at ${sunscreenCount} locations`
+                    : 'Bring your own sunscreen — SPF 30+ recommended'}
+                </p>
+              </article>
 
-            <article className={styles.tipCard}>
-              <div className={styles.tipHeader}>
-                <span className={`${styles.tipIconBadge} ${styles.tipBadgeCap}`} aria-hidden="true">
-                  <CapIcon size={18} />
-                </span>
-                <h3>Recommended Gear</h3>
-              </div>
-              <ul className={styles.tipList}>
-                <li>Wide-brimmed hat or cap with neck protection</li>
-                <li>Sunglasses with UV protection</li>
-                <li>Light-colored, loose-fitting clothing</li>
-                <li>Portable shade umbrella (check stadium policy)</li>
-              </ul>
-            </article>
+              <article className={styles.tipCard}>
+                <div className={styles.tipHeader}>
+                  <span className={`${styles.tipIconBadge} ${styles.tipBadgeCap}`} aria-hidden="true">
+                    <CapIcon size={18} />
+                  </span>
+                  <h3>Recommended Gear</h3>
+                </div>
+                <ul className={styles.tipList}>
+                  <li>Wide-brimmed hat or cap with neck protection</li>
+                  <li>Sunglasses with UV protection</li>
+                  <li>Light-colored, loose-fitting clothing</li>
+                  <li>Portable shade umbrella (check stadium policy)</li>
+                </ul>
+              </article>
 
-            <article className={styles.tipCard}>
-              <div className={styles.tipHeader}>
-                <span className={`${styles.tipIconBadge} ${styles.tipBadgeWater}`} aria-hidden="true">
-                  <DropletIcon size={18} />
-                </span>
-                <h3>Stay Hydrated</h3>
-              </div>
-              <p>Drink water regularly, especially during day games. {stadium.name} has water fountains on each level.</p>
-            </article>
+              <article className={styles.tipCard}>
+                <div className={styles.tipHeader}>
+                  <span className={`${styles.tipIconBadge} ${styles.tipBadgeWater}`} aria-hidden="true">
+                    <DropletIcon size={18} />
+                  </span>
+                  <h3>Stay Hydrated</h3>
+                </div>
+                <p>Drink water regularly, especially during day games. {stadium.name} has water fountains on each level.</p>
+              </article>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {amenities && (
         <section className={styles.section} aria-labelledby="amenities-title">
