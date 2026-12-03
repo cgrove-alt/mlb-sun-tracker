@@ -1,6 +1,6 @@
 # The Shadium Robots.txt
 # Last Updated: December 2026
-# Contact: webmaster@theshadium.com
+# Contact: support@theshadium.com
 # https://www.robotstxt.org/robotstxt.html
 
 # Default rules for all search and AI crawlers.

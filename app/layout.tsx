@@ -125,6 +125,7 @@ export default function RootLayout({
         <CriticalStylesInline />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/logo192.png" />
+        <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
 
         {/* Build/deploy identity — for stale-cache detection on bare URLs */}
         <meta name="x-build-id" content={BUILD_ID} />

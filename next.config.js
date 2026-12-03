@@ -17,6 +17,37 @@ const RENAMED_POSTS = {
 };
 
 /**
+ * Single-hop 301s for `/venue/<alias>` -> `/stadium/<canonical>` parsed directly
+ * from `src/utils/stadiumSlugMapping.ts` so every non-identity MLB alias avoids
+ * the 2-hop chain (`/venue/<alias>` -> 301 `/stadium/<alias>` -> 308 `/stadium/<canonical>`).
+ */
+function mlbVenueAliasRedirects() {
+  const mappingPath = path.join(__dirname, 'src/utils/stadiumSlugMapping.ts');
+  const content = fs.readFileSync(mappingPath, 'utf-8');
+  const mapMatch = content.match(
+    /export const stadiumSlugMap:\s*Record<string,\s*string>\s*=\s*(\{[\s\S]*?\n\});/,
+  );
+  if (!mapMatch) {
+    throw new Error('Could not parse stadiumSlugMap from src/utils/stadiumSlugMapping.ts');
+  }
+  const slugMap = new Function(`return (${mapMatch[1]});`)();
+  const rules = [];
+  for (const [alias, canonical] of Object.entries(slugMap)) {
+    if (alias !== canonical) {
+      rules.push({
+        source: `/venue/${alias}`,
+        destination: `/stadium/${canonical}`,
+        statusCode: 301,
+      });
+    }
+  }
+  if (rules.length === 0) {
+    throw new Error('Expected non-identity MLB aliases in stadiumSlugMap');
+  }
+  return rules;
+}
+
+/**
  * 301s for the blog. An unpublished post (`draft: true` in its frontmatter)
  * redirects to its `redirectTo` page, and a renamed slug goes straight to
  * wherever its new slug ends up, so there are no redirect chains.
@@ -108,9 +139,33 @@ const nextConfig = {
   // audit's requirement and long-standing SEO expectations.
   async redirects() {
     return [
+      // Collapse 2-hop /venue/<alias> -> /stadium/<alias> -> /stadium/<canonical>
+      // chains into single-hop 301s (MUST precede generic /venue/:venueId).
+      ...mlbVenueAliasRedirects(),
+      {
+        source: '/venue/down-east-wood-ducks',
+        destination: '/stadium/hub-city-spartanburgers',
+        statusCode: 301,
+      },
       {
         source: '/venue/:venueId',
         destination: '/stadium/:venueId',
+        statusCode: 301,
+      },
+      // Parent routes that have no index page -> canonical hub/index (avoid 404s)
+      {
+        source: '/stadium',
+        destination: '/stadiums',
+        statusCode: 301,
+      },
+      {
+        source: '/league',
+        destination: '/stadiums',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/category',
+        destination: '/blog',
         statusCode: 301,
       },
       {

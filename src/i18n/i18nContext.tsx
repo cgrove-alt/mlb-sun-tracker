@@ -109,14 +109,14 @@ export const I18nProvider: React.FC<I18nProviderProps> = ({
     setCurrentTranslations(getTranslations(language));
   }, [language]);
 
-  // Set language and save to localStorage
+  // Set language and save to localStorage.
+  // Do not mutate document.documentElement.lang: the site publishes English-only
+  // canonical URLs with no localized routes or hreflang alternates, so the root
+  // <html lang="en"> must remain consistent with the page's canonical content.
   const setLanguage = (lang: SupportedLanguage) => {
     setLanguageState(lang);
     if (typeof window !== 'undefined') {
       localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
-      
-      // Update HTML lang attribute for accessibility
-      document.documentElement.lang = lang;
     }
   };
 
@@ -140,13 +140,6 @@ export const I18nProvider: React.FC<I18nProviderProps> = ({
     
     return String(value);
   };
-
-  // Set initial HTML lang attribute
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      document.documentElement.lang = language;
-    }
-  }, [language]);
 
   const contextValue: I18nContextType = {
     language,

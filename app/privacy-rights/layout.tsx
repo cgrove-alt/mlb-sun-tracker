@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   ogDescription: 'Tools to export, delete, and manage your personal data on The Shadium.',
   path: '/privacy-rights',
   robots: {
-    index: true,
+    index: false,
     follow: true,
   },
 });

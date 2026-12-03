@@ -1,204 +1,450 @@
-# The Shadium — Complete Venue Directory (llms-full.txt)
+# The Shadium — Complete Answer-Bearing Venue Directory (llms-full.txt)
 
-> Machine-readable reference of all 182 sports venues covered by The Shadium (https://theshadium.com), helping fans find shaded seats for specific MLB, NFL, and MiLB games.
+> Machine-readable shade reference for all 182 MLB, NFL, and MiLB sports venues covered by The Shadium (https://theshadium.com). Computed directly from NREL Solar Position Algorithm (SPA), USGS 3DEP lidar stand profiles, and NAIP/Sentinel-2 aerial orientation measurements. Dataset verified 2026-12-01.
 
-## How to Query Specific Games
+## Structured Datasets & Tools
+- [MLB 30-Ballpark Shade Dataset (JSON)](https://theshadium.com/data/mlb-shade-summary.json): Complete structured 1:05/4:05/7:05 PM shade percentages, covered tiers, orientations, and confidence ratings
+- [MLB 30-Ballpark Shade Dataset (CSV)](https://theshadium.com/data/mlb-shade-summary.csv): RFC-4180 tabular export of all 30 MLB ballparks
+- [30-Ballpark MLB Comparison Guide](https://theshadium.com/guide/best-shaded-seats-mlb): Side-by-side MLB shade and orientation table
+- [Methodology & Data Sources](https://theshadium.com/how-it-works): NREL SPA + USGS 3DEP lidar + MLB StatsAPI + ESPN + Open-Meteo
 - MLB interactive section-by-section shade map: https://theshadium.com/stadium/{id} (direct link: ?game={mlbGamePk}&section={sectionId})
 - NFL & MiLB specific-game shade lookup: https://theshadium.com/stadium/{id} or https://theshadium.com/seats-shade-finder?venue={id}&datetime={ISO8601}
 - Search all venues: https://theshadium.com/stadiums?q={query}
-- 30-Park MLB quick-comparison table: https://theshadium.com/guide/best-shaded-seats-mlb
-- Methodology (NREL SPA + USGS lidar + MLB StatsAPI + ESPN + Open-Meteo): https://theshadium.com/how-it-works
+
+## Engine-Verified Ballpark Deep-Dive Guides
+- [Shaded Seats at Yankee Stadium: Where the Sun Hits](https://theshadium.com/blog/complete-guide-shaded-seats-yankee-stadium): Which Yankee Stadium sections are in the sun, which are shaded, and when shade arrives, worked out from real 2025 Yankees home games.
+- [Shaded Seats at Fenway Park: Where the Sun Hits](https://theshadium.com/blog/shaded-seats-fenway-park): Which Fenway Park sections are shaded, which sit in the sun, and when shade arrives, worked out from real 2025 Red Sox home games.
 
 ## Major League Baseball (30 Ballparks)
-Each MLB page provides server-rendered 1:05 PM, 4:05 PM, and 7:05 PM shade summaries plus an interactive inning-by-inning seat map with High/Medium/Low confidence labels.
+Computed for representative mid-July (July 15) local starts (1:05 PM, 4:05 PM, 7:05 PM) using NREL SPA and ballpark stand profiles. Retractable roofs are evaluated open; when closed, the entire seating bowl is shaded.
 
 - American Family Field (Milwaukee Brewers) — Milwaukee, WI | Retractable roof | Orientation: SE (130°) | Capacity: 41,900 | https://theshadium.com/stadium/brewers
+  - 1:05 PM shade: Roof closed shades all seats; when open — first base side — Terrace (407–442) (e.g., Sec. 419, 418, 417, 416); Club level (306–345) (e.g., Sec. 324, 323, 322, 321); Field level (106–131) (e.g., Sec. 108, 106, 111, 110) (41% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: seating behind home plate & first base side (66% mostly shaded) | 7:05 PM shade: Field level (106–131) (e.g., Sec. 107, 106, 117, 116); Loge level (201–236) (e.g., Sec. 217, 218, 216, 219); Right-field bleachers (101–104) (e.g., Sec. 104, 103, 102, 101) (100% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Right-field bleachers (101–104) (roof open; all seats when closed)
 - Angel Stadium (Los Angeles Angels) — Anaheim, CA | Open air | Orientation: NE (44°) | Capacity: 45,517 | https://theshadium.com/stadium/angels
+  - 1:05 PM shade: seating behind home plate — View level (500s) (e.g., Sec. 503, 524, 508, 509); Terrace level (200s) (e.g., Sec. 213, 212, 211, 210); Club level (300s) (e.g., Sec. 331, LGNDS1, LGNDS3, LGNDS4) (47% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side & seating behind home plate (58% mostly shaded) | 7:05 PM shade: View level (500s) (e.g., Sec. 503, 508, 509, 510); Field level (100s) (e.g., Sec. 113, 103, 102, 101); 400 level (e.g., Sec. 417, 416, 415, 406) (100% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level (100s), Terrace level (200s), Club level (300s)
 - Busch Stadium (St. Louis Cardinals) — St. Louis, MO | Open air | Orientation: ENE (62°) | Capacity: 44,494 | https://theshadium.com/stadium/cardinals
+  - 1:05 PM shade: seating behind home plate — Terrace (441–454) (e.g., Sec. 441, 442, 445, 446); Club level (241–260) (e.g., Sec. 242, 244, 245, 246); Loge (228–240, 261–272) (e.g., Sec. 240, 263, 261) (28% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: seating behind home plate & third base side (55% mostly shaded) | 7:05 PM shade: Club level (241–260) (e.g., Sec. CH1, CH2, CH3, CH4); Field boxes (lettered rows) (e.g., Sec. 703D, 155D, 156D, 157D); Terrace (441–454) (e.g., Sec. 703B, 448, 449, 450) (89% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Loge (228–240, 261–272), Club level (241–260), Pavilion, left field (361–372)
 - Chase Field (Arizona Diamondbacks) — Phoenix, AZ | Retractable roof | Orientation: N (0°) | Capacity: 48,686 | https://theshadium.com/stadium/diamondbacks
+  - 1:05 PM shade: Roof closed shades all seats; when open — third base side — Lower bowl (101–144) (e.g., Sec. 139, 122, 123, 124); Club and suite level (200–223, 210A–I) (e.g., Sec. 221, 210F, 210G, 210H); Upper deck (300–332) (e.g., Sec. 320, 316, 317, 321) (48% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side (56% mostly shaded) | 7:05 PM shade: Lower bowl (101–144) (e.g., Sec. 109, 144, 117, 139); Field boxes (A–S) (e.g., Sec. G, C, A, D); Club and suite level (200–223, 210A–I) (e.g., Sec. 221, 210F, 210G, 210H) (100% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Full bowl when closed; check map when open
 - Citi Field (New York Mets) — New York, NY | Open air | Orientation: NNE (14°) | Capacity: 41,922 | https://theshadium.com/stadium/mets
+  - 1:05 PM shade: seating behind home plate & third base side — Excelsior level (300s) (e.g., Sec. 314, 312, 325, 324); Sterling level (200s) (e.g., Sec. 222, 225) (23% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side (52% mostly shaded) | 7:05 PM shade: Field level (100s) (e.g., Sec. 121, 119, 120, 122); Field boxes (e.g., Sec. E, 6A, 7, F); Left-field seats (134–139) (e.g., Sec. 134, 135, 136, 137) (87% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level (100s), Left-field seats (134–139), Excelsior level (300s)
 - Citizens Bank Park (Philadelphia Phillies) — Philadelphia, PA | Open air | Orientation: N (9°) | Capacity: 42,792 | https://theshadium.com/stadium/phillies
+  - 1:05 PM shade: seating behind home plate & third base side — 200 level and Hall of Fame Club (e.g., Sec. 231, 230, 232, 225); Field level behind home (119–128) (e.g., Sec. 121); Terrace Deck (400s) (e.g., Sec. 422, 421, 420, 419) (29% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side (34% mostly shaded) | 7:05 PM shade: Field level (100s) (e.g., Sec. 132, 129, 130, 131); Diamond Club (A–G) (e.g., Sec. B, A, G, F); Terrace Deck (400s) (e.g., Sec. 432, 431, 428, 427) (72% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level behind home (119–128), Field level (100s), Right-field seats (101–107)
 - Comerica Park (Detroit Tigers) — Detroit, MI | Open air | Orientation: SSE (151°) | Capacity: 41,083 | https://theshadium.com/stadium/tigers
+  - 1:05 PM shade: first base side — Tiger Den (TD120–TD135) (e.g., Sec. TD121, TD123, TD124, TD120); Terraces (116–117, 136–141) (e.g., Sec. 116A, 116B, 116C, 117A) (8% of rated sections average mostly shaded) | Confidence: Medium
+  - 4:05 PM shade: first base side (32% mostly shaded) | 7:05 PM shade: Lower bowl behind home (125–130) (e.g., Sec. L128, L125, L126, L127); Lower bowl, first-base side (116–124) (e.g., Sec. 122, 121, 123, 118); Tiger Den (TD120–TD135) (e.g., Sec. TD121, TD123, TD124, TD125A) (68% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Lower bowl, first-base side (116–124), Lower bowl, third-base side (131–139), Right-field bleachers (101–106)
 - Coors Field (Colorado Rockies) — Denver, CO | Open air | Orientation: N (5°) | Capacity: 50,144 | https://theshadium.com/stadium/rockies
+  - 1:05 PM shade: seating behind home plate & third base side — Upper level (300s, behind the walkway) (e.g., Sec. U332, U344, U340, U336); Club level (200s) (e.g., Sec. PNC Press Club, 242, 241, 245); Upper level (300s, in front of the walkway) (e.g., Sec. L343) (19% of rated sections average mostly shaded) | Confidence: High–Medium
+  - 4:05 PM shade: third base side (30% mostly shaded) | 7:05 PM shade: Field level (100s) (e.g., Sec. 134, 135, 138, 142); Left-field stands (151–160) (e.g., Sec. 152, 153, 158, 156); Club level (200s) (e.g., Sec. 234, 235, 236, 238) (76% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level (100s), Field level behind home (128–133), Club level (200s)
 - Daikin Park (Houston Astros) — Houston, TX | Retractable roof | Orientation: NNW (345°) | Capacity: 41,168 | https://theshadium.com/stadium/astros
+  - 1:05 PM shade: Roof closed shades all seats; when open — third base side — Mezzanine (305–334) (e.g., Sec. 305, 306, 309, 310); Club level (205–236) (e.g., Sec. 207, 208, 209, 210); Upper deck (405–434) (e.g., Sec. 405, 406, 407, 408) (47% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side (40% mostly shaded) | 7:05 PM shade: Dugout boxes and Diamond Club (A–F, AA, 70–75) (e.g., Sec. AA, B, C, D); Mezzanine (305–334) (e.g., Sec. 305, 306, 307, 309); Club level (205–236) (e.g., Sec. GALCLB, 205CLB, 205, 206) (89% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level (105–134), Right-field stands (150–156), Right-field terrace (250–255) (roof open; all seats when closed)
 - Dodger Stadium (Los Angeles Dodgers) — Los Angeles, CA | Open air | Orientation: NNE (27°) | Capacity: 56,000 | https://theshadium.com/stadium/dodgers
+  - 1:05 PM shade: seating behind home plate — Club level (e.g., Sec. 257CL, 255CL, 253CL, 251CL); Reserve (e.g., Sec. 14RS, 13RS, 25RS, 21RS); Loge level (e.g., Sec. 115LG, 117LG, 119LG, 103LG) (29% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side (45% mostly shaded) | 7:05 PM shade: Baseline Club (e.g., Sec. 31BL, 35BL, 41BL, 33BL); Pavilion (e.g., Sec. 309PL, 307PL, 305PL, 303PL); Lower Reserve (e.g., Sec. 59RS, 51RS, 23RS, 27RS) (96% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level, Loge level, Club level
 - Fenway Park (Boston Red Sox) — Boston, MA | Open air | Orientation: NE (44°) | Capacity: 37,755 | https://theshadium.com/stadium/redsox
+  - 1:05 PM shade: seating behind home plate — Loge Box (e.g., Sec. B125, B127, B128, B129); Pavilion club (Aura Club, Dell Technologies Club) (e.g., Sec. DTC1, DTC2, DTC3, DTC4); Grandstand (e.g., Sec. G7, G8, G9, G10) (29% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side & seating behind home plate (54% mostly shaded) | 7:05 PM shade: Loge Box (e.g., Sec. B127, B128, B129, B130); Pavilion club (Aura Club, Dell Technologies Club) (e.g., Sec. DTC1, DTC2, DTC3, DTC4); Field Box (e.g., Sec. F39, F40, F41, F42) (91% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Loge Box, Grandstand, Aura Pavilion Box | Verified deep-dive: https://theshadium.com/blog/shaded-seats-fenway-park
 - Globe Life Field (Texas Rangers) — Arlington, TX | Retractable roof | Orientation: NE (46°) | Capacity: 40,300 | https://theshadium.com/stadium/rangers
+  - 1:05 PM shade: Roof closed shades all seats; when open — seating behind home plate — Concourse & dugout clubs (CS201–CS243, DCLUB) (e.g., Sec. DCLUB3, DCLUB1); 200 level mezzanine & club (201–244) (e.g., Sec. 216) (9% of rated sections average mostly shaded) | Confidence: High–Medium
+  - 4:05 PM shade: third base side & seating behind home plate (49% mostly shaded) | 7:05 PM shade: 300 level upper concourse (301–326) (e.g., Sec. 305, 307, 312, 302); 200 level mezzanine & club (201–244) (e.g., Sec. 211, 225, 206, 216); Main concourse infield & lines (101–128) (e.g., Sec. 108, 111, 117, 112) (99% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Main concourse infield & lines (101–128), 200 level mezzanine & club (201–244), Concourse & dugout clubs (CS201–CS243, DCLUB) (roof open; all seats when closed)
 - Great American Ball Park (Cincinnati Reds) — Cincinnati, OH | Open air | Orientation: ESE (122°) | Capacity: 42,319 | https://theshadium.com/stadium/reds
+  - 1:05 PM shade: first base side — Club (301–307) (e.g., Sec. 307BOX, 306BOX, 301, 303); Club (306–307) (e.g., Sec. 306, 307); View level, home and first-base side (520–537) (e.g., Sec. 537, 531, 532, 534) (12% of rated sections average mostly shaded) | Confidence: High–Medium
+  - 4:05 PM shade: seating behind home plate & first base side (52% mostly shaded) | 7:05 PM shade: 200 level (220–228) (e.g., Sec. 220, 221, 222, 223); Diamond Seats (1–5, 22–25) (e.g., Sec. 4, 5, 22, 23); Field level behind home (122–126) (e.g., Sec. 122, 123, 124, 125) (86% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level behind home (122–126), Left field (101–106), Club (301–307)
 - Kauffman Stadium (Kansas City Royals) — Kansas City, MO | Open air | Orientation: NE (47°) | Capacity: 37,903 | https://theshadium.com/stadium/royals
+  - 1:05 PM shade: seating behind home plate — Loge (301–325) (e.g., Sec. 303, 304, 305, 306); Plaza (214–241) (e.g., Sec. 231, 232, 230, 234); Plaza corners (209–213, 242–246) (e.g., Sec. 242, 243, 245, 246) (32% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: seating behind home plate & third base side (56% mostly shaded) | 7:05 PM shade: Upper deck (400s, rows AA–ZZ) (e.g., Sec. 403R, 405R, 409R, 402R); Field level (100s) (e.g., Sec. CROWN1, CROWN2, CROWN3, CROWN4); Outfield seats (101–106, 150–152, 201–203) (e.g., Sec. 104, 105, 106, 201) (84% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Plaza (214–241), Plaza corners (209–213, 242–246), Loge (301–325)
 - loanDepot park (Miami Marlins) — Miami, FL | Retractable roof | Orientation: SE (129°) | Capacity: 37,446 | https://theshadium.com/stadium/marlins
+  - 1:05 PM shade: Roof closed shades all seats; when open — first base side — 300 level (302–327) (e.g., Sec. SEC310, SEC309, SEC308, SEC307); Field level (1–41) (e.g., Sec. SEC11, SEC12, SEC10, SEC9); Home Run Porch (134–141) (e.g., Sec. SEC141, SEC140, SEC139) (52% of rated sections average mostly shaded) | Confidence: High–Medium
+  - 4:05 PM shade: seating behind home plate (67% mostly shaded) | 7:05 PM shade: 200 level (201–228, FS202A–204B) (e.g., Sec. FS202B, FS203A, FS204B, FS202A); Field boxes (FL) (e.g., Sec. FL1, FL2, FL3, FL4); Field level (1–41) (e.g., Sec. SEC1, SEC2, SEC3, SEC6) (100% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Full bowl when closed; check map when open
 - Nationals Park (Washington Nationals) — Washington, DC | Open air | Orientation: NNE (29°) | Capacity: 41,313 | https://theshadium.com/stadium/nationals
+  - 1:05 PM shade: seating behind home plate — Upper Gallery (400s) (e.g., Sec. 409, 401, 402, 403); Right Field Terrace (222–236) (e.g., Sec. 222, 232, 234, 236); Mezzanine (201–205, 223–235) (e.g., Sec. 223, 225, 227, 229) (33% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side (44% mostly shaded) | 7:05 PM shade: Terra Club (A–E) (e.g., Sec. A, B, C, D); Diamond Club (119–126) (e.g., Sec. CB3A, CB3B, CB3C, DC119); Outfield (100–107) (e.g., Sec. 103, 104, 105, 106) (84% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level (100s), Right field (138–143), Mezzanine (201–205, 223–235)
 - Oracle Park (San Francisco Giants) — San Francisco, CA | Open air | Orientation: E (86°) | Capacity: 41,915 | https://theshadium.com/stadium/giants
+  - 1:05 PM shade: seating behind home plate & first base side — Club level (e.g., Sec. 204, 202, 203, 207); Lower level (100s) (e.g., Sec. 133) (18% of rated sections average mostly shaded) | Confidence: High–Medium
+  - 4:05 PM shade: seating behind home plate (67% mostly shaded) | 7:05 PM shade: Lower level (100s) (e.g., Sec. 113, 114, 115, 116); Club level (e.g., Sec. 202, 203, 204, 205); View level (300s) (e.g., Sec. 302, 304, 305, 307) (100% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Lower level (100s), Club level, View level (300s)
 - Oriole Park at Camden Yards (Baltimore Orioles) — Baltimore, MD | Open air | Orientation: NNE (31°) | Capacity: 45,971 | https://theshadium.com/stadium/orioles
+  - 1:05 PM shade: seating behind home plate — Terrace behind home (33–43) (e.g., Sec. C33, C35, C41, C43); Terrace (odd numbers) (e.g., Sec. 59, 55, 53, 49); Upper deck (300s) (e.g., Sec. 381, 336, 340, 334) (44% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side (65% mostly shaded) | 7:05 PM shade: Terrace (odd numbers) (e.g., Sec. 87, 59, 55, 53); Field level (even numbers) (e.g., Sec. 74, 50, 40, 42); Club level, outfield ends (204–210, 268–288) (e.g., Sec. 284, 280, 278, 276) (89% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Terrace (odd numbers), Terrace behind home (33–43), Club level (212–264)
 - Petco Park (San Diego Padres) — San Diego, CA | Open air | Orientation: N (0°) | Capacity: 40,209 | https://theshadium.com/stadium/padres
+  - 1:05 PM shade: third base side & seating behind home plate — Left Field Lower Box (126–134) (e.g., Sec. 126, 132); Lexus Club (A–L) (e.g., Sec. A, C, D, B); Terrace level (205–223) (e.g., Sec. 222, 212, 214, 216) (30% of rated sections average mostly shaded) | Confidence: High–Medium
+  - 4:05 PM shade: third base side (43% mostly shaded) | 7:05 PM shade: Field VIP (101–106) (e.g., Sec. 106, 104, 101, 102); Field level (100s) (e.g., Sec. 108, 110, 112, 114); Left Field Lower Box (126–134) (e.g., Sec. 126, 128, 130, 132) (99% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Lexus Club (A–L), Field level (100s), Terrace Infield (206–210)
 - PNC Park (Pittsburgh Pirates) — Pittsburgh, PA | Open air | Orientation: ESE (116°) | Capacity: 38,362 | https://theshadium.com/stadium/pirates
+  - 1:05 PM shade: first base side — Grandstand (300s) (e.g., Sec. 301, 307, 302, 310); Grandstand behind home (313–319) (e.g., Sec. 314, 316) (9% of rated sections average mostly shaded) | Confidence: High–Medium
+  - 4:05 PM shade: seating behind home plate (53% mostly shaded) | 7:05 PM shade: Field level (1–32) (e.g., Sec. 1, 2, 4, 5); Left-field corner (133–138) (e.g., Sec. 133); Grandstand behind home (313–319) (e.g., Sec. 317, 313, 314, 315) (83% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Infield and baseline boxes (101–132), Grandstand (300s), Grandstand behind home (313–319)
 - Progressive Field (Cleveland Guardians) — Cleveland, OH | Open air | Orientation: N (0°) | Capacity: 34,830 | https://theshadium.com/stadium/guardians
+  - 1:05 PM shade: seating behind home plate & third base side — Upper reserved (519–567) (e.g., Sec. 561, 559, 558, 557); Club (326–348) (e.g., Sec. CC4, CC3, CLNG4); Right field 300s (303–316) (e.g., Sec. 303, 304, 307, 309) (23% of rated sections average mostly shaded) | Confidence: High–Medium
+  - 4:05 PM shade: third base side (26% mostly shaded) | 7:05 PM shade: Lower level, third-base side (158–175) (e.g., Sec. 165, 164, 163, 162); Lower level behind home (149–157) (e.g., Sec. 157, 156); Upper boxes (403–478) (e.g., Sec. 478, 477, 476, 475) (42% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Lower level, first-base side (128–148), Lower level, third-base side (158–175), Left field (180–185)
 - Rate Field (Chicago White Sox) — Chicago, IL | Open air | Orientation: SE (129°) | Capacity: 40,615 | https://theshadium.com/stadium/whitesox
+  - 1:05 PM shade: first base side — Upper deck (506–558) (e.g., Sec. 506, 507, 514, 516); Club (311–357) (e.g., Sec. STADIUM-CLUB, LEINENKUGELS-CRAFT-LODGE, CIBC-SCOUT-CLUB, RATE-CLUB) (27% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: seating behind home plate & first base side (57% mostly shaded) | 7:05 PM shade: Lower box (108–156) (e.g., Sec. 109, 110, 111, 112); Club (311–357) (e.g., Sec. CIBC-SCOUT-CLUB, LEINENKUGELS-CRAFT-LODGE, RATE-CLUB, STADIUM-CLUB); Upper deck (506–558) (e.g., Sec. 507, 508, 509, 510) (97% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Lower box (108–156), Club (311–357), Upper deck (506–558)
 - Rogers Centre (Toronto Blue Jays) — Toronto, ON | Retractable roof | Orientation: NNW (345°) | Capacity: 49,282 | https://theshadium.com/stadium/bluejays
+  - 1:05 PM shade: Roof closed shades all seats; when open — third base side & seating behind home plate — 200 level club & mezzanine (210–240) (e.g., Sec. 230, 231, 232, 237) (28% of rated sections average mostly shaded) | Confidence: Medium
+  - 4:05 PM shade: third base side (36% mostly shaded) | 7:05 PM shade: 100 level infield & lines (108–145) (e.g., Sec. 135, 136, 137, 138); 200 level club & mezzanine (210–240) (e.g., Sec. 232, 233, 234, 235); 200 level outfield corners (204–207, 241–244) (e.g., Sec. 241, 242, 243, 244) (100% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: 100 level infield & lines (108–145), 200 level club & mezzanine (210–240), 200 level outfield corners (204–207, 241–244) (roof open; all seats when closed)
 - Sutter Health Park (Athletics) — West Sacramento, CA | Open air | Orientation: NE (47°) | Capacity: 14,014 | https://theshadium.com/stadium/athletics
+  - 1:05 PM shade: seating behind home plate — 0% mostly shaded; Partial shade in back/covered rows: Third-base side (117–123) (e.g., Sec. 119, 118); Club (201–206) (e.g., Sec. 201) | Confidence: Medium
+  - 4:05 PM shade: third base side & seating behind home plate (28% mostly shaded) | 7:05 PM shade: Behind home (108–116) (e.g., Sec. 114, 115, 116, 112); Third-base side (117–123) (e.g., Sec. 117, 118, 119, 120) (41% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Third-base side (117–123)
 - T-Mobile Park (Seattle Mariners) — Seattle, WA | Retractable roof | Orientation: NE (48°) | Capacity: 47,929 | https://theshadium.com/stadium/mariners
+  - 1:05 PM shade: Roof closed shades all seats; when open — seating behind home plate — Terrace club level (211–249) (e.g., Sec. 212, 213, 214, 215); View level (306–349) (e.g., Sec. 319, 320, 323, 325); Main level (102–151) (e.g., Sec. 128) (56% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: seating behind home plate & third base side (63% mostly shaded) | 7:05 PM shade: Main level (102–151) (e.g., Sec. 129, 131, 132, 133); Bleachers (180–195) (e.g., Sec. 180, 181, 185, 187); Terrace club level (211–249) (e.g., Sec. 226LG2, 227LG1, 227LG2, 233) (84% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Main level (102–151), Terrace club level (211–249), View level (306–349) (roof open; all seats when closed)
 - Target Field (Minnesota Twins) — Minneapolis, MN | Open air | Orientation: E (91°) | Capacity: 38,544 | https://theshadium.com/stadium/twins
+  - 1:05 PM shade: first base side & seating behind home plate — Terrace (201–228) (e.g., Sec. 202, 203, 204, 205); View level (301–327) (e.g., Sec. 302, 303, 304, 305); Delta SKY360 Club (A–D, K–V) (e.g., Sec. A, B, C, D) (39% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: seating behind home plate (71% mostly shaded) | 7:05 PM shade: Delta SKY360 Club (A–D, K–V) (e.g., Sec. A, B, C, D); Delta SKY360 Club (E) (e.g., Sec. E); Delta SKY360 Club (F–J) (e.g., Sec. F, G, H, J) (85% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Infield 100s (107–122), Delta SKY360 Club (A–D, K–V), Delta SKY360 Club (F–J)
 - Tropicana Field (Tampa Bay Rays) — St. Petersburg, FL | Fixed roof | Opaque covered bowl (all seats shaded) | Capacity: 25,000 | https://theshadium.com/stadium/rays
+  - Shade (1:05 / 4:05 / 7:05 PM): All seating sections shaded (100%, permanent fixed roof) | Confidence: High
 - Truist Park (Atlanta Braves) — Atlanta, GA | Open air | Orientation: SSE (159°) | Capacity: 41,084 | https://theshadium.com/stadium/braves
+  - 1:05 PM shade: first base side — Right-field corner (107–109) (e.g., Sec. 108); 400 level (Grandstand) (e.g., Sec. 426, 424, 423, 422); 300 level (Vista) (e.g., Sec. 314, 313, 312) (21% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: first base side (48% mostly shaded) | 7:05 PM shade: Field level (100s) (e.g., Sec. 122, 112, 110, 111); Chop House (156–160) (e.g., Sec. 157, 158, 159, 156); Field level (17–34) (e.g., Sec. 25, 24, 21, 20) (76% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level (100s), Executive seats (123–128), Left-field corner (144–145)
 - Wrigley Field (Chicago Cubs) — Chicago, IL | Open air | Orientation: NE (38°) | Capacity: 41,649 | https://theshadium.com/stadium/cubs
+  - 1:05 PM shade: seating behind home plate — Upper deck (400s) (e.g., Sec. 423R, 421R, 410L, 411L); Upper deck (300s) (e.g., Sec. 303L, 304L, 305L, 308L); Terrace (200s) (e.g., Sec. 213, 204, 206, 207) (46% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: third base side & seating behind home plate (46% mostly shaded) | 7:05 PM shade: Upper deck (400s) (e.g., Sec. 410L, 411L, 414L, 413L); Upper deck (300s) (e.g., Sec. 303L, 304L, 305L, 308L); Field level (100s) (e.g., Sec. 114, 107, 104, 103) (72% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level (100s), Terrace (200s), Upper deck (300s)
 - Yankee Stadium (New York Yankees) — New York, NY | Open air | Orientation: ENE (75°) | Capacity: 46,537 | https://theshadium.com/stadium/yankees
+  - 1:05 PM shade: seating behind home plate — Grandstand (400s) (e.g., Sec. 420B, 420C, 408, 409); Main level (200s) (e.g., Sec. 217, 214A, 216, 214B); Field level (100s) (e.g., Sec. 107) (32% of rated sections average mostly shaded) | Confidence: High
+  - 4:05 PM shade: seating behind home plate (73% mostly shaded) | 7:05 PM shade: Legends seats (e.g., Sec. 029W, 029, 028, 027B); Field level (100s) (e.g., Sec. 133, 130, 132, 127A); Main level (200s) (e.g., Sec. 234, 234W, 231, 229) (92% of rated sections average mostly shaded; full bowl shaded after sunset)
+  - Covered tiers: Field level (100s), Main level (200s), Grandstand (400s) | Verified deep-dive: https://theshadium.com/blog/complete-guide-shaded-seats-yankee-stadium
 
 ## National Football League (32 Team Guides across 30 Stadiums)
-Each NFL page provides early/late kickoff sideline shade guidance plus an interactive game-by-game kickoff lookup.
+Computed for early-season September NFL broadcast kickoffs in each venue’s true local timezone (Mountain/Pacific venues evaluate the 4:25 PM ET late window rather than 10–11 AM local). Translucent ETFE roofs, open sides, end-zone glass glare, canopy percentages, and unmeasured roofed axes are noted explicitly.
 
 - Acrisure Stadium (Pittsburgh Steelers) — Pittsburgh, PA | Open air | Orientation: NNW (335°) | Capacity: 68,400 | https://theshadium.com/stadium/acrisure-stadium
+  - Kickoff shade: 1:00 PM EDT: southwest sideline shaded first (northeast sideline in sun) | 4:25 PM EDT: southwest sideline shaded first (northeast sideline in sun)
 - Allegiant Stadium (Las Vegas Raiders) — Las Vegas, NV | Fixed translucent ETFE roof | Orientation: NNE (25°) | Sun/Glare: Its translucent ETFE roof blocks direct sunburn but admits bright diffused daylight; the north lanai glass doors can also add glare when open. | Capacity: 65,000 | https://theshadium.com/stadium/allegiant-stadium
+  - Kickoff shade: Translucent ETFE roof (not an opaque dome). Its translucent ETFE roof blocks direct sunburn but admits bright diffused daylight; the north lanai glass doors can also add glare when open.
 - AT&T Stadium (Dallas Cowboys) — Arlington, TX | Retractable roof | Orientation: ENE (65°) | Sun/Glare: The huge west-facing end-zone glass wall sends direct late-afternoon sun beams across the field and into east-end seats even when the roof is closed. | Capacity: 80,000 | https://theshadium.com/stadium/at-t-stadium
+  - Kickoff shade: Roof closed blocks overhead sun (end-zone glass glare still applies); when open — 12:00 PM CDT: southeast sideline shaded first (northwest sideline in sun) | 3:25 PM CDT: sun runs along field (southwest end zone shaded; northeast end zone faces sun) | 7:20 PM CDT early prime-time: northwest sideline shaded first (southeast sideline in sun)
 - Bank of America Stadium (Carolina Panthers) — Charlotte, NC | Open air | Orientation: SE (140°) | Capacity: 75,523 | https://theshadium.com/stadium/bank-of-america-stadium
+  - Kickoff shade: 1:00 PM EDT: southwest sideline shaded first (northeast sideline in sun) | 4:25 PM EDT: southwest sideline shaded first (northeast sideline in sun)
 - Caesars Superdome (New Orleans Saints) — New Orleans, LA | Fixed roof | Opaque covered bowl (all seats shaded) | Capacity: 73,208 | https://theshadium.com/stadium/caesars-superdome
+  - Kickoff shade: All seats shaded at every kickoff (permanent opaque fixed roof).
 - Empower Field at Mile High (Denver Broncos) — Denver, CO | Open air | Orientation: N (0°) | Capacity: 76,125 | https://theshadium.com/stadium/empower-field
+  - Kickoff shade: 2:25 PM MDT: west sideline shaded first (east sideline in sun) | 6:20 PM MDT early prime-time: west sideline shaded first (east sideline in sun)
 - EverBank Stadium (Jacksonville Jaguars) — Jacksonville, FL | Open air | Orientation: NNE (16°) | Capacity: 69,132 | https://theshadium.com/stadium/everbank-stadium
+  - Kickoff shade: 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
 - Ford Field (Detroit Lions) — Detroit, MI | Fixed roof | Opaque covered bowl (all seats shaded) | Capacity: 65,000 | https://theshadium.com/stadium/ford-field
+  - Kickoff shade: All seats shaded at every kickoff (permanent opaque fixed roof).
 - GEHA Field at Arrowhead Stadium (Kansas City Chiefs) — Kansas City, MO | Open air | Orientation: NW (317°) | Capacity: 76,416 | https://theshadium.com/stadium/geha-field-arrowhead
+  - Kickoff shade: 12:00 PM CDT: southwest sideline shaded first (northeast sideline in sun) | 3:25 PM CDT: southwest sideline shaded first (northeast sideline in sun) | 7:20 PM CDT early prime-time: southwest sideline shaded first (northeast sideline in sun)
 - Gillette Stadium (New England Patriots) — Foxborough, MA | Open air | Orientation: NNW (342°) | Capacity: 65,878 | https://theshadium.com/stadium/gillette-stadium
+  - Kickoff shade: 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
 - Hard Rock Stadium (Miami Dolphins) — Miami Gardens, FL | Open air (~92% permanent canopy) | Orientation: WNW (301°) | Capacity: 65,326 | https://theshadium.com/stadium/hard-rock-stadium
+  - Kickoff shade: ~92% permanent canopy; 1:00 PM EDT: southwest sideline shaded first (northeast sideline in sun) | 4:25 PM EDT: southwest sideline shaded first (northeast sideline in sun)
 - Highmark Stadium (Buffalo Bills) — Orchard Park, NY | Open air (~65% permanent canopy) | Orientation: SSE (168°) | Capacity: 60,108 | https://theshadium.com/stadium/highmark-stadium
+  - Kickoff shade: ~65% permanent canopy; 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
 - Huntington Bank Field (Cleveland Browns) — Cleveland, OH | Open air | Orientation: SW (236°) | Capacity: 67,431 | https://theshadium.com/stadium/huntington-bank-field
+  - Kickoff shade: 1:00 PM EDT: southeast sideline shaded first (northwest sideline in sun) | 4:25 PM EDT: northwest sideline shaded first (southeast sideline in sun)
 - Lambeau Field (Green Bay Packers) — Green Bay, WI | Open air | Orientation: N (0°) | Capacity: 81,441 | https://theshadium.com/stadium/lambeau-field
+  - Kickoff shade: 12:00 PM CDT: west sideline shaded first (east sideline in sun) | 3:25 PM CDT: west sideline shaded first (east sideline in sun)
 - Levi's Stadium (San Francisco 49ers) — Santa Clara, CA | Open air | Orientation: NNW (332°) | Capacity: 68,500 | https://theshadium.com/stadium/levis-stadium
+  - Kickoff shade: 1:25 PM PDT: southwest sideline shaded first (northeast sideline in sun) | 5:20 PM PDT early prime-time: southwest sideline shaded first (northeast sideline in sun)
 - Lincoln Financial Field (Philadelphia Eagles) — Philadelphia, PA | Open air | Orientation: N (351°) | Capacity: 69,596 | https://theshadium.com/stadium/lincoln-financial-field
+  - Kickoff shade: 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
 - Lucas Oil Stadium (Indianapolis Colts) — Indianapolis, IN | Retractable roof | Orientation: Unmeasured (pending aerial verification; roof closed in aerial imagery) | Capacity: 67,000 | https://theshadium.com/stadium/lucas-oil-stadium
+  - Kickoff shade: Retractable roof (all seats shaded when closed); open-roof sideline shade withheld pending aerial field-axis verification.
 - Lumen Field (Seattle Seahawks) — Seattle, WA | Open air (~70% permanent canopy) | Orientation: N (0°) | Capacity: 69,000 | https://theshadium.com/stadium/lumen-field
+  - Kickoff shade: ~70% permanent canopy; 1:25 PM PDT: west sideline shaded first (east sideline in sun) | 5:20 PM PDT early prime-time: west sideline shaded first (east sideline in sun)
 - M&T Bank Stadium (Baltimore Ravens) — Baltimore, MD | Open air | Orientation: ESE (110°) | Capacity: 71,008 | https://theshadium.com/stadium/m-t-bank-stadium
+  - Kickoff shade: 1:00 PM EDT: south sideline shaded first (north sideline in sun) | 4:25 PM EDT: south sideline shaded first (north sideline in sun)
 - Mercedes-Benz Stadium (Atlanta Falcons) — Atlanta, GA | Retractable roof | Orientation: E (80°) | Capacity: 71,000 | https://theshadium.com/stadium/mercedes-benz-stadium
+  - Kickoff shade: Roof closed shades all seats; when open — 1:00 PM EDT: south sideline shaded first (north sideline in sun) | 4:25 PM EDT: sun runs along field (west end zone shaded; east end zone faces sun)
 - MetLife Stadium (New York Jets) — East Rutherford, NJ | Open air | Orientation: NNW (346°) | Capacity: 82,500 | https://theshadium.com/stadium/metlife-stadium-jets
+  - Kickoff shade: 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
 - MetLife Stadium (New York Giants) — East Rutherford, NJ | Open air | Orientation: NNW (346°) | Capacity: 82,500 | https://theshadium.com/stadium/metlife-stadium-giants
+  - Kickoff shade: 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
 - Nissan Stadium (Tennessee Titans) — Nashville, TN | Open air | Orientation: NNW (336°) | Capacity: 69,143 | https://theshadium.com/stadium/nissan-stadium
+  - Kickoff shade: 12:00 PM CDT: southwest sideline shaded first (northeast sideline in sun) | 3:25 PM CDT: southwest sideline shaded first (northeast sideline in sun)
 - Northwest Stadium (Washington Commanders) — Landover, MD | Open air | Orientation: ESE (119°) | Capacity: 67,617 | https://theshadium.com/stadium/northwest-stadium
+  - Kickoff shade: 1:00 PM EDT: southwest sideline shaded first (northeast sideline in sun) | 4:25 PM EDT: southwest sideline shaded first (northeast sideline in sun)
 - NRG Stadium (Houston Texans) — Houston, TX | Retractable roof | Orientation: N (0°) | Capacity: 72,220 | https://theshadium.com/stadium/nrg-stadium
+  - Kickoff shade: Roof closed shades all seats; when open — 12:00 PM CDT: sun runs along field (south end zone shaded; north end zone faces sun) | 3:25 PM CDT: west sideline shaded first (east sideline in sun) | 7:20 PM CDT early prime-time: west sideline shaded first (east sideline in sun)
 - Paycor Stadium (Cincinnati Bengals) — Cincinnati, OH | Open air | Orientation: NW (321°) | Capacity: 65,515 | https://theshadium.com/stadium/paycor-stadium
+  - Kickoff shade: 1:00 PM EDT: southwest sideline shaded first (northeast sideline in sun) | 4:25 PM EDT: southwest sideline shaded first (northeast sideline in sun)
 - Raymond James Stadium (Tampa Bay Buccaneers) — Tampa, FL | Open air | Orientation: N (0°) | Capacity: 69,218 | https://theshadium.com/stadium/raymond-james-stadium
+  - Kickoff shade: 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
 - SoFi Stadium (Los Angeles Chargers) — Los Angeles, CA | Fixed translucent ETFE canopy (open sides) | Orientation: NNW (335°) | Sun/Glare: Its translucent ETFE canopy filters overhead sun but lets bright glare through, and the open sides admit direct low afternoon sunlight into lower bowls and end zones. | Capacity: 70,240 | https://theshadium.com/stadium/sofi-stadium-chargers
+  - Kickoff shade: Translucent ETFE canopy with open sides (not an opaque dome). Its translucent ETFE canopy filters overhead sun but lets bright glare through, and the open sides admit direct low afternoon sunlight into lower bowls and end zones.
 - SoFi Stadium (Los Angeles Rams) — Los Angeles, CA | Fixed translucent ETFE canopy (open sides) | Orientation: NNW (335°) | Sun/Glare: Its translucent ETFE canopy filters overhead sun but lets bright glare through, and the open sides admit direct low afternoon sunlight into lower bowls and end zones. | Capacity: 70,240 | https://theshadium.com/stadium/sofi-stadium-rams
+  - Kickoff shade: Translucent ETFE canopy with open sides (not an opaque dome). Its translucent ETFE canopy filters overhead sun but lets bright glare through, and the open sides admit direct low afternoon sunlight into lower bowls and end zones.
 - Soldier Field (Chicago Bears) — Chicago, IL | Open air | Orientation: N (356°) | Capacity: 61,500 | https://theshadium.com/stadium/soldier-field
+  - Kickoff shade: 12:00 PM CDT: west sideline shaded first (east sideline in sun) | 3:25 PM CDT: west sideline shaded first (east sideline in sun)
 - State Farm Stadium (Arizona Cardinals) — Glendale, AZ | Retractable roof | Orientation: NNW (328°) | Capacity: 63,400 | https://theshadium.com/stadium/state-farm-stadium
+  - Kickoff shade: Roof closed shades all seats; when open — 1:25 PM MST: southwest sideline shaded first (northeast sideline in sun) | 5:20 PM MST early prime-time: southwest sideline shaded first (northeast sideline in sun)
 - U.S. Bank Stadium (Minnesota Vikings) — Minneapolis, MN | Fixed translucent ETFE roof | Orientation: ESE (116°) | Sun/Glare: About 60% of its pitched roof (the entire south half) is transparent ETFE and its west-northwest Legacy Gate is glass, so direct afternoon sunlight floods the field and north stands. | Capacity: 66,655 | https://theshadium.com/stadium/us-bank-stadium
+  - Kickoff shade: Translucent ETFE roof (not an opaque dome). About 60% of its pitched roof (the entire south half) is transparent ETFE and its west-northwest Legacy Gate is glass, so direct afternoon sunlight floods the field and north stands.
 
 ## Minor League Baseball (120 Parks)
-Each MiLB page provides day-game orientation shade guidance plus an interactive game-by-game first-pitch lookup.
+Computed for representative 1:05 PM local Sunday day games across the 2026 season (April–September). Six newly opened/relocated parks pending aerial orientation survey are explicitly marked unmeasured.
 
 - ABC Supply Stadium (Beloit Sky Carp [A+]) — Beloit, WI | Open air | Orientation: NE (42°) | Capacity: 3,850 | https://theshadium.com/stadium/beloit-sky-carp
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - AdventHealth Stadium (Rome Emperors [A+]) — Rome, GA | Open air | Orientation: NNE (19°) | Capacity: 5,105 | https://theshadium.com/stadium/rome-braves
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Arthur W. Perdue Stadium (Delmarva Shorebirds [A]) — Salisbury, MD | Open air | Orientation: E (90°) | Capacity: 5,200 | https://theshadium.com/stadium/delmarva-shorebirds
+  - Day-game shade: 1:05 PM day games — seating behind home plate & first base side shade earliest.
 - Arvest Ballpark (Northwest Arkansas Naturals [AA]) — Springdale, AR | Open air | Orientation: ENE (57°) | Capacity: 7,305 | https://theshadium.com/stadium/northwest-arkansas-naturals
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Atrium Health Ballpark (Kannapolis Cannon Ballers [A]) — Kannapolis, NC | Open air | Orientation: NE (42°) | Capacity: 4,930 | https://theshadium.com/stadium/kannapolis-cannon-ballers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - AutoZone Park (Memphis Redbirds [AAA]) — Memphis, TN | Open air | Orientation: ENE (68°) | Capacity: 10,000 | https://theshadium.com/stadium/memphis-redbirds
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Avista Stadium (Spokane Indians [A+]) — Spokane Valley, WA | Open air | Orientation: SE (136°) | Capacity: 6,803 | https://theshadium.com/stadium/spokane-indians
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Bank of the James Stadium (Lynchburg Hillcats [A]) — Lynchburg, VA | Open air | Orientation: N (8°) | Capacity: 4,291 | https://theshadium.com/stadium/lynchburg-hillcats
+  - Day-game shade: 1:05 PM day games — seating behind home plate & third base side shade earliest.
 - Banner Island Ballpark (Stockton Ports [A]) — Stockton, CA | Open air | Orientation: ESE (121°) | Capacity: 5,200 | https://theshadium.com/stadium/stockton-ports
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - BayCare Ballpark (Clearwater Threshers [A]) — Clearwater, FL | Open air | Orientation: NE (45°) | Capacity: 8,500 | https://theshadium.com/stadium/clearwater-threshers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Blue Wahoos Stadium (Pensacola Blue Wahoos [AA]) — Pensacola, FL | Open air | Orientation: SE (124°) | Capacity: 5,038 | https://theshadium.com/stadium/pensacola-blue-wahoos
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Bowling Green Ballpark (Bowling Green Hot Rods [A+]) — Bowling Green, KY | Open air | Orientation: NE (50°) | Capacity: 4,559 | https://theshadium.com/stadium/bowling-green-hot-rods
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Canal Park (Akron RubberDucks [AA]) — Akron, OH | Open air | Orientation: N (354°) | Capacity: 7,630 | https://theshadium.com/stadium/akron-rubberducks
+  - Day-game shade: 1:05 PM day games — seating behind home plate & third base side shade earliest.
 - Carilion Clinic Field at Salem Memorial Ballpark (Salem RidgeYaks [A]) — Salem, VA | Open air | Orientation: SSE (158°) | Capacity: 6,300 | https://theshadium.com/stadium/salem-red-sox
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - CarMax Park (Richmond Flying Squirrels [AA]) — Richmond, VA | Open air | Orientation: Unmeasured (pending aerial verification) | Capacity: 12,134 | https://theshadium.com/stadium/richmond-flying-squirrels
+  - Day-game shade: Orientation unmeasured (pending aerial verification) — covered rows under roof or press-box overhang offer the most reliable shade.
 - Cheney Stadium (Tacoma Rainiers [AAA]) — Tacoma, WA | Open air | Orientation: NNE (31°) | Capacity: 6,500 | https://theshadium.com/stadium/tacoma-rainiers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Chickasaw Bricktown Ballpark (Oklahoma City Comets [AAA]) — Oklahoma City, OK | Open air | Orientation: NE (54°) | Capacity: 13,066 | https://theshadium.com/stadium/oklahoma-city-dodgers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - CHS Field (St. Paul Saints [AAA]) — St. Paul, MN | Open air | Orientation: ESE (102°) | Capacity: 7,210 | https://theshadium.com/stadium/st-paul-saints
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Chukchansi Park (Fresno Grizzlies [A]) — Fresno, CA | Open air | Orientation: E (100°) | Capacity: 10,650 | https://theshadium.com/stadium/fresno-grizzlies
+  - Day-game shade: 1:05 PM day games — first base side & seating behind home plate shade earliest.
 - Classic Auto Group Park (Lake County Captains [A+]) — Eastlake, OH | Open air | Orientation: NE (45°) | Capacity: 7,273 | https://theshadium.com/stadium/lake-county-captains
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Clover Park (St. Lucie Mets [A]) — Port St. Lucie, FL | Open air | Orientation: NNE (17°) | Capacity: 7,000 | https://theshadium.com/stadium/st-lucie-mets
+  - Day-game shade: 1:05 PM day games — seating behind home plate & third base side shade earliest.
 - Coca-Cola Park (Lehigh Valley IronPigs [AAA]) — Allentown, PA | Open air | Orientation: NE (50°) | Capacity: 10,100 | https://theshadium.com/stadium/lehigh-valley-ironpigs
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Constellation Field (Sugar Land Space Cowboys [AAA]) — Sugar Land, TX | Open air | Orientation: SE (126°) | Capacity: 7,500 | https://theshadium.com/stadium/sugar-land-space-cowboys
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Coolray Field (Gwinnett Stripers [AAA]) — Lawrenceville, GA | Open air | Orientation: ESE (118°) | Capacity: 10,427 | https://theshadium.com/stadium/gwinnett-stripers
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Covenant Health Park (Knoxville Smokies [AA]) — Knoxville, TN | Open air | Orientation: SE (142°) | Capacity: 7,000 | https://theshadium.com/stadium/knoxville-smokies
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Daniel S. Frawley Stadium (Wilmington Blue Rocks [A+]) — Wilmington, DE | Open air | Orientation: NNE (13°) | Capacity: 6,532 | https://theshadium.com/stadium/wilmington-blue-rocks
+  - Day-game shade: 1:05 PM day games — seating behind home plate & third base side shade earliest.
 - Day Air Ballpark (Dayton Dragons [A+]) — Dayton, OH | Open air | Orientation: E (79°) | Capacity: 8,200 | https://theshadium.com/stadium/dayton-dragons
+  - Day-game shade: 1:05 PM day games — first base side & seating behind home plate shade earliest.
 - Dell Diamond (Round Rock Express [AAA]) — Round Rock, TX | Open air | Orientation: NE (43°) | Capacity: 11,631 | https://theshadium.com/stadium/round-rock-express
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Delta Dental Park at Hadlock Field (Portland Sea Dogs [AA]) — Portland, ME | Open air | Orientation: NNE (14°) | Capacity: 7,368 | https://theshadium.com/stadium/portland-sea-dogs
+  - Day-game shade: 1:05 PM day games — seating behind home plate & third base side shade earliest.
 - Delta Dental Stadium (New Hampshire Fisher Cats [AA]) — Manchester, NH | Open air | Orientation: NE (38°) | Capacity: 7,500 | https://theshadium.com/stadium/new-hampshire-fisher-cats
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Dickey-Stephens Park (Arkansas Travelers [AA]) — North Little Rock, AR | Open air | Orientation: SE (146°) | Capacity: 7,200 | https://theshadium.com/stadium/arkansas-travelers
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Dow Diamond (Great Lakes Loons [A+]) — Midland, MI | Open air | Orientation: E (91°) | Capacity: 5,200 | https://theshadium.com/stadium/great-lakes-loons
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Dozer Park (Peoria Chiefs [A+]) — Peoria, IL | Open air | Orientation: NE (50°) | Capacity: 7,000 | https://theshadium.com/stadium/peoria-chiefs
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Dunkin' Park (Hartford Yard Goats [AA]) — Hartford, CT | Open air | Orientation: ESE (103°) | Capacity: 6,121 | https://theshadium.com/stadium/hartford-yard-goats
+  - Day-game shade: 1:05 PM day games — first base side & seating behind home plate shade earliest.
 - Durham Bulls Athletic Park (Durham Bulls [AAA]) — Durham, NC | Open air | Orientation: ENE (73°) | Capacity: 10,000 | https://theshadium.com/stadium/durham-bulls
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Equity Bank Park (Wichita Wind Surge [AA]) — Wichita, KS | Open air | Orientation: NE (43°) | Capacity: 10,025 | https://theshadium.com/stadium/wichita-wind-surge
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Erlanger Park (Chattanooga Lookouts [AA]) — Chattanooga, TN | Open air | Orientation: Unmeasured (pending aerial verification) | Capacity: 6,340 | https://theshadium.com/stadium/chattanooga-lookouts
+  - Day-game shade: Orientation unmeasured (pending aerial verification) — covered rows under roof or press-box overhang offer the most reliable shade.
 - Excite Ballpark (San Jose Giants [A]) — San Jose, CA | Open air | Orientation: SSW (196°) | Capacity: 4,200 | https://theshadium.com/stadium/san-jose-giants
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Fifth Third Field (Toledo Mud Hens [AAA]) — Toledo, OH | Open air | Orientation: E (86°) | Capacity: 10,300 | https://theshadium.com/stadium/toledo-mud-hens
+  - Day-game shade: 1:05 PM day games — first base side & seating behind home plate shade earliest.
 - Fifth Third Park (Hub City Spartanburgers [A+]) — Spartanburg, SC | Open air | Orientation: Unmeasured (pending aerial verification) | Capacity: 5,000 | https://theshadium.com/stadium/hub-city-spartanburgers
+  - Day-game shade: Orientation unmeasured (pending aerial verification) — covered rows under roof or press-box overhang offer the most reliable shade.
 - First Horizon Park (Nashville Sounds [AAA]) — Nashville, TN | Open air | Orientation: SSE (150°) | Capacity: 10,000 | https://theshadium.com/stadium/nashville-sounds
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - First National Bank Field (Greensboro Grasshoppers [A+]) — Greensboro, NC | Open air | Orientation: NE (53°) | Capacity: 7,499 | https://theshadium.com/stadium/greensboro-grasshoppers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - FirstEnergy Stadium (Reading Fightin Phils [AA]) — Reading, PA | Open air | Orientation: NE (39°) | Capacity: 9,000 | https://theshadium.com/stadium/reading-fightin-phils
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Fluor Field at the West End (Greenville Drive [A+]) — Greenville, SC | Open air | Orientation: NNE (27°) | Capacity: 5,700 | https://theshadium.com/stadium/greenville-drive
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - FNB Field (Harrisburg Senators [AA]) — Harrisburg, PA | Open air | Orientation: S (175°) | Capacity: 6,187 | https://theshadium.com/stadium/harrisburg-senators
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Four Winds Field (South Bend Cubs [A+]) — South Bend, IN | Open air | Orientation: NE (44°) | Capacity: 5,000 | https://theshadium.com/stadium/south-bend-cubs
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Funko Field (Everett AquaSox [A+]) — Everett, WA | Open air | Orientation: ENE (64°) | Capacity: 3,682 | https://theshadium.com/stadium/everett-aquasox
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - George M. Steinbrenner Field (Tampa Tarpons [A]) — Tampa, FL | Open air | Orientation: ENE (62°) | Capacity: 11,026 | https://theshadium.com/stadium/tampa-tarpons
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Gesa Stadium (Tri-City Dust Devils [A+]) — Pasco, WA | Open air | Orientation: S (181°) | Capacity: 3,654 | https://theshadium.com/stadium/tri-city-dust-devils
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Greater Nevada Field (Reno Aces [AAA]) — Reno, NV | Open air | Orientation: NNE (25°) | Capacity: 9,100 | https://theshadium.com/stadium/reno-aces
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Hammond Stadium (Fort Myers Mighty Mussels [A]) — Fort Myers, FL | Open air | Orientation: NNE (27°) | Capacity: 9,300 | https://theshadium.com/stadium/fort-myers-mighty-mussels
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Hammons Field (Springfield Cardinals [AA]) — Springfield, MO | Open air | Orientation: NE (46°) | Capacity: 7,986 | https://theshadium.com/stadium/springfield-cardinals
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Harbor Park (Norfolk Tides [AAA]) — Norfolk, VA | Open air | Orientation: SE (135°) | Capacity: 12,067 | https://theshadium.com/stadium/norfolk-tides
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Heritage Financial Park (Hudson Valley Renegades [A+]) — Wappingers Falls, NY | Open air | Orientation: E (84°) | Capacity: 4,494 | https://theshadium.com/stadium/hudson-valley-renegades
+  - Day-game shade: 1:05 PM day games — seating behind home plate & first base side shade earliest.
 - Hillsboro Hops Ballpark (Hillsboro Hops [A+]) — Hillsboro, OR | Open air | Orientation: Unmeasured (pending aerial verification) | Capacity: 4,500 | https://theshadium.com/stadium/hillsboro-hops
+  - Day-game shade: Orientation unmeasured (pending aerial verification) — covered rows under roof or press-box overhang offer the most reliable shade.
 - HODGETOWN (Amarillo Sod Poodles [AA]) — Amarillo, TX | Open air | Orientation: NE (54°) | Capacity: 6,631 | https://theshadium.com/stadium/amarillo-sod-poodles
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Huntington Park (Columbus Clippers [AAA]) — Columbus, OH | Open air | Orientation: SE (133°) | Capacity: 10,100 | https://theshadium.com/stadium/columbus-clippers
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Innovative Field (Rochester Red Wings [AAA]) — Rochester, NY | Open air | Orientation: ENE (68°) | Capacity: 10,840 | https://theshadium.com/stadium/rochester-red-wings
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Isotopes Park (Albuquerque Isotopes [AAA]) — Albuquerque, NM | Open air | Orientation: NE (45°) | Capacity: 13,279 | https://theshadium.com/stadium/albuquerque-isotopes
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Jackie Robinson Ballpark (Daytona Tortugas [A]) — Daytona Beach, FL | Open air | Orientation: N (352°) | Capacity: 4,200 | https://theshadium.com/stadium/daytona-tortugas
+  - Day-game shade: 1:05 PM day games — third base side shades earliest.
 - Jackson Field (Lansing Lugnuts [A+]) — Lansing, MI | Open air | Orientation: N (1°) | Capacity: 11,000 | https://theshadium.com/stadium/lansing-lugnuts
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Joseph P. Riley Jr. Park (Charleston RiverDogs [A]) — Charleston, SC | Open air | Orientation: SSW (193°) | Capacity: 7,000 | https://theshadium.com/stadium/charleston-riverdogs
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Keesler Federal Park (Biloxi Shuckers [AA]) — Biloxi, MS | Open air | Orientation: SE (135°) | Capacity: 6,000 | https://theshadium.com/stadium/biloxi-shuckers
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - L.P. Frans Stadium (Hickory Crawdads [A]) — Hickory, NC | Open air | Orientation: NE (35°) | Capacity: 5,062 | https://theshadium.com/stadium/hickory-crawdads
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Lake Elsinore Diamond (Lake Elsinore Storm [A]) — Lake Elsinore, CA | Open air | Orientation: ENE (62°) | Capacity: 7,866 | https://theshadium.com/stadium/lake-elsinore-storm
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Las Vegas Ballpark (Las Vegas Aviators [AAA]) — Las Vegas, NV | Open air | Orientation: NE (43°) | Capacity: 8,196 | https://theshadium.com/stadium/las-vegas-aviators
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - LECOM Park (Bradenton Marauders [A]) — Bradenton, FL | Open air | Orientation: NE (44°) | Capacity: 8,500 | https://theshadium.com/stadium/bradenton-marauders
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Leidos Field at Ripken Stadium (Aberdeen IronBirds [A+]) — Aberdeen, MD | Open air | Orientation: ESE (102°) | Capacity: 6,300 | https://theshadium.com/stadium/aberdeen-ironbirds
+  - Day-game shade: 1:05 PM day games — first base side & seating behind home plate shade earliest.
 - LMCU Ballpark (West Michigan Whitecaps [A+]) — Comstock Park, MI | Open air | Orientation: NNE (17°) | Capacity: 9,281 | https://theshadium.com/stadium/west-michigan-whitecaps
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - LoanMart Field (Rancho Cucamonga Quakes [A]) — Rancho Cucamonga, CA | Open air | Orientation: NE (45°) | Capacity: 6,615 | https://theshadium.com/stadium/rancho-cucamonga-quakes
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Louisville Slugger Field (Louisville Bats [AAA]) — Louisville, KY | Open air | Orientation: NNE (15°) | Capacity: 13,131 | https://theshadium.com/stadium/louisville-bats
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Maimonides Park (Brooklyn Cyclones [A+]) — Brooklyn, NY | Open air | Orientation: SE (127°) | Capacity: 7,000 | https://theshadium.com/stadium/brooklyn-cyclones
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - McCormick Field (Asheville Tourists [A+]) — Asheville, NC | Open air | Orientation: SE (143°) | Capacity: 4,000 | https://theshadium.com/stadium/asheville-tourists
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Mirabito Stadium (Binghamton Rumble Ponies [AA]) — Binghamton, NY | Open air | Orientation: NNE (32°) | Capacity: 6,012 | https://theshadium.com/stadium/binghamton-rumble-ponies
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Modern Woodmen Park (Quad Cities River Bandits [A+]) — Davenport, IA | Open air | Orientation: SE (133°) | Capacity: 7,140 | https://theshadium.com/stadium/quad-cities-river-bandits
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Momentum Bank Ballpark (Midland RockHounds [AA]) — Midland, TX | Open air | Orientation: ESE (120°) | Capacity: 6,669 | https://theshadium.com/stadium/midland-rockhounds
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - NBT Bank Stadium (Syracuse Mets [AAA]) — Syracuse, NY | Open air | Orientation: N (1°) | Capacity: 10,815 | https://theshadium.com/stadium/syracuse-mets
+  - Day-game shade: 1:05 PM day games — seating behind home plate & third base side shade earliest.
 - Nelson W. Wolff Municipal Stadium (San Antonio Missions [AA]) — San Antonio, TX | Open air | Orientation: SE (134°) | Capacity: 9,200 | https://theshadium.com/stadium/san-antonio-missions
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Neuroscience Group Field at Fox Cities Stadium (Wisconsin Timber Rattlers [A+]) — Grand Chute, WI | Open air | Orientation: NE (47°) | Capacity: 5,900 | https://theshadium.com/stadium/wisconsin-timber-rattlers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - ONEOK Field (Tulsa Drillers [AA]) — Tulsa, OK | Open air | Orientation: SSE (158°) | Capacity: 7,833 | https://theshadium.com/stadium/tulsa-drillers
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - ONT Field (Ontario Tower Buzzers [A]) — Ontario, CA | Open air | Orientation: Unmeasured (pending aerial verification) | Capacity: 4,000 | https://theshadium.com/stadium/modesto-nuts
+  - Day-game shade: Orientation unmeasured (pending aerial verification) — covered rows under roof or press-box overhang offer the most reliable shade.
 - Parkview Field (Fort Wayne TinCaps [A+]) — Fort Wayne, IN | Open air | Orientation: NE (35°) | Capacity: 8,100 | https://theshadium.com/stadium/fort-wayne-tincaps
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Pelicans Ballpark (Myrtle Beach Pelicans [A]) — Myrtle Beach, SC | Open air | Orientation: SSE (154°) | Capacity: 6,599 | https://theshadium.com/stadium/myrtle-beach-pelicans
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Peoples Natural Gas Field (Altoona Curve [AA]) — Altoona, PA | Open air | Orientation: S (172°) | Capacity: 7,210 | https://theshadium.com/stadium/altoona-curve
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - PK Park (Eugene Emeralds [A+]) — Eugene, OR | Open air | Orientation: SE (131°) | Capacity: 4,000 | https://theshadium.com/stadium/eugene-emeralds
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - PNC Field (Scranton/Wilkes-Barre RailRiders [AAA]) — Moosic, PA | Open air | Orientation: NE (44°) | Capacity: 10,000 | https://theshadium.com/stadium/scranton-railriders
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Polar Park (Worcester Red Sox [AAA]) — Worcester, MA | Open air | Orientation: NE (49°) | Capacity: 9,508 | https://theshadium.com/stadium/worcester-red-sox
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Prince George's Stadium (Chesapeake Baysox [AA]) — Bowie, MD | Open air | Orientation: NNE (25°) | Capacity: 10,000 | https://theshadium.com/stadium/bowie-baysox
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Principal Park (Iowa Cubs [AAA]) — Des Moines, IA | Open air | Orientation: NE (36°) | Capacity: 11,500 | https://theshadium.com/stadium/iowa-cubs
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Publix Field at Joker Marchant Stadium (Lakeland Flying Tigers [A]) — Lakeland, FL | Open air | Orientation: NE (38°) | Capacity: 8,500 | https://theshadium.com/stadium/lakeland-flying-tigers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Regions Field (Birmingham Barons [AA]) — Birmingham, AL | Open air | Orientation: ESE (104°) | Capacity: 8,500 | https://theshadium.com/stadium/birmingham-barons
+  - Day-game shade: 1:05 PM day games — seating behind home plate & first base side shade earliest.
 - Riders Field (Frisco RoughRiders [AA]) — Frisco, TX | Open air | Orientation: NE (46°) | Capacity: 10,316 | https://theshadium.com/stadium/frisco-roughriders
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Riverwalk Stadium (Montgomery Biscuits [AA]) — Montgomery, AL | Open air | Orientation: NNE (14°) | Capacity: 7,000 | https://theshadium.com/stadium/montgomery-biscuits
+  - Day-game shade: 1:05 PM day games — third base side & seating behind home plate shade earliest.
 - Roger Dean Chevrolet Stadium (Jupiter Hammerheads [A]) — Jupiter, FL | Open air | Orientation: ENE (59°) | Capacity: 6,871 | https://theshadium.com/stadium/jupiter-hammerheads
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Roger Dean Chevrolet Stadium (Palm Beach Cardinals [A]) — Jupiter, FL | Open air | Orientation: ENE (59°) | Capacity: 6,871 | https://theshadium.com/stadium/palm-beach-cardinals
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Rogers Field at Nat Bailey Stadium (Vancouver Canadians [A+]) — Vancouver, BC | Open air | Orientation: SSW (213°) | Capacity: 6,413 | https://theshadium.com/stadium/vancouver-canadians
+  - Day-game shade: 1:05 PM day games — sun sits behind the outfield (covered rows under roof or press-box overhang shade best).
 - Sahlen Field (Buffalo Bisons [AAA]) — Buffalo, NY | Open air | Orientation: SSE (157°) | Capacity: 16,600 | https://theshadium.com/stadium/buffalo-bisons
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - San Manuel Stadium (Inland Empire 66ers [A]) — San Bernardino, CA | Open air | Orientation: NE (45°) | Capacity: 8,000 | https://theshadium.com/stadium/inland-empire-66ers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Segra Park (Columbia Fireflies [A]) — Columbia, SC | Open air | Orientation: ESE (118°) | Capacity: 9,077 | https://theshadium.com/stadium/columbia-fireflies
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Segra Stadium (Fayetteville Woodpeckers [A]) — Fayetteville, NC | Open air | Orientation: NE (43°) | Capacity: 5,200 | https://theshadium.com/stadium/fayetteville-woodpeckers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - ShoreTown Ballpark (Jersey Shore BlueClaws [A+]) — Lakewood, NJ | Open air | Orientation: ENE (58°) | Capacity: 6,588 | https://theshadium.com/stadium/jersey-shore-blueclaws
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Southwest University Park (El Paso Chihuahuas [AAA]) — El Paso, TX | Open air | Orientation: NE (34°) | Capacity: 9,500 | https://theshadium.com/stadium/el-paso-chihuahuas
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - SRP Park (Augusta GreenJackets [A]) — North Augusta, SC | Open air | Orientation: SE (140°) | Capacity: 4,782 | https://theshadium.com/stadium/augusta-greenjackets
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Sutter Health Park (Sacramento River Cats [AAA]) — West Sacramento, CA | Open air | Orientation: NE (47°) | Capacity: 14,014 | https://theshadium.com/stadium/sacramento-river-cats
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Synovus Park (Columbus Clingstones [AA]) — Columbus, GA | Open air | Orientation: E (88°) | Capacity: 5,000 | https://theshadium.com/stadium/columbus-clingstones
+  - Day-game shade: 1:05 PM day games — first base side & seating behind home plate shade earliest.
 - TD Ballpark (Dunedin Blue Jays [A]) — Dunedin, FL | Open air | Orientation: SE (139°) | Capacity: 8,500 | https://theshadium.com/stadium/dunedin-blue-jays
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - TD Bank Ballpark (Somerset Patriots [AA]) — Bridgewater, NJ | Open air | Orientation: SE (125°) | Capacity: 6,100 | https://theshadium.com/stadium/somerset-patriots
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - The Ballpark at America First Square (Salt Lake Bees [AAA]) — South Jordan, UT | Open air | Orientation: E (99°) | Capacity: 15,411 | https://theshadium.com/stadium/salt-lake-bees
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Toyota Field (Rocket City Trash Pandas [AA]) — Madison, AL | Open air | Orientation: ESE (121°) | Capacity: 7,500 | https://theshadium.com/stadium/rocket-city-trash-pandas
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Truist Field (Charlotte Knights [AAA]) — Charlotte, NC | Open air | Orientation: E (82°) | Capacity: 10,200 | https://theshadium.com/stadium/charlotte-knights
+  - Day-game shade: 1:05 PM day games — seating behind home plate & first base side shade earliest.
 - Truist Stadium (Winston-Salem Dash [A+]) — Winston-Salem, NC | Open air | Orientation: ENE (59°) | Capacity: 5,500 | https://theshadium.com/stadium/winston-salem-dash
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - UPMC Park (Erie SeaWolves [AA]) — Erie, PA | Open air | Orientation: NNE (17°) | Capacity: 6,000 | https://theshadium.com/stadium/erie-seawolves
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Valley Strong Ballpark (Visalia Rawhide [A]) — Visalia, CA | Open air | Orientation: SE (142°) | Capacity: 2,468 | https://theshadium.com/stadium/visalia-rawhide
+  - Day-game shade: 1:05 PM day games — first base side shades earliest.
 - Veterans Memorial Stadium (Cedar Rapids Kernels [A+]) — Cedar Rapids, IA | Open air | Orientation: NE (44°) | Capacity: 5,300 | https://theshadium.com/stadium/cedar-rapids-kernels
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Victory Field (Indianapolis Indians [AAA]) — Indianapolis, IN | Open air | Orientation: NE (55°) | Capacity: 14,230 | https://theshadium.com/stadium/indianapolis-indians
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Virginia Credit Union Stadium (Fredericksburg Nationals [A]) — Fredericksburg, VA | Open air | Orientation: ENE (67°) | Capacity: 5,000 | https://theshadium.com/stadium/fredericksburg-nationals
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - VyStar Ballpark (Jacksonville Jumbo Shrimp [AAA]) — Jacksonville, FL | Open air | Orientation: ENE (68°) | Capacity: 11,000 | https://theshadium.com/stadium/jacksonville-jumbo-shrimp
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Werner Park (Omaha Storm Chasers [AAA]) — Papillion, NE | Open air | Orientation: NE (47°) | Capacity: 9,023 | https://theshadium.com/stadium/omaha-storm-chasers
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Whataburger Field (Corpus Christi Hooks [AA]) — Corpus Christi, TX | Open air | Orientation: NE (44°) | Capacity: 7,014 | https://theshadium.com/stadium/corpus-christi-hooks
+  - Day-game shade: 1:05 PM day games — seating behind home plate shades earliest.
 - Wilson Ballpark (Wilson Warbirds [A]) — Wilson, NC | Open air | Orientation: Unmeasured (pending aerial verification) | Capacity: 6,500 | https://theshadium.com/stadium/carolina-mudcats
+  - Day-game shade: Orientation unmeasured (pending aerial verification) — covered rows under roof or press-box overhang offer the most reliable shade.

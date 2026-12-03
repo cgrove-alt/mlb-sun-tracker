@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   ogDescription: 'CCPA opt-out request form for California residents.',
   path: '/do-not-sell',
   robots: {
-    index: true,
+    index: false,
     follow: true,
   },
 });

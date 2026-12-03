@@ -1,0 +1,1801 @@
+{
+  "schemaVersion": "1.0",
+  "name": "All 30 MLB Ballparks Shade & Orientation Summary Dataset",
+  "description": "NREL Solar Position Algorithm (SPA), USGS 3DEP lidar stand profiles, and NAIP GIS-measured compass orientations for all 30 Major League Baseball ballparks across representative mid-July (July 15) 1:05 PM, 4:05 PM, and 7:05 PM local start times.",
+  "publisher": "The Shadium",
+  "publisherUrl": "https://theshadium.com",
+  "verifiedDate": "2026-12-01",
+  "referenceDate": "2026-07-15",
+  "referenceDateLabel": "mid-July (July 15)",
+  "methodologyUrl": "https://theshadium.com/how-it-works",
+  "comparisonGuideUrl": "https://theshadium.com/guide/best-shaded-seats-mlb",
+  "termsUrl": "https://theshadium.com/terms",
+  "totalParks": 30,
+  "parks": [
+    {
+      "id": "brewers",
+      "name": "American Family Field",
+      "team": "Milwaukee Brewers",
+      "city": "Milwaukee",
+      "state": "WI",
+      "country": "US",
+      "timezone": "America/Chicago",
+      "latitude": 43.028,
+      "longitude": -87.9712,
+      "capacity": 41900,
+      "roof": "retractable",
+      "orientationDeg": 130,
+      "orientationCompass": "SE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Right-field bleachers (101–104) (roof open; all seats when closed)",
+      "dayShadeSides": [
+        "first base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate",
+        "first base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 59,
+          "totalRated": 143,
+          "shadedPct": 41,
+          "confidence": "High",
+          "shadedSummary": "Terrace (407–442) (e.g., Sec. 419, 418, 417, 416); Club level (306–345) (e.g., Sec. 324, 323, 322, 321); Field level (106–131) (e.g., Sec. 108, 106, 111, 110) (41% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field level (106–131) (e.g., Sec. 120, 121, 122, 123); Loge level (201–236) (e.g., Sec. 222, 223, 224, 225)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 94,
+          "totalRated": 143,
+          "shadedPct": 66,
+          "confidence": "High",
+          "shadedSummary": "Field level (106–131) (e.g., Sec. 107, 106, 116, 115); Loge level (201–236) (e.g., Sec. 217, 216, 219, 215); Right-field bleachers (101–104) (e.g., Sec. 104) (66% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Terrace (407–442) (e.g., Sec. 441, 442); Club level (306–345) (e.g., Sec. NMLC)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 143,
+          "totalRated": 143,
+          "shadedPct": 100,
+          "confidence": "High",
+          "shadedSummary": "Field level (106–131) (e.g., Sec. 107, 106, 117, 116); Loge level (201–236) (e.g., Sec. 217, 218, 216, 219); Right-field bleachers (101–104) (e.g., Sec. 104, 103, 102, 101) (100% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "American Family Field has a retractable roof — when closed every seat is shaded, and when open for summer day games the first base side generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Terrace (407–442) (e.g., Sec. 419, 418, 417, 416); Club level (306–345) (e.g., Sec. 324, 323, 322, 321); Field level (106–131) (e.g., Sec. 108, 106, 111, 110) (41% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Milwaukee Brewers home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/brewers",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "angels",
+      "name": "Angel Stadium",
+      "team": "Los Angeles Angels",
+      "city": "Anaheim",
+      "state": "CA",
+      "country": "US",
+      "timezone": "America/Los_Angeles",
+      "latitude": 33.8003,
+      "longitude": -117.8827,
+      "capacity": 45517,
+      "roof": "open",
+      "orientationDeg": 44,
+      "orientationCompass": "NE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Field level (100s), Terrace level (200s), Club level (300s)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side",
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 97,
+          "totalRated": 208,
+          "shadedPct": 47,
+          "confidence": "High",
+          "shadedSummary": "View level (500s) (e.g., Sec. 503, 524, 508, 509); Terrace level (200s) (e.g., Sec. 213, 212, 211, 210); Club level (300s) (e.g., Sec. 331, LGNDS1, LGNDS3, LGNDS4) (47% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field level (100s) (e.g., Sec. 123, 125, 124, 133); 400 level (e.g., Sec. 435, 425, 428, 424)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 121,
+          "totalRated": 208,
+          "shadedPct": 58,
+          "confidence": "High",
+          "shadedSummary": "View level (500s) (e.g., Sec. 503, 524, 508, 509); 400 level (e.g., Sec. 417, 416, 415, 406); Club level (300s) (e.g., Sec. 322, 321, 320, 319) (58% of rated sections average mostly shaded)",
+          "sunExposedSummary": "400 level (e.g., Sec. 436, 435, 434, 425); Right-field pavilion (241–249) (e.g., Sec. 241, 244, 246, 247)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 208,
+          "totalRated": 208,
+          "shadedPct": 100,
+          "confidence": "High",
+          "shadedSummary": "View level (500s) (e.g., Sec. 503, 508, 509, 510); Field level (100s) (e.g., Sec. 113, 103, 102, 101); 400 level (e.g., Sec. 417, 416, 415, 406) (100% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Angel Stadium faces NE (44° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include View level (500s) (e.g., Sec. 503, 524, 508, 509); Terrace level (200s) (e.g., Sec. 213, 212, 211, 210); Club level (300s) (e.g., Sec. 331, LGNDS1, LGNDS3, LGNDS4) (47% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Los Angeles Angels home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/angels",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "cardinals",
+      "name": "Busch Stadium",
+      "team": "St. Louis Cardinals",
+      "city": "St. Louis",
+      "state": "MO",
+      "country": "US",
+      "timezone": "America/Chicago",
+      "latitude": 38.6226,
+      "longitude": -90.1928,
+      "capacity": 44494,
+      "roof": "open",
+      "orientationDeg": 62,
+      "orientationCompass": "ENE",
+      "orientationPrecisionDeg": 1.5,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Loge (228–240, 261–272), Club level (241–260), Pavilion, left field (361–372)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate",
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 63,
+          "totalRated": 222,
+          "shadedPct": 28,
+          "confidence": "High",
+          "shadedSummary": "Terrace (441–454) (e.g., Sec. 441, 442, 445, 446); Club level (241–260) (e.g., Sec. 242, 244, 245, 246); Loge (228–240, 261–272) (e.g., Sec. 240, 263, 261) (28% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field boxes (lettered rows) (e.g., Sec. 703D, 132D, 135D, 136D); Cardinals Club (1–8) (e.g., Sec. 1, 2, 3, 4)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 122,
+          "totalRated": 222,
+          "shadedPct": 55,
+          "confidence": "High",
+          "shadedSummary": "Club level (241–260) (e.g., Sec. CH1, CH2, CH3, CH4); Terrace (441–454) (e.g., Sec. 703B, 446, 447, 448); Field level (100s) (e.g., Sec. 170) (55% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Cardinals Club (1–8) (e.g., Sec. 1, 2, 3); Outfield bleachers (101–111, 189–197) (e.g., Sec. 101, 103, 105, 107)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 197,
+          "totalRated": 222,
+          "shadedPct": 89,
+          "confidence": "High",
+          "shadedSummary": "Club level (241–260) (e.g., Sec. CH1, CH2, CH3, CH4); Field boxes (lettered rows) (e.g., Sec. 703D, 155D, 156D, 157D); Terrace (441–454) (e.g., Sec. 703B, 448, 449, 450) (89% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Busch Stadium faces ENE (62° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Terrace (441–454) (e.g., Sec. 441, 442, 445, 446); Club level (241–260) (e.g., Sec. 242, 244, 245, 246); Loge (228–240, 261–272) (e.g., Sec. 240, 263, 261) (28% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific St. Louis Cardinals home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-11",
+      "canonicalUrl": "https://theshadium.com/stadium/cardinals",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "diamondbacks",
+      "name": "Chase Field",
+      "team": "Arizona Diamondbacks",
+      "city": "Phoenix",
+      "state": "AZ",
+      "country": "US",
+      "timezone": "America/Phoenix",
+      "latitude": 33.4455,
+      "longitude": -112.0667,
+      "capacity": 48686,
+      "roof": "retractable",
+      "orientationDeg": 0,
+      "orientationCompass": "N",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Full bowl when closed; check map when open",
+      "dayShadeSides": [
+        "third base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 59,
+          "totalRated": 123,
+          "shadedPct": 48,
+          "confidence": "High",
+          "shadedSummary": "Lower bowl (101–144) (e.g., Sec. 139, 122, 123, 124); Club and suite level (200–223, 210A–I) (e.g., Sec. 221, 210F, 210G, 210H); Upper deck (300–332) (e.g., Sec. 320, 316, 317, 321) (48% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Lower bowl (101–144) (e.g., Sec. 117, 112, 113, 115); Field boxes (A–S) (e.g., Sec. G, C, A, D)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 69,
+          "totalRated": 123,
+          "shadedPct": 56,
+          "confidence": "High",
+          "shadedSummary": "Lower bowl (101–144) (e.g., Sec. 139, 123, 126, 141); Club and suite level (200–223, 210A–I) (e.g., Sec. 221, 210G, 210H, 210I); Upper deck (300–332) (e.g., Sec. 320, 321, 322, 326) (56% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Upper deck (300–332) (e.g., Sec. 309, 310)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 123,
+          "totalRated": 123,
+          "shadedPct": 100,
+          "confidence": "High",
+          "shadedSummary": "Lower bowl (101–144) (e.g., Sec. 109, 144, 117, 139); Field boxes (A–S) (e.g., Sec. G, C, A, D); Club and suite level (200–223, 210A–I) (e.g., Sec. 221, 210F, 210G, 210H) (100% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Chase Field has a retractable roof — when closed every seat is shaded, and when open for summer day games the third base side generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Lower bowl (101–144) (e.g., Sec. 139, 122, 123, 124); Club and suite level (200–223, 210A–I) (e.g., Sec. 221, 210F, 210G, 210H); Upper deck (300–332) (e.g., Sec. 320, 316, 317, 321) (48% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Arizona Diamondbacks home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/diamondbacks",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "mets",
+      "name": "Citi Field",
+      "team": "New York Mets",
+      "city": "New York",
+      "state": "NY",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 40.7571,
+      "longitude": -73.8458,
+      "capacity": 41922,
+      "roof": "open",
+      "orientationDeg": 14,
+      "orientationCompass": "NNE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Field level (100s), Left-field seats (134–139), Excelsior level (300s)",
+      "dayShadeSides": [
+        "seating behind home plate",
+        "third base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 53,
+          "totalRated": 232,
+          "shadedPct": 23,
+          "confidence": "High",
+          "shadedSummary": "Excelsior level (300s) (e.g., Sec. 314, 312, 325, 324); Sterling level (200s) (e.g., Sec. 222, 225) (23% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field boxes (e.g., Sec. 1, 11, A, 3); Right-field seats (140–143) (e.g., Sec. 140, 141, 142, 143)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 121,
+          "totalRated": 232,
+          "shadedPct": 52,
+          "confidence": "High",
+          "shadedSummary": "Sterling level (200s) (e.g., Sec. 239, 238, 237, 236); Excelsior level (300s) (e.g., Sec. 333, 332, 331, 330); 400 level (e.g., Sec. 426, 428, 427, 423) (52% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field boxes (e.g., Sec. 1, 11, A, 3); Right-field seats (140–143) (e.g., Sec. 140, 141, 142)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 201,
+          "totalRated": 232,
+          "shadedPct": 87,
+          "confidence": "High",
+          "shadedSummary": "Field level (100s) (e.g., Sec. 121, 119, 120, 122); Field boxes (e.g., Sec. E, 6A, 7, F); Left-field seats (134–139) (e.g., Sec. 134, 135, 136, 137) (87% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Citi Field faces NNE (14° from home plate to center field), so for summer day games the seating behind home plate and third base side generally shade earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Excelsior level (300s) (e.g., Sec. 314, 312, 325, 324); Sterling level (200s) (e.g., Sec. 222, 225) (23% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific New York Mets home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/mets",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "phillies",
+      "name": "Citizens Bank Park",
+      "team": "Philadelphia Phillies",
+      "city": "Philadelphia",
+      "state": "PA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 39.9061,
+      "longitude": -75.1665,
+      "capacity": 42792,
+      "roof": "open",
+      "orientationDeg": 9,
+      "orientationCompass": "N",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Field level behind home (119–128), Field level (100s), Right-field seats (101–107)",
+      "dayShadeSides": [
+        "seating behind home plate",
+        "third base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 47,
+          "totalRated": 160,
+          "shadedPct": 29,
+          "confidence": "High",
+          "shadedSummary": "200 level and Hall of Fame Club (e.g., Sec. 231, 230, 232, 225); Field level behind home (119–128) (e.g., Sec. 121); Terrace Deck (400s) (e.g., Sec. 422, 421, 420, 419) (29% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Dugout boxes (e.g., Sec. DUGD, DUGG, DUGE, DUGC); Diamond Club (A–G) (e.g., Sec. G, F, E, C)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 55,
+          "totalRated": 160,
+          "shadedPct": 34,
+          "confidence": "High",
+          "shadedSummary": "Terrace Deck (400s) (e.g., Sec. 432, 431, 428, 427); 200 level and Hall of Fame Club (e.g., Sec. 235, 231, 230, 234); 300 level (312–333) (e.g., Sec. 328, 326, 325, 323) (34% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Dugout boxes (e.g., Sec. DUGD, DUGG, DUGE, DUGC); Diamond Club (A–G) (e.g., Sec. G, F, E, C)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 115,
+          "totalRated": 160,
+          "shadedPct": 72,
+          "confidence": "High",
+          "shadedSummary": "Field level (100s) (e.g., Sec. 132, 129, 130, 131); Diamond Club (A–G) (e.g., Sec. B, A, G, F); Terrace Deck (400s) (e.g., Sec. 432, 431, 428, 427) (72% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Citizens Bank Park faces N (9° from home plate to center field), so for summer day games the seating behind home plate and third base side generally shade earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include 200 level and Hall of Fame Club (e.g., Sec. 231, 230, 232, 225); Field level behind home (119–128) (e.g., Sec. 121); Terrace Deck (400s) (e.g., Sec. 422, 421, 420, 419) (29% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Philadelphia Phillies home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/phillies",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "tigers",
+      "name": "Comerica Park",
+      "team": "Detroit Tigers",
+      "city": "Detroit",
+      "state": "MI",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 42.339,
+      "longitude": -83.0485,
+      "capacity": 41083,
+      "roof": "open",
+      "orientationDeg": 151,
+      "orientationCompass": "SSE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "Medium",
+      "coveredTiers": "Lower bowl, first-base side (116–124), Lower bowl, third-base side (131–139), Right-field bleachers (101–106)",
+      "dayShadeSides": [
+        "first base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "first base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 12,
+          "totalRated": 146,
+          "shadedPct": 8,
+          "confidence": "Medium",
+          "shadedSummary": "Tiger Den (TD120–TD135) (e.g., Sec. TD121, TD123, TD124, TD120); Terraces (116–117, 136–141) (e.g., Sec. 116A, 116B, 116C, 117A) (8% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Lower bowl behind home (125–130) (e.g., Sec. 130, L130, L129, L128); Upper deck (321–345) (e.g., Sec. 344, 333, 332, 336)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 46,
+          "totalRated": 146,
+          "shadedPct": 32,
+          "confidence": "High",
+          "shadedSummary": "Tiger Den (TD120–TD135) (e.g., Sec. TD121, TD123, TD124, TD120); Terraces (116–117, 136–141) (e.g., Sec. 116A, 116B, 116C, 117A) (32% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Lower bowl behind home (125–130) (e.g., Sec. 130, L130); Upper deck (321–345) (e.g., Sec. 344, 333, 336, 337)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 100,
+          "totalRated": 146,
+          "shadedPct": 68,
+          "confidence": "High",
+          "shadedSummary": "Lower bowl behind home (125–130) (e.g., Sec. L128, L125, L126, L127); Lower bowl, first-base side (116–124) (e.g., Sec. 122, 121, 123, 118); Tiger Den (TD120–TD135) (e.g., Sec. TD121, TD123, TD124, TD125A) (68% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Comerica Park faces SSE (151° from home plate to center field), so for summer day games the first base side generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Tiger Den (TD120–TD135) (e.g., Sec. TD121, TD123, TD124, TD120); Terraces (116–117, 136–141) (e.g., Sec. 116A, 116B, 116C, 117A) (8% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Detroit Tigers home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-13",
+      "canonicalUrl": "https://theshadium.com/stadium/tigers",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "rockies",
+      "name": "Coors Field",
+      "team": "Colorado Rockies",
+      "city": "Denver",
+      "state": "CO",
+      "country": "US",
+      "timezone": "America/Denver",
+      "latitude": 39.7559,
+      "longitude": -104.9942,
+      "capacity": 50144,
+      "roof": "open",
+      "orientationDeg": 5,
+      "orientationCompass": "N",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High–Medium",
+      "coveredTiers": "Field level (100s), Field level behind home (128–133), Club level (200s)",
+      "dayShadeSides": [
+        "seating behind home plate",
+        "third base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 25,
+          "totalRated": 135,
+          "shadedPct": 19,
+          "confidence": "High–Medium",
+          "shadedSummary": "Upper level (300s, behind the walkway) (e.g., Sec. U332, U344, U340, U336); Club level (200s) (e.g., Sec. PNC Press Club, 242, 241, 245); Upper level (300s, in front of the walkway) (e.g., Sec. L343) (19% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Right-field corner (110–114) (e.g., Sec. 112); Field level (100s) (e.g., Sec. 117, 116)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 40,
+          "totalRated": 135,
+          "shadedPct": 30,
+          "confidence": "High",
+          "shadedSummary": "Club level (200s) (e.g., Sec. 234, 235, 236, 238); Upper level (300s, in front of the walkway) (e.g., Sec. L346, L345, L344, L343); Upper level (300s, behind the walkway) (e.g., Sec. U344, U340, U336, U332) (30% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Right-field corner (110–114) (e.g., Sec. 112); Reserve Level Outfield (301–309) (e.g., Sec. 301, 302, 303, 304)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 103,
+          "totalRated": 135,
+          "shadedPct": 76,
+          "confidence": "High",
+          "shadedSummary": "Field level (100s) (e.g., Sec. 134, 135, 138, 142); Left-field stands (151–160) (e.g., Sec. 152, 153, 158, 156); Club level (200s) (e.g., Sec. 234, 235, 236, 238) (76% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Coors Field faces N (5° from home plate to center field), so for summer day games the seating behind home plate and third base side generally shade earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Upper level (300s, behind the walkway) (e.g., Sec. U332, U344, U340, U336); Club level (200s) (e.g., Sec. PNC Press Club, 242, 241, 245); Upper level (300s, in front of the walkway) (e.g., Sec. L343) (19% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Colorado Rockies home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/rockies",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "astros",
+      "name": "Daikin Park",
+      "team": "Houston Astros",
+      "city": "Houston",
+      "state": "TX",
+      "country": "US",
+      "timezone": "America/Chicago",
+      "latitude": 29.757,
+      "longitude": -95.3555,
+      "capacity": 41168,
+      "roof": "retractable",
+      "orientationDeg": 345,
+      "orientationCompass": "NNW",
+      "orientationPrecisionDeg": 2,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Field level (105–134), Right-field stands (150–156), Right-field terrace (250–255) (roof open; all seats when closed)",
+      "dayShadeSides": [
+        "third base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 69,
+          "totalRated": 147,
+          "shadedPct": 47,
+          "confidence": "High",
+          "shadedSummary": "Mezzanine (305–334) (e.g., Sec. 305, 306, 309, 310); Club level (205–236) (e.g., Sec. 207, 208, 209, 210); Upper deck (405–434) (e.g., Sec. 405, 406, 407, 408) (47% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Dugout boxes and Diamond Club (A–F, AA, 70–75) (e.g., Sec. AA, A, B, C); Field level (105–134) (e.g., Sec. 119, 120)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 59,
+          "totalRated": 147,
+          "shadedPct": 40,
+          "confidence": "High",
+          "shadedSummary": "Mezzanine (305–334) (e.g., Sec. 305, 306, 307, 309); Club level (205–236) (e.g., Sec. GALCLB, 205CLB, 205, 206); Field level (105–134) (e.g., Sec. 108, 107, 113, 114) (40% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Mezzanine (305–334) (e.g., Sec. 334, 333, 332, 331); Dugout boxes and Diamond Club (A–F, AA, 70–75) (e.g., Sec. 70, A)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 131,
+          "totalRated": 147,
+          "shadedPct": 89,
+          "confidence": "High",
+          "shadedSummary": "Dugout boxes and Diamond Club (A–F, AA, 70–75) (e.g., Sec. AA, B, C, D); Mezzanine (305–334) (e.g., Sec. 305, 306, 307, 309); Club level (205–236) (e.g., Sec. GALCLB, 205CLB, 205, 206) (89% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Daikin Park has a retractable roof — when closed every seat is shaded, and when open for summer day games the third base side generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Mezzanine (305–334) (e.g., Sec. 305, 306, 309, 310); Club level (205–236) (e.g., Sec. 207, 208, 209, 210); Upper deck (405–434) (e.g., Sec. 405, 406, 407, 408) (47% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Houston Astros home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/astros",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "dodgers",
+      "name": "Dodger Stadium",
+      "team": "Los Angeles Dodgers",
+      "city": "Los Angeles",
+      "state": "CA",
+      "country": "US",
+      "timezone": "America/Los_Angeles",
+      "latitude": 34.0739,
+      "longitude": -118.24,
+      "capacity": 56000,
+      "roof": "open",
+      "orientationDeg": 27,
+      "orientationCompass": "NNE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Field level, Loge level, Club level",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 75,
+          "totalRated": 259,
+          "shadedPct": 29,
+          "confidence": "High",
+          "shadedSummary": "Club level (e.g., Sec. 257CL, 255CL, 253CL, 251CL); Reserve (e.g., Sec. 14RS, 13RS, 25RS, 21RS); Loge level (e.g., Sec. 115LG, 117LG, 119LG, 103LG) (29% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Baseline Club (e.g., Sec. 31BL, 35BL, 41BL, 44BL); Pavilion (e.g., Sec. 304PR, 306PR, 308PR, 310PR)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 116,
+          "totalRated": 259,
+          "shadedPct": 45,
+          "confidence": "High",
+          "shadedSummary": "Loge level (e.g., Sec. 163LG, 109LG, 105LG, 103LG); Club level (e.g., Sec. 257CL, 255CL, 253CL, 251CL); Reserve (e.g., Sec. 25RS, 21RS, 17RS, 53RS) (45% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Dugout Club (e.g., Sec. 1DG); Lower Reserve (e.g., Sec. 48RS, 40RS, 36RS, 32RS)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 249,
+          "totalRated": 259,
+          "shadedPct": 96,
+          "confidence": "High",
+          "shadedSummary": "Baseline Club (e.g., Sec. 31BL, 35BL, 41BL, 33BL); Pavilion (e.g., Sec. 309PL, 307PL, 305PL, 303PL); Lower Reserve (e.g., Sec. 59RS, 51RS, 23RS, 27RS) (96% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Dodger Stadium faces NNE (27° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Club level (e.g., Sec. 257CL, 255CL, 253CL, 251CL); Reserve (e.g., Sec. 14RS, 13RS, 25RS, 21RS); Loge level (e.g., Sec. 115LG, 117LG, 119LG, 103LG) (29% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Los Angeles Dodgers home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/dodgers",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "redsox",
+      "name": "Fenway Park",
+      "team": "Boston Red Sox",
+      "city": "Boston",
+      "state": "MA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 42.3467,
+      "longitude": -71.0972,
+      "capacity": 37755,
+      "roof": "open",
+      "orientationDeg": 44,
+      "orientationCompass": "NE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Loge Box, Grandstand, Aura Pavilion Box",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side",
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 104,
+          "totalRated": 358,
+          "shadedPct": 29,
+          "confidence": "High",
+          "shadedSummary": "Loge Box (e.g., Sec. B125, B127, B128, B129); Pavilion club (Aura Club, Dell Technologies Club) (e.g., Sec. DTC1, DTC2, DTC3, DTC4); Grandstand (e.g., Sec. G7, G8, G9, G10) (29% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Right Field Box (e.g., Sec. B1, B2, B3, B4); Field Box (e.g., Sec. F9, F10, F11, F12)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 195,
+          "totalRated": 358,
+          "shadedPct": 54,
+          "confidence": "High",
+          "shadedSummary": "Loge Box (e.g., Sec. B125, B127, B128, B129); Pavilion club (Aura Club, Dell Technologies Club) (e.g., Sec. DTC1, DTC2, DTC3, DTC4); Field Box (e.g., Sec. F39, F40, F41, F42) (54% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Right Field Box (e.g., Sec. B1, B2, B3, B4); Field Box (e.g., Sec. F9, F10, F11, F12)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 326,
+          "totalRated": 358,
+          "shadedPct": 91,
+          "confidence": "High",
+          "shadedSummary": "Loge Box (e.g., Sec. B127, B128, B129, B130); Pavilion club (Aura Club, Dell Technologies Club) (e.g., Sec. DTC1, DTC2, DTC3, DTC4); Field Box (e.g., Sec. F39, F40, F41, F42) (91% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Fenway Park faces NE (44° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Loge Box (e.g., Sec. B125, B127, B128, B129); Pavilion club (Aura Club, Dell Technologies Club) (e.g., Sec. DTC1, DTC2, DTC3, DTC4); Grandstand (e.g., Sec. G7, G8, G9, G10) (29% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Boston Red Sox home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/redsox",
+      "deepDiveUrl": "https://theshadium.com/blog/shaded-seats-fenway-park"
+    },
+    {
+      "id": "rangers",
+      "name": "Globe Life Field",
+      "team": "Texas Rangers",
+      "city": "Arlington",
+      "state": "TX",
+      "country": "US",
+      "timezone": "America/Chicago",
+      "latitude": 32.7475,
+      "longitude": -97.0838,
+      "capacity": 40300,
+      "roof": "retractable",
+      "orientationDeg": 46,
+      "orientationCompass": "NE",
+      "orientationPrecisionDeg": 18,
+      "orientationConfidence": "estimated",
+      "profiled": true,
+      "confidence": "High–Medium",
+      "coveredTiers": "Main concourse infield & lines (101–128), 200 level mezzanine & club (201–244), Concourse & dugout clubs (CS201–CS243, DCLUB) (roof open; all seats when closed)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side",
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 13,
+          "totalRated": 147,
+          "shadedPct": 9,
+          "confidence": "High–Medium",
+          "shadedSummary": "Concourse & dugout clubs (CS201–CS243, DCLUB) (e.g., Sec. DCLUB3, DCLUB1); 200 level mezzanine & club (201–244) (e.g., Sec. 216) (9% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field boxes (1–33) (e.g., Sec. 29, 33, 32, 28); Main concourse outfield (129–142) (e.g., Sec. 139, 135, 138, 137)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 72,
+          "totalRated": 147,
+          "shadedPct": 49,
+          "confidence": "High",
+          "shadedSummary": "300 level upper concourse (301–326) (e.g., Sec. 312, 314, 315, 313); Concourse & dugout clubs (CS201–CS243, DCLUB) (e.g., Sec. DCLUB3, DCLUB1); 200 level mezzanine & club (201–244) (e.g., Sec. 216, 215, 217, 213) (49% of rated sections average mostly shaded)",
+          "sunExposedSummary": "300 level upper concourse (301–326) (e.g., Sec. 326, 325, 322, 323); Main concourse outfield (129–142) (e.g., Sec. 142, 141)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 145,
+          "totalRated": 147,
+          "shadedPct": 99,
+          "confidence": "High",
+          "shadedSummary": "300 level upper concourse (301–326) (e.g., Sec. 305, 307, 312, 302); 200 level mezzanine & club (201–244) (e.g., Sec. 211, 225, 206, 216); Main concourse infield & lines (101–128) (e.g., Sec. 108, 111, 117, 112) (99% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Globe Life Field has a retractable roof — when closed every seat is shaded, and when open for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Concourse & dugout clubs (CS201–CS243, DCLUB) (e.g., Sec. DCLUB3, DCLUB1); 200 level mezzanine & club (201–244) (e.g., Sec. 216) (9% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Texas Rangers home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-12-01",
+      "canonicalUrl": "https://theshadium.com/stadium/rangers",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "reds",
+      "name": "Great American Ball Park",
+      "team": "Cincinnati Reds",
+      "city": "Cincinnati",
+      "state": "OH",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 39.0979,
+      "longitude": -84.508,
+      "capacity": 42319,
+      "roof": "open",
+      "orientationDeg": 122,
+      "orientationCompass": "ESE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High–Medium",
+      "coveredTiers": "Field level behind home (122–126), Left field (101–106), Club (301–307)",
+      "dayShadeSides": [
+        "first base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate",
+        "first base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 16,
+          "totalRated": 137,
+          "shadedPct": 12,
+          "confidence": "High–Medium",
+          "shadedSummary": "Club (301–307) (e.g., Sec. 307BOX, 306BOX, 301, 303); Club (306–307) (e.g., Sec. 306, 307); View level, home and first-base side (520–537) (e.g., Sec. 537, 531, 532, 534) (12% of rated sections average mostly shaded)",
+          "sunExposedSummary": "200 level (220–228) (e.g., Sec. 220, 221); Field level, third-base side (107–112, 121) (e.g., Sec. 110, 108, 107, 121)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 71,
+          "totalRated": 137,
+          "shadedPct": 52,
+          "confidence": "High",
+          "shadedSummary": "Club (301–307) (e.g., Sec. 301, 302, 303, 304); Club (306–307) (e.g., Sec. 306, 307); View level, home and first-base side (520–537) (e.g., Sec. 526, 527, 528, 529) (52% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field level, third-base side (107–112, 121) (e.g., Sec. 110, 107); Field level, third-base side (113–120) (e.g., Sec. 115, 114)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 118,
+          "totalRated": 137,
+          "shadedPct": 86,
+          "confidence": "High",
+          "shadedSummary": "200 level (220–228) (e.g., Sec. 220, 221, 222, 223); Diamond Seats (1–5, 22–25) (e.g., Sec. 4, 5, 22, 23); Field level behind home (122–126) (e.g., Sec. 122, 123, 124, 125) (86% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Great American Ball Park faces ESE (122° from home plate to center field), so for summer day games the first base side generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Club (301–307) (e.g., Sec. 307BOX, 306BOX, 301, 303); Club (306–307) (e.g., Sec. 306, 307); View level, home and first-base side (520–537) (e.g., Sec. 537, 531, 532, 534) (12% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Cincinnati Reds home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/reds",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "royals",
+      "name": "Kauffman Stadium",
+      "team": "Kansas City Royals",
+      "city": "Kansas City",
+      "state": "MO",
+      "country": "US",
+      "timezone": "America/Chicago",
+      "latitude": 39.0517,
+      "longitude": -94.4803,
+      "capacity": 37903,
+      "roof": "open",
+      "orientationDeg": 47,
+      "orientationCompass": "NE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Plaza (214–241), Plaza corners (209–213, 242–246), Loge (301–325)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate",
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 59,
+          "totalRated": 182,
+          "shadedPct": 32,
+          "confidence": "High",
+          "shadedSummary": "Loge (301–325) (e.g., Sec. 303, 304, 305, 306); Plaza (214–241) (e.g., Sec. 231, 232, 230, 234); Plaza corners (209–213, 242–246) (e.g., Sec. 242, 243, 245, 246) (32% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Outfield seats (101–106, 150–152, 201–203) (e.g., Sec. 101, 102, 103, 104); Field level (100s) (e.g., Sec. 108, 129, 130, 131)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 102,
+          "totalRated": 182,
+          "shadedPct": 56,
+          "confidence": "High",
+          "shadedSummary": "Plaza ends (206–208, 247–252) (e.g., Sec. 207, 208, 206); Plaza corners (209–213, 242–246) (e.g., Sec. 209, 210, 211, 212); Plaza (214–241) (e.g., Sec. 214, 215, 216, 217) (56% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Outfield seats (101–106, 150–152, 201–203) (e.g., Sec. 101, 102, 103, 150); Field level (100s) (e.g., Sec. 130, 131, 132, 133)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 153,
+          "totalRated": 182,
+          "shadedPct": 84,
+          "confidence": "High",
+          "shadedSummary": "Upper deck (400s, rows AA–ZZ) (e.g., Sec. 403R, 405R, 409R, 402R); Field level (100s) (e.g., Sec. CROWN1, CROWN2, CROWN3, CROWN4); Outfield seats (101–106, 150–152, 201–203) (e.g., Sec. 104, 105, 106, 201) (84% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Kauffman Stadium faces NE (47° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Loge (301–325) (e.g., Sec. 303, 304, 305, 306); Plaza (214–241) (e.g., Sec. 231, 232, 230, 234); Plaza corners (209–213, 242–246) (e.g., Sec. 242, 243, 245, 246) (32% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Kansas City Royals home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/royals",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "marlins",
+      "name": "loanDepot park",
+      "team": "Miami Marlins",
+      "city": "Miami",
+      "state": "FL",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 25.7781,
+      "longitude": -80.2197,
+      "capacity": 37446,
+      "roof": "retractable",
+      "orientationDeg": 129,
+      "orientationCompass": "SE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High–Medium",
+      "coveredTiers": "Full bowl when closed; check map when open",
+      "dayShadeSides": [
+        "first base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 59,
+          "totalRated": 113,
+          "shadedPct": 52,
+          "confidence": "High–Medium",
+          "shadedSummary": "300 level (302–327) (e.g., Sec. SEC310, SEC309, SEC308, SEC307); Field level (1–41) (e.g., Sec. SEC11, SEC12, SEC10, SEC9); Home Run Porch (134–141) (e.g., Sec. SEC141, SEC140, SEC139) (52% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field boxes (FL) (e.g., Sec. FL7, FL8, FL9, FL10); Field level (1–41) (e.g., Sec. SEC17, SEC18, SEC19, SEC20)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 76,
+          "totalRated": 113,
+          "shadedPct": 67,
+          "confidence": "High",
+          "shadedSummary": "200 level (201–228, FS202A–204B) (e.g., Sec. FS202B, FS203A, FS204B, FS202A); Field boxes (FL) (e.g., Sec. FL1, FL2, FL3, FL4); Field level (1–41) (e.g., Sec. SEC1, SEC2, SEC3, SEC6) (67% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Few sections stay in direct sun all game"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 113,
+          "totalRated": 113,
+          "shadedPct": 100,
+          "confidence": "High",
+          "shadedSummary": "200 level (201–228, FS202A–204B) (e.g., Sec. FS202B, FS203A, FS204B, FS202A); Field boxes (FL) (e.g., Sec. FL1, FL2, FL3, FL4); Field level (1–41) (e.g., Sec. SEC1, SEC2, SEC3, SEC6) (100% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "loanDepot park has a retractable roof — when closed every seat is shaded, and when open for summer day games the first base side generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include 300 level (302–327) (e.g., Sec. SEC310, SEC309, SEC308, SEC307); Field level (1–41) (e.g., Sec. SEC11, SEC12, SEC10, SEC9); Home Run Porch (134–141) (e.g., Sec. SEC141, SEC140, SEC139) (52% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Miami Marlins home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/marlins",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "nationals",
+      "name": "Nationals Park",
+      "team": "Washington Nationals",
+      "city": "Washington",
+      "state": "DC",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 38.873,
+      "longitude": -77.0074,
+      "capacity": 41313,
+      "roof": "open",
+      "orientationDeg": 29,
+      "orientationCompass": "NNE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Field level (100s), Right field (138–143), Mezzanine (201–205, 223–235)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 49,
+          "totalRated": 147,
+          "shadedPct": 33,
+          "confidence": "High",
+          "shadedSummary": "Upper Gallery (400s) (e.g., Sec. 409, 401, 402, 403); Right Field Terrace (222–236) (e.g., Sec. 222, 232, 234, 236); Mezzanine (201–205, 223–235) (e.g., Sec. 223, 225, 227, 229) (33% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Terra Club (A–E) (e.g., Sec. C, D, E, A); Outfield (100–107) (e.g., Sec. 100K, 100L, 100M, 100N)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 65,
+          "totalRated": 147,
+          "shadedPct": 44,
+          "confidence": "High",
+          "shadedSummary": "Diamond Club (119–126) (e.g., Sec. CB3A, CB3B, CB3C, DC119); Gallery (300s) (e.g., Sec. 301, 302, 303, 304); Upper Gallery (400s) (e.g., Sec. 401, 402, 403, 404) (44% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Terra Club (A–E) (e.g., Sec. D, E); Outfield (100–107) (e.g., Sec. 101)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 124,
+          "totalRated": 147,
+          "shadedPct": 84,
+          "confidence": "High",
+          "shadedSummary": "Terra Club (A–E) (e.g., Sec. A, B, C, D); Diamond Club (119–126) (e.g., Sec. CB3A, CB3B, CB3C, DC119); Outfield (100–107) (e.g., Sec. 103, 104, 105, 106) (84% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Nationals Park faces NNE (29° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Upper Gallery (400s) (e.g., Sec. 409, 401, 402, 403); Right Field Terrace (222–236) (e.g., Sec. 222, 232, 234, 236); Mezzanine (201–205, 223–235) (e.g., Sec. 223, 225, 227, 229) (33% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Washington Nationals home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-11",
+      "canonicalUrl": "https://theshadium.com/stadium/nationals",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "giants",
+      "name": "Oracle Park",
+      "team": "San Francisco Giants",
+      "city": "San Francisco",
+      "state": "CA",
+      "country": "US",
+      "timezone": "America/Los_Angeles",
+      "latitude": 37.7786,
+      "longitude": -122.3893,
+      "capacity": 41915,
+      "roof": "open",
+      "orientationDeg": 86,
+      "orientationCompass": "E",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High–Medium",
+      "coveredTiers": "Lower level (100s), Club level, View level (300s)",
+      "dayShadeSides": [
+        "seating behind home plate",
+        "first base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 20,
+          "totalRated": 111,
+          "shadedPct": 18,
+          "confidence": "High–Medium",
+          "shadedSummary": "Club level (e.g., Sec. 204, 202, 203, 207); Lower level (100s) (e.g., Sec. 133) (18% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Lower level (100s) (e.g., Sec. 101); Bleachers (e.g., Sec. 136, 137, 138, 139)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 74,
+          "totalRated": 111,
+          "shadedPct": 67,
+          "confidence": "High",
+          "shadedSummary": "Lower level (100s) (e.g., Sec. 133); Club level (e.g., Sec. 202, 203, 204, 205); View level (300s) (e.g., Sec. 314, 313, 312, 317) (67% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Bleachers (e.g., Sec. 136, 137, 138, 139); Arcade (e.g., Sec. 145, 146, 147, 148)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 111,
+          "totalRated": 111,
+          "shadedPct": 100,
+          "confidence": "High",
+          "shadedSummary": "Lower level (100s) (e.g., Sec. 113, 114, 115, 116); Club level (e.g., Sec. 202, 203, 204, 205); View level (300s) (e.g., Sec. 302, 304, 305, 307) (100% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Oracle Park faces E (86° from home plate to center field), so for summer day games the seating behind home plate and first base side generally shade earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Club level (e.g., Sec. 204, 202, 203, 207); Lower level (100s) (e.g., Sec. 133) (18% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific San Francisco Giants home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/giants",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "orioles",
+      "name": "Oriole Park at Camden Yards",
+      "team": "Baltimore Orioles",
+      "city": "Baltimore",
+      "state": "MD",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 39.2838,
+      "longitude": -76.6218,
+      "capacity": 45971,
+      "roof": "open",
+      "orientationDeg": 31,
+      "orientationCompass": "NNE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Terrace (odd numbers), Terrace behind home (33–43), Club level (212–264)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 72,
+          "totalRated": 163,
+          "shadedPct": 44,
+          "confidence": "High",
+          "shadedSummary": "Terrace behind home (33–43) (e.g., Sec. C33, C35, C41, C43); Terrace (odd numbers) (e.g., Sec. 59, 55, 53, 49); Upper deck (300s) (e.g., Sec. 381, 336, 340, 334) (44% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Right-field bleachers (90–98) (e.g., Sec. 98, 96, 94, 92); Field level (even numbers) (e.g., Sec. 32, 10, 12, 24)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 106,
+          "totalRated": 163,
+          "shadedPct": 65,
+          "confidence": "High",
+          "shadedSummary": "Terrace (odd numbers) (e.g., Sec. 59, 55, 53, 49); Club level, outfield ends (204–210, 268–288) (e.g., Sec. 284, 280, 278, 276); Club level (212–264) (e.g., Sec. 252, 242, 244, 262) (65% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field level (even numbers) (e.g., Sec. 32, 10, 12, 24); Right-field corner (1–8) (e.g., Sec. 7, 5, 3, 1)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 145,
+          "totalRated": 163,
+          "shadedPct": 89,
+          "confidence": "High",
+          "shadedSummary": "Terrace (odd numbers) (e.g., Sec. 87, 59, 55, 53); Field level (even numbers) (e.g., Sec. 74, 50, 40, 42); Club level, outfield ends (204–210, 268–288) (e.g., Sec. 284, 280, 278, 276) (89% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Oriole Park at Camden Yards faces NNE (31° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Terrace behind home (33–43) (e.g., Sec. C33, C35, C41, C43); Terrace (odd numbers) (e.g., Sec. 59, 55, 53, 49); Upper deck (300s) (e.g., Sec. 381, 336, 340, 334) (44% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Baltimore Orioles home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-11",
+      "canonicalUrl": "https://theshadium.com/stadium/orioles",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "padres",
+      "name": "Petco Park",
+      "team": "San Diego Padres",
+      "city": "San Diego",
+      "state": "CA",
+      "country": "US",
+      "timezone": "America/Los_Angeles",
+      "latitude": 32.7076,
+      "longitude": -117.157,
+      "capacity": 40209,
+      "roof": "open",
+      "orientationDeg": 0,
+      "orientationCompass": "N",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High–Medium",
+      "coveredTiers": "Lexus Club (A–L), Field level (100s), Terrace Infield (206–210)",
+      "dayShadeSides": [
+        "third base side",
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 32,
+          "totalRated": 108,
+          "shadedPct": 30,
+          "confidence": "High–Medium",
+          "shadedSummary": "Left Field Lower Box (126–134) (e.g., Sec. 126, 132); Lexus Club (A–L) (e.g., Sec. A, C, D, B); Terrace level (205–223) (e.g., Sec. 222, 212, 214, 216) (30% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field VIP (101–106) (e.g., Sec. 104, 106, 101, 102); Field level (100s) (e.g., Sec. 125, 127)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 46,
+          "totalRated": 108,
+          "shadedPct": 43,
+          "confidence": "High",
+          "shadedSummary": "Left Field Lower Box (126–134) (e.g., Sec. 126, 132, 128, 134); Lexus Club (A–L) (e.g., Sec. B, C, D, A); Terrace VIP (201–204) (e.g., Sec. 204, 202) (43% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Terrace VIP (201–204) (e.g., Sec. 201, 203); Upper level (300s) (e.g., Sec. 313, 329, 309, 311)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 107,
+          "totalRated": 108,
+          "shadedPct": 99,
+          "confidence": "High",
+          "shadedSummary": "Field VIP (101–106) (e.g., Sec. 106, 104, 101, 102); Field level (100s) (e.g., Sec. 108, 110, 112, 114); Left Field Lower Box (126–134) (e.g., Sec. 126, 128, 130, 132) (99% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Petco Park faces N (0° from home plate to center field), so for summer day games the third base side and seating behind home plate generally shade earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Left Field Lower Box (126–134) (e.g., Sec. 126, 132); Lexus Club (A–L) (e.g., Sec. A, C, D, B); Terrace level (205–223) (e.g., Sec. 222, 212, 214, 216) (30% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific San Diego Padres home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-11",
+      "canonicalUrl": "https://theshadium.com/stadium/padres",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "pirates",
+      "name": "PNC Park",
+      "team": "Pittsburgh Pirates",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 40.4468,
+      "longitude": -80.0057,
+      "capacity": 38362,
+      "roof": "open",
+      "orientationDeg": 116,
+      "orientationCompass": "ESE",
+      "orientationPrecisionDeg": 1.5,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High–Medium",
+      "coveredTiers": "Infield and baseline boxes (101–132), Grandstand (300s), Grandstand behind home (313–319)",
+      "dayShadeSides": [
+        "first base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 12,
+          "totalRated": 133,
+          "shadedPct": 9,
+          "confidence": "High–Medium",
+          "shadedSummary": "Grandstand (300s) (e.g., Sec. 301, 307, 302, 310); Grandstand behind home (313–319) (e.g., Sec. 314, 316) (9% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field level (1–32) (e.g., Sec. 1, 2, 4, 5); Left-field corner (133–138) (e.g., Sec. 133, 134, 138, 137)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 70,
+          "totalRated": 133,
+          "shadedPct": 53,
+          "confidence": "High",
+          "shadedSummary": "Grandstand behind home (313–319) (e.g., Sec. 317, 313, 314, 315); Baseball Club (201–228) (e.g., Sec. 202, 207, 216, 209); Grandstand (300s) (e.g., Sec. 301, 302, 303, 305) (53% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Field level (1–32) (e.g., Sec. 30, 32); Left-field corner (133–138) (e.g., Sec. 134, 138, 137, 136)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 110,
+          "totalRated": 133,
+          "shadedPct": 83,
+          "confidence": "High",
+          "shadedSummary": "Field level (1–32) (e.g., Sec. 1, 2, 4, 5); Left-field corner (133–138) (e.g., Sec. 133); Grandstand behind home (313–319) (e.g., Sec. 317, 313, 314, 315) (83% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "PNC Park faces ESE (116° from home plate to center field), so for summer day games the first base side generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Grandstand (300s) (e.g., Sec. 301, 307, 302, 310); Grandstand behind home (313–319) (e.g., Sec. 314, 316) (9% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Pittsburgh Pirates home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/pirates",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "guardians",
+      "name": "Progressive Field",
+      "team": "Cleveland Guardians",
+      "city": "Cleveland",
+      "state": "OH",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 41.4962,
+      "longitude": -81.6852,
+      "capacity": 34830,
+      "roof": "open",
+      "orientationDeg": 0,
+      "orientationCompass": "N",
+      "orientationPrecisionDeg": 1.5,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High–Medium",
+      "coveredTiers": "Lower level, first-base side (128–148), Lower level, third-base side (158–175), Left field (180–185)",
+      "dayShadeSides": [
+        "seating behind home plate",
+        "third base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 41,
+          "totalRated": 182,
+          "shadedPct": 23,
+          "confidence": "High–Medium",
+          "shadedSummary": "Upper reserved (519–567) (e.g., Sec. 561, 559, 558, 557); Club (326–348) (e.g., Sec. CC4, CC3, CLNG4); Right field 300s (303–316) (e.g., Sec. 303, 304, 307, 309) (23% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Lower level behind home (149–157) (e.g., Sec. 150, 151, 154, 149); Upper boxes (403–478) (e.g., Sec. 403, 404, 405, 406)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 48,
+          "totalRated": 182,
+          "shadedPct": 26,
+          "confidence": "High",
+          "shadedSummary": "Upper boxes (403–478) (e.g., Sec. 478, 477, 476, 475); Upper reserved (519–567) (e.g., Sec. 567, 564, 561, 559); Lower level behind home (149–157) (e.g., Sec. 157) (26% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Club (326–348) (e.g., Sec. CC1, CC2, PC6, PC5); Lower level behind home (149–157) (e.g., Sec. 150, 151, 152, 153)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 77,
+          "totalRated": 182,
+          "shadedPct": 42,
+          "confidence": "High",
+          "shadedSummary": "Lower level, third-base side (158–175) (e.g., Sec. 165, 164, 163, 162); Lower level behind home (149–157) (e.g., Sec. 157, 156); Upper boxes (403–478) (e.g., Sec. 478, 477, 476, 475) (42% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Progressive Field faces N (0° from home plate to center field), so for summer day games the seating behind home plate and third base side generally shade earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Upper reserved (519–567) (e.g., Sec. 561, 559, 558, 557); Club (326–348) (e.g., Sec. CC4, CC3, CLNG4); Right field 300s (303–316) (e.g., Sec. 303, 304, 307, 309) (23% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Cleveland Guardians home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-13",
+      "canonicalUrl": "https://theshadium.com/stadium/guardians",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "whitesox",
+      "name": "Rate Field",
+      "team": "Chicago White Sox",
+      "city": "Chicago",
+      "state": "IL",
+      "country": "US",
+      "timezone": "America/Chicago",
+      "latitude": 41.8299,
+      "longitude": -87.6338,
+      "capacity": 40615,
+      "roof": "open",
+      "orientationDeg": 129,
+      "orientationCompass": "SE",
+      "orientationPrecisionDeg": 2,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Lower box (108–156), Club (311–357), Upper deck (506–558)",
+      "dayShadeSides": [
+        "first base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate",
+        "first base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 35,
+          "totalRated": 129,
+          "shadedPct": 27,
+          "confidence": "High",
+          "shadedSummary": "Upper deck (506–558) (e.g., Sec. 506, 507, 514, 516); Club (311–357) (e.g., Sec. STADIUM-CLUB, LEINENKUGELS-CRAFT-LODGE, CIBC-SCOUT-CLUB, RATE-CLUB) (27% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Right-field outfield reserved (100–105) (e.g., Sec. 100, 101, 102, 103); Lower box (108–156) (e.g., Sec. 137, 154, 156, 108)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 74,
+          "totalRated": 129,
+          "shadedPct": 57,
+          "confidence": "High",
+          "shadedSummary": "Club (311–357) (e.g., Sec. CIBC-SCOUT-CLUB, LEINENKUGELS-CRAFT-LODGE, RATE-CLUB, STADIUM-CLUB); Upper deck (506–558) (e.g., Sec. 507, 508, 509, 510); Lower box (108–156) (e.g., Sec. 116, 121, 122, 123) (57% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Right-field outfield reserved (100–105) (e.g., Sec. 100, 101, 102, 103); Left-field outfield reserved and bleachers (157–164) (e.g., Sec. 157, 158, 159, 160)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 125,
+          "totalRated": 129,
+          "shadedPct": 97,
+          "confidence": "High",
+          "shadedSummary": "Lower box (108–156) (e.g., Sec. 109, 110, 111, 112); Club (311–357) (e.g., Sec. CIBC-SCOUT-CLUB, LEINENKUGELS-CRAFT-LODGE, RATE-CLUB, STADIUM-CLUB); Upper deck (506–558) (e.g., Sec. 507, 508, 509, 510) (97% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Rate Field faces SE (129° from home plate to center field), so for summer day games the first base side generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Upper deck (506–558) (e.g., Sec. 506, 507, 514, 516); Club (311–357) (e.g., Sec. STADIUM-CLUB, LEINENKUGELS-CRAFT-LODGE, CIBC-SCOUT-CLUB, RATE-CLUB) (27% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Chicago White Sox home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-13",
+      "canonicalUrl": "https://theshadium.com/stadium/whitesox",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "bluejays",
+      "name": "Rogers Centre",
+      "team": "Toronto Blue Jays",
+      "city": "Toronto",
+      "state": "ON",
+      "country": "CA",
+      "timezone": "America/Toronto",
+      "latitude": 43.6414,
+      "longitude": -79.3894,
+      "capacity": 49282,
+      "roof": "retractable",
+      "orientationDeg": 345,
+      "orientationCompass": "NNW",
+      "orientationPrecisionDeg": 1.5,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "Medium",
+      "coveredTiers": "100 level infield & lines (108–145), 200 level club & mezzanine (210–240), 200 level outfield corners (204–207, 241–244) (roof open; all seats when closed)",
+      "dayShadeSides": [
+        "third base side",
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 39,
+          "totalRated": 138,
+          "shadedPct": 28,
+          "confidence": "Medium",
+          "shadedSummary": "200 level club & mezzanine (210–240) (e.g., Sec. 230, 231, 232, 237) (28% of rated sections average mostly shaded)",
+          "sunExposedSummary": "100 level outfield (101–103, 146–148) (e.g., Sec. 101, 102, 103, 146); 500 level upper deck (508–517, 531–540) (e.g., Sec. 508, 509, 510, 511)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 49,
+          "totalRated": 138,
+          "shadedPct": 36,
+          "confidence": "High",
+          "shadedSummary": "100 level infield & lines (108–145) (e.g., Sec. 135, 136, 137, 138); 200 level club & mezzanine (210–240) (e.g., Sec. 231, 232, 233, 234); 200 level outfield corners (204–207, 241–244) (e.g., Sec. 241, 242, 243, 244) (36% of rated sections average mostly shaded)",
+          "sunExposedSummary": "500 level upper deck (508–517, 531–540) (e.g., Sec. 508, 509, 510, 511); 100 level outfield (101–103, 146–148) (e.g., Sec. 102)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 138,
+          "totalRated": 138,
+          "shadedPct": 100,
+          "confidence": "High",
+          "shadedSummary": "100 level infield & lines (108–145) (e.g., Sec. 135, 136, 137, 138); 200 level club & mezzanine (210–240) (e.g., Sec. 232, 233, 234, 235); 200 level outfield corners (204–207, 241–244) (e.g., Sec. 241, 242, 243, 244) (100% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Rogers Centre has a retractable roof — when closed every seat is shaded, and when open for summer day games the third base side and seating behind home plate generally shade earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include 200 level club & mezzanine (210–240) (e.g., Sec. 230, 231, 232, 237) (28% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Toronto Blue Jays home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-12-01",
+      "canonicalUrl": "https://theshadium.com/stadium/bluejays",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "athletics",
+      "name": "Sutter Health Park",
+      "team": "Athletics",
+      "city": "West Sacramento",
+      "state": "CA",
+      "country": "US",
+      "timezone": "America/Los_Angeles",
+      "latitude": 38.5803,
+      "longitude": -121.5132,
+      "capacity": 14014,
+      "roof": "open",
+      "orientationDeg": 47,
+      "orientationCompass": "NE",
+      "orientationPrecisionDeg": 1.5,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "Medium",
+      "coveredTiers": "Third-base side (117–123)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side",
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 0,
+          "totalRated": 29,
+          "shadedPct": 0,
+          "confidence": "Medium",
+          "shadedSummary": "Partial shade in back/covered rows: Third-base side (117–123) (e.g., Sec. 119, 118); Club (201–206) (e.g., Sec. 201)",
+          "sunExposedSummary": "First-base side (101–107) (e.g., Sec. 102, 103, 104, 106); Behind home (108–116) (e.g., Sec. 108, 109, 111, 110)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 8,
+          "totalRated": 29,
+          "shadedPct": 28,
+          "confidence": "Low",
+          "shadedSummary": "Third-base side (117–123) (e.g., Sec. 119, 118, 117, 120); Behind home (108–116) (e.g., Sec. 114, 115, 116) (28% of rated sections average mostly shaded)",
+          "sunExposedSummary": "First-base side (101–107) (e.g., Sec. 101, 102, 103, 104); Behind home (108–116) (e.g., Sec. 108, 109, 110, 111)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 12,
+          "totalRated": 29,
+          "shadedPct": 41,
+          "confidence": "High–Medium",
+          "shadedSummary": "Behind home (108–116) (e.g., Sec. 114, 115, 116, 112); Third-base side (117–123) (e.g., Sec. 117, 118, 119, 120) (41% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Sutter Health Park faces NE (47° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include partial shade in back/covered rows: Third-base side (117–123) (e.g., Sec. 119, 118); Club (201–206) (e.g., Sec. 201). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Athletics home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-13",
+      "canonicalUrl": "https://theshadium.com/stadium/athletics",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "mariners",
+      "name": "T-Mobile Park",
+      "team": "Seattle Mariners",
+      "city": "Seattle",
+      "state": "WA",
+      "country": "US",
+      "timezone": "America/Los_Angeles",
+      "latitude": 47.5914,
+      "longitude": -122.3325,
+      "capacity": 47929,
+      "roof": "retractable",
+      "orientationDeg": 48,
+      "orientationCompass": "NE",
+      "orientationPrecisionDeg": 1.5,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Main level (102–151), Terrace club level (211–249), View level (306–349) (roof open; all seats when closed)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate",
+        "third base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 88,
+          "totalRated": 158,
+          "shadedPct": 56,
+          "confidence": "High",
+          "shadedSummary": "Terrace club level (211–249) (e.g., Sec. 212, 213, 214, 215); View level (306–349) (e.g., Sec. 319, 320, 323, 325); Main level (102–151) (e.g., Sec. 128) (56% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Main level (102–151) (e.g., Sec. 102, 103, 105, 150); Bleachers (180–195) (e.g., Sec. 180, 181, 182, 183)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 100,
+          "totalRated": 158,
+          "shadedPct": 63,
+          "confidence": "High",
+          "shadedSummary": "Main level (102–151) (e.g., Sec. 128, 129, 131, 133); Terrace club level (211–249) (e.g., Sec. 220TB2, 221TB1, 221TB2, 222TB1); View level (306–349) (e.g., Sec. 327, 328, 329, 330) (63% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Main level (102–151) (e.g., Sec. 102, 103, 104, 105); Bleachers (180–195) (e.g., Sec. 183, 184, 186, 190)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 132,
+          "totalRated": 158,
+          "shadedPct": 84,
+          "confidence": "High",
+          "shadedSummary": "Main level (102–151) (e.g., Sec. 129, 131, 132, 133); Bleachers (180–195) (e.g., Sec. 180, 181, 185, 187); Terrace club level (211–249) (e.g., Sec. 226LG2, 227LG1, 227LG2, 233) (84% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "T-Mobile Park has a retractable roof — when closed every seat is shaded, and when open for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Terrace club level (211–249) (e.g., Sec. 212, 213, 214, 215); View level (306–349) (e.g., Sec. 319, 320, 323, 325); Main level (102–151) (e.g., Sec. 128) (56% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Seattle Mariners home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/mariners",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "twins",
+      "name": "Target Field",
+      "team": "Minnesota Twins",
+      "city": "Minneapolis",
+      "state": "MN",
+      "country": "US",
+      "timezone": "America/Chicago",
+      "latitude": 44.9817,
+      "longitude": -93.2776,
+      "capacity": 38544,
+      "roof": "open",
+      "orientationDeg": 91,
+      "orientationCompass": "E",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Infield 100s (107–122), Delta SKY360 Club (A–D, K–V), Delta SKY360 Club (F–J)",
+      "dayShadeSides": [
+        "first base side",
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 58,
+          "totalRated": 150,
+          "shadedPct": 39,
+          "confidence": "High",
+          "shadedSummary": "Terrace (201–228) (e.g., Sec. 202, 203, 204, 205); View level (301–327) (e.g., Sec. 302, 303, 304, 305); Delta SKY360 Club (A–D, K–V) (e.g., Sec. A, B, C, D) (39% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Home Run Porch, 300 level (329–334) (e.g., Sec. 335, 329, 330, 331); Boxes (1–17) (e.g., Sec. 11, 12, 13, 14)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 106,
+          "totalRated": 150,
+          "shadedPct": 71,
+          "confidence": "High",
+          "shadedSummary": "Delta SKY360 Club (A–D, K–V) (e.g., Sec. A, B, C, D); Delta SKY360 Club (E) (e.g., Sec. E); Delta SKY360 Club (F–J) (e.g., Sec. F, G, H, J) (71% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Home Run Porch, 300 level (329–334) (e.g., Sec. 335, 329, 330, 331); Right field (136–140) (e.g., Sec. 136, 137, 138, 139)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 128,
+          "totalRated": 150,
+          "shadedPct": 85,
+          "confidence": "High",
+          "shadedSummary": "Delta SKY360 Club (A–D, K–V) (e.g., Sec. A, B, C, D); Delta SKY360 Club (E) (e.g., Sec. E); Delta SKY360 Club (F–J) (e.g., Sec. F, G, H, J) (85% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Target Field faces E (91° from home plate to center field), so for summer day games the first base side and seating behind home plate generally shade earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Terrace (201–228) (e.g., Sec. 202, 203, 204, 205); View level (301–327) (e.g., Sec. 302, 303, 304, 305); Delta SKY360 Club (A–D, K–V) (e.g., Sec. A, B, C, D) (39% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Minnesota Twins home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-13",
+      "canonicalUrl": "https://theshadium.com/stadium/twins",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "rays",
+      "name": "Tropicana Field",
+      "team": "Tampa Bay Rays",
+      "city": "St. Petersburg",
+      "state": "FL",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 27.7683,
+      "longitude": -82.6534,
+      "capacity": 25000,
+      "roof": "fixed",
+      "orientationDeg": 316,
+      "orientationCompass": "NW",
+      "orientationPrecisionDeg": 12,
+      "orientationConfidence": "verified",
+      "profiled": false,
+      "confidence": "High",
+      "coveredTiers": "Entire seating bowl (fixed roof)",
+      "dayShadeSides": [],
+      "lateAfternoonShadeSides": [],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 147,
+          "totalRated": 147,
+          "shadedPct": 100,
+          "confidence": "High",
+          "shadedSummary": "All seating sections (permanent fixed roof)",
+          "sunExposedSummary": "None — entire seating bowl is covered"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 147,
+          "totalRated": 147,
+          "shadedPct": 100,
+          "confidence": "High",
+          "shadedSummary": "All seating sections (permanent fixed roof)",
+          "sunExposedSummary": "None — entire seating bowl is covered"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 147,
+          "totalRated": 147,
+          "shadedPct": 100,
+          "confidence": "High",
+          "shadedSummary": "All seating sections (permanent fixed roof)",
+          "sunExposedSummary": "None — entire seating bowl is covered"
+        }
+      },
+      "summaryParagraph": "Tropicana Field (St. Petersburg, FL) has a permanent fixed roof, keeping every seat for Tampa Bay Rays home games out of direct sunlight at any start time.",
+      "verifiedOn": "2026-08-07",
+      "canonicalUrl": "https://theshadium.com/stadium/rays",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "braves",
+      "name": "Truist Park",
+      "team": "Atlanta Braves",
+      "city": "Atlanta",
+      "state": "GA",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 33.8908,
+      "longitude": -84.4678,
+      "capacity": 41084,
+      "roof": "open",
+      "orientationDeg": 159,
+      "orientationCompass": "SSE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Field level (100s), Executive seats (123–128), Left-field corner (144–145)",
+      "dayShadeSides": [
+        "first base side"
+      ],
+      "lateAfternoonShadeSides": [
+        "first base side"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 38,
+          "totalRated": 178,
+          "shadedPct": 21,
+          "confidence": "High",
+          "shadedSummary": "Right-field corner (107–109) (e.g., Sec. 108); 400 level (Grandstand) (e.g., Sec. 426, 424, 423, 422); 300 level (Vista) (e.g., Sec. 314, 313, 312) (21% of rated sections average mostly shaded)",
+          "sunExposedSummary": "The Pen (152–155) (e.g., Sec. 252, 152, 153, 154); Chop House (156–160) (e.g., Sec. 157, 158, 160, 156)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 86,
+          "totalRated": 178,
+          "shadedPct": 48,
+          "confidence": "High",
+          "shadedSummary": "Field level (100s) (e.g., Sec. 122, 112, 110, 111); Right-field corner (107–109) (e.g., Sec. 108); 200 level (e.g., Sec. 214, 216, 217, 213) (48% of rated sections average mostly shaded)",
+          "sunExposedSummary": "The Pen (152–155) (e.g., Sec. 252, 152, 153, 154); Home Run Porch (146–151) (e.g., Sec. 151, 150, 149, 147)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 136,
+          "totalRated": 178,
+          "shadedPct": 76,
+          "confidence": "High",
+          "shadedSummary": "Field level (100s) (e.g., Sec. 122, 112, 110, 111); Chop House (156–160) (e.g., Sec. 157, 158, 159, 156); Field level (17–34) (e.g., Sec. 25, 24, 21, 20) (76% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Truist Park faces SSE (159° from home plate to center field), so for summer day games the first base side generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Right-field corner (107–109) (e.g., Sec. 108); 400 level (Grandstand) (e.g., Sec. 426, 424, 423, 422); 300 level (Vista) (e.g., Sec. 314, 313, 312) (21% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Atlanta Braves home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/braves",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "cubs",
+      "name": "Wrigley Field",
+      "team": "Chicago Cubs",
+      "city": "Chicago",
+      "state": "IL",
+      "country": "US",
+      "timezone": "America/Chicago",
+      "latitude": 41.9484,
+      "longitude": -87.6553,
+      "capacity": 41649,
+      "roof": "open",
+      "orientationDeg": 38,
+      "orientationCompass": "NE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Field level (100s), Terrace (200s), Upper deck (300s)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "third base side",
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 79,
+          "totalRated": 170,
+          "shadedPct": 46,
+          "confidence": "High",
+          "shadedSummary": "Upper deck (400s) (e.g., Sec. 423R, 421R, 410L, 411L); Upper deck (300s) (e.g., Sec. 303L, 304L, 305L, 308L); Terrace (200s) (e.g., Sec. 213, 204, 206, 207) (46% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Club boxes (e.g., Sec. A20, A22, A21, A13); Front boxes (1–34) (e.g., Sec. 22, 8, 5, 23)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 79,
+          "totalRated": 170,
+          "shadedPct": 46,
+          "confidence": "High",
+          "shadedSummary": "Upper deck (400s) (e.g., Sec. 410L, 411L, 414L, 413L); Upper deck (300s) (e.g., Sec. 303L, 304L, 305L, 308L); Terrace (200s) (e.g., Sec. 213, 204, 206, 207) (46% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Club boxes (e.g., Sec. A20, A22, A21, A19); Front boxes (1–34) (e.g., Sec. 22, 23, 29, 24)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 122,
+          "totalRated": 170,
+          "shadedPct": 72,
+          "confidence": "High",
+          "shadedSummary": "Upper deck (400s) (e.g., Sec. 410L, 411L, 414L, 413L); Upper deck (300s) (e.g., Sec. 303L, 304L, 305L, 308L); Field level (100s) (e.g., Sec. 114, 107, 104, 103) (72% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Wrigley Field faces NE (38° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Upper deck (400s) (e.g., Sec. 423R, 421R, 410L, 411L); Upper deck (300s) (e.g., Sec. 303L, 304L, 305L, 308L); Terrace (200s) (e.g., Sec. 213, 204, 206, 207) (46% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific Chicago Cubs home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/cubs",
+      "deepDiveUrl": null
+    },
+    {
+      "id": "yankees",
+      "name": "Yankee Stadium",
+      "team": "New York Yankees",
+      "city": "New York",
+      "state": "NY",
+      "country": "US",
+      "timezone": "America/New_York",
+      "latitude": 40.8296,
+      "longitude": -73.9262,
+      "capacity": 46537,
+      "roof": "open",
+      "orientationDeg": 75,
+      "orientationCompass": "ENE",
+      "orientationPrecisionDeg": 1,
+      "orientationConfidence": "verified",
+      "profiled": true,
+      "confidence": "High",
+      "coveredTiers": "Field level (100s), Main level (200s), Grandstand (400s)",
+      "dayShadeSides": [
+        "seating behind home plate"
+      ],
+      "lateAfternoonShadeSides": [
+        "seating behind home plate"
+      ],
+      "windows": {
+        "day_1305": {
+          "firstPitchLocal": "1:05 PM",
+          "shadedCount": 72,
+          "totalRated": 222,
+          "shadedPct": 32,
+          "confidence": "High",
+          "shadedSummary": "Grandstand (400s) (e.g., Sec. 420B, 420C, 408, 409); Main level (200s) (e.g., Sec. 217, 214A, 216, 214B); Field level (100s) (e.g., Sec. 107) (32% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Legends seats (e.g., Sec. 029, 028, 027B, 017A); Field level (100s) (e.g., Sec. 104, 136, 135, 103)"
+        },
+        "afternoon_1605": {
+          "firstPitchLocal": "4:05 PM",
+          "shadedCount": 161,
+          "totalRated": 222,
+          "shadedPct": 73,
+          "confidence": "High",
+          "shadedSummary": "Main level (200s) (e.g., Sec. 229, 228, 226, 225); Terrace level (300s) (e.g., Sec. 331, 326, 325, 325W); Grandstand (400s) (e.g., Sec. 432B, 433, 432A, 420B) (73% of rated sections average mostly shaded)",
+          "sunExposedSummary": "Terrace level (300s) (e.g., Sec. 306, 305, 306W, 307); Field level (100s) (e.g., Sec. 104, 136, 103)"
+        },
+        "night_1905": {
+          "firstPitchLocal": "7:05 PM",
+          "shadedCount": 205,
+          "totalRated": 222,
+          "shadedPct": 92,
+          "confidence": "High",
+          "shadedSummary": "Legends seats (e.g., Sec. 029W, 029, 028, 027B); Field level (100s) (e.g., Sec. 133, 130, 132, 127A); Main level (200s) (e.g., Sec. 234, 234W, 231, 229) (92% of rated sections average mostly shaded; full bowl shaded after sunset)",
+          "sunExposedSummary": "Brief early-inning sun before sunset"
+        }
+      },
+      "summaryParagraph": "Yankee Stadium faces ENE (75° from home plate to center field), so for summer day games the seating behind home plate generally shades earliest as the sun moves west. In a typical mid-July (July 15) 1:05 PM start, the shadiest options include Grandstand (400s) (e.g., Sec. 420B, 420C, 408, 409); Main level (200s) (e.g., Sec. 217, 214A, 216, 214B); Field level (100s) (e.g., Sec. 107) (32% of rated sections average mostly shaded). For 7:05 PM night games, the sun drops low early and sets during play. Pick your specific New York Yankees home game above for inning-by-inning section shade.",
+      "verifiedOn": "2026-11-12",
+      "canonicalUrl": "https://theshadium.com/stadium/yankees",
+      "deepDiveUrl": "https://theshadium.com/blog/complete-guide-shaded-seats-yankee-stadium"
+    }
+  ]
+}

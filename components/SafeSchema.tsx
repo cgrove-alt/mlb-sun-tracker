@@ -1,5 +1,4 @@
 import React from 'react';
-import { VENUE_COUNT, MLB_COUNT } from '../src/data/venueCount';
 
 interface SafeSchemaProps {
   schema: Record<string, any>;
@@ -38,39 +37,4 @@ export const SafeSchema: React.FC<SafeSchemaProps> = ({ schema }) => {
       suppressHydrationWarning
     />
   );
-};
-
-export const WebApplicationSchema = () => {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "The Shadium",
-    "alternateName": "Shadium Sports Venue Shade Finder",
-    "description": `Sun and shade for every section at all ${MLB_COUNT} MLB ballparks, for any game, plus sun and shade guides for ${VENUE_COUNT} sports venues in all.`,
-    "url": "https://theshadium.com",
-    "applicationCategory": "SportsApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "creator": {
-      "@type": "Organization",
-      "name": "The Shadium",
-      "url": "https://theshadium.com"
-    },
-    "featureList": [
-      "Date-specific solar position",
-      "Every MLB section in sun or shade, inning by inning",
-      "High, Medium or Low confidence for each section's answer",
-      "Weather integration",
-      "Mobile-friendly interface",
-      "30 MLB stadiums coverage",
-      "120 MiLB stadiums coverage",
-      "32 NFL venues coverage"
-    ]
-  };
-
-  return <SafeSchema schema={schema} />;
 };
