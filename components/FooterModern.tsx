@@ -147,6 +147,16 @@ const FooterModern: React.FC = () => {
                     Accessibility
                   </Link>
                 </li>
+                <li className="m-0">
+                  <Link href="/disclaimer" className={linkClass}>
+                    Disclaimer
+                  </Link>
+                </li>
+                <li className="m-0">
+                  <Link href="/dmca" className={linkClass}>
+                    DMCA
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

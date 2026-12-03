@@ -4,20 +4,15 @@ import Link from 'next/link';
 import { MLB_STADIUMS } from '../../src/data/stadiums';
 import { SafeSchema } from '../../components/SafeSchema';
 import { buildPageMetadata, SITE_URL } from '../../src/utils/pageMetadata';
-import {
-  ArrowRightIcon,
-  ChevronRightIcon,
-  CompassIcon,
-  MapPinIcon,
-  RoofFixedIcon,
-  RoofOpenIcon,
-  RoofRetractableIcon,
-} from '../../src/components/Icons';
+import { ArrowRightIcon, ChevronRightIcon, CompassIcon } from '../../src/components/Icons';
+import { VenueIconSprite, VenueSpriteIcon, roofIconName } from '../../components/VenueIconSprite';
 import FullFinder from './FullFinder';
+
+const SEATS_SHADE_FINDER_DESCRIPTION = `Interactive sun and shade finder: pick a stadium, date and start time to see which seats or sideline get shade at ${VENUE_COUNT} MLB, MiLB and NFL venues.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Are My Seats in the Shade? | The Shadium Shade Finder',
-  description: `Check sun and shade by game time at ${VENUE_COUNT} MLB, minor league and NFL stadiums.`,
+  description: SEATS_SHADE_FINDER_DESCRIPTION,
   path: '/seats-shade-finder',
   keywords: [
     'are my seats in the shade',
@@ -107,12 +102,6 @@ const faqJsonLd = {
   })),
 };
 
-function RoofBadgeIcon({ roof }: { roof: string }) {
-  if (roof === 'fixed') return <RoofFixedIcon size={13} />;
-  if (roof === 'retractable') return <RoofRetractableIcon size={13} />;
-  return <RoofOpenIcon size={13} />;
-}
-
 function formatRoof(roof: string): string {
   if (roof === 'fixed') return 'Fixed Roof';
   if (roof === 'retractable') return 'Retractable';
@@ -125,6 +114,7 @@ export default function SeatsShadeFinderPage() {
       <SafeSchema schema={breadcrumbJsonLd} />
       <SafeSchema schema={howToJsonLd} />
       <SafeSchema schema={faqJsonLd} />
+      <VenueIconSprite />
 
       <div className="max-w-[1200px] mx-auto px-5 pt-6 pb-16">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
@@ -199,17 +189,17 @@ export default function SeatsShadeFinderPage() {
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-paper-soft text-ink-700 text-xs font-medium">
-                    <MapPinIcon size={12} />
+                    <VenueSpriteIcon name="map-pin" size={12} />
                     <span>{stadium.city}, {stadium.state}</span>
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-paper-soft text-ink-700 text-xs font-medium">
-                    <RoofBadgeIcon roof={stadium.roof} />
+                    <VenueSpriteIcon name={roofIconName(stadium.roof)} size={13} />
                     <span>{formatRoof(stadium.roof)}</span>
                   </span>
                 </div>
                 <span className="mt-auto inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-white bg-brand-700 group-hover:bg-brand-800 px-3.5 py-2 rounded-[10px] transition-colors">
                   <span>See shade by game</span>
-                  <ArrowRightIcon size={15} />
+                  <VenueSpriteIcon name="arrow-right" size={15} />
                 </span>
               </Link>
             ))}
@@ -288,18 +278,27 @@ export default function SeatsShadeFinderPage() {
           }}
         >
           <h2 className="font-display text-2xl font-extrabold text-white mb-2.5">
-            Ready to Check If Your Seats Are Shaded?
+            Compare Shade Across Every Ballpark
           </h2>
           <p className="text-slate-200 mb-5 max-w-lg mx-auto">
-            Pick your ballpark and game on the homepage to see every section&apos;s shade.
+            See which side shades first at all {MLB_STADIUMS.length} MLB ballparks side by side, or browse every
+            MLB, NFL and MiLB venue guide.
           </p>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-white text-brand-900 font-semibold text-sm hover:bg-brand-50 transition-colors shadow-sm"
-          >
-            <span>Find my seats</span>
-            <ArrowRightIcon size={16} />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/guide/best-shaded-seats-mlb"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-white text-brand-900 font-semibold text-sm hover:bg-brand-50 transition-colors shadow-sm"
+            >
+              <span>Compare MLB shaded seats</span>
+              <ArrowRightIcon size={16} />
+            </Link>
+            <Link
+              href="/stadiums"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] border border-white/40 text-white font-semibold text-sm hover:bg-white/10 transition-colors"
+            >
+              <span>Browse all stadiums</span>
+            </Link>
+          </div>
         </div>
       </div>
     </div>

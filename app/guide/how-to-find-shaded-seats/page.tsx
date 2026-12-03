@@ -210,6 +210,16 @@ export default function HowToFindShadedSeatsPage() {
               </div>
             ))}
           </section>
+
+          <section>
+            <h2>Related Guides</h2>
+            <ul>
+              <li><Link href="/guide/best-shaded-seats-mlb" className="text-brand-700 font-medium hover:underline">Best Shaded Seats at All 30 MLB Ballparks (Comparison Table)</Link></li>
+              <li><Link href="/guide/avoid-sun-baseball-games" className="text-brand-700 font-medium hover:underline">How to Avoid Sun at Baseball Games</Link></li>
+              <li><Link href="/how-it-works" className="text-brand-700 font-medium hover:underline">How It Works: Our Shade Methodology</Link></li>
+              <li><Link href="/guide" className="text-brand-700 font-medium hover:underline">View All Guides</Link></li>
+            </ul>
+          </section>
         </article>
 
         <section

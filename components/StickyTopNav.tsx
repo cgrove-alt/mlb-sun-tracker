@@ -52,6 +52,7 @@ const DESKTOP_LINKS = [
   { href: '/league/milb', label: 'MiLB', match: (p: string | null) => p === '/league/milb' },
   { href: '/stadiums', label: 'All Stadiums', match: (p: string | null) => p === '/stadiums' },
   { href: '/guide', label: 'Guides', match: (p: string | null) => Boolean(p?.startsWith('/guide')) },
+  { href: '/blog', label: 'Blog', match: (p: string | null) => Boolean(p?.startsWith('/blog')) },
 ];
 
 export default function StickyTopNav() {

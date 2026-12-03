@@ -223,6 +223,7 @@ export default function AvoidSunBaseballGamesPage() {
             <ul>
               <li><Link href="/guide/best-shaded-seats-mlb" className="text-brand-700 font-medium hover:underline">Best Shaded Seats at MLB Ballparks</Link></li>
               <li><Link href="/guide/how-to-find-shaded-seats" className="text-brand-700 font-medium hover:underline">How to Find Shaded Seats</Link></li>
+              <li><Link href="/how-it-works" className="text-brand-700 font-medium hover:underline">How It Works: Our Shade Methodology</Link></li>
               <li><Link href="/guide" className="text-brand-700 font-medium hover:underline">View All Guides</Link></li>
             </ul>
           </section>

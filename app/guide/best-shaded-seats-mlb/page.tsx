@@ -14,15 +14,8 @@ import {
   SITE_ORG_ID,
   SITE_URL,
 } from '../../../src/utils/pageMetadata';
-import {
-  ArrowRightIcon,
-  ChevronRightIcon,
-  CompassIcon,
-  RoofFixedIcon,
-  RoofOpenIcon,
-  RoofRetractableIcon,
-  StadiumIcon,
-} from '../../../src/components/Icons';
+import { ArrowRightIcon, ChevronRightIcon, StadiumIcon } from '../../../src/components/Icons';
+import { VenueIconSprite, VenueSpriteIcon } from '../../../components/VenueIconSprite';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Best Shaded Seats at All 30 MLB Ballparks | The Shadium',
@@ -56,6 +49,11 @@ const breadcrumbJsonLd = {
 };
 
 const PAGE_URL = `${SITE_URL}/guide/best-shaded-seats-mlb`;
+// Static datasets generated at build time (public/data/mlb-shade-summary.{json,csv}).
+const DATASET_JSON_PATH = '/data/mlb-shade-summary.json';
+const DATASET_CSV_PATH = '/data/mlb-shade-summary.csv';
+const DATASET_JSON_URL = `${SITE_URL}${DATASET_JSON_PATH}`;
+const DATASET_CSV_URL = `${SITE_URL}${DATASET_CSV_PATH}`;
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -98,13 +96,25 @@ const datasetJsonLd = {
     '@type': 'Place',
     name: 'United States and Canada (all 30 MLB ballparks)',
   },
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: DATASET_JSON_URL,
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: DATASET_CSV_URL,
+    },
+  ],
 };
 
 function RoofPill({ roof }: { roof: Stadium['roof'] }) {
   if (roof === 'fixed') {
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 whitespace-nowrap">
-        <RoofFixedIcon size={12} />
+        <VenueSpriteIcon name="roof-fixed" size={12} />
         <span>Fixed Roof</span>
       </span>
     );
@@ -112,14 +122,14 @@ function RoofPill({ roof }: { roof: Stadium['roof'] }) {
   if (roof === 'retractable') {
     return (
       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-900 whitespace-nowrap">
-        <RoofRetractableIcon size={12} />
+        <VenueSpriteIcon name="roof-retractable" size={12} />
         <span>Retractable</span>
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sun-100 text-amber-900 whitespace-nowrap">
-      <RoofOpenIcon size={12} />
+      <VenueSpriteIcon name="roof-open" size={12} />
       <span>Open Air</span>
     </span>
   );
@@ -189,6 +199,7 @@ export default function BestShadedSeatsMLBPage() {
       <SafeSchema schema={articleJsonLd} />
       <SafeSchema schema={datasetJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
+      <VenueIconSprite />
       <div className="max-w-[1160px] mx-auto px-5 pt-6 pb-16">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
           <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
@@ -268,7 +279,7 @@ export default function BestShadedSeatsMLBPage() {
                       </td>
                       <td className="px-3.5 py-3 text-ink-800 font-medium whitespace-nowrap align-top">
                         <span className="inline-flex items-center gap-1.5">
-                          <CompassIcon size={13} className="text-ink-500 shrink-0" />
+                          <VenueSpriteIcon name="compass" size={13} className="text-ink-500 shrink-0" />
                           <span>{orientationLabel}</span>
                         </span>
                       </td>
@@ -280,6 +291,28 @@ export default function BestShadedSeatsMLBPage() {
                 </tbody>
               </table>
             </div>
+            <p className="text-sm text-ink-600 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span className="font-semibold text-ink-800">Get the data:</span>
+              <a
+                href={DATASET_JSON_PATH}
+                download
+                className="inline-flex items-center gap-1.5 text-brand-700 font-medium hover:underline"
+              >
+                <VenueSpriteIcon name="download" size={14} />
+                <span>Download JSON</span>
+              </a>
+              <a
+                href={DATASET_CSV_PATH}
+                download
+                className="inline-flex items-center gap-1.5 text-brand-700 font-medium hover:underline"
+              >
+                <VenueSpriteIcon name="download" size={14} />
+                <span>Download CSV</span>
+              </a>
+              <Link href="/how-it-works" className="text-brand-700 font-medium hover:underline">
+                How we calculate shade (methodology)
+              </Link>
+            </p>
           </section>
 
           <section>
@@ -335,6 +368,8 @@ export default function BestShadedSeatsMLBPage() {
             <ul>
               <li><Link href="/guide/how-to-find-shaded-seats" className="text-brand-700 font-medium hover:underline">How to Find Shaded Seats Guide</Link></li>
               <li><Link href="/guide/avoid-sun-baseball-games" className="text-brand-700 font-medium hover:underline">How to Avoid Sun at Baseball Games</Link></li>
+              <li><Link href="/how-it-works" className="text-brand-700 font-medium hover:underline">How It Works: Our Shade Methodology</Link></li>
+              <li><Link href="/seats-shade-finder" className="text-brand-700 font-medium hover:underline">Interactive Shade Finder (MLB, NFL &amp; MiLB)</Link></li>
               <li><Link href="/stadiums" className="text-brand-700 font-medium hover:underline">Browse All Stadium Guides (MLB, NFL &amp; MiLB)</Link></li>
             </ul>
           </section>

@@ -1,22 +1,18 @@
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { MLB_STADIUMS } from '../../src/data/stadiums';
-import { ALL_UNIFIED_VENUES } from '../../src/data/unifiedVenues';
+import { ALL_UNIFIED_VENUES, type UnifiedVenue } from '../../src/data/unifiedVenues';
 import { MLB_DIVISIONS, DIVISION_ORDER } from '../../src/data/mlbDivisions';
 import { VENUE_COUNT, MLB_COUNT, MILB_COUNT, NFL_COUNT } from '../../src/data/venueCount';
 import { SafeSchema } from '../../components/SafeSchema';
+import { VenueIconSprite, VenueSpriteIcon, roofIconName } from '../../components/VenueIconSprite';
 import { SITE_URL, SITE_WEBSITE_ID, addressCountryForState } from '../../src/utils/pageMetadata';
 import {
-  ArrowRightIcon,
   BaseballIcon,
   CalendarIcon,
   ChevronRightIcon,
   CompassIcon,
   FootballIcon,
-  MapPinIcon,
-  RoofFixedIcon,
-  RoofOpenIcon,
-  RoofRetractableIcon,
   StadiumIcon,
   SunIcon,
 } from '../../src/components/Icons';
@@ -29,16 +25,54 @@ const LEAGUES = [
   { id: 'milb', name: 'MiLB', label: 'Minor League Baseball', count: MILB_COUNT, unit: 'parks' },
 ] as const;
 
+/**
+ * Featured NFL & MiLB venues rendered as plain SSR links so crawlers discover
+ * non-MLB venue pages directly from /stadiums (the full 182-venue search is a
+ * client-only component inside <Suspense fallback={null}>).
+ */
+const FEATURED_NFL_IDS = [
+  'lambeau-field',
+  'geha-field-arrowhead',
+  'at-t-stadium',
+  'sofi-stadium-rams',
+  'metlife-stadium-giants',
+  'lincoln-financial-field',
+  'highmark-stadium',
+  'soldier-field',
+  'hard-rock-stadium',
+  'empower-field',
+  'levis-stadium',
+  'lumen-field',
+] as const;
+
+const FEATURED_MILB_IDS = [
+  'durham-bulls',
+  'las-vegas-aviators',
+  'sacramento-river-cats',
+  'round-rock-express',
+  'nashville-sounds',
+  'worcester-red-sox',
+  'charlotte-knights',
+  'columbus-clippers',
+  'indianapolis-indians',
+  'salt-lake-bees',
+  'st-paul-saints',
+  'buffalo-bisons',
+] as const;
+
+function pickVenues(ids: readonly string[]): UnifiedVenue[] {
+  return ids
+    .map((id) => ALL_UNIFIED_VENUES.find((v) => v.id === id))
+    .filter((v): v is UnifiedVenue => Boolean(v));
+}
+
+export const FEATURED_NFL_VENUES = pickVenues(FEATURED_NFL_IDS);
+export const FEATURED_MILB_VENUES = pickVenues(FEATURED_MILB_IDS);
+
 function formatRoofLabel(roof: string): string {
   if (roof === 'fixed') return 'Fixed Roof';
   if (roof === 'retractable') return 'Retractable';
   return 'Open Air';
-}
-
-function RoofIcon({ roof, size = 14 }: { roof: string; size?: number }) {
-  if (roof === 'fixed') return <RoofFixedIcon size={size} />;
-  if (roof === 'retractable') return <RoofRetractableIcon size={size} />;
-  return <RoofOpenIcon size={size} />;
 }
 
 const searchableVenues: SearchableVenue[] = ALL_UNIFIED_VENUES.map((v) => ({
@@ -112,6 +146,7 @@ export default function StadiumsPageSSR() {
     <div className={styles.stadiumsPage}>
       <SafeSchema schema={collectionJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
+      <VenueIconSprite />
 
       <div className={styles.container}>
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -187,11 +222,56 @@ export default function StadiumsPageSSR() {
                   <p className={styles.team}>{league.label}</p>
                   <span className={styles.cardAction}>
                     <span>Explore {league.name} venues</span>
-                    <ArrowRightIcon size={15} />
+                    <VenueSpriteIcon name="arrow-right" size={15} />
                   </span>
                 </Link>
               );
             })}
+          </div>
+        </section>
+
+        {/* Featured NFL & MiLB venues (SSR links for crawl discovery) */}
+        <section className={styles.sectionBlock} aria-labelledby="featured-nfl-milb-heading">
+          <div className={styles.sectionHeader}>
+            <h2 id="featured-nfl-milb-heading">Featured NFL Stadiums &amp; MiLB Ballparks</h2>
+            <p className={styles.sectionLead}>
+              Which sideline or side of the park shades first, by kickoff or first pitch. Browse every
+              venue on the <Link href="/league/nfl">NFL hub</Link> and <Link href="/league/milb">MiLB hub</Link>.
+            </p>
+          </div>
+          <div className={styles.featuredGrid}>
+            <div className={styles.featuredGroup}>
+              <h3 className={styles.featuredTitle}>NFL Stadiums</h3>
+              <ul className={styles.featuredList}>
+                {FEATURED_NFL_VENUES.map((venue) => (
+                  <li key={venue.id}>
+                    <Link href={`/stadium/${venue.id}`} className={styles.featuredLink}>
+                      <span className={styles.featuredName}>{venue.name}</span>
+                      <span className={styles.featuredMeta}>{venue.team}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/league/nfl" className={styles.featuredAll}>
+                All {NFL_COUNT} NFL team guides →
+              </Link>
+            </div>
+            <div className={styles.featuredGroup}>
+              <h3 className={styles.featuredTitle}>Minor League Ballparks</h3>
+              <ul className={styles.featuredList}>
+                {FEATURED_MILB_VENUES.map((venue) => (
+                  <li key={venue.id}>
+                    <Link href={`/stadium/${venue.id}`} className={styles.featuredLink}>
+                      <span className={styles.featuredName}>{venue.name}</span>
+                      <span className={styles.featuredMeta}>{venue.team}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/league/milb" className={styles.featuredAll}>
+                All {MILB_COUNT} MiLB parks →
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -214,11 +294,11 @@ export default function StadiumsPageSSR() {
                   <p className={styles.team}>{stadium.team}</p>
                   <div className={styles.chipRow}>
                     <span className={styles.metaChip}>
-                      <MapPinIcon size={13} />
+                      <VenueSpriteIcon name="map-pin" size={13} />
                       <span>{stadium.city}, {stadium.state}</span>
                     </span>
                     <span className={styles.metaChip}>
-                      <RoofIcon roof={stadium.roof} size={13} />
+                      <VenueSpriteIcon name={roofIconName(stadium.roof)} size={13} />
                       <span>{formatRoofLabel(stadium.roof)}</span>
                     </span>
                   </div>
@@ -253,11 +333,11 @@ export default function StadiumsPageSSR() {
 
                     <div className={styles.chipRow}>
                       <span className={styles.metaChip}>
-                        <MapPinIcon size={13} />
+                        <VenueSpriteIcon name="map-pin" size={13} />
                         <span>{stadium.city}, {stadium.state}</span>
                       </span>
                       <span className={styles.metaChip}>
-                        <RoofIcon roof={stadium.roof} size={13} />
+                        <VenueSpriteIcon name={roofIconName(stadium.roof)} size={13} />
                         <span>{formatRoofLabel(stadium.roof)}</span>
                       </span>
                     </div>
@@ -269,7 +349,7 @@ export default function StadiumsPageSSR() {
                       </div>
                       <div className={styles.shadeStat}>
                         <strong className={styles.orientationStat}>
-                          <CompassIcon size={14} />
+                          <VenueSpriteIcon name="compass" size={14} />
                           <span>{stadium.orientation}°</span>
                         </strong>
                         <span>Field Bearing</span>
@@ -278,7 +358,7 @@ export default function StadiumsPageSSR() {
 
                     <span className={styles.viewGuide}>
                       <span>See Shade by Game</span>
-                      <ArrowRightIcon size={15} />
+                      <VenueSpriteIcon name="arrow-right" size={15} />
                     </span>
                   </Link>
                 ))}

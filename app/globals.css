@@ -8,9 +8,6 @@
 @import url('../src/styles/base.css');
 @import url('../src/styles/main.css');
 @import url('../src/styles/typography-system.css');
-@import url('../src/styles/spacing-system.css');
-@import url('../src/styles/z-index-system.css');
-@import url('../src/styles/modern-features.css');
 
 /* Light theme lock & Next.js font-family wiring */
 :root {
@@ -34,28 +31,9 @@ body {
   color: var(--ink-900);
 }
 
-/* Ensure league pages never overflow on mobile */
-.league-page {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
 /* =================================================================
-   LAYOUT & SPACING PRIMITIVES (8px Grid)
+   BASE TYPOGRAPHY SPACING
    ================================================================= */
-
-.section {
-  margin: 32px 0;
-  padding: 24px 0;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-left: 20px;
-  padding-right: 20px;
-}
 
 p {
   font-size: 1rem;
@@ -109,15 +87,7 @@ h6 {
   margin: 16px 0 8px 0;
 }
 
-.muted {
-  color: var(--ink-600);
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Cookie Banner Animations */
+/* Cookie Banner & Loading Animations */
 @keyframes slide-up {
   from {
     opacity: 0;
@@ -135,16 +105,6 @@ h6 {
 
 /* Mobile spacing adjustments */
 @media (max-width: 768px) {
-  .section {
-    margin: 20px 0;
-    padding: 16px 0;
-  }
-
-  .container {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
   h1 {
     margin-bottom: 14px;
   }
@@ -164,134 +124,24 @@ h6 {
 
 /* Prevent accidental selection on interactive controls */
 button,
-a,
-.clickable {
+a {
   -webkit-user-select: none;
   user-select: none;
 }
 
-.scrollable,
-[data-scrollable] {
-  -webkit-overflow-scrolling: touch;
+/* Site-wide keyboard focus ring (formerly in src/styles/modern-features.css) */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
+/* App shell wrapper in app/layout.tsx */
 #root {
   min-height: 100vh;
 }
 
-/* PWA install prompt (disabled) */
-.pwa-install-prompt {
-  display: none !important;
-}
-
-.pwa-loading {
-  position: fixed;
-  inset: 0;
-  background: var(--brand-900);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-}
-
-.pwa-loading .spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid rgba(255, 255, 255, 0.25);
-  border-top-color: #FFFFFF;
-  border-radius: 50%;
-  animation: spin 0.9s linear infinite;
-}
-
-/* Service Worker update notification */
-.update-available {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: var(--brand-900);
-  color: #FFFFFF;
-  padding: 16px;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: var(--shadow-md);
-  z-index: 1000;
-  max-width: 320px;
-  animation: slideIn 0.3s ease;
-}
-
-@keyframes slideIn {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.update-available,
-.update-available h4,
-.update-available p {
-  color: #FFFFFF;
-}
-
-.update-available h4 {
-  margin: 0 0 6px 0;
-  font-size: 15px;
-}
-
-.update-available p {
-  margin: 0 0 12px 0;
-  font-size: 14px;
-  color: var(--ondark-700);
-}
-
-.update-available button {
-  background: #FFFFFF;
-  color: var(--brand-900);
-  border: none;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  font-weight: 600;
-  margin-right: 8px;
-  font-size: 14px;
-}
-
-.update-available button:hover {
-  background: var(--paper-soft);
-}
-
-.update-available .dismiss-btn {
-  background: transparent;
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.update-available .dismiss-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-/* Stadium info & sun indicator utilities */
-.stadium-info h4 {
-  margin: 0 0 4px 0;
-  color: var(--ink-900);
-  font-size: 1.0625rem;
-}
-
-.stadium-info p {
-  margin: 0;
-  color: var(--ink-600);
-  font-size: 0.9375rem;
-}
-
-.sun-indicator {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
+/* Sun position pill used in UnifiedApp */
 .sun-position {
   background: var(--sun-100);
   color: var(--viz-sun-ink);
@@ -307,86 +157,22 @@ a,
 }
 
 /* =================================================================
-   GUIDE & EDITORIAL PAGES (Strictly Scoped to .guide-page / .guide-prose)
-   Never leaks border-top, margins, or indigo colors onto other routes!
+   GUIDE & EDITORIAL PROSE (Strictly Scoped to .guide-prose)
+   Never leaks border-top, margins, or colors onto other routes.
    ================================================================= */
 
-.guide-page {
-  min-height: 100vh;
-  background: var(--bg-canvas);
-  font-family: var(--font-family-sans);
-}
-
-.guide-container {
-  max-width: 840px;
-  margin: 0 auto;
-  padding: 32px 20px 56px;
-  position: relative;
-}
-
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.875rem;
-  color: var(--ink-600);
-  font-weight: 500;
-}
-
-.breadcrumb a {
-  color: var(--ink-600);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.breadcrumb a:hover {
-  color: var(--accent-700);
-  text-decoration: underline;
-}
-
-.guide-page article {
-  background: var(--paper);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 32px;
-  margin-bottom: 24px;
-}
-
-.guide-page article h1 {
-  font-family: var(--font-family-display);
-  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
-  font-weight: 800;
-  color: var(--ink-900);
-  margin: 0 0 18px;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-.guide-page article .lead {
-  font-size: clamp(1rem, 2vw, 1.1875rem);
-  color: var(--ink-600);
-  margin-bottom: 28px;
-  line-height: 1.65;
-}
-
-.guide-page article section,
 .guide-prose section {
   margin-top: 32px;
   padding-top: 24px;
   border-top: 1px solid var(--ui-border);
 }
 
-.guide-page article section:first-of-type,
 .guide-prose section:first-of-type {
   margin-top: 0;
   padding-top: 0;
   border-top: none;
 }
 
-.guide-page section h2,
 .guide-prose h2 {
   font-family: var(--font-family-display);
   font-size: clamp(1.3rem, 2.5vw, 1.625rem);
@@ -397,7 +183,6 @@ a,
   letter-spacing: -0.02em;
 }
 
-.guide-page section h3,
 .guide-prose h3 {
   font-family: var(--font-family-display);
   font-size: clamp(1.0625rem, 2vw, 1.25rem);
@@ -407,7 +192,6 @@ a,
   line-height: 1.35;
 }
 
-.guide-page section p,
 .guide-prose p {
   font-size: 1rem;
   line-height: 1.7;
@@ -415,8 +199,6 @@ a,
   margin: 0 0 16px;
 }
 
-.guide-page section ul,
-.guide-page section ol,
 .guide-prose ul,
 .guide-prose ol {
   list-style: revert;
@@ -424,7 +206,6 @@ a,
   padding-left: 22px;
 }
 
-.guide-page section li,
 .guide-prose li {
   margin-bottom: 8px;
   line-height: 1.65;
@@ -436,74 +217,17 @@ a,
   margin-bottom: 0;
 }
 
-.guide-page section li::marker,
 .guide-prose li::marker {
   color: var(--brand-600);
 }
 
-.guide-page section strong,
 .guide-prose strong {
   color: var(--ink-900);
   font-weight: 600;
 }
 
-/* Feature list grid */
-.feature-list {
-  list-style: none !important;
-  padding: 0 !important;
-  margin: 24px 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
-}
-
-.feature-list li {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  margin: 0;
-  padding: 18px;
-  background: var(--paper-soft);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--ui-border);
-}
-
-.feature-icon {
-  font-size: 1.25rem;
-  flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-md);
-  background: var(--brand-100);
-  color: var(--brand-700);
-}
-
-.feature-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.feature-content strong {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-size: 1rem;
-  color: var(--ink-900);
-}
-
-.feature-content p {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--ink-600);
-  line-height: 1.55;
-}
-
 /* Callout & CTA boxes */
-.cta-box,
-.cta-section,
-.faq-contact {
+.cta-box {
   background: var(--brand-50);
   border: 1px solid var(--brand-100);
   border-left: 4px solid var(--brand-700);
@@ -545,231 +269,7 @@ a,
   box-shadow: var(--shadow-sm);
 }
 
-.cta-button.primary {
-  background: var(--brand-700);
-  color: #FFFFFF;
-}
-
-.cta-button.primary:hover {
-  background: var(--brand-800);
-  color: #FFFFFF;
-}
-
-/* Stadium shade cards (Guides) */
-.stadium-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin: 1.5rem 0;
-}
-
-.stadium-shade-card {
-  background: var(--paper);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xs);
-  overflow: hidden;
-}
-
-.stadium-shade-header {
-  background: var(--brand-900);
-  padding: 1rem 1.25rem;
-  color: #FFFFFF;
-}
-
-.stadium-shade-header h3 {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #FFFFFF;
-}
-
-.team-name {
-  color: var(--ondark-700);
-  font-size: 0.9375rem;
-  margin: 0.25rem 0 0 0;
-  line-height: 1.4;
-}
-
-.stadium-shade-content {
-  padding: 1.125rem 1.25rem;
-  background: var(--paper);
-}
-
-.shade-info {
-  margin-bottom: 1rem;
-}
-
-.shade-info h4,
-.shade-tip h4 {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-600);
-  margin: 0 0 0.5rem 0;
-}
-
-.sections-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-bottom: 1rem;
-}
-
-.section-tag {
-  background: var(--brand-100);
-  color: var(--brand-900);
-  padding: 0.25rem 0.55rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.8125rem;
-  font-family: var(--font-family-mono);
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-.shade-tip {
-  background: var(--sun-50);
-  border: 1px solid var(--conf-med-border);
-  border-radius: var(--radius-md);
-  padding: 0.75rem 0.875rem;
-  font-size: 0.9375rem;
-  color: var(--viz-sun-ink);
-  line-height: 1.5;
-}
-
-.shade-tip h4 {
-  color: var(--viz-sun-ink);
-  margin-bottom: 0.35rem;
-}
-
-.shade-tip p {
-  margin: 0;
-  color: inherit;
-}
-
-@media (min-width: 640px) {
-  .stadium-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .stadium-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-}
-
-/* Guide index page */
-.guides-header {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.guides-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 2.5rem;
-}
-
-.guide-card {
-  background: var(--paper);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.guide-card:hover {
-  border-color: var(--border-control);
-  box-shadow: var(--shadow-md);
-}
-
-.guide-card.featured {
-  border-color: var(--brand-600);
-}
-
-.guide-card h2 {
-  font-family: var(--font-family-display);
-  font-size: 1.25rem;
-  margin: 0 0 0.75rem;
-}
-
-.guide-card h2 a {
-  color: var(--ink-900);
-  text-decoration: none;
-}
-
-.guide-card h2 a:hover {
-  color: var(--accent-700);
-}
-
-.guide-card p {
-  color: var(--ink-600);
-  line-height: 1.6;
-  margin-bottom: 1rem;
-  font-size: 0.9375rem;
-}
-
-.read-more {
-  color: var(--accent-700);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9375rem;
-}
-
-.read-more:hover {
-  text-decoration: underline;
-  color: var(--brand-900);
-}
-
-.guide-cta {
-  background: linear-gradient(145deg, #0B1F3A 0%, #132E52 60%, #1B3B63 100%);
-  color: #FFFFFF;
-  border-radius: var(--radius-xl);
-  padding: 2.5rem 2rem;
-  text-align: center;
-}
-
-.guide-cta h2 {
-  color: #FFFFFF;
-  margin: 0 0 0.75rem;
-}
-
-.guide-cta p {
-  margin: 0 auto 1.5rem;
-  color: var(--ondark-700);
-}
-
-.guide-cta .cta-button,
-.guide-cta .cta-button.primary {
-  background: #FFFFFF;
-  color: var(--brand-900);
-}
-
-.guide-cta .cta-button:hover,
-.guide-cta .cta-button.primary:hover {
-  background: var(--brand-100);
-  color: var(--brand-900);
-}
-
-.guide-footer {
-  background: var(--paper-soft);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  text-align: center;
-  margin-top: 2.5rem;
-}
-
-/* FAQ specific styles */
+/* FAQ & Accessibility table of contents */
 .faq-toc {
   background: var(--paper-soft);
   border: 1px solid var(--ui-border);
@@ -810,105 +310,11 @@ a,
   gap: 1.5rem;
 }
 
-.faq-item h3 {
-  font-size: 1.0625rem;
-  color: var(--ink-900);
-  margin: 0 0 0.5rem;
-  font-weight: 600;
-}
-
-.faq-item p {
-  color: var(--ink-700);
-  line-height: 1.65;
-  margin: 0;
-}
-
-.cta-buttons {
-  display: flex;
-  gap: 0.875rem;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 1.25rem;
-}
-
-.related-resources {
-  background: var(--paper-soft);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-}
-
-.related-resources ul {
-  list-style: none !important;
-  padding: 0 !important;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.related-resources li a {
-  color: var(--accent-700);
-  text-decoration: none;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.related-resources li a:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-  .guide-container {
-    padding: 20px 16px 40px;
-  }
-
-  .guide-page article {
-    padding: 20px;
-    border-radius: var(--radius-lg);
-  }
-}
-
-/* =================================================================
-   UNIFIED CARD & CONTAINER PRIMITIVES
-   ================================================================= */
-
-.card {
-  background: var(--paper);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-sm);
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.card-no-shadow {
-  background: var(--paper);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.card + .card,
-.card-no-shadow + .card,
-.card + .card-no-shadow {
-  margin-top: 1.5rem;
-}
-
+/* Legal & comprehensive stadium guide containers */
 .page-container {
   padding: 0 16px;
   max-width: 1280px;
   margin: 0 auto;
-}
-
-.content {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 16px;
 }
 
 .stadium-guide p,
@@ -916,264 +322,8 @@ a,
   max-width: 68ch;
 }
 
-.content-wide {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
 @media (min-width: 768px) {
-  .card,
-  .card-no-shadow {
-    padding: 24px;
-  }
-
   .page-container {
     padding: 0 24px;
   }
-}
-
-/* =================================================================
-   UNIFIED CTA BUTTONS (Brand Shade Navy — 9.86:1 AAA Contrast)
-   ================================================================= */
-
-.cta-btn {
-  background: var(--brand-700);
-  color: #FFFFFF;
-  padding: 11px 22px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
-  cursor: pointer;
-  min-height: 44px;
-  line-height: 1.2;
-  text-align: center;
-  box-shadow: var(--shadow-xs);
-  -webkit-tap-highlight-color: transparent;
-}
-
-.cta-btn:hover {
-  background: var(--brand-800);
-  color: #FFFFFF;
-  text-decoration: none;
-  box-shadow: var(--shadow-sm);
-}
-
-.cta-btn:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.cta-btn-secondary {
-  background: var(--paper);
-  color: var(--brand-700);
-  padding: 11px 22px;
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-  cursor: pointer;
-  min-height: 44px;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.cta-btn-secondary:hover {
-  background: var(--brand-50);
-  border-color: var(--brand-600);
-  color: var(--brand-800);
-  text-decoration: none;
-}
-
-.cta-btn-outline {
-  background: transparent;
-  color: var(--brand-700);
-  padding: 11px 22px;
-  border: 1.5px solid var(--brand-700);
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-  cursor: pointer;
-  min-height: 44px;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.cta-btn-outline:hover {
-  background: var(--brand-700);
-  color: #FFFFFF;
-  text-decoration: none;
-}
-
-.cta-btn-sm {
-  padding: 8px 14px;
-  font-size: 0.875rem;
-  min-height: 36px;
-}
-
-.cta-btn-lg {
-  padding: 14px 28px;
-  font-size: 1rem;
-  min-height: 50px;
-}
-
-.cta-btn-block {
-  display: flex;
-  width: 100%;
-}
-
-.cta-btn:disabled,
-.cta-btn-secondary:disabled,
-.cta-btn-outline:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Breadcrumb Navigation Styles */
-.breadcrumb-nav {
-  font-size: 0.875rem;
-  color: var(--ink-600);
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.breadcrumb-nav a {
-  color: var(--ink-600);
-  text-decoration: none;
-  transition: color 0.15s ease;
-  padding: 2px 4px;
-  border-radius: 4px;
-}
-
-.breadcrumb-nav a:hover {
-  color: var(--accent-700);
-  text-decoration: underline;
-}
-
-.breadcrumb-separator {
-  margin: 0 0.25rem;
-  color: var(--border-strong);
-  user-select: none;
-}
-
-.breadcrumb-current {
-  color: var(--ink-900);
-  font-weight: 600;
-}
-
-/* Homepage intro (preserved for backward compatibility while Wave 2 upgrades HomePage) */
-.home-intro {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem 1.5rem;
-}
-
-.home-intro__title {
-  font-family: var(--font-family-display);
-  font-size: clamp(1.35rem, 3vw, 1.875rem);
-  font-weight: 700;
-  color: var(--ink-900);
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.75rem;
-}
-
-.home-intro__lead {
-  max-width: 68ch;
-  margin: 0 0 2rem;
-  line-height: 1.65;
-  color: var(--ink-600);
-}
-
-.home-intro__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.75rem 2.5rem;
-}
-
-.home-intro__subtitle {
-  font-family: var(--font-family-display);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--ink-900);
-  margin: 0 0 0.65rem;
-}
-
-.home-intro__col p {
-  margin: 0;
-  line-height: 1.65;
-  color: var(--ink-700);
-}
-
-.home-intro__links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.home-intro__links li + li {
-  margin-top: 0.45rem;
-}
-
-.home-intro__links a,
-.home-intro__col p a {
-  color: var(--accent-600);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.home-intro__links a:hover,
-.home-intro__col p a:hover {
-  color: var(--accent-700);
-}
-
-.home-features {
-  list-style: none;
-  margin: 0 0 2.25rem;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem 1.75rem;
-}
-
-.home-features__item {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-  line-height: 1.6;
-  color: var(--ink-700);
-}
-
-.home-features__icon {
-  font-size: 1.25rem;
-  line-height: 1.2;
-  flex-shrink: 0;
-  color: var(--brand-700);
-}
-
-.home-features__item strong {
-  color: var(--ink-900);
-  font-weight: 600;
 }

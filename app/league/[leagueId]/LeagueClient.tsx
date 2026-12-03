@@ -2,16 +2,8 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-  ArrowRightIcon,
-  MapPinIcon,
-  RoofFixedIcon,
-  RoofOpenIcon,
-  RoofRetractableIcon,
-  SearchIcon,
-  StadiumIcon,
-  XIcon,
-} from '../../../src/components/Icons';
+import { SearchIcon, XIcon } from '../../../src/components/Icons';
+import { VenueSpriteIcon, roofIconName } from '../../../components/VenueIconSprite';
 import styles from './LeagueClient.module.css';
 
 interface VenueItem {
@@ -193,22 +185,10 @@ export default function LeagueClient({
                       : styles.badgeOpen
                 }`}
               >
-                {venue.roof === 'fixed' ? (
-                  <>
-                    <RoofFixedIcon size={13} />
-                    <span>Fixed Roof</span>
-                  </>
-                ) : venue.roof === 'retractable' ? (
-                  <>
-                    <RoofRetractableIcon size={13} />
-                    <span>Retractable</span>
-                  </>
-                ) : (
-                  <>
-                    <RoofOpenIcon size={13} />
-                    <span>Open Air</span>
-                  </>
-                )}
+                <VenueSpriteIcon name={roofIconName(venue.roof)} size={13} />
+                <span>
+                  {venue.roof === 'fixed' ? 'Fixed Roof' : venue.roof === 'retractable' ? 'Retractable' : 'Open Air'}
+                </span>
               </span>
             </div>
 
@@ -219,12 +199,12 @@ export default function LeagueClient({
 
             <div className={styles.chipsRow}>
               <span className={styles.metaChip}>
-                <MapPinIcon size={13} />
+                <VenueSpriteIcon name="map-pin" size={13} />
                 <span>{venue.city}, {venue.state}</span>
               </span>
               {venue.capacity > 0 && (
                 <span className={styles.metaChip}>
-                  <StadiumIcon size={13} />
+                  <VenueSpriteIcon name="stadium" size={13} />
                   <span>{venue.capacity.toLocaleString()} seats</span>
                 </span>
               )}
@@ -233,7 +213,7 @@ export default function LeagueClient({
             <div className={styles.cardFooter}>
               <span className={styles.cta}>
                 <span>View Shade Guide</span>
-                <ArrowRightIcon size={15} />
+                <VenueSpriteIcon name="arrow-right" size={15} />
               </span>
             </div>
           </Link>

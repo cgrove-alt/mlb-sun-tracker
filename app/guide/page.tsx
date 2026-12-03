@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { SafeSchema } from '../../components/SafeSchema';
-import { buildPageMetadata, SITE_URL } from '../../src/utils/pageMetadata';
+import { buildPageMetadata, SITE_URL, SITE_WEBSITE_ID } from '../../src/utils/pageMetadata';
 import {
   ArrowRightIcon,
   BookOpenIcon,
@@ -42,6 +42,27 @@ const guides = [
   },
 ];
 
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Baseball Shade Guides',
+  description:
+    'Guides for finding shaded seats at MLB ballparks: a 30-park shade comparison table, seat-picking strategy, and sun-safety tips for day games.',
+  url: `${SITE_URL}/guide`,
+  isPartOf: { '@id': SITE_WEBSITE_ID },
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Baseball Shade Guides',
+    numberOfItems: guides.length,
+    itemListElement: guides.map((guide, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: guide.title,
+      url: `${SITE_URL}${guide.href}`,
+    })),
+  },
+};
+
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -60,6 +81,7 @@ function GuideCardIcon({ icon }: { icon: 'compass' | 'stadium' | 'sun' }) {
 export default function GuidesPage() {
   return (
     <div className="min-h-screen bg-canvas">
+      <SafeSchema schema={collectionJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
       <div className="max-w-[1040px] mx-auto px-5 pt-6 pb-16">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">

@@ -1,6 +1,13 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { buildPageMetadata } from '../../src/utils/pageMetadata';
+import { SafeSchema } from '../../components/SafeSchema';
+import {
+  buildPageMetadata,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_URL,
+  SITE_WEBSITE_ID,
+} from '../../src/utils/pageMetadata';
 import {
   ArrowRightIcon,
   ChevronRightIcon,
@@ -17,9 +24,47 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/contact',
 });
 
+const PAGE_URL = `${SITE_URL}/contact`;
+
+const contactPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact The Shadium',
+  description:
+    'Contact The Shadium with questions, stadium shade corrections, partnerships, press inquiries, or privacy requests.',
+  url: PAGE_URL,
+  isPartOf: { '@id': SITE_WEBSITE_ID },
+  mainEntity: {
+    '@type': 'Organization',
+    '@id': SITE_ORG_ID,
+    name: SITE_NAME,
+    url: SITE_URL,
+    email: 'support@theshadium.com',
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'support@theshadium.com',
+        availableLanguage: 'English',
+      },
+    ],
+  },
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Contact', item: PAGE_URL },
+  ],
+};
+
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-canvas">
+      <SafeSchema schema={contactPageJsonLd} />
+      <SafeSchema schema={breadcrumbJsonLd} />
       <div className="max-w-[920px] mx-auto px-5 pt-6 pb-16">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
           <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>

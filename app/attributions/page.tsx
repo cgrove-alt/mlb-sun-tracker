@@ -1,6 +1,13 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { buildPageMetadata } from '../../src/utils/pageMetadata';
+import { SafeSchema } from '../../components/SafeSchema';
+import {
+  buildPageMetadata,
+  SITE_NAME,
+  SITE_ORG_ID,
+  SITE_URL,
+  SITE_WEBSITE_ID,
+} from '../../src/utils/pageMetadata';
 import {
   AlertTriangleIcon,
   BaseballIcon,
@@ -25,9 +32,39 @@ export const metadata: Metadata = buildPageMetadata({
   },
 });
 
+const PAGE_URL = `${SITE_URL}/attributions`;
+
+const aboutPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Technology & Attributions',
+  description:
+    'The data sources, solar algorithm, lidar and aerial imagery, and schedule APIs behind The Shadium shade calculations for MLB, NFL, and MiLB venues.',
+  url: PAGE_URL,
+  isPartOf: { '@id': SITE_WEBSITE_ID },
+  mainEntity: {
+    '@type': 'Organization',
+    '@id': SITE_ORG_ID,
+    name: SITE_NAME,
+    url: SITE_URL,
+    email: 'support@theshadium.com',
+  },
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Technology & Attributions', item: PAGE_URL },
+  ],
+};
+
 export default function AttributionsPage() {
   return (
     <div className="min-h-screen bg-canvas">
+      <SafeSchema schema={aboutPageJsonLd} />
+      <SafeSchema schema={breadcrumbJsonLd} />
       <div className="max-w-[920px] mx-auto px-5 pt-6 pb-16">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
           <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
@@ -365,8 +402,8 @@ export default function AttributionsPage() {
             <p className="text-sm font-semibold text-ink-900 mb-1">Technical Support</p>
             <p className="text-sm text-ink-700 mb-2">
               Email:{' '}
-              <a href="mailto:tech@theshadium.com" className="font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-2">
-                tech@theshadium.com
+              <a href="mailto:support@theshadium.com" className="font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-2">
+                support@theshadium.com
               </a>
             </p>
             <p className="text-sm text-ink-700 m-0">

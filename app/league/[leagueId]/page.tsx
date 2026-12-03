@@ -14,7 +14,6 @@ import {
   SITE_WEBSITE_ID,
 } from '../../../src/utils/pageMetadata';
 import {
-  ArrowRightIcon,
   BaseballIcon,
   CalendarIcon,
   ChevronRightIcon,
@@ -22,6 +21,7 @@ import {
   FootballIcon,
   StadiumIcon,
 } from '../../../src/components/Icons';
+import { VenueIconSprite, VenueSpriteIcon } from '../../../components/VenueIconSprite';
 import LeagueClient from './LeagueClient';
 
 function to12Hour(time: string): string {
@@ -55,6 +55,22 @@ function leagueShadeSummary(leagueKey: string, venuesPhrase: string): string {
   return `Sun and shade guides for ${venuesPhrase} Minor League Baseball parks: which side tends to shade first at a day game.`;
 }
 
+/**
+ * Meta description for league hubs: includes the venue count and a game-time
+ * call to action so the SERP snippet stays specific (~120–155 chars).
+ * (Not exported: Next.js page modules may only export route config/metadata.)
+ */
+function leagueMetaDescription(leagueKey: string, venueCount: number): string {
+  const venuesPhrase = `all ${venueCount}`;
+  if (leagueKey === 'MLB') {
+    return `${leagueShadeSummary(leagueKey, venuesPhrase)} Pick your park and game time to find shaded seats before you buy.`;
+  }
+  if (leagueKey === 'NFL') {
+    return `Sun and shade guides for ${venuesPhrase} NFL team stadiums: which sideline shades first at early and late afternoon kickoffs, plus roof and glare notes.`;
+  }
+  return `${leagueShadeSummary(leagueKey, venuesPhrase)} Find shade by game time.`;
+}
+
 export async function generateMetadata({ params }: LeaguePageProps): Promise<Metadata> {
   const { leagueId } = await params;
   const normalizedSlug = leagueId.toLowerCase();
@@ -69,7 +85,7 @@ export async function generateMetadata({ params }: LeaguePageProps): Promise<Met
   }
 
   const title = `${league.name} Stadium Shade Guide | The Shadium`;
-  const description = leagueShadeSummary(leagueKey, 'all');
+  const description = leagueMetaDescription(leagueKey, getVenuesByLeague(leagueKey).length);
 
   return buildPageMetadata({
     title,
@@ -159,6 +175,7 @@ export default async function LeaguePage({ params }: LeaguePageProps) {
     <div className="min-h-screen bg-canvas">
       <SafeSchema schema={collectionJsonLd} />
       <SafeSchema schema={breadcrumbJsonLd} />
+      <VenueIconSprite />
 
       <div className="max-w-[1200px] mx-auto px-5 pt-6 pb-16">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
@@ -334,7 +351,7 @@ export default async function LeaguePage({ params }: LeaguePageProps) {
                         </div>
                       </div>
                     </div>
-                    <ArrowRightIcon size={17} className="text-brand-700 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    <VenueSpriteIcon name="arrow-right" size={17} className="text-brand-700 shrink-0 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 );
               })}
