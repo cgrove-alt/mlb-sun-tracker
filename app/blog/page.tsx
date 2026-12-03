@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllPosts, getCategories, categoryLabel } from '@/lib/blog';
 import { SafeSchema } from '../../components/SafeSchema';
-import { buildPageMetadata, SITE_URL } from '../../src/utils/pageMetadata';
+import { buildPageMetadata, SITE_NAME, SITE_ORG_ID, SITE_URL } from '../../src/utils/pageMetadata';
 import {
   ArrowRightIcon,
   CalendarIcon,
@@ -12,11 +12,13 @@ import {
 } from '../../src/components/Icons';
 import './blog.css';
 
+const BLOG_DESCRIPTION =
+  'Engine-backed stadium shade guides and tips for finding shaded seats at MLB ballparks, avoiding summer sun, and staying cool at the game.';
+
 export const metadata: Metadata = buildPageMetadata({
   title: 'Baseball Shade Blog | Stadium Tips & Guides | The Shadium',
   ogTitle: 'Baseball Shade Blog | The Shadium',
-  description:
-    'Engine-backed stadium shade guides and tips for finding shaded seats at MLB ballparks, avoiding summer sun, and staying cool at the game.',
+  description: BLOG_DESCRIPTION,
   path: '/blog',
   keywords: [
     'MLB shade blog',
@@ -28,22 +30,52 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const breadcrumbJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
-  ],
-};
-
 export default function BlogPage() {
   const posts = getAllPosts();
   const categories = getCategories();
+  const showCategories = categories.length > 1;
+  const blogUrl = `${SITE_URL}/blog`;
+
+  const blogGraphSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Blog',
+        '@id': `${blogUrl}#blog`,
+        name: 'The Shadium Blog',
+        description: BLOG_DESCRIPTION,
+        url: blogUrl,
+        inLanguage: 'en-US',
+        publisher: {
+          '@type': 'Organization',
+          '@id': SITE_ORG_ID,
+          name: SITE_NAME,
+          url: SITE_URL,
+        },
+        blogPost: posts.map((post) => ({
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.description,
+          url: `${SITE_URL}/blog/${post.slug}`,
+          datePublished: post.dateISO,
+          dateModified: post.dateModifiedISO || post.dateISO,
+          author: { '@id': SITE_ORG_ID },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${blogUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: blogUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="blog-page">
-      <SafeSchema schema={breadcrumbJsonLd} />
+      <SafeSchema schema={blogGraphSchema} />
       <div className="blog-container">
         <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-600 mb-5" aria-label="Breadcrumb">
           <Link href="/" className="font-medium hover:text-brand-700 hover:underline">Home</Link>
@@ -113,25 +145,51 @@ export default function BlogPage() {
           </div>
 
           <aside className="blog-sidebar">
-            <div className="sidebar-widget">
-              <h2>Categories</h2>
-              <ul className="category-list">
-                <li>
-                  <Link href="/blog">
-                    <span>All Posts</span>
-                    <ChevronRightIcon size={14} />
-                  </Link>
-                </li>
-                {categories.map((category) => (
-                  <li key={category}>
-                    <Link href={`/blog/category/${category}`}>
-                      <span>{categoryLabel(category)}</span>
+            {showCategories ? (
+              <div className="sidebar-widget">
+                <h2>Categories</h2>
+                <ul className="category-list">
+                  <li>
+                    <Link href="/blog">
+                      <span>All Posts</span>
                       <ChevronRightIcon size={14} />
                     </Link>
                   </li>
-                ))}
-              </ul>
-            </div>
+                  {categories.map((category) => (
+                    <li key={category}>
+                      <Link href={`/blog/category/${category}`}>
+                        <span>{categoryLabel(category)}</span>
+                        <ChevronRightIcon size={14} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="sidebar-widget">
+                <h2>Shade Resources</h2>
+                <ul className="category-list">
+                  <li>
+                    <Link href="/guide/best-shaded-seats-mlb">
+                      <span>All 30 MLB Parks Table</span>
+                      <ChevronRightIcon size={14} />
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/how-it-works">
+                      <span>How We Calculate Shade</span>
+                      <ChevronRightIcon size={14} />
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/stadiums">
+                      <span>Browse All Venues</span>
+                      <ChevronRightIcon size={14} />
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            )}
 
             <div className="sidebar-widget cta-widget">
               <h2>Find Your Shaded Seat</h2>

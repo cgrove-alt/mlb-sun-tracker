@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import HomePage, { type FeaturedStadiumCard } from './HomePage';
+import HomepageSchema from './HomepageSchema';
 import { finderParks } from '../src/components/ShadeFinder/finderParks';
 import { ALL_UNIFIED_VENUES } from '../src/data/unifiedVenues';
 import { MLB_COUNT } from '../src/data/venueCount';
@@ -65,5 +66,10 @@ function buildFeaturedVenues(): FeaturedStadiumCard[] {
 }
 
 export default function Page() {
-  return <HomePage parks={finderParks()} featuredVenues={buildFeaturedVenues()} />;
+  return (
+    <>
+      <HomepageSchema />
+      <HomePage parks={finderParks()} featuredVenues={buildFeaturedVenues()} />
+    </>
+  );
 }

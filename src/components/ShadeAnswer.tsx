@@ -136,7 +136,11 @@ function AnswerShell({
   children: React.ReactNode;
 }) {
   return (
-    <section className="shade-answer" aria-label={`Where are the shaded seats at ${name}?`} style={boxStyle}>
+    <section
+      className="shade-answer shade-answer-speakable"
+      aria-label={`Where are the shaded seats at ${name}?`}
+      style={boxStyle}
+    >
       <span style={badgeStyle} aria-hidden="true">
         {isFixed ? <RoofFixedIcon size={18} /> : <ShadeHalfIcon size={18} />}
       </span>

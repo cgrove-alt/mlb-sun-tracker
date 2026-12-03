@@ -17,8 +17,9 @@ function haversineMiles(a: UnifiedVenue, b: UnifiedVenue): number {
 
 // "Nearby / same-division stadiums" internal-linking block.
 // MLB venues show their division-mates; other venues show the nearest distinct
-// venues in the same league, and shared venues (MetLife, SoFi, Roger Dean)
-// cross-link their co-tenant cleanly instead of listing themselves at "0 mi".
+// venues in the same league, and shared physical venues (MetLife, SoFi, Roger
+// Dean, Sutter Health Park) cross-link co-tenants across leagues cleanly
+// instead of listing themselves at "0 mi".
 export function RelatedStadiums({ venueId }: { venueId: string }) {
   const venue = getUnifiedVenueById(venueId);
   if (!venue) return null;
@@ -26,8 +27,7 @@ export function RelatedStadiums({ venueId }: { venueId: string }) {
   const coTenants = ALL_UNIFIED_VENUES.filter(
     (v) =>
       v.id !== venueId &&
-      v.league === venue.league &&
-      (v.name.toLowerCase() === venue.name.toLowerCase() || haversineMiles(venue, v) < 0.5),
+      (v.name.toLowerCase() === venue.name.toLowerCase() || haversineMiles(venue, v) < 0.08),
   );
   const coTenantIds = new Set(coTenants.map((v) => v.id));
 

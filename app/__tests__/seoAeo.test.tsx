@@ -22,6 +22,7 @@ import { SHADE_DATA_VERIFIED_ISO, SHADE_DATA_VERIFIED_LABEL } from '@/src/data/s
 import { computeMlbSsrShadeSummary, buildMlbStadiumFaqs, buildNonMlbStadiumFaqs } from '../stadium/[stadiumId]/mlbShadeSummary';
 import { kickoffSunSides } from '@/src/utils/nflSunSide';
 import { HOMEPAGE_FAQS } from '../HomepageSchema';
+import Page from '../page';
 import HomePage from '../HomePage';
 import { finderParks } from '@/src/components/ShadeFinder/finderParks';
 import StadiumPage, { generateMetadata as generateStadiumMetadata } from '../stadium/[stadiumId]/page';
@@ -30,11 +31,15 @@ import StadiumsSearch from '../stadiums/StadiumsSearch';
 import StadiumsPageSSR from '../stadiums/StadiumsPageSSR';
 import VenueGameLookup from '@/src/components/VenueGameLookup';
 import StadiumTitleBlock from '@/src/components/StadiumTitleBlock';
+import { RelatedStadiums } from '@/src/components/RelatedStadiums';
+import { getPhysicalStadiumNodeId } from '@/src/data/stadiumWikipedia';
 import BestShadedSeatsMLBPage from '../guide/best-shaded-seats-mlb/page';
 import HowToFindShadedSeatsPage from '../guide/how-to-find-shaded-seats/page';
 import AvoidSunBaseballGamesPage from '../guide/avoid-sun-baseball-games/page';
 import FAQPage from '../faq/page';
-import BlogPostPage from '../blog/[slug]/page';
+import BlogPage from '../blog/page';
+import BlogPostPage, { generateMetadata as generateBlogPostMetadata } from '../blog/[slug]/page';
+import { notFound, permanentRedirect } from 'next/navigation';
 
 const schemaValidator = require('../../scripts/validateSchema.js');
 
@@ -63,16 +68,33 @@ const repoRoot = process.cwd();
 
 describe('SEO & AEO guardrails', () => {
   describe('Homepage structured data parity', () => {
-    it('renders every FAQPage JSON-LD question and answer visibly in DOM and emits unified @graph', () => {
-      const { container } = render(<HomePage parks={finderParks()} />);
+    it('renders HomepageSchema from Server Component app/page.tsx (not client HomePage), with knowsAbout, speakable, and FAQPage parity', () => {
+      // Client HomePage must NOT emit JSON-LD (kept server-side in app/page.tsx)
+      const { container: clientContainer, unmount: unmountClient } = render(<HomePage parks={finderParks()} />);
+      expect(clientContainer.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(0);
+      unmountClient();
+
+      const { container } = render(<Page />);
       const scripts = Array.from(container.querySelectorAll('script[type="application/ld+json"]'));
       expect(scripts.length).toBeGreaterThanOrEqual(2);
 
       const schemas = scripts.map((s) => JSON.parse(s.textContent || '{}'));
+      expect(schemaValidator.validatePageSchemas(schemas).issueCount).toBe(0);
+
       const graphDoc = schemas.find((s) => Array.isArray(s['@graph']));
       expect(graphDoc).toBeDefined();
       const graphTypes = graphDoc['@graph'].map((n: any) => n['@type']);
-      expect(graphTypes).toEqual(expect.arrayContaining(['Organization', 'WebSite', 'WebApplication']));
+      expect(graphTypes).toEqual(expect.arrayContaining(['Organization', 'WebSite', 'WebPage', 'WebApplication']));
+
+      const orgNode = graphDoc['@graph'].find((n: any) => n['@type'] === 'Organization');
+      expect(Array.isArray(orgNode.knowsAbout)).toBe(true);
+      expect(orgNode.knowsAbout.length).toBeGreaterThanOrEqual(4);
+
+      const webPageNode = graphDoc['@graph'].find((n: any) => n['@type'] === 'WebPage');
+      expect(webPageNode.speakable['@type']).toBe('SpeakableSpecification');
+      for (const selector of webPageNode.speakable.cssSelector) {
+        expect(container.querySelector(selector)).not.toBeNull();
+      }
 
       const faqDoc = schemas.find((s) => s['@type'] === 'FAQPage');
       expect(faqDoc).toBeDefined();
@@ -450,41 +472,173 @@ describe('SEO & AEO guardrails', () => {
       }
     });
 
-    it('emits valid SportsTeam (with sport + homeLocation) and StadiumOrArena (without sport) + max dateModified on venue pages', async () => {
+    it('emits consolidated venue @graph with SportsTeam, StadiumOrArena additionalProperty/sameAs, speakable, and max dateModified', async () => {
+      const getGraphNodes = (schemas: any[]) => {
+        expect(schemas).toHaveLength(1);
+        expect(Array.isArray(schemas[0]['@graph'])).toBe(true);
+        return schemas[0]['@graph'] as any[];
+      };
+
       const bluejaysEl = await StadiumPage({ params: Promise.resolve({ stadiumId: 'bluejays' }) });
-      const { container: mlbContainer } = render(bluejaysEl);
+      const { container: mlbContainer } = render(bluejaysEl!);
       const mlbSchemas = parseJsonLdBlocks(mlbContainer);
       expect(schemaValidator.validatePageSchemas(mlbSchemas).issueCount).toBe(0);
+      const mlbNodes = getGraphNodes(mlbSchemas);
 
-      const mlbStadium = mlbSchemas.find((s) => s['@type'] === 'StadiumOrArena');
-      const mlbTeam = mlbSchemas.find((s) => s['@type'] === 'SportsTeam');
-      const mlbArticle = mlbSchemas.find((s) => s['@type'] === 'Article');
+      const mlbStadium = mlbNodes.find((s) => s['@type'] === 'StadiumOrArena');
+      const mlbTeam = mlbNodes.find((s) => s['@type'] === 'SportsTeam');
+      const mlbArticle = mlbNodes.find((s) => s['@type'] === 'Article');
+      const mlbFaq = mlbNodes.find((s) => s['@type'] === 'FAQPage');
+      const mlbBreadcrumb = mlbNodes.find((s) => s['@type'] === 'BreadcrumbList');
       expect(mlbStadium).toBeDefined();
       expect(mlbStadium).not.toHaveProperty('sport');
       expect(mlbTeam).toBeDefined();
       expect(mlbTeam.sport).toBe('Baseball');
       expect(mlbTeam.homeLocation['@id']).toBe(mlbStadium['@id']);
+      expect(mlbTeam.sameAs).toContain('https://www.mlb.com/bluejays');
+      expect(mlbStadium.sameAs).toEqual(
+        expect.arrayContaining([
+          'https://en.wikipedia.org/wiki/Rogers_Centre',
+          'https://www.mlb.com/bluejays/ballpark/seating-map',
+        ]),
+      );
+      expect(mlbStadium.additionalProperty.map((p: any) => p.name)).toEqual(
+        expect.arrayContaining([
+          'Roof Type',
+          'Home Plate to Center Field Orientation',
+          'Shade Geometry Provenance',
+        ]),
+      );
       expect(mlbArticle.dateModified).toBe('2026-12-01');
       expect(mlbArticle.description).not.toContain('...');
+      expect(mlbArticle.speakable['@type']).toBe('SpeakableSpecification');
+      for (const sel of mlbArticle.speakable.cssSelector) {
+        expect(mlbContainer.querySelector(sel)).not.toBeNull();
+      }
+      expect(mlbFaq).toBeDefined();
+      expect(mlbBreadcrumb).toBeDefined();
+      // Blue Jays has no published blog post yet -> no reciprocal playbook link
+      expect(mlbContainer.querySelector('a[href^="/blog/"]')).toBeNull();
 
       const yankeesEl = await StadiumPage({ params: Promise.resolve({ stadiumId: 'yankees' }) });
-      const { container: yankeesContainer } = render(yankeesEl);
-      const yankeesArticle = parseJsonLdBlocks(yankeesContainer).find((s) => s['@type'] === 'Article');
+      const { container: yankeesContainer } = render(yankeesEl!);
+      const yankeesNodes = getGraphNodes(parseJsonLdBlocks(yankeesContainer));
+      const yankeesArticle = yankeesNodes.find((s) => s['@type'] === 'Article');
+      const yankeesStadium = yankeesNodes.find((s) => s['@type'] === 'StadiumOrArena');
       expect(yankeesArticle.dateModified).toBe('2026-11-12');
+      expect(
+        yankeesStadium.additionalProperty.find((p: any) => p.name === 'Shade Geometry Provenance')?.value,
+      ).toContain('USGS 3DEP airborne lidar');
+      // Reciprocal playbook links on yankees and redsox
+      expect(
+        yankeesContainer.querySelector('a[href="/blog/complete-guide-shaded-seats-yankee-stadium"]'),
+      ).not.toBeNull();
+
+      const redsoxEl = await StadiumPage({ params: Promise.resolve({ stadiumId: 'redsox' }) });
+      const { container: redsoxContainer } = render(redsoxEl!);
+      expect(redsoxContainer.querySelector('a[href="/blog/shaded-seats-fenway-park"]')).not.toBeNull();
 
       const nflEl = await StadiumPage({ params: Promise.resolve({ stadiumId: 'sofi-stadium-rams' }) });
-      const { container: nflContainer } = render(nflEl);
+      const { container: nflContainer } = render(nflEl!);
       const nflSchemas = parseJsonLdBlocks(nflContainer);
       expect(schemaValidator.validatePageSchemas(nflSchemas).issueCount).toBe(0);
+      const nflNodes = getGraphNodes(nflSchemas);
 
-      const nflStadium = nflSchemas.find((s) => s['@type'] === 'StadiumOrArena');
-      const nflTeam = nflSchemas.find((s) => s['@type'] === 'SportsTeam');
-      const nflArticle = nflSchemas.find((s) => s['@type'] === 'Article');
+      const nflStadium = nflNodes.find((s) => s['@type'] === 'StadiumOrArena');
+      const nflTeam = nflNodes.find((s) => s['@type'] === 'SportsTeam');
+      const nflArticle = nflNodes.find((s) => s['@type'] === 'Article');
       expect(nflStadium).not.toHaveProperty('sport');
+      expect(nflStadium.sameAs).toContain('https://en.wikipedia.org/wiki/SoFi_Stadium');
       expect(nflTeam.sport).toBe('American Football');
       expect(nflTeam.homeLocation['@id']).toBe(nflStadium['@id']);
       expect(nflArticle.dateModified).toBe(SHADE_DATA_VERIFIED_ISO);
       expect(nflArticle.description).not.toContain('...');
+      for (const sel of nflArticle.speakable.cssSelector) {
+        expect(nflContainer.querySelector(sel)).not.toBeNull();
+      }
+
+      // Unmeasured NFL venue (Lucas Oil Stadium) must omit Field Axis Orientation PropertyValue
+      const lucasEl = await StadiumPage({ params: Promise.resolve({ stadiumId: 'lucas-oil-stadium' }) });
+      const { container: lucasContainer } = render(lucasEl!);
+      const lucasNodes = getGraphNodes(parseJsonLdBlocks(lucasContainer));
+      const lucasStadium = lucasNodes.find((s) => s['@type'] === 'StadiumOrArena');
+      expect(lucasStadium.additionalProperty.some((p: any) => /Orientation/i.test(p.name))).toBe(false);
+      expect(lucasStadium.sameAs).toContain('https://en.wikipedia.org/wiki/Lucas_Oil_Stadium');
+    });
+
+    it('unifies StadiumOrArena @id across all 4 shared physical venues while keeping Article and SportsTeam distinct', async () => {
+      const sharedPairs: Array<[string, string]> = [
+        ['metlife-stadium-giants', 'metlife-stadium-jets'],
+        ['sofi-stadium-rams', 'sofi-stadium-chargers'],
+        ['jupiter-hammerheads', 'palm-beach-cardinals'],
+        ['athletics', 'sacramento-river-cats'],
+      ];
+
+      for (const [idA, idB] of sharedPairs) {
+        const elA = await StadiumPage({ params: Promise.resolve({ stadiumId: idA }) });
+        const elB = await StadiumPage({ params: Promise.resolve({ stadiumId: idB }) });
+        const { container: cA, unmount: uA } = render(elA!);
+        const { container: cB, unmount: uB } = render(elB!);
+
+        const docsA = parseJsonLdBlocks(cA);
+        const docsB = parseJsonLdBlocks(cB);
+        expect(schemaValidator.validatePageSchemas(docsA).issueCount).toBe(0);
+        expect(schemaValidator.validatePageSchemas(docsB).issueCount).toBe(0);
+
+        const graphA = docsA[0]['@graph'] as any[];
+        const graphB = docsB[0]['@graph'] as any[];
+        const stadiumA = graphA.find((n) => n['@type'] === 'StadiumOrArena');
+        const stadiumB = graphB.find((n) => n['@type'] === 'StadiumOrArena');
+        const articleA = graphA.find((n) => n['@type'] === 'Article');
+        const articleB = graphB.find((n) => n['@type'] === 'Article');
+        const teamA = graphA.find((n) => n['@type'] === 'SportsTeam');
+        const teamB = graphB.find((n) => n['@type'] === 'SportsTeam');
+
+        expect(stadiumA['@id']).toBe(stadiumB['@id']);
+        expect(stadiumA['@id']).toBe(getPhysicalStadiumNodeId(idA));
+        expect(stadiumA.name).toBe(stadiumB.name);
+        expect(articleA['@id']).not.toBe(articleB['@id']);
+        expect(teamA['@id']).not.toBe(teamB['@id']);
+        expect(teamA.name).not.toBe(teamB.name);
+        expect(teamA.homeLocation['@id']).toBe(stadiumA['@id']);
+        expect(teamB.homeLocation['@id']).toBe(stadiumB['@id']);
+
+        uA();
+        uB();
+      }
+    });
+
+    it('redirects mixed-case non-MLB slugs to lowercase canonical URLs and links cross-league co-tenants', async () => {
+      const redirectMock = permanentRedirect as unknown as jest.Mock;
+      const notFoundMock = notFound as unknown as jest.Mock;
+      redirectMock.mockClear();
+      notFoundMock.mockClear();
+
+      await StadiumPage({ params: Promise.resolve({ stadiumId: 'Lambeau-Field' }) });
+      expect(redirectMock).toHaveBeenCalledWith('/stadium/lambeau-field');
+      expect(notFoundMock).not.toHaveBeenCalled();
+
+      const mixedMeta = await generateStadiumMetadata({
+        params: Promise.resolve({ stadiumId: 'Lambeau-Field' }),
+      });
+      expect(mixedMeta.alternates?.canonical).toBe('https://theshadium.com/stadium/lambeau-field');
+      expect(String(mixedMeta.title)).toContain('Lambeau Field');
+
+      // Cross-league co-tenants at Sutter Health Park link to each other
+      const { container: athRel, unmount: uAth } = render(<RelatedStadiums venueId="athletics" />);
+      expect(athRel.querySelector('a[href="/stadium/sacramento-river-cats"]')).not.toBeNull();
+      uAth();
+
+      const { container: catsRel, unmount: uCats } = render(
+        <RelatedStadiums venueId="sacramento-river-cats" />,
+      );
+      expect(catsRel.querySelector('a[href="/stadium/athletics"]')).not.toBeNull();
+      uCats();
+
+      // Nearby distinct cross-street stadiums (Comerica Park / Ford Field) must NOT link as co-tenants
+      const { container: tigersRel, unmount: uTigers } = render(<RelatedStadiums venueId="tigers" />);
+      expect(tigersRel.querySelector('a[href="/stadium/ford-field"]')).toBeNull();
+      uTigers();
     });
 
     it('replaces deprecated HowTo on all 3 /guide/* pages with Article (+ Dataset / FAQPage) and shows verified dates', () => {
@@ -540,6 +694,17 @@ describe('SEO & AEO guardrails', () => {
       expect(collection.mainEntity.name).not.toMatch(/NFL|MiLB/);
       expect(collection.hasPart).toHaveLength(3);
 
+      const blogIndex = render(<BlogPage />);
+      const blogIndexSchemas = parseJsonLdBlocks(blogIndex.container);
+      expect(schemaValidator.validatePageSchemas(blogIndexSchemas).issueCount).toBe(0);
+      const blogIndexGraph = blogIndexSchemas.find((s) => Array.isArray(s['@graph']))?.['@graph'] ?? [];
+      const blogNode = blogIndexGraph.find((n: any) => n['@type'] === 'Blog');
+      expect(blogNode).toBeDefined();
+      expect(blogNode.blogPost.length).toBeGreaterThanOrEqual(2);
+      // Suppress /blog/category/* links while categories.length <= 1
+      expect(blogIndex.container.querySelectorAll('a[href^="/blog/category/"]')).toHaveLength(0);
+      blogIndex.unmount();
+
       const blogEl = await BlogPostPage({
         params: Promise.resolve({ slug: 'complete-guide-shaded-seats-yankee-stadium' }),
       });
@@ -551,9 +716,29 @@ describe('SEO & AEO guardrails', () => {
       expect(posting.author['@id']).toBe(posting.publisher['@id']);
       expect(posting.author.name).toBe(posting.publisher.name);
       expect(posting.author.name).toBe('The Shadium');
+      expect(posting.about).toEqual({
+        '@type': 'StadiumOrArena',
+        '@id': getPhysicalStadiumNodeId('yankees'),
+        name: 'Yankee Stadium',
+      });
+      expect(blogContainer.querySelectorAll('a[href^="/blog/category/"]')).toHaveLength(0);
+
+      const yankeesBlogMeta = await generateBlogPostMetadata({
+        params: Promise.resolve({ slug: 'complete-guide-shaded-seats-yankee-stadium' }),
+      });
+      expect(String(yankeesBlogMeta.title).length).toBeLessThanOrEqual(60);
+      expect(String(yankeesBlogMeta.description)).toContain('2026');
+      expect(String(yankeesBlogMeta.description)).not.toContain('2025');
+
+      const fenwayBlogMeta = await generateBlogPostMetadata({
+        params: Promise.resolve({ slug: 'shaded-seats-fenway-park' }),
+      });
+      expect(String(fenwayBlogMeta.title).length).toBeLessThanOrEqual(60);
+      expect(String(fenwayBlogMeta.description)).toContain('2026');
+      expect(String(fenwayBlogMeta.description)).not.toContain('2025');
     });
 
-    it('validateSchema.js unwraps @graph and enforces StadiumOrArena, SportsTeam, ItemList, and @id collision rules', () => {
+    it('validateSchema.js validates consolidated @graph, speakable, additionalProperty, BlogPosting.about, Blog, and Track C page schemas', () => {
       // Unwraps @graph and flags missing required fields inside nested nodes
       const badGraph = [
         {
@@ -581,6 +766,35 @@ describe('SEO & AEO guardrails', () => {
         },
       ];
       expect(schemaValidator.validatePageSchemas(badStadium).issueCount).toBeGreaterThan(0);
+
+      // Rejects malformed speakable and additionalProperty
+      const badSpeakableAndProps = [
+        {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Article',
+              headline: 'Test',
+              description: 'Valid description.',
+              image: ['https://theshadium.com/og.png'],
+              datePublished: '2026-06-01',
+              dateModified: '2026-06-02',
+              author: { '@type': 'Organization', name: 'The Shadium' },
+              publisher: { '@type': 'Organization', name: 'The Shadium' },
+              about: { '@id': 'https://theshadium.com/stadium/yankees#stadium' },
+              speakable: { '@type': 'SpeakableSpecification', cssSelector: [] },
+            },
+            {
+              '@type': 'StadiumOrArena',
+              '@id': 'https://theshadium.com/stadium/yankees#stadium',
+              name: 'Yankee Stadium',
+              address: { '@type': 'PostalAddress', addressLocality: 'New York' },
+              additionalProperty: [{ '@type': 'PropertyValue', name: 'Roof Type', value: '' }],
+            },
+          ],
+        },
+      ];
+      expect(schemaValidator.validatePageSchemas(badSpeakableAndProps).issueCount).toBeGreaterThanOrEqual(2);
 
       // Rejects @id collision between author and publisher
       const badBlog = [
@@ -613,6 +827,41 @@ describe('SEO & AEO guardrails', () => {
         },
       ];
       expect(schemaValidator.validatePageSchemas(badCollection).issueCount).toBeGreaterThan(0);
+
+      // Accepts valid AboutPage, ContactPage, and Dataset with DataDownload distribution
+      const validTrustAndDataset = [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: 'Attributions',
+          url: 'https://theshadium.com/attributions',
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'Contact Us',
+          url: 'https://theshadium.com/contact',
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Dataset',
+          name: 'MLB Ballpark Shade Summary Dataset',
+          description: 'NREL SPA and USGS lidar shade summary dataset for all 30 MLB ballparks.',
+          distribution: [
+            {
+              '@type': 'DataDownload',
+              contentUrl: 'https://theshadium.com/data/mlb-shade-summary.json',
+              encodingFormat: 'application/json',
+            },
+            {
+              '@type': 'DataDownload',
+              contentUrl: 'https://theshadium.com/data/mlb-shade-summary.csv',
+              encodingFormat: 'text/csv',
+            },
+          ],
+        },
+      ];
+      expect(schemaValidator.validatePageSchemas(validTrustAndDataset).issueCount).toBe(0);
     });
   });
 });

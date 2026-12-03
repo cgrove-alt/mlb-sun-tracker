@@ -695,6 +695,20 @@
   padding: 12px 16px 20px;
 }
 
+.home .workspaceLoading {
+  width: 100%;
+  min-height: 460px;
+  border-radius: var(--radius-lg, 14px);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  background: linear-gradient(
+    90deg,
+    var(--paper-soft, #F1F5F9) 25%,
+    #E2E8F0 50%,
+    var(--paper-soft, #F1F5F9) 75%
+  );
+  background-size: 200% 100%;
+}
+
 /* =================================================================
    FEATURED STADIUMS SHOWCASE SHELF
    ================================================================= */

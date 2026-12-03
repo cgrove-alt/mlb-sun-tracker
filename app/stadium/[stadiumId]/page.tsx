@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { MLB_STADIUMS } from '../../../src/data/stadiums';
-import { getStadiumSectionsAsync } from '../../../src/data/getStadiumSections';
 import { getStadiumSections } from '../../../src/data/stadium-data-aggregator';
 import { getStadiumAmenities } from '../../../src/data/stadiumAmenities';
 import { getStadiumGuide } from '../../../src/data/guides';
@@ -10,24 +9,30 @@ import { getStadiumGuide } from '../../../src/data/guides';
 import { getStadiumDataFidelity, fidelityNote } from '../../../src/data/stadiumDataFidelity';
 import { getCanonicalStadiumId, needsRedirect } from '../../../src/utils/stadiumSlugMapping';
 import { ALL_UNIFIED_VENUES, getUnifiedVenueById } from '../../../src/data/unifiedVenues';
-import { STADIUM_WIKIPEDIA } from '../../../src/data/stadiumWikipedia';
+import {
+  getPhysicalStadiumCanonicalId,
+  getPhysicalStadiumNodeId,
+  getStadiumSameAs,
+  getTeamSameAs,
+} from '../../../src/data/stadiumWikipedia';
 import { SHADE_DATA_VERIFIED_ISO } from '../../../src/data/shadeDataVerified';
-import ComprehensiveStadiumGuide from '../../../src/components/ComprehensiveStadiumGuide';
 import { ShadeDataVerified } from '../../../src/components/ShadeDataVerified';
 import { getStadiumSectionProvenance } from '../../../src/data/stadiumSectionProvenance';
 import { getStadiumStructure } from '../../../src/data/stadiumStructures';
 import { getOrientationProvenance } from '../../../src/data/stadiumOrientationProvenance';
 import { RelatedStadiums } from '../../../src/components/RelatedStadiums';
 import { SafeSchema } from '../../../components/SafeSchema';
-import StadiumPageSSR from './StadiumPageSSR';
 import { kickoffSunSides } from '../../../src/utils/nflSunSide';
 import { dayGameShadeSides } from '../../../src/utils/shadeSide';
-import { isFieldAxisMeasured } from '../../../src/data/nflOrientationMeasurements';
+import { compassPoint } from '../../../src/utils/compass';
+import { isFieldAxisMeasured, NFL_FIELD_AXES } from '../../../src/data/nflOrientationMeasurements';
+import { MILB_FIELD_DIRECTIONS } from '../../../src/data/milbOrientationMeasurements';
 import {
   addressCountryForState,
   buildPageMetadata,
   formatStadiumOgTitle,
   formatStadiumTitle,
+  isSharedVenueName,
   shortTeamName,
   SITE_NAME,
   SITE_ORG_ID,
@@ -188,6 +193,77 @@ function latestIsoDate(...dates: Array<string | undefined>): string | undefined 
   return valid.sort()[valid.length - 1];
 }
 
+function formatRoofPropertyValue(
+  roof: 'open' | 'retractable' | 'fixed',
+  roofTranslucency?: 'opaque' | 'translucent' | 'translucent-open-sides',
+): string {
+  if (roof === 'fixed') {
+    if (roofTranslucency === 'translucent-open-sides') return 'Fixed translucent ETFE canopy (open sides)';
+    if (roofTranslucency === 'translucent') return 'Fixed translucent ETFE roof';
+    return 'Fixed roof';
+  }
+  if (roof === 'retractable') return 'Retractable roof';
+  return 'Open air';
+}
+
+function resolveMlbGeometryProvenance(stadiumId: string, roof: 'open' | 'retractable' | 'fixed'): string {
+  if (roof === 'fixed') {
+    return 'Permanent fixed-roof seating bowl + official club seating chart';
+  }
+  const structure = getStadiumStructure(stadiumId);
+  const tiers = structure ? Object.values(structure.tiers) : [];
+  const hasLidar = tiers.some((t) => t.heightsSourced && t.sources.some((src) => /lidar/i.test(src)));
+  const orientationProv = getOrientationProvenance(stadiumId);
+  const hasGisOrientation = orientationProv?.method === 'gis-measured';
+
+  if (hasLidar && hasGisOrientation) {
+    return 'NREL SPA solar math + USGS 3DEP airborne lidar stand geometry + GIS aerial orientation + official club seating chart';
+  }
+  if (hasGisOrientation) {
+    return 'NREL SPA solar math + modeled stand geometry + GIS aerial orientation + official club seating chart';
+  }
+  return 'NREL SPA solar math + modeled stand geometry + official club seating chart';
+}
+
+function resolveNonMlbGeometryProvenance(
+  venueId: string,
+  league: 'MLB' | 'NFL' | 'MiLB',
+  roof: 'open' | 'retractable' | 'fixed',
+  roofTranslucency?: 'opaque' | 'translucent' | 'translucent-open-sides',
+): string {
+  if (roof === 'fixed' && (!roofTranslucency || roofTranslucency === 'opaque')) {
+    return 'Fixed opaque roof seating bowl';
+  }
+  if (league === 'NFL') {
+    const axis = NFL_FIELD_AXES[venueId];
+    switch (axis?.method) {
+      case 'osm-pitch':
+        return 'NREL SPA solar math + OpenStreetMap and USGS NAIP field axis measurement';
+      case 'osm-grass-tray':
+        return 'NREL SPA solar math + OpenStreetMap grass-tray field axis measurement';
+      case 'satellite':
+        return 'NREL SPA solar math + Sentinel-2 satellite and OpenStreetMap field axis measurement';
+      case 'imagery':
+        return 'NREL SPA solar math + aerial imagery field axis measurement';
+      default:
+        return 'NREL SPA solar math (field axis pending open-roof aerial survey)';
+    }
+  }
+  const dir = MILB_FIELD_DIRECTIONS[venueId];
+  switch (dir?.method) {
+    case 'gis-measured':
+      return 'NREL SPA solar math + USGS NAIP GIS orthoimage orientation measurement';
+    case 'photo':
+      return 'NREL SPA solar math + USGS NAIP aerial photo orientation measurement';
+    case 'satellite':
+      return 'NREL SPA solar math + Sentinel-2 satellite orientation measurement';
+    case 'unverified':
+      return 'NREL SPA solar math (ballpark orientation pending aerial survey)';
+    default:
+      return 'NREL SPA solar math + aerial orientation measurement';
+  }
+}
+
 export async function generateMetadata({ params }: StadiumPageProps): Promise<Metadata> {
   const { stadiumId } = await params;
   const resolvedId = getCanonicalStadiumId(stadiumId) ?? stadiumId;
@@ -218,7 +294,7 @@ export async function generateMetadata({ params }: StadiumPageProps): Promise<Me
     });
   }
 
-  const venue = getUnifiedVenueById(resolvedId);
+  const venue = getUnifiedVenueById(resolvedId) ?? getUnifiedVenueById(resolvedId.toLowerCase());
 
   if (!venue) {
     return {
@@ -252,30 +328,77 @@ interface VenueSchemaInput {
   id: string;
   name: string;
   team: string;
-  league: string;
+  league: 'MLB' | 'NFL' | 'MiLB';
   sport: string;
   city: string;
   state: string;
   latitude?: number;
   longitude?: number;
   capacity?: number;
+  roof: 'open' | 'retractable' | 'fixed';
+  roofTranslucency?: 'opaque' | 'translucent' | 'translucent-open-sides';
+  canopyCoveragePct?: number;
+  orientation?: number;
+  orientationMeasured: boolean;
+  geometryProvenance: string;
   description: string;
   dateModified: string;
   faqs: StadiumFaqItem[];
 }
 
-// Single source of JSON-LD for every venue page (MLB, MiLB, NFL).
-// FAQPage is always generated verbatim from the same `faqs` array rendered visibly.
-function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
+// Single consolidated `@graph` JSON-LD document for every venue page (MLB, MiLB, NFL).
+// Shared physical venues emit a unified `StadiumOrArena` `@id` while keeping each
+// tenant page's `Article`, `SportsTeam`, `FAQPage`, and `BreadcrumbList` distinct.
+function buildVenueGraphSchema(v: VenueSchemaInput): Record<string, unknown> {
   const url = `${SITE_URL}/stadium/${v.id}`;
-  const stadiumNodeId = `${url}#stadium`;
+  const physicalCanonicalId = getPhysicalStadiumCanonicalId(v.id);
+  const physicalUrl = `${SITE_URL}/stadium/${physicalCanonicalId}`;
+  const stadiumNodeId = getPhysicalStadiumNodeId(v.id);
+  const teamNodeId = `${url}#team`;
+  const articleNodeId = `${url}#article`;
+  const faqNodeId = `${url}#faq`;
+  const breadcrumbNodeId = `${url}#breadcrumb`;
   const ogImageUrl = `${url}/opengraph-image`;
-  const wikipedia = STADIUM_WIKIPEDIA[v.id];
   const country = addressCountryForState(v.state);
+  const isSharedPhysicalVenue = isSharedVenueName(v.name);
+  const stadiumSameAs = getStadiumSameAs(v.id);
+  const teamSameAs = getTeamSameAs(v.id);
+
+  const additionalProperty: Array<Record<string, unknown>> = [
+    {
+      '@type': 'PropertyValue',
+      name: 'Roof Type',
+      value: formatRoofPropertyValue(v.roof, v.roofTranslucency),
+    },
+  ];
+
+  if (v.canopyCoveragePct != null) {
+    additionalProperty.push({
+      '@type': 'PropertyValue',
+      name: 'Canopy Coverage',
+      value: `${v.canopyCoveragePct}%`,
+      unitText: 'percent',
+    });
+  }
+
+  if (v.orientationMeasured && v.orientation != null) {
+    additionalProperty.push({
+      '@type': 'PropertyValue',
+      name: v.league === 'NFL' ? 'Field Axis Orientation' : 'Home Plate to Center Field Orientation',
+      value: `${v.orientation}° ${compassPoint(v.orientation)}`,
+      unitText: 'degrees true north',
+    });
+  }
+
+  additionalProperty.push({
+    '@type': 'PropertyValue',
+    name: 'Shade Geometry Provenance',
+    value: v.geometryProvenance,
+  });
 
   const article: Record<string, unknown> = {
-    '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': articleNodeId,
     headline: `Shaded Seats at ${v.name} — ${v.team} Shade Guide`,
     description: v.description,
     image: [ogImageUrl],
@@ -294,28 +417,26 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
     datePublished: CONTENT_PUBLISHED,
     dateModified: v.dateModified,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    about: {
-      '@type': 'StadiumOrArena',
-      '@id': stadiumNodeId,
-      name: v.name,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: v.city,
-        addressRegion: v.state,
-        addressCountry: country,
-      },
+    about: [
+      { '@id': stadiumNodeId },
+      { '@id': teamNodeId },
+    ],
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.shade-answer-speakable'],
     },
   };
 
   const stadium: Record<string, unknown> = {
-    '@context': 'https://schema.org',
     '@type': 'StadiumOrArena',
     '@id': stadiumNodeId,
     name: v.name,
-    alternateName: `${v.team} Home Venue`,
-    description: `${v.name} is the home venue of the ${v.team}, located in ${v.city}, ${v.state}.`,
-    url,
-    image: ogImageUrl,
+    ...(isSharedPhysicalVenue ? {} : { alternateName: `${v.team} Home Venue` }),
+    description: isSharedPhysicalVenue
+      ? `${v.name} is a multi-tenant sports stadium located in ${v.city}, ${v.state}.`
+      : `${v.name} is the home venue of the ${v.team}, located in ${v.city}, ${v.state}.`,
+    url: physicalUrl,
+    image: `${physicalUrl}/opengraph-image`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: v.city,
@@ -326,7 +447,8 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
       ? { geo: { '@type': 'GeoCoordinates', latitude: v.latitude, longitude: v.longitude } }
       : {}),
     ...(v.capacity ? { maximumAttendeeCapacity: v.capacity } : {}),
-    ...(wikipedia ? { sameAs: [wikipedia] } : {}),
+    ...(stadiumSameAs.length > 0 ? { sameAs: stadiumSameAs } : {}),
+    additionalProperty,
   };
 
   const leagueFullName =
@@ -334,14 +456,11 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
       ? 'Major League Baseball'
       : v.league === 'NFL'
         ? 'National Football League'
-        : v.league === 'MiLB'
-          ? 'Minor League Baseball'
-          : undefined;
+        : 'Minor League Baseball';
 
   const team: Record<string, unknown> = {
-    '@context': 'https://schema.org',
     '@type': 'SportsTeam',
-    '@id': `${url}#team`,
+    '@id': teamNodeId,
     name: v.team,
     sport: v.sport,
     homeLocation: {
@@ -349,19 +468,16 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
       '@id': stadiumNodeId,
       name: v.name,
     },
-    ...(leagueFullName
-      ? {
-          memberOf: {
-            '@type': 'SportsOrganization',
-            name: leagueFullName,
-          },
-        }
-      : {}),
+    memberOf: {
+      '@type': 'SportsOrganization',
+      name: leagueFullName,
+    },
+    ...(teamSameAs.length > 0 ? { sameAs: teamSameAs } : {}),
   };
 
   const faq: Record<string, unknown> = {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    '@id': faqNodeId,
     mainEntity: v.faqs.map((item) => ({
       '@type': 'Question',
       name: item.question,
@@ -374,8 +490,8 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
 
   // Matches the 4-level visible breadcrumb in StadiumTitleBlock.tsx
   const breadcrumb: Record<string, unknown> = {
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': breadcrumbNodeId,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Stadiums', item: `${SITE_URL}/stadiums` },
@@ -389,17 +505,21 @@ function buildVenueSchemas(v: VenueSchemaInput): Record<string, unknown>[] {
     ],
   };
 
-  return [article, stadium, team, faq, breadcrumb];
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [article, stadium, team, faq, breadcrumb],
+  };
 }
 
 export default async function StadiumPage({ params }: StadiumPageProps) {
   const { stadiumId } = await params;
 
-  // Permanent redirect (308) from legacy/alias slugs to canonical stadium ID
+  // Permanent redirect (308) from legacy/alias/mixed-case MLB slugs to canonical stadium ID
   if (needsRedirect(stadiumId)) {
     const canonicalId = getCanonicalStadiumId(stadiumId);
     if (canonicalId) {
       permanentRedirect(`/stadium/${canonicalId}`);
+      return null;
     }
   }
 
@@ -413,19 +533,38 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
 
   // Non-MLB venues (MiLB / NFL) render the comprehensive guide + live game lookup.
   if (!stadium) {
-    const venue = getUnifiedVenueById(stadiumId);
-    if (!venue) {
+    const exactVenue = getUnifiedVenueById(stadiumId);
+    if (!exactVenue) {
+      // Lowercase-redirect mixed-case non-MLB slugs (e.g. /stadium/Lambeau-Field -> /stadium/lambeau-field)
+      const lowerId = stadiumId.toLowerCase();
+      if (lowerId !== stadiumId) {
+        const normalizedVenue = getUnifiedVenueById(lowerId);
+        if (normalizedVenue) {
+          permanentRedirect(`/stadium/${normalizedVenue.id}`);
+          return null;
+        }
+      }
       notFound();
+      return null;
     }
 
+    const venue = exactVenue;
+    const roof = venue.roof ?? 'open';
     const fieldMeasured = venue.league === 'NFL' ? isFieldAxisMeasured(venue.id) : true;
-    const nflSunSides = venue.league === 'NFL' && venue.roof !== 'fixed' && fieldMeasured
+    const orientationMeasured =
+      venue.league === 'NFL'
+        ? fieldMeasured
+        : venue.league === 'MiLB'
+          ? (MILB_FIELD_DIRECTIONS[venue.id]?.method ?? 'photo') !== 'unverified'
+          : true;
+
+    const nflSunSides = venue.league === 'NFL' && roof !== 'fixed' && fieldMeasured
       ? kickoffSunSides(venue)
       : undefined;
     const milbShadeSides = venue.league === 'MiLB' ? dayGameShadeSides(venue) : undefined;
     const faqs = buildNonMlbStadiumFaqs(venue, { nflSunSides, milbShadeSides });
 
-    const venueSchemas = buildVenueSchemas({
+    const venueGraph = buildVenueGraphSchema({
       id: venue.id,
       name: venue.name,
       team: venue.team,
@@ -436,21 +575,30 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
       latitude: venue.latitude,
       longitude: venue.longitude,
       capacity: venue.capacity,
+      roof,
+      roofTranslucency: venue.roofTranslucency,
+      canopyCoveragePct: venue.canopyCoveragePct,
+      orientation: venue.orientation,
+      orientationMeasured,
+      geometryProvenance: resolveNonMlbGeometryProvenance(venue.id, venue.league, roof, venue.roofTranslucency),
       description: buildNonMlbArticleDescription(venue),
       dateModified: SHADE_DATA_VERIFIED_ISO,
       faqs,
     });
 
     // Gate MLB-specific fidelity notice off for fixed-roof domes (every seat is covered)
-    const note = venue.roof === 'fixed' ? null : fidelityNote(getStadiumDataFidelity(venue.id));
+    const note = roof === 'fixed' ? null : fidelityNote(getStadiumDataFidelity(venue.id));
+    const { default: ComprehensiveStadiumGuide } = await import(
+      '../../../src/components/ComprehensiveStadiumGuide'
+    );
 
     return (
       <div className={styles.pageContainer}>
-        {venueSchemas.map((schema, i) => (
-          <SafeSchema key={i} schema={schema} />
-        ))}
+        <SafeSchema schema={venueGraph} />
         <ComprehensiveStadiumGuide
           stadiumId={venue.id}
+          venue={venue}
+          orientationMeasured={orientationMeasured}
           guide={getStadiumGuide(venue.id)}
           fidelityNote={note}
           nflSunSides={nflSunSides}
@@ -464,22 +612,20 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
     );
   }
 
-  // Load both compact page sections and full DetailedSection[] for server-side shade summary
-  const [sections, detailedSections] = await Promise.all([
-    getStadiumSectionsAsync(stadium.id),
-    getStadiumSections(stadium.id, 'MLB'),
-  ]);
+  // Load only the DetailedSection[] needed for server-side MLB shade summary
+  const detailedSections = await getStadiumSections(stadium.id, 'MLB');
   const amenities = getStadiumAmenities(stadium.id);
-  const guide = getStadiumGuide(stadium.id) || getStadiumGuide(stadiumId);
   const shadeSummary = computeMlbSsrShadeSummary(stadium, detailedSections);
   const faqs = buildMlbStadiumFaqs(stadium, shadeSummary);
+  const orientationProv = getOrientationProvenance(stadium.id);
   const reviewedOn = latestIsoDate(
     getStadiumSectionProvenance(stadium.id)?.reviewedOn,
     getStadiumStructure(stadium.id)?.reviewedOn,
-    getOrientationProvenance(stadium.id)?.lastReviewed,
+    orientationProv?.lastReviewed,
   );
+  const mlbOrientationMeasured = stadium.roof !== 'fixed' && orientationProv?.method === 'gis-measured';
 
-  const venueSchemas = buildVenueSchemas({
+  const venueGraph = buildVenueGraphSchema({
     id: stadium.id,
     name: stadium.name,
     team: stadium.team,
@@ -490,23 +636,25 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
     latitude: stadium.latitude,
     longitude: stadium.longitude,
     capacity: stadium.capacity,
+    roof: stadium.roof,
+    orientation: stadium.orientation,
+    orientationMeasured: mlbOrientationMeasured,
+    geometryProvenance: resolveMlbGeometryProvenance(stadium.id, stadium.roof),
     description: shadeSummary.articleDescription,
     dateModified: reviewedOn ?? SHADE_DATA_VERIFIED_ISO,
     faqs,
   });
 
+  const { default: StadiumPageSSR } = await import('./StadiumPageSSR');
+
   return (
     <div className={`${styles.pageContainer} ${killOverhang.killOverhang}`}>
-      {venueSchemas.map((schema, i) => (
-        <SafeSchema key={i} schema={schema} />
-      ))}
+      <SafeSchema schema={venueGraph} />
 
       <div className={styles.contentSection}>
         <StadiumPageSSR
           stadium={stadium}
-          sections={sections}
           amenities={amenities}
-          guide={guide}
           shadeSummary={shadeSummary}
           faqs={faqs}
         />

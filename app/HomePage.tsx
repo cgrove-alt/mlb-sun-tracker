@@ -7,8 +7,8 @@ import { useRouter } from 'next/navigation';
 import { VENUE_COUNT, MLB_COUNT, MILB_COUNT, NFL_COUNT } from '../src/data/venueCount';
 import type { UnifiedVenue } from '../src/data/unifiedVenues';
 import { compassPoint } from '../src/utils/compass';
-import HomepageSchema, { HOMEPAGE_FAQS } from './HomepageSchema';
-import ShadeFinder, { type FinderPark } from '../src/components/ShadeFinder/ShadeFinder';
+import { HOMEPAGE_FAQS } from './homepageFaqs';
+import type { FinderPark } from '../src/components/ShadeFinder/ShadeFinder';
 import {
   ArrowRightIcon,
   BaseballIcon,
@@ -30,6 +30,24 @@ import styles from './HomePage.module.css';
 const PWAInstallPrompt = dynamic(() => import('../components/PWAInstallPrompt'), {
   ssr: false,
 });
+
+// Loaded on demand only after the visitor chooses an MLB ballpark inline,
+// keeping the heavy MLB lidar/bowl-map JS and CSS off the initial `/` payload.
+const ShadeFinder = dynamic(
+  () => import('../src/components/ShadeFinder/ShadeFinder'),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className={styles.workspaceLoading}
+        role="status"
+        aria-live="polite"
+        aria-label="Loading shade map"
+        aria-busy="true"
+      />
+    ),
+  },
+);
 
 export type HomeLeague = 'MLB' | 'NFL' | 'MiLB';
 
@@ -338,9 +356,7 @@ export default function HomePage({ parks, featuredVenues = DEFAULT_FEATURED_VENU
   const showEmptyDropdown = isPickerOpen && pickerOptions.length === 0;
 
   return (
-    <>
-      <HomepageSchema />
-      <div className={styles.home}>
+    <div className={styles.home}>
         {/* Atmospheric Sunlit Stadium-Sky Hero */}
         <section className={styles.hero} aria-labelledby="home-hero-heading">
           {/* Subtle architectural stadium bowl & azimuth compass watermark */}
@@ -739,7 +755,7 @@ export default function HomePage({ parks, featuredVenues = DEFAULT_FEATURED_VENU
             <h2 id="home-methodology-title" className={styles.sectionTitle}>
               Find Shaded Seats at MLB, MiLB &amp; NFL Stadiums
             </h2>
-            <p className={styles.methodologyLead}>
+            <p className={`${styles.methodologyLead} home-methodology-lead`}>
               The Shadium covers {VENUE_COUNT} venues across Major League Baseball (all {MLB_COUNT} ballparks),
               Minor League Baseball ({MILB_COUNT} parks), and the NFL ({NFL_COUNT} team guides across 30 stadiums).
               Pick your game to see how sun and shade shift across the stands from first pitch to the final out.
@@ -843,6 +859,5 @@ export default function HomePage({ parks, featuredVenues = DEFAULT_FEATURED_VENU
 
         <PWAInstallPrompt />
       </div>
-    </>
   );
 }

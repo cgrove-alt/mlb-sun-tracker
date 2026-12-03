@@ -1,8 +1,6 @@
-'use client';
-
 import React from 'react';
 import { StadiumGuide } from '../data/stadiumGuides';
-import { getUnifiedVenueById } from '../data/unifiedVenues';
+import { getUnifiedVenueById, type UnifiedVenue } from '../data/unifiedVenues';
 import {
   CheckIcon,
   ClockIcon,
@@ -18,7 +16,7 @@ import type { KickoffSunSides } from '../utils/nflSunSide';
 import { isFieldAxisMeasured } from '../data/nflOrientationMeasurements';
 import { MILB_FIELD_DIRECTIONS } from '../data/milbOrientationMeasurements';
 import { ShadeAnswer } from './ShadeAnswer';
-import { VenueGameLookup } from './VenueGameLookup';
+import VenueGameLookupDynamic from './VenueGameLookupDynamic';
 import './StadiumGuide.css';
 
 export interface GuideFaqItem {
@@ -26,10 +24,13 @@ export interface GuideFaqItem {
   answer: string;
 }
 
-interface ComprehensiveStadiumGuideProps {
+export interface ComprehensiveStadiumGuideProps {
   stadiumId: string;
-  // R1: guide + fidelity note are passed in by the server so this component
-  // never imports the full guides dataset into the client bundle.
+  // Server-resolved venue record so callers avoid re-querying.
+  venue?: UnifiedVenue;
+  // Server-resolved orientation measurement flag (true when compass bearing is verified/measured).
+  orientationMeasured?: boolean;
+  // Guide + fidelity note are passed in by the server.
   guide: StadiumGuide | undefined;
   // Precomputed fidelity note (see FidelityNotice). null/undefined = no note.
   fidelityNote?: string | null;
@@ -48,6 +49,8 @@ interface ComprehensiveStadiumGuideProps {
 /** A block with nothing in it shows no heading. */
 const some = (list?: unknown[]) => Boolean(list?.length);
 
+const nonEmptyText = (text?: string | null) => Boolean(text && text.trim().length > 0);
+
 const hasStreetAddress = (addr?: string) => Boolean(addr && /^\d+\s|^One\s/i.test(addr.trim()));
 
 function hasMeasuredOrientation(id: string, league: 'MLB' | 'NFL' | 'MiLB'): boolean {
@@ -61,6 +64,8 @@ function hasMeasuredOrientation(id: string, league: 'MLB' | 'NFL' | 'MiLB'): boo
 
 const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
   stadiumId,
+  venue: venueProp,
+  orientationMeasured: orientationMeasuredProp,
   guide,
   fidelityNote,
   showTitleBlock = true,
@@ -69,7 +74,10 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
   fieldAxisMeasured,
   faqs = [],
 }) => {
-  const venue = getUnifiedVenueById(stadiumId);
+  const venue = venueProp ?? getUnifiedVenueById(stadiumId);
+  const orientationMeasured =
+    orientationMeasuredProp ??
+    (venue ? hasMeasuredOrientation(venue.id, venue.league) : false);
 
   if (!guide) {
     return (
@@ -83,7 +91,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
               quickFacts: {
                 location: { city: venue.city, state: venue.state },
                 capacity: venue.capacity,
-                orientation: hasMeasuredOrientation(venue.id, venue.league) ? venue.orientation : undefined,
+                orientation: orientationMeasured ? venue.orientation : undefined,
                 roofType: venue.roof ?? 'open',
                 yearBuilt: venue.opened,
                 timezone: venue.timezone,
@@ -95,7 +103,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
         {showTitleBlock && venue && (
           <>
             <ShadeAnswer venue={venue} nflSunSides={nflSunSides} milbShadeSides={milbShadeSides} />
-            <VenueGameLookup venue={venue} fieldAxisMeasured={fieldAxisMeasured} />
+            <VenueGameLookupDynamic venue={venue} fieldAxisMeasured={fieldAxisMeasured} />
           </>
         )}
         <FidelityNotice note={fidelityNote} />
@@ -135,22 +143,64 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
         state: venue?.state ?? (guide.neighborhood.name.split(',')[1]?.trim() || ''),
       },
       capacity: venue?.capacity ?? guide.capacity,
-      orientation: venue && hasMeasuredOrientation(venue.id, venue.league) ? venue.orientation : undefined,
+      orientation: venue && orientationMeasured ? venue.orientation : undefined,
       roofType: venue?.roof ?? 'open',
       yearBuilt: venue?.opened ?? guide.opened,
       timezone: venue?.timezone,
     },
   };
 
-  const hasWeatherPatterns = some(guide.shadeGuide.monthlyPatterns);
+  const hasOverview =
+    nonEmptyText(guide.overview?.description) ||
+    some(guide.overview?.highlights) ||
+    some(guide.overview?.uniqueFeatures);
+  const hasWeatherPatterns = some(guide.shadeGuide?.monthlyPatterns);
+  const hasClubs = some(guide.seatingGuide?.premiumSeating?.clubs);
+  const hasSeatingTips = some(guide.seatingGuide?.tips);
+  const hasBudgetOptions = some(guide.seatingGuide?.budgetOptions);
+  const hasSeatingGuide = hasClubs || hasSeatingTips || hasBudgetOptions;
+
+  const hasSignatureConcessions = some(guide.concessions?.signature);
+  const hasLocalConcessions = some(guide.concessions?.local);
   const showAlcohol = Boolean(
-    guide.concessions.alcohol &&
+    guide.concessions?.alcohol &&
       (some(guide.concessions.alcohol.beer) || some(guide.concessions.alcohol.localBreweries)),
   );
-  const showAddress = Boolean(guide.transportation?.address);
+  const hasConcessions = hasSignatureConcessions || hasLocalConcessions || showAlcohol;
+
+  const showAddress = nonEmptyText(guide.transportation?.address);
+  const hasParkingLots = some(guide.parking?.lots);
   const showTransit = Boolean(
-    guide.parking.alternativeTransport &&
-      (some(guide.parking.alternativeTransport.publicTransit) || guide.parking.alternativeTransport.rideShare),
+    guide.parking?.alternativeTransport &&
+      (some(guide.parking.alternativeTransport.publicTransit) ||
+        nonEmptyText(guide.parking.alternativeTransport.rideShare)),
+  );
+  const hasGettingThere = showAddress || hasParkingLots || showTransit;
+
+  const schedule = guide.gameDay?.typicalSchedule;
+  const hasGatesOpen = nonEmptyText(schedule?.gatesOpen);
+  const hasFirstPitch = nonEmptyText(schedule?.firstPitch);
+  const hasBattingPractice = venue?.league !== 'NFL' && nonEmptyText(schedule?.battingPractice);
+  const hasSchedule = hasGatesOpen || hasFirstPitch || hasBattingPractice;
+  const hasGameDayTips = some(guide.gameDay?.tips);
+  const hasGameDay = hasGameDayTips || hasSchedule;
+
+  const hasBeforeGame = some(guide.neighborhood?.beforeGame);
+  const hasAfterGame = some(guide.neighborhood?.afterGame);
+  const hasNeighborhoodOptions = hasBeforeGame || hasAfterGame;
+  const hasNeighborhood =
+    nonEmptyText(guide.neighborhood?.name) &&
+    (nonEmptyText(guide.neighborhood?.description) || hasNeighborhoodOptions);
+
+  const hasProTips =
+    some(guide.proTips?.insiderTips) ||
+    some(guide.proTips?.bestValue) ||
+    some(guide.proTips?.hiddenGems) ||
+    some(guide.proTips?.avoidThese);
+
+  const hasHistory = Boolean(
+    guide.history &&
+      (some(guide.history.timeline) || some(guide.history.traditions) || some(guide.history.retired)),
   );
 
   return (
@@ -166,37 +216,39 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
       {showTitleBlock && venue && (
         <>
           <ShadeAnswer venue={venue} nflSunSides={nflSunSides} milbShadeSides={milbShadeSides} />
-          <VenueGameLookup venue={venue} fieldAxisMeasured={fieldAxisMeasured} />
+          <VenueGameLookupDynamic venue={venue} fieldAxisMeasured={fieldAxisMeasured} />
         </>
       )}
 
       <FidelityNotice note={fidelityNote} />
 
       {/* Overview Section */}
-      <section className="guide-section">
-        <h2>Overview</h2>
-        <p>{guide.overview.description}</p>
-        {some(guide.overview.highlights) && (
-          <div className="highlights">
-            <h3>Stadium Highlights</h3>
-            <ul>
-              {guide.overview.highlights.map((highlight, idx) => (
-                <li key={idx}>{highlight}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {some(guide.overview.uniqueFeatures) && (
-          <div className="unique-features">
-            <h3>Unique Features</h3>
-            <ul>
-              {guide.overview.uniqueFeatures!.map((feature, idx) => (
-                <li key={idx}>{feature}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
+      {hasOverview && (
+        <section className="guide-section">
+          <h2>Overview</h2>
+          {nonEmptyText(guide.overview.description) && <p>{guide.overview.description}</p>}
+          {some(guide.overview.highlights) && (
+            <div className="highlights">
+              <h3>Stadium Highlights</h3>
+              <ul>
+                {guide.overview.highlights.map((highlight, idx) => (
+                  <li key={idx}>{highlight}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {some(guide.overview.uniqueFeatures) && (
+            <div className="unique-features">
+              <h3>Unique Features</h3>
+              <ul>
+                {guide.overview.uniqueFeatures!.map((feature, idx) => (
+                  <li key={idx}>{feature}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Shade Guide Monthly Weather Section (only shown when venue has real climate data) */}
       {hasWeatherPatterns && (
@@ -221,33 +273,33 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
       )}
 
       {/* Seating Guide */}
-      {(some(guide.seatingGuide.premiumSeating?.clubs) || some(guide.seatingGuide.tips) || some(guide.seatingGuide.budgetOptions)) && (
+      {hasSeatingGuide && (
         <section className="guide-section seating-guide">
           <h2>Seating Guide</h2>
 
-          {some(guide.seatingGuide.premiumSeating?.clubs) && (
+          {hasClubs && guide.seatingGuide.premiumSeating?.clubs && (
             <div className="premium-seating">
               <h3>Premium Seating Options</h3>
-              {guide.seatingGuide.premiumSeating.clubs && (
-                <div className="clubs">
-                  <h4>Club Levels</h4>
-                  {guide.seatingGuide.premiumSeating.clubs.map((club, idx) => (
-                    <div key={idx} className="club-info">
-                      <h5>{club.name}</h5>
-                      <p>{club.access}</p>
+              <div className="clubs">
+                <h4>Club Levels</h4>
+                {guide.seatingGuide.premiumSeating.clubs.map((club, idx) => (
+                  <div key={idx} className="club-info">
+                    <h5>{club.name}</h5>
+                    {nonEmptyText(club.access) && <p>{club.access}</p>}
+                    {some(club.perks) && (
                       <ul>
                         {club.perks.map((perk, pidx) => (
                           <li key={pidx}>{perk}</li>
                         ))}
                       </ul>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
-          {some(guide.seatingGuide.tips) && (
+          {hasSeatingTips && (
             <div className="seating-tips">
               <h3>Seating Tips</h3>
               <div className="tips-grid">
@@ -264,7 +316,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
             </div>
           )}
 
-          {some(guide.seatingGuide.budgetOptions) && (
+          {hasBudgetOptions && (
             <div className="budget-options">
               <h3>Budget-Friendly Options</h3>
               <ul>
@@ -278,11 +330,11 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
       )}
 
       {/* Concessions */}
-      {(some(guide.concessions.signature) || some(guide.concessions.local) || showAlcohol) && (
+      {hasConcessions && (
         <section className="guide-section concessions">
           <h2>Food &amp; Drink</h2>
 
-          {some(guide.concessions.signature) && (
+          {hasSignatureConcessions && (
             <div className="signature-items">
               <h3>Signature Items</h3>
               <ul>
@@ -293,7 +345,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
             </div>
           )}
 
-          {some(guide.concessions.local) && (
+          {hasLocalConcessions && (
             <div className="local-favorites">
               <h3>Local Favorites</h3>
               <ul>
@@ -323,7 +375,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
       )}
 
       {/* Transportation & Parking */}
-      {(showAddress || some(guide.parking.lots) || showTransit) && (
+      {hasGettingThere && (
         <section className="guide-section transportation">
           <h2>Getting There</h2>
 
@@ -334,7 +386,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
             </div>
           )}
 
-          {some(guide.parking.lots) && (
+          {hasParkingLots && (
             <div className="parking">
               <h3>Parking Options</h3>
               <div className="parking-lots">
@@ -375,7 +427,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
                   </ul>
                 </div>
               )}
-              {guide.parking.alternativeTransport.rideShare && (
+              {nonEmptyText(guide.parking.alternativeTransport.rideShare) && (
                 <p><strong>Ride Share:</strong> {guide.parking.alternativeTransport.rideShare}</p>
               )}
             </div>
@@ -384,70 +436,78 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
       )}
 
       {/* Game Day Tips */}
-      <section className="guide-section gameday">
-        <h2>Game Day Information</h2>
-        {some(guide.gameDay.tips) && (
-          <div className="tips-grid">
-            {guide.gameDay.tips.map((tip, idx) => (
-              <div key={idx} className={`gameday-tip ${tip.category}`}>
-                <h3>{tip.title}</h3>
-                <p>{tip.description}</p>
-              </div>
-            ))}
-          </div>
-        )}
+      {hasGameDay && (
+        <section className="guide-section gameday">
+          <h2>Game Day Information</h2>
+          {hasGameDayTips && (
+            <div className="tips-grid">
+              {guide.gameDay.tips.map((tip, idx) => (
+                <div key={idx} className={`gameday-tip ${tip.category}`}>
+                  <h3>{tip.title}</h3>
+                  <p>{tip.description}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
-        <div className="schedule">
-          <h3>Typical Game Day Schedule</h3>
-          <ul>
-            {guide.gameDay.typicalSchedule.gatesOpen && (
-              <li><ClockIcon size={15} /> Gates Open: {guide.gameDay.typicalSchedule.gatesOpen}</li>
-            )}
-            <li>
-              <ClockIcon size={15} /> {venue?.league === 'NFL' ? 'Kickoff' : 'First Pitch'}:{' '}
-              {guide.gameDay.typicalSchedule.firstPitch}
-            </li>
-            {venue?.league !== 'NFL' && guide.gameDay.typicalSchedule.battingPractice && (
-              <li><ClockIcon size={15} /> Batting Practice: {guide.gameDay.typicalSchedule.battingPractice}</li>
-            )}
-          </ul>
-        </div>
-      </section>
+          {hasSchedule && schedule && (
+            <div className="schedule">
+              <h3>Typical Game Day Schedule</h3>
+              <ul>
+                {hasGatesOpen && (
+                  <li><ClockIcon size={15} /> Gates Open: {schedule.gatesOpen}</li>
+                )}
+                {hasFirstPitch && (
+                  <li>
+                    <ClockIcon size={15} /> {venue?.league === 'NFL' ? 'Kickoff' : 'First Pitch'}:{' '}
+                    {schedule.firstPitch}
+                  </li>
+                )}
+                {hasBattingPractice && (
+                  <li><ClockIcon size={15} /> Batting Practice: {schedule.battingPractice}</li>
+                )}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Neighborhood */}
-      {guide.neighborhood?.name && (
+      {hasNeighborhood && (
         <section className="guide-section neighborhood">
           <h2>Neighborhood: {guide.neighborhood.name}</h2>
-          <p>{guide.neighborhood.description}</p>
+          {nonEmptyText(guide.neighborhood.description) && <p>{guide.neighborhood.description}</p>}
 
-          <div className="neighborhood-options">
-            {some(guide.neighborhood.beforeGame) && (
-              <div className="before-game">
-                <h3>Before the Game</h3>
-                <ul>
-                  {guide.neighborhood.beforeGame.map((place, idx) => (
-                    <li key={idx}>{place}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+          {hasNeighborhoodOptions && (
+            <div className="neighborhood-options">
+              {hasBeforeGame && (
+                <div className="before-game">
+                  <h3>Before the Game</h3>
+                  <ul>
+                    {guide.neighborhood.beforeGame.map((place, idx) => (
+                      <li key={idx}>{place}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-            {some(guide.neighborhood.afterGame) && (
-              <div className="after-game">
-                <h3>After the Game</h3>
-                <ul>
-                  {guide.neighborhood.afterGame.map((place, idx) => (
-                    <li key={idx}>{place}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+              {hasAfterGame && (
+                <div className="after-game">
+                  <h3>After the Game</h3>
+                  <ul>
+                    {guide.neighborhood.afterGame.map((place, idx) => (
+                      <li key={idx}>{place}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
         </section>
       )}
 
       {/* Pro Tips */}
-      {(some(guide.proTips.insiderTips) || some(guide.proTips.bestValue) || some(guide.proTips.hiddenGems) || some(guide.proTips.avoidThese)) && (
+      {hasProTips && (
         <section className="guide-section pro-tips">
           <h2>Insider Tips</h2>
 
@@ -498,7 +558,7 @@ const ComprehensiveStadiumGuide: React.FC<ComprehensiveStadiumGuideProps> = ({
       )}
 
       {/* History */}
-      {guide.history && (
+      {hasHistory && guide.history && (
         <section className="guide-section history">
           <h2>Stadium History</h2>
 

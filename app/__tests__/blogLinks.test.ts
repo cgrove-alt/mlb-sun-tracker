@@ -30,6 +30,18 @@ describe('blog links', () => {
       expect(fs.readFileSync(path.join(process.cwd(), file), 'utf8')).not.toMatch(/\/blog\/tag\//);
     }
   });
+
+  it('published posts have concise <=60-char SEO titles, 2026 descriptions, and methodology/comparison links', () => {
+    expect(posts.length).toBeGreaterThanOrEqual(2);
+    for (const post of posts) {
+      const fullTitle = `${post.title} | The Shadium`;
+      expect(fullTitle.length).toBeLessThanOrEqual(60);
+      expect(post.description).toContain('2026');
+      expect(post.description).not.toContain('2025');
+      expect(post.content).toContain('(/how-it-works)');
+      expect(post.content).toContain('(/guide/best-shaded-seats-mlb)');
+    }
+  });
 });
 
 // Posts whose shade claims haven't been checked against the engine are

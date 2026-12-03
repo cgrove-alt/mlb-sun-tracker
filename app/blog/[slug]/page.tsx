@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getPostBySlug, getAllPosts, getRelatedPosts } from '@/lib/blog';
+import { getPostBySlug, getAllPosts, getCategories, getRelatedPosts } from '@/lib/blog';
 import { findVenueForPost } from '@/src/utils/venueForPost';
+import { getPhysicalStadiumNodeId } from '@/src/data/stadiumWikipedia';
 import { SafeSchema } from '../../../components/SafeSchema';
 import {
   buildPageMetadata,
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return buildPageMetadata({
-    title: `${post.title} | The Shadium Blog`,
+    title: `${post.title} | ${SITE_NAME}`,
     ogTitle: post.title,
     description: post.description,
     path: `/blog/${slug}`,
@@ -63,6 +64,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const relatedPosts = getRelatedPosts(slug);
   const matchedVenue = findVenueForPost(post);
+  const showCategoryLink = getCategories().length > 1;
   const { html: htmlContent, toc } = await renderMarkdownWithToc(post.content);
 
   const postUrl = `${SITE_URL}/blog/${slug}`;
@@ -122,6 +124,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       '@type': 'WebPage',
       '@id': postUrl,
     },
+    ...(matchedVenue
+      ? {
+          about: {
+            '@type': 'StadiumOrArena',
+            '@id': getPhysicalStadiumNodeId(matchedVenue.id),
+            name: matchedVenue.name,
+          },
+        }
+      : {}),
     url: postUrl,
     keywords: post.tags.join(', '),
     articleSection: post.category,
@@ -143,9 +154,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           <header className="post-header">
             <div className="post-meta">
-              <Link href={`/blog/category/${post.category}`} className="post-category">
-                {post.category.replace(/-/g, ' ')}
-              </Link>
+              {showCategoryLink ? (
+                <Link href={`/blog/category/${post.category}`} className="post-category">
+                  {post.category.replace(/-/g, ' ')}
+                </Link>
+              ) : (
+                <span className="post-category">
+                  {post.category.replace(/-/g, ' ')}
+                </span>
+              )}
               <span className="post-date">{post.date}</span>
               {post.dateModified && (
                 <span className="post-updated">Updated {post.dateModified}</span>

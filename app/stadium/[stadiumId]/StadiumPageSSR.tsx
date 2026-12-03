@@ -1,18 +1,19 @@
 // Server component: the venue page's static content (header, SSR shade
 // summary table by start time, pure-CSS seasonal sun-angle bar chart, SVG tips,
-// amenities, and hairline FAQs). The interactive game picker / architectural
-// bowl map is a client component that loads the park's live schedule.
+// amenities, reciprocal playbook links, and hairline FAQs). The interactive
+// game picker / architectural bowl map loads dynamically in its own client chunk.
 import React from 'react';
 import Link from 'next/link';
 import { Stadium } from '../../../src/data/stadiums';
-import type { StadiumSection } from '../../../src/data/stadiumSectionTypes';
 import { StadiumAmenities } from '../../../src/data/stadiumAmenities';
 import StadiumTitleBlock from '../../../src/components/StadiumTitleBlock';
 import { StadiumTitleData } from '../../../src/components/StadiumTitleBlock';
-import ShadeFinder from '../../../src/components/ShadeFinder/ShadeFinder';
+import ShadeFinderDynamic from '../../../src/components/ShadeFinder/ShadeFinderDynamic';
 import { finderParks } from '../../../src/components/ShadeFinder/finderParks';
 import { buildSeasonalShadeCopy } from '../../../src/utils/seasonalShade';
 import { stadiumHistories } from '../../../src/data/stadiumDetails';
+import { getAllPosts, type BlogPost } from '../../../lib/blog';
+import { findVenueForPost } from '../../../src/utils/venueForPost';
 import {
   ArrowRightIcon,
   CapIcon,
@@ -31,11 +32,13 @@ import styles from './StadiumPageSSR.module.css';
 
 interface StadiumPageSSRProps {
   stadium: Stadium;
-  sections: StadiumSection[];
   amenities: StadiumAmenities | null;
-  guide: unknown;
   shadeSummary: MlbSsrShadeSummary;
   faqs: StadiumFaqItem[];
+}
+
+function getPublishedPlaybooksForStadium(stadiumId: string): BlogPost[] {
+  return getAllPosts().filter((post) => findVenueForPost(post)?.id === stadiumId);
 }
 
 function confidenceBadgeClass(label: string): string {
@@ -52,6 +55,7 @@ export default function StadiumPageSSR({
   faqs,
 }: StadiumPageSSRProps) {
   const isDome = stadium.roof === 'fixed';
+  const playbooks = getPublishedPlaybooksForStadium(stadium.id);
 
   // Monthly midday sun height computed from THIS park's latitude.
   const months = buildSeasonalShadeCopy(
@@ -107,7 +111,7 @@ export default function StadiumPageSSR({
         aria-label={`Where are the shaded seats at ${stadium.name}?`}
       >
         <div className={styles.container}>
-          <div className={styles.answerBox}>
+          <div className={`${styles.answerBox} shade-answer-speakable`}>
             <span className={styles.answerBadge} aria-hidden="true">
               {isDome ? <RoofFixedIcon size={18} /> : <ShadeHalfIcon size={18} />}
             </span>
@@ -172,7 +176,7 @@ export default function StadiumPageSSR({
                 : 'Pick your game to see every section in sun or shade, inning by inning. Tap a section on the map, or search for yours.'}
             </p>
           </div>
-          <ShadeFinder parks={finderParks(stadium.id)} lockedStadiumId={stadium.id} />
+          <ShadeFinderDynamic parks={finderParks(stadium.id)} lockedStadiumId={stadium.id} />
         </div>
       </section>
 
@@ -221,6 +225,31 @@ export default function StadiumPageSSR({
           </div>
         </div>
       </section>
+
+      {/* Reciprocal In-Depth Seating Playbook link whenever a published blog post exists for this park */}
+      {playbooks.length > 0 && (
+        <section className={styles.section} aria-labelledby="seating-playbook-title">
+          <div className={styles.container}>
+            {playbooks.map((post) => (
+              <aside key={post.slug} className={styles.playbookCard}>
+                <div className={styles.playbookCopy}>
+                  <p id="seating-playbook-title" className={styles.playbookEyebrow}>
+                    In-Depth Seating Playbook · {post.readingTime}
+                  </p>
+                  <h2 className={styles.playbookTitle}>
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h2>
+                  <p className={styles.playbookDesc}>{post.description}</p>
+                </div>
+                <Link href={`/blog/${post.slug}`} className={styles.playbookLink}>
+                  <span>Read Playbook</span>
+                  <ArrowRightIcon size={15} />
+                </Link>
+              </aside>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Pure-CSS Seasonal Sun-Angle Visual Bar Chart */}
       <section className={styles.section} aria-labelledby="seasonal-sun-title">

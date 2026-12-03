@@ -146,9 +146,7 @@ describe('P0 Track 2: SSR determinism, hydration safety, MLB answer-first & fixe
       return renderToString(
         <StadiumPageSSR
           stadium={stadium}
-          sections={[]}
           amenities={amenities}
-          guide={null}
           shadeSummary={shadeSummary}
           faqs={faqs}
         />,

@@ -1,8 +1,50 @@
 /** @jest-environment jsdom */
+import fs from 'node:fs';
+import path from 'node:path';
 import { render, screen } from '@testing-library/react';
 import ComprehensiveStadiumGuide from '../ComprehensiveStadiumGuide';
 import { getStadiumGuide } from '../../data/guides';
-import { ALL_UNIFIED_VENUES } from '../../data/unifiedVenues';
+import { ALL_UNIFIED_VENUES, getUnifiedVenueById } from '../../data/unifiedVenues';
+
+describe('Server Component boundary and server-resolved props', () => {
+  it('has no "use client" directive so guide data never ships to client bundles', () => {
+    const source = fs.readFileSync(
+      path.join(process.cwd(), 'src/components/ComprehensiveStadiumGuide.tsx'),
+      'utf8',
+    );
+    expect(source).not.toMatch(/^\s*['"]use client['"]/m);
+  });
+
+  it('respects server-resolved venue and orientationMeasured props and omits empty subsections', () => {
+    const venue = getUnifiedVenueById('lambeau-field')!;
+    const guide = getStadiumGuide('lambeau-field')!;
+    const stripped = {
+      ...guide,
+      shadeGuide: { ...guide.shadeGuide, monthlyPatterns: [] },
+      concessions: { signature: ['Cheese Curds'], local: [] },
+      parking: { ...guide.parking, lots: [] },
+      neighborhood: { ...guide.neighborhood, beforeGame: [], afterGame: [] },
+      history: { timeline: [], traditions: [], retired: [] },
+    };
+
+    const { container } = render(
+      <ComprehensiveStadiumGuide
+        stadiumId={venue.id}
+        venue={venue}
+        orientationMeasured={true}
+        guide={stripped}
+      />,
+    );
+    const headings = Array.from(container.querySelectorAll('h2, h3'), (h) => h.textContent);
+    expect(headings).not.toContain('Monthly Weather Patterns');
+    expect(headings).not.toContain('Local Favorites');
+    expect(headings).not.toContain('Parking Options');
+    expect(headings).not.toContain('Stadium History');
+    expect(headings).toContain('Signature Items');
+    expect(container.querySelector('.neighborhood-options')).toBeNull();
+    expect(container.querySelector('.shade-answer-speakable')).not.toBeNull();
+  });
+});
 
 describe('hand-written shade lists', () => {
   // Nobody checked them against the park: they named the wrong side at many
