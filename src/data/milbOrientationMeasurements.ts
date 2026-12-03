@@ -14,11 +14,14 @@
  *   match. The value is the median date's. ±8° because, where four dates agree
  *   within 12° of each other, their median is within 8° of the known direction
  *   at 85 of 86 parks (9 MLB, 77 MiLB), and 8.5° off at worst.
+ * - `gis-measured`: shared MLB venue measured directly on high-resolution NAIP
+ *   orthophoto via `src/data/orientationMeasurements.ts` (±1.5°), overriding
+ *   the coarser ±5° automated MiLB template fit so both tenants agree.
  */
 export interface MilbFieldDirection {
   orientation: number;
   precisionDeg: number;
-  method: 'photo' | 'satellite' | 'unverified';
+  method: 'photo' | 'satellite' | 'gis-measured' | 'unverified';
   mound: [number, number];
   source: string;
 }
@@ -50,7 +53,7 @@ export const MILB_FIELD_DIRECTIONS: Record<string, MilbFieldDirection> = {
   'oklahoma-city-dodgers': { orientation: 54, precisionDeg: 5, method: 'photo', mound: [35.46497, -97.50808], source: 'NAIP 54° (0.95), USGS 55° (0.87); Sentinel-2 2025 57°.' },
   'reno-aces': { orientation: 25, precisionDeg: 5, method: 'photo', mound: [39.52852, -119.80828], source: 'NAIP 25° (0.95), USGS 25° (0.86); Sentinel-2 2025 25°.' },
   'round-rock-express': { orientation: 43, precisionDeg: 5, method: 'photo', mound: [30.52746, -97.63037], source: 'NAIP 43° (0.93), USGS 43° (0.87); Sentinel-2 2025 43°.' },
-  'sacramento-river-cats': { orientation: 45, precisionDeg: 5, method: 'photo', mound: [38.58032, -121.51389], source: 'NAIP 45° (0.93), USGS 46° (0.81); Sentinel-2 2025 47°.' },
+  'sacramento-river-cats': { orientation: 47, precisionDeg: 1.5, method: 'gis-measured', mound: [38.58032, -121.51389], source: 'Shared MLB venue (Sutter Health Park / athletics): GIS-measured 47° ±1.5° on USGS NAIP orthoimage m_3812128_ne_10_060_20220621 (see src/data/orientationMeasurements.ts); automated MiLB fit: NAIP 45° (0.93), USGS 46° (0.81), Sentinel-2 2025 47°.' },
   'salt-lake-bees': { orientation: 99, precisionDeg: 8, method: 'satellite', mound: [40.54967, -112.02250], source: 'Sentinel-2 2025, 29 dates, median 99°; OSM way 1415050104 (field outline) 97°. The photos are older than the park.' },
   'sugar-land-space-cowboys': { orientation: 126, precisionDeg: 5, method: 'photo', mound: [29.62274, -95.64717], source: 'NAIP 126° (0.94), USGS 127° (0.81); Sentinel-2 2025 128°.' },
   'tacoma-rainiers': { orientation: 31, precisionDeg: 5, method: 'photo', mound: [47.23797, -122.49763], source: 'NAIP 31° (0.93), USGS 31° (0.88); Sentinel-2 2025 31°.' },

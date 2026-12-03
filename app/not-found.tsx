@@ -1,5 +1,4 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRightIcon,
@@ -8,6 +7,32 @@ import {
   StadiumIcon,
   SunIcon,
 } from '../src/components/Icons';
+
+export const metadata: Metadata = {
+  title: 'Page Not Found (404) | The Shadium',
+  description:
+    'The page you requested could not be found on The Shadium. Browse MLB, NFL, and MiLB stadium shade guides or return to the homepage.',
+  robots: {
+    index: false,
+    follow: true,
+  },
+  openGraph: {
+    title: 'Page Not Found (404) | The Shadium',
+    description:
+      'The page you requested could not be found on The Shadium. Browse MLB, NFL, and MiLB stadium shade guides.',
+    siteName: 'The Shadium',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Page Not Found (404) | The Shadium',
+    description:
+      'The page you requested could not be found on The Shadium. Browse MLB, NFL, and MiLB stadium shade guides.',
+    site: '@theshadium',
+    creator: '@theshadium',
+  },
+};
 
 export default function NotFound() {
   return (

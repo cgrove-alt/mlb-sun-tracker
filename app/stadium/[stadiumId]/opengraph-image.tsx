@@ -1,8 +1,10 @@
 import { ImageResponse } from 'next/og';
+import { notFound } from 'next/navigation';
 import { MLB_STADIUMS } from '../../../src/data/stadiums';
 import { ALL_UNIFIED_VENUES, getUnifiedVenueById } from '../../../src/data/unifiedVenues';
 import { kickoffSunSides } from '../../../src/utils/nflSunSide';
 import { isFieldAxisMeasured } from '../../../src/data/nflOrientationMeasurements';
+import { getCanonicalStadiumId } from '../../../src/utils/stadiumSlugMapping';
 
 // Per-venue Open Graph image (audit Phase 8): a branded 1200x630 card with the
 // venue name, team, and a one-line shade takeaway — replaces the
@@ -56,11 +58,18 @@ function fixedRoofTakeaway(venue?: ReturnType<typeof getUnifiedVenueById>): stri
 
 export default async function Image({ params }: { params: Promise<{ stadiumId: string }> }) {
   const { stadiumId } = await params;
-  const stadium = MLB_STADIUMS.find((s) => s.id === stadiumId);
-  const venue = getUnifiedVenueById(stadiumId);
+  const resolvedId = getCanonicalStadiumId(stadiumId) ?? stadiumId;
+  const stadium = MLB_STADIUMS.find((s) => s.id === resolvedId);
+  const venue =
+    getUnifiedVenueById(resolvedId) ??
+    getUnifiedVenueById(resolvedId.toLowerCase());
 
-  const name = stadium?.name ?? venue?.name ?? 'Stadium';
-  const team = stadium?.team ?? venue?.team ?? '';
+  if (!stadium && !venue) {
+    notFound();
+  }
+
+  const name = stadium?.name ?? venue!.name;
+  const team = stadium?.team ?? venue!.team;
   const league = venue?.league ?? 'MLB';
   const roof = stadium?.roof ?? venue?.roof;
   const takeaway = roof === 'fixed'

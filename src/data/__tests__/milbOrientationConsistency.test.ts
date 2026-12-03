@@ -21,10 +21,11 @@ describe('MiLB park directions', () => {
   });
 
   it('one ballpark has one direction, whichever team plays there', () => {
-    // Sutter Health Park is also an MLB park, measured on its own.
+    // Sutter Health Park is shared by the Athletics (MLB) and River Cats (AAA);
+    // both records align on the authoritative ±1.5° GIS measurement (47°).
     const athletics = MLB_STADIUMS.find((s) => s.id === 'athletics')!;
     const riverCats = MILB_FIELD_DIRECTIONS['sacramento-river-cats'];
-    expect(Math.abs(riverCats.orientation - athletics.orientation)).toBeLessThanOrEqual(riverCats.precisionDeg);
+    expect(riverCats.orientation).toBe(athletics.orientation);
     // Both teams play at Roger Dean Chevrolet Stadium.
     expect(MILB_FIELD_DIRECTIONS['palm-beach-cardinals'].orientation)
       .toBe(MILB_FIELD_DIRECTIONS['jupiter-hammerheads'].orientation);
@@ -36,6 +37,11 @@ describe('MiLB park directions', () => {
     if (park.method === 'unverified') {
       expect(park.precisionDeg).toBeGreaterThanOrEqual(20);
       expect(park.source.toLowerCase()).toContain('pending');
+      return;
+    }
+    if (park.method === 'gis-measured') {
+      expect(park.precisionDeg).toBeLessThanOrEqual(2);
+      expect(park.source).toContain('orientationMeasurements.ts');
       return;
     }
     if (park.method === 'photo') {

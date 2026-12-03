@@ -1,27 +1,22 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../../src/utils/pageMetadata';
 import {
   CheckIcon,
   ChevronRightIcon,
   ShieldCheckIcon,
 } from '../../src/components/Icons';
 
-export const metadata: Metadata = {
-  title: 'Accessibility Statement | WCAG 2.1 AA Compliance | The Shadium',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Accessibility Statement | The Shadium',
   description:
-    'The Shadium is built to WCAG 2.1 Level AA standards. Read our accessibility statement, supported browsers and assistive technologies, known issues, and how to report a problem.',
-  alternates: {
-    canonical: 'https://theshadium.com/accessibility',
-  },
-  openGraph: {
-    title: 'Accessibility Statement | The Shadium',
-    description:
-      'WCAG 2.1 AA compliance, supported assistive technology, and accessibility feedback contacts.',
-    url: 'https://theshadium.com/accessibility',
-    type: 'website',
-  },
-};
+    'The Shadium targets WCAG 2.1 Level AA accessibility. Review our accessibility features, supported assistive technologies, and feedback contacts.',
+  ogTitle: 'Accessibility Statement | The Shadium',
+  ogDescription:
+    'WCAG 2.1 AA compliance, supported assistive technology, and accessibility feedback contacts.',
+  path: '/accessibility',
+});
 
 const TOC_ITEMS = [
   { href: '#commitment', label: 'Our Commitment' },

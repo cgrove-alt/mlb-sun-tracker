@@ -2,7 +2,7 @@
   "name": "The Shadium - MLB, NFL & MiLB Stadium Shade Finder",
   "short_name": "The Shadium",
   "description": "Find seats in the shade at MLB, MiLB and NFL venues for any game.",
-  "theme_color": "#1e40af",
+  "theme_color": "#0B1F3A",
   "background_color": "#ffffff",
   "display": "standalone",
   "orientation": "portrait",
@@ -23,14 +23,6 @@
       "src": "logo512.png",
       "type": "image/png",
       "sizes": "512x512"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "form_factor": "narrow"
     }
   ],
   "categories": ["sports", "utilities", "lifestyle"],

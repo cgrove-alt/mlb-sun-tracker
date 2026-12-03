@@ -127,7 +127,7 @@ const nextConfig = {
     ];
   },
 
-  // Headers for caching
+  // Headers for caching and crawl hygiene
   async headers() {
     return [
       // No Cache-Control for /_next/static here. In production Next.js
@@ -142,6 +142,15 @@ const nextConfig = {
       // including the 409 that withholds unvalidated row-level shade data.
       // Weather and validated shade success responses set explicit public
       // caching in their route handlers; everything else stays fail-safe.
+      {
+        source: '/api/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
     ];
   },
 };

@@ -45,24 +45,12 @@ describe('canonical tags', () => {
     expect([expectedNoSlash, expectedWithSlash]).toContain(actual);
   });
 
-  const CORE_SEO_ROUTES = [
-    '/',
-    '/stadiums',
-    '/seats-shade-finder',
-    '/faq',
-    '/how-it-works',
-    '/guide',
-    '/guide/best-shaded-seats-mlb',
-    '/guide/how-to-find-shaded-seats',
-    '/guide/avoid-sun-baseball-games',
-    '/blog',
-  ];
-
-  it.each(CORE_SEO_ROUTES)('%s declares unique OpenGraph and Twitter metadata (no homepage leakage)', (route) => {
+  it.each(routes)('%s declares unique OpenGraph and Twitter metadata (no homepage leakage)', (route) => {
     const meta = loadRouteMetadata(route);
     expect(meta?.title).toBeTruthy();
     expect(meta?.description).toBeTruthy();
-    expect(meta?.openGraph?.url).toBe(route === '/' ? 'https://theshadium.com/' : `https://theshadium.com${route}`);
+    const expectedOgUrl = route === '/' ? 'https://theshadium.com/' : `https://theshadium.com${route}`;
+    expect(meta?.openGraph?.url).toBe(expectedOgUrl);
     expect(meta?.openGraph?.title).toBeTruthy();
     expect(meta?.twitter?.title).toBeTruthy();
     if (route !== '/') {

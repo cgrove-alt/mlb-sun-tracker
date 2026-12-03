@@ -1,15 +1,17 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../../src/utils/pageMetadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Terms of Service | The Shadium',
-  description: 'Terms of service for The Shadium. Read our terms for using our MLB stadium shade finder.',
-  alternates: { canonical: 'https://theshadium.com/terms' },
+  description:
+    'Terms of service for The Shadium. Read the terms governing your use of our MLB, NFL, and MiLB stadium shade finder and seating guides.',
+  path: '/terms',
   robots: {
     index: true,
     follow: true,
   },
-};
+});
 
 export default function TermsPage() {
   return (
@@ -51,8 +53,9 @@ export default function TermsPage() {
       <section id="service-description" className="stack">
         <h2 className="h2">2. Service Description</h2>
         <p>
-          The Shadium provides sun exposure calculations and shade recommendations for sports venues, 
-          primarily Major League Baseball (MLB) stadiums. Our Service includes:
+          The Shadium provides sun exposure calculations and shade recommendations for sports venues
+          across Major League Baseball (MLB), the National Football League (NFL), and Minor League
+          Baseball (MiLB). Our Service includes:
         </p>
         
         <ul>
@@ -191,7 +194,7 @@ export default function TermsPage() {
 
         <h3 className="h3">Third-Party Disclaimer</h3>
         <p>
-          We are not affiliated with MLB, any sports teams, venues, or ticket vendors. Our use of team/venue 
+          We are not affiliated with MLB, the NFL, MiLB, any sports teams, venues, or ticket vendors. Our use of team/venue 
           names is for informational purposes only and does not imply endorsement or partnership.
         </p>
       </section>

@@ -1,15 +1,17 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../../src/utils/pageMetadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy | The Shadium',
-  description: 'Privacy policy for The Shadium. Learn how we protect your data while helping you find shaded seats at MLB stadiums.',
-  alternates: { canonical: 'https://theshadium.com/privacy' },
+  description:
+    'Privacy policy for The Shadium. Learn how we collect, store, and protect your data while helping you find shaded seats at MLB, NFL, and MiLB venues.',
+  path: '/privacy',
   robots: {
     index: true,
     follow: true,
   },
-};
+});
 
 export default function PrivacyPage() {
   return (

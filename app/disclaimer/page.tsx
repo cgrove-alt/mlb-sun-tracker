@@ -1,15 +1,17 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../../src/utils/pageMetadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Disclaimers | The Shadium',
-  description: 'Important disclaimers for The Shadium MLB stadium shade finder. Understand the limitations and proper use of our shade calculations.',
-  alternates: { canonical: 'https://theshadium.com/disclaimer' },
+  description:
+    'Important disclaimers for The Shadium MLB, NFL, and MiLB stadium shade finder. Understand accuracy estimates, weather factors, and proper use.',
+  path: '/disclaimer',
   robots: {
     index: true,
     follow: true,
   },
-};
+});
 
 export default function Disclaimer() {
   return (
@@ -36,9 +38,10 @@ export default function Disclaimer() {
         <div className="bg-red-50 border border-red-200 p-6 rounded-lg">
           <h3 className="h4 text-red-800">⚠️ IMPORTANT NOTICE</h3>
           <p className="text-red-700">
-            <strong>Our shade answers are estimates. They rest on the sun&apos;s calculated position and
-            on stand, deck and roof heights that are measured from lidar scans at most MLB parks and
-            estimated at the rest, so the shade at your seat can differ from what the map shows.</strong>
+            <strong>Our shade answers are estimates across MLB, NFL, and MiLB venues. They rest on
+            the sun&apos;s calculated position, measured field orientations, and—at MLB parks—stand,
+            deck, and roof heights measured from lidar scans at most parks and estimated at the rest,
+            so the shade at your seat can differ from what our guides show.</strong>
           </p>
         </div>
         

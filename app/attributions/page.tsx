@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../../src/utils/pageMetadata';
 import {
   AlertTriangleIcon,
   BaseballIcon,
@@ -13,15 +14,16 @@ import {
   SunIcon,
 } from '../../src/components/Icons';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Technology & Attributions | The Shadium',
-  description: 'Learn about the technology and data sources that power The Shadium shade calculator, including attributions and citations.',
-  alternates: { canonical: 'https://theshadium.com/attributions' },
+  description:
+    'Learn about the NREL solar algorithm, USGS lidar, aerial imagery, and schedule APIs that power The Shadium across MLB, NFL, and MiLB venues.',
+  path: '/attributions',
   robots: {
     index: true,
     follow: true,
   },
-};
+});
 
 export default function AttributionsPage() {
   return (
@@ -223,9 +225,9 @@ export default function AttributionsPage() {
                 of Toronto photos for Rogers Centre)
               </li>
               <li>
-                The direction all 120 MiLB parks face, measured from USDA NAIP and USGS aerial photos,
-                and at six parks from satellite images (contains modified Copernicus Sentinel data
-                2025)
+                The direction 114 of 120 MiLB parks face, measured from USDA NAIP and USGS aerial
+                photos (108 parks) and satellite images at six parks (contains modified Copernicus
+                Sentinel data 2025), with six newer parks pending aerial verification
               </li>
               <li>
                 The direction NFL fields run, where we&apos;ve measured it, from OpenStreetMap (

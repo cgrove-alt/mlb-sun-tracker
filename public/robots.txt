@@ -22,47 +22,47 @@ Disallow: /tmp
 Disallow: /draft
 Disallow: /staging
 
-# Major search engines
+# Major search engines (RFC 9309: named groups do not inherit from User-agent: *)
 User-agent: Googlebot
-Allow: /
-Disallow: /api/
-
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
+Disallow: /admin
+Disallow: /.env
+Disallow: /config
+Disallow: /.git
+Disallow: /node_modules
+Disallow: /src
+Disallow: /scripts
+Disallow: /tests
+Disallow: /temp
+Disallow: /tmp
+Disallow: /draft
+Disallow: /staging
 
 # AI search and answer engines (AEO)
 User-agent: OAI-SearchBot
-Allow: /
-Disallow: /api/
-
 User-agent: ChatGPT-User
-Allow: /
-Disallow: /api/
-
 User-agent: GPTBot
-Allow: /
-Disallow: /api/
-
 User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-
 User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-
 User-agent: Claude-SearchBot
-Allow: /
-Disallow: /api/
-
 User-agent: Applebot-Extended
-Allow: /
-Disallow: /api/
-
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
+Disallow: /admin
+Disallow: /.env
+Disallow: /config
+Disallow: /.git
+Disallow: /node_modules
+Disallow: /src
+Disallow: /scripts
+Disallow: /tests
+Disallow: /temp
+Disallow: /tmp
+Disallow: /draft
+Disallow: /staging
 
 # Block aggressive SEO scrapers
 User-agent: AhrefsBot

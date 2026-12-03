@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../../src/utils/pageMetadata';
 import {
   ArrowRightIcon,
   ChevronRightIcon,
@@ -9,11 +10,12 @@ import {
   ShieldCheckIcon,
 } from '../../src/components/Icons';
 
-export const metadata: Metadata = {
-  title: 'Contact Us - The Shadium',
-  description: 'Get in touch with The Shadium team',
-  alternates: { canonical: 'https://theshadium.com/contact' },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Contact Us | The Shadium',
+  description:
+    'Contact The Shadium team with questions, stadium shade corrections, partnerships, press inquiries, or privacy requests for MLB, NFL, and MiLB venues.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

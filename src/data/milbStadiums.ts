@@ -512,7 +512,7 @@ export const AAA_STADIUMS: MiLBStadium[] = [
     state: 'CA',
     latitude: 38.58032,
     longitude: -121.51389,
-    orientation: 45,
+    orientation: 47,
     capacity: 14014,
     opened: 2000,
     surface: 'grass',

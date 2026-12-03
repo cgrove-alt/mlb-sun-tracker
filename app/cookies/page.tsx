@@ -1,15 +1,17 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../../src/utils/pageMetadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Cookie Policy | The Shadium',
-  description: 'Learn how The Shadium uses cookies and similar technologies to enhance your experience. Manage your cookie preferences.',
-  alternates: { canonical: 'https://theshadium.com/cookies' },
+  description:
+    'Learn how The Shadium uses essential and optional analytics cookies, and manage your browser or site cookie preferences at any time.',
+  path: '/cookies',
   robots: {
     index: true,
     follow: true,
   },
-};
+});
 
 export default function CookiePolicy() {
   return (

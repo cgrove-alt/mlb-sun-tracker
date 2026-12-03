@@ -15,6 +15,31 @@ if (!venuesMatch) {
 
 const venuesArray = eval(venuesMatch[1]);
 
+// Read NFL and MiLB orientation measurement records so llms-full.txt never
+// presents unmeasured/placeholder bearings as verified compass directions.
+function parseRecordExport(relativePath, exportPattern, label) {
+  const fullPath = path.join(__dirname, relativePath);
+  const content = fs.readFileSync(fullPath, 'utf-8');
+  const match = content.match(exportPattern);
+  if (!match) {
+    console.error(`Could not parse ${label} from ${relativePath}`);
+    process.exit(1);
+  }
+  return new Function(`return (${match[1]});`)();
+}
+
+const nflFieldAxes = parseRecordExport(
+  '../src/data/nflOrientationMeasurements.ts',
+  /export const NFL_FIELD_AXES: Record<string, NflFieldAxis> = (\{[\s\S]*?\n\});/,
+  'NFL_FIELD_AXES',
+);
+
+const milbFieldDirections = parseRecordExport(
+  '../src/data/milbOrientationMeasurements.ts',
+  /export const MILB_FIELD_DIRECTIONS: Record<string, MilbFieldDirection> = (\{[\s\S]*?\n\});/,
+  'MILB_FIELD_DIRECTIONS',
+);
+
 const mlbVenues = venuesArray.filter((v) => v.league === 'MLB');
 const nflVenues = venuesArray.filter((v) => v.league === 'NFL');
 const milbVenues = venuesArray.filter((v) => v.league === 'MiLB');
@@ -256,20 +281,49 @@ function compassDir(deg) {
   return `${COMPASS_16[Math.round(normalized / 22.5) % 16]} (${Math.round(normalized)}°)`;
 }
 
-function formatRoof(roof) {
-  if (roof === 'fixed') return 'Fixed roof';
-  if (roof === 'retractable') return 'Retractable roof';
+function isOpaqueFixedRoof(v) {
+  return (
+    v.roof === 'fixed' &&
+    v.roofTranslucency !== 'translucent' &&
+    v.roofTranslucency !== 'translucent-open-sides'
+  );
+}
+
+function formatRoof(v) {
+  if (v.roof === 'fixed') {
+    if (v.roofTranslucency === 'translucent-open-sides') {
+      return 'Fixed translucent ETFE canopy (open sides)';
+    }
+    if (v.roofTranslucency === 'translucent') {
+      return 'Fixed translucent ETFE roof';
+    }
+    return 'Fixed roof';
+  }
+  if (v.roof === 'retractable') return 'Retractable roof';
+  if (v.canopyCoveragePct) return `Open air (~${v.canopyCoveragePct}% permanent canopy)`;
   return 'Open air';
+}
+
+function formatOrientation(v) {
+  if (isOpaqueFixedRoof(v)) return 'Opaque covered bowl (all seats shaded)';
+  if (v.league === 'NFL' && nflFieldAxes[v.id]?.method === 'not-measured') {
+    return 'Orientation: Unmeasured (pending aerial verification; roof closed in aerial imagery)';
+  }
+  if (v.league === 'MiLB' && milbFieldDirections[v.id]?.method === 'unverified') {
+    return 'Orientation: Unmeasured (pending aerial verification)';
+  }
+  return `Orientation: ${compassDir(v.orientation)}`;
 }
 
 function venueSummaryLine(v) {
   const url = `${baseUrl}/stadium/${v.id}`;
   const loc = `${v.city}, ${v.state}`;
-  const roof = formatRoof(v.roof);
-  const orient = v.roof === 'fixed' ? 'Fixed roof (covered bowl)' : `Orientation: ${compassDir(v.orientation)}`;
+  const roof = formatRoof(v);
+  const orient = formatOrientation(v);
+  const glarePart = v.sunGlareNote ? ` | Sun/Glare: ${v.sunGlareNote}` : '';
   const levelPart = v.level ? ` [${v.level}]` : '';
   const capPart = v.capacity ? ` | Capacity: ${v.capacity.toLocaleString()}` : '';
-  return `- ${v.name} (${v.team}${levelPart}) — ${loc} | ${roof} | ${orient}${capPart} | ${url}`;
+  return `- ${v.name} (${v.team}${levelPart}) — ${loc} | ${roof} | ${orient}${glarePart}${capPart} | ${url}`;
 }
 
 const llmsFull = [

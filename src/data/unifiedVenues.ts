@@ -3079,7 +3079,7 @@ export const ALL_UNIFIED_VENUES: UnifiedVenue[] = [
     "state": "CA",
     "latitude": 38.58032,
     "longitude": -121.51389,
-    "orientation": 45,
+    "orientation": 47,
     "capacity": 14014,
     "roof": "open",
     "timezone": "America/Los_Angeles",
@@ -3090,11 +3090,11 @@ export const ALL_UNIFIED_VENUES: UnifiedVenue[] = [
         "width": 330
       },
       "endZoneOrientation": "northeast-southwest",
-      "primarySeatingAngle": 45,
-      "sideline1Angle": 135,
-      "sideline2Angle": 315,
-      "endZone1Angle": 45,
-      "endZone2Angle": 225
+      "primarySeatingAngle": 47,
+      "sideline1Angle": 137,
+      "sideline2Angle": 317,
+      "endZone1Angle": 47,
+      "endZone2Angle": 227
     },
     "venueType": "baseball",
     "sport": "baseball",

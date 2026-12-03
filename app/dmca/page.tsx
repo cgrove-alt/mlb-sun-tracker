@@ -1,15 +1,17 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../../src/utils/pageMetadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'DMCA Policy | The Shadium',
-  description: 'DMCA Policy and copyright infringement procedures for The Shadium. Learn how to report copyright violations.',
-  alternates: { canonical: 'https://theshadium.com/dmca' },
+  description:
+    'DMCA Policy and copyright infringement procedures for The Shadium. Learn how to submit a takedown notice or counter-notification.',
+  path: '/dmca',
   robots: {
     index: true,
     follow: true,
   },
-};
+});
 
 export default function DMCAPolicy() {
   return (
