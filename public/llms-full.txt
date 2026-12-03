@@ -12,8 +12,8 @@
 - Search all venues: https://theshadium.com/stadiums?q={query}
 
 ## Engine-Verified Ballpark Deep-Dive Guides
-- [Shaded Seats at Yankee Stadium: Where the Sun Hits](https://theshadium.com/blog/complete-guide-shaded-seats-yankee-stadium): Which Yankee Stadium sections are in the sun, which are shaded, and when shade arrives, worked out from real 2025 Yankees home games.
-- [Shaded Seats at Fenway Park: Where the Sun Hits](https://theshadium.com/blog/shaded-seats-fenway-park): Which Fenway Park sections are shaded, which sit in the sun, and when shade arrives, worked out from real 2025 Red Sox home games.
+- [Yankee Stadium Inning-by-Inning Shade Playbook](https://theshadium.com/blog/complete-guide-shaded-seats-yankee-stadium): Inning-by-inning Yankee Stadium seating playbook for 2026: which sections sit in sun or shade and when shade arrives, built from our lidar shade engine.
+- [Fenway Park Inning-by-Inning Shade Playbook](https://theshadium.com/blog/shaded-seats-fenway-park): Inning-by-inning Fenway Park seating playbook for 2026: which sections stay shaded, which sit in sun, and when shade arrives across day and night games.
 
 ## Major League Baseball (30 Ballparks)
 Computed for representative mid-July (July 15) local starts (1:05 PM, 4:05 PM, 7:05 PM) using NREL SPA and ballpark stand profiles. Retractable roofs are evaluated open; when closed, the entire seating bowl is shaded.

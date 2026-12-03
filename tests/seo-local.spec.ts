@@ -13,7 +13,7 @@ const PAGES: Array<{ path: string; h1: string; text?: string }> = [
   { path: '/league/mlb', h1: 'Major League Baseball Stadium Shade Guide' },
   { path: '/stadiums', h1: 'All Stadium Sun Guides' },
   { path: '/blog', h1: 'The Shadium Blog' },
-  { path: '/blog/complete-guide-shaded-seats-yankee-stadium', h1: 'Shaded Seats at Yankee Stadium: Where the Sun Hits', text: 'The short answer' },
+  { path: '/blog/complete-guide-shaded-seats-yankee-stadium', h1: 'Yankee Stadium Inning-by-Inning Shade Playbook', text: 'The short answer' },
   { path: '/faq', h1: 'Frequently Asked Questions' },
 ];
 
