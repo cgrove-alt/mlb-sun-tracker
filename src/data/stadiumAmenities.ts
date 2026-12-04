@@ -427,6 +427,19 @@ export const STADIUM_AMENITIES: StadiumAmenities[] = [
           foodType: 'hot_food',
           priceRange: 'moderate'
         }
+      },
+      {
+        id: 'dodgers_family_area_blue_heaven',
+        name: 'Blue Heaven Family Area',
+        type: 'family_area',
+        level: 'concourse',
+        location: { angle: 270, distance: 0.7 },
+        operational: { opensBeforeGame: 120, closesAfterGame: 60, staffed: true },
+        details: {
+          playArea: true,
+          nursing: true,
+          strollerStorage: true
+        }
       }
     ],
     familyFeatures: {
@@ -537,43 +550,6 @@ export const STADIUM_AMENITIES: StadiumAmenities[] = [
       nursingStations: 2,
       playAreas: 1,
       sunscreenKiosks: 3
-    }
-  },
-  {
-    stadiumId: 'dodgers',
-    amenities: [
-      {
-        id: 'dodger_sunscreen_1',
-        name: 'Play Sun Smart Station - Pavilion',
-        type: 'sunscreen_kiosk',
-        level: 'concourse',
-        location: { angle: 180, distance: 0.5 },
-        operational: { opensBeforeGame: 90, closesAfterGame: 30, staffed: false },
-        details: {
-          sunscreenType: 'dispenser',
-          spf: 30,
-          playSimSmartPartner: true
-        }
-      },
-      {
-        id: 'dodger_family_area_1',
-        name: 'Blue Heaven Family Area',
-        type: 'family_area',
-        level: 'concourse',
-        location: { angle: 270, distance: 0.7 },
-        operational: { opensBeforeGame: 120, closesAfterGame: 60, staffed: true },
-        details: {
-          playArea: true,
-          nursing: true,
-          strollerStorage: true
-        }
-      }
-    ],
-    familyFeatures: {
-      familyRestrooms: 6,
-      nursingStations: 3,
-      playAreas: 2,
-      sunscreenKiosks: 4
     }
   },
   {

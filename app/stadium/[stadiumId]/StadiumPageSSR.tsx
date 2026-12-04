@@ -17,9 +17,11 @@ import { findVenueForPost } from '../../../src/utils/venueForPost';
 import {
   ArrowRightIcon,
   CapIcon,
+  ChevronDownIcon,
   DropletIcon,
   HelpCircleIcon,
   HomeIcon,
+  LayersIcon,
   RoofFixedIcon,
   ShadeHalfIcon,
   ShieldCheckIcon,
@@ -27,7 +29,16 @@ import {
   UmbrellaIcon,
   WindIcon,
 } from '../../../src/components/Icons';
-import type { MlbSsrShadeSummary, StadiumFaqItem } from './mlbShadeSummary';
+import { VenueProvenanceCard } from '../../../src/components/VenueProvenanceCard';
+import VenueShareEmbedBar from '../../../src/components/VenueShareEmbedBar';
+import {
+  buildMlbMarkdownSummary,
+  computeMlbVenueProvenance,
+  type MlbSsrShadeSummary,
+  type StadiumFaqItem,
+  type VenueProvenanceSummary,
+} from './mlbShadeSummary';
+import type { ShadeStatus } from '../../../src/utils/shadeEngine';
 import styles from './StadiumPageSSR.module.css';
 
 interface StadiumPageSSRProps {
@@ -35,6 +46,8 @@ interface StadiumPageSSRProps {
   amenities: StadiumAmenities | null;
   shadeSummary: MlbSsrShadeSummary;
   faqs: StadiumFaqItem[];
+  provenance?: VenueProvenanceSummary;
+  markdownSummary?: string;
 }
 
 function getPublishedPlaybooksForStadium(stadiumId: string): BlogPost[] {
@@ -48,14 +61,34 @@ function confidenceBadgeClass(label: string): string {
   return styles.confLow;
 }
 
+function statusBadgeClass(status: ShadeStatus): string {
+  if (status === 'shaded') return styles.statusShaded;
+  if (status === 'partial') return styles.statusPartial;
+  return styles.statusSun;
+}
+
+function statusLabel(status: ShadeStatus): string {
+  if (status === 'shaded') return 'Shaded';
+  if (status === 'partial') return 'Partial';
+  return 'Sun';
+}
+
 export default function StadiumPageSSR({
   stadium,
   amenities,
   shadeSummary,
   faqs,
+  provenance,
+  markdownSummary,
 }: StadiumPageSSRProps) {
   const isDome = stadium.roof === 'fixed';
   const playbooks = getPublishedPlaybooksForStadium(stadium.id);
+  const resolvedProvenance = provenance ?? computeMlbVenueProvenance(stadium);
+  const resolvedMarkdown = markdownSummary ?? buildMlbMarkdownSummary(stadium, shadeSummary);
+  const totalMatrixSections = shadeSummary.sectionTierMatrix.reduce(
+    (sum, tier) => sum + tier.sectionCount,
+    0,
+  );
 
   // Monthly midday sun height computed from THIS park's latitude.
   const months = buildSeasonalShadeCopy(
@@ -223,6 +256,211 @@ export default function StadiumPageSSR({
               <Link href="/how-it-works">How we calculate shade</Link>.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Pure SSR Covered & Overhang Rows by Seating Tier + Collapsible Full Section & Seasonal Matrix */}
+      <section className={styles.section} aria-labelledby="overhang-rows-title">
+        <div className={styles.container}>
+          <h2 id="overhang-rows-title" className={styles.sectionTitle}>
+            Covered &amp; Overhang Rows by Seating Tier
+          </h2>
+          {isDome ? (
+            <div className={styles.panelCard}>
+              <p className={styles.domeNote}>
+                <strong>Permanent fixed dome:</strong> Every seating tier and row at {stadium.name} is
+                permanently covered under its fixed roof, so you do not need upper-deck overhang rows to stay
+                out of the sun at any start time.
+              </p>
+            </div>
+          ) : (
+            <div className={styles.summaryCard}>
+              <p className={styles.summaryLead}>
+                Overhead upper decks, canopies, and roofs throw shade on back rows even when the midday sun is
+                high. Below are the modeled overhang rows and estimated horizontal cover depth across every
+                seating tier at {stadium.name}
+                {stadium.roof === 'retractable' ? ' (shown with the retractable roof open)' : ''}.
+              </p>
+              <div className={styles.summaryTableWrap}>
+                <table className={styles.summaryTable} data-testid="mlb-overhang-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Seating Tier</th>
+                      <th scope="col">Covered Rows</th>
+                      <th scope="col">Overhang Depth</th>
+                      <th scope="col">Overhang &amp; Roof Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {shadeSummary.overhangTiers.map((tier) => (
+                      <tr key={tier.tierKey}>
+                        <th scope="row" className={styles.tierNameCell}>
+                          {tier.tierLabel}
+                          <span className={styles.tierSubMeta}>
+                            Sec. {tier.sectionRangeLabel} · ~{tier.typicalRows} rows
+                          </span>
+                        </th>
+                        <td>
+                          <span
+                            className={`${styles.coverPill} ${
+                              tier.coveredSectionCount > 0 ? styles.coverPillCovered : styles.coverPillOpen
+                            }`}
+                          >
+                            {tier.coveredFromRowLabel}
+                          </span>
+                        </td>
+                        <td className={styles.depthCell}>
+                          {tier.overhangDepthFt !== null && tier.overhangDepthMeters !== null
+                            ? `~${tier.overhangDepthFt} ft (${tier.overhangDepthMeters} m)`
+                            : '—'}
+                        </td>
+                        <td className={styles.notesCell}>{tier.notes}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className={styles.summaryNote}>
+                Overhang cover rows are derived from {stadium.name}&apos;s seating-tier structure profile and
+                modeled row tread depth. Check individual sections in the interactive map above for row-by-row
+                sun angles.
+              </p>
+            </div>
+          )}
+
+          {/* Collapsible SSR Full-Tier Section & Seasonal Sun-Shift Matrix (zero JS, fully indexable in initial HTML) */}
+          <details
+            className={styles.matrixDetails}
+            data-testid="mlb-full-section-matrix"
+          >
+            <summary className={styles.matrixSummary}>
+              <span className={styles.matrixSummaryLeft}>
+                <LayersIcon size={17} />
+                <span>
+                  Full Section-by-Section &amp; Seasonal Shade Matrix ({stadium.name})
+                </span>
+              </span>
+              <span className={styles.matrixSummaryMeta}>
+                {totalMatrixSections} sections · Apr / Jul / Sep
+              </span>
+              <ChevronDownIcon size={18} className={styles.matrixChevron} />
+            </summary>
+            <div className={styles.matrixBody}>
+              <div>
+                <h3 className={styles.matrixSubhead}>
+                  All Seating Tiers &amp; Sections — 1:05 PM, 4:05 PM &amp; 7:05 PM (July 15)
+                </h3>
+                <p className={styles.matrixIntro}>
+                  Average shade percentage and primary status across each tier&apos;s sections for mid-summer
+                  starts, with every section number grouped by 1:05 PM shade status.
+                </p>
+                <div className={styles.summaryTableWrap}>
+                  <table className={styles.summaryTable} data-testid="mlb-section-tier-matrix-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Seating Tier &amp; Sections</th>
+                        <th scope="col">1:05 PM</th>
+                        <th scope="col">4:05 PM</th>
+                        <th scope="col">7:05 PM</th>
+                        <th scope="col">Overhang Cover</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {shadeSummary.sectionTierMatrix.map((row) => (
+                        <tr key={row.tierKey}>
+                          <th scope="row" className={styles.tierNameCell}>
+                            {row.tierLabel} ({row.sectionCount})
+                            <div className={styles.sectionListBlock}>
+                              {isDome ? (
+                                <span>
+                                  <span className={styles.sectionBucketLabel}>All shaded (fixed roof): </span>
+                                  {row.sectionIds.join(', ')}
+                                </span>
+                              ) : (
+                                <>
+                                  {row.dayShadedIds.length > 0 && (
+                                    <span>
+                                      <span className={styles.sectionBucketLabel}>1:05 PM Shaded: </span>
+                                      {row.dayShadedIds.join(', ')}
+                                    </span>
+                                  )}
+                                  {row.dayPartialIds.length > 0 && (
+                                    <span>
+                                      <span className={styles.sectionBucketLabel}>1:05 PM Partial: </span>
+                                      {row.dayPartialIds.join(', ')}
+                                    </span>
+                                  )}
+                                  {row.daySunIds.length > 0 && (
+                                    <span>
+                                      <span className={styles.sectionBucketLabel}>1:05 PM Sun: </span>
+                                      {row.daySunIds.join(', ')}
+                                    </span>
+                                  )}
+                                </>
+                              )}
+                            </div>
+                          </th>
+                          <td>
+                            <span className={`${styles.statusBadge} ${statusBadgeClass(row.window105.primaryStatus)}`}>
+                              {row.window105.avgShadePct}% · {statusLabel(row.window105.primaryStatus)}
+                            </span>
+                          </td>
+                          <td>
+                            <span className={`${styles.statusBadge} ${statusBadgeClass(row.window405.primaryStatus)}`}>
+                              {row.window405.avgShadePct}% · {statusLabel(row.window405.primaryStatus)}
+                            </span>
+                          </td>
+                          <td>
+                            <span className={`${styles.statusBadge} ${statusBadgeClass(row.window705.primaryStatus)}`}>
+                              {row.window705.avgShadePct}% · {statusLabel(row.window705.primaryStatus)}
+                            </span>
+                          </td>
+                          <td className={styles.notesCell}>{row.coveredFromRowLabel}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <h3 className={styles.matrixSubhead}>
+                  Seasonal Sun-Shift Comparison: April vs. July vs. September
+                </h3>
+                <p className={styles.matrixIntro}>
+                  Computed directly from NREL&apos;s Solar Position Algorithm for {stadium.name}&apos;s exact
+                  coordinates ({stadium.latitude.toFixed(2)}°N, {Math.abs(stadium.longitude).toFixed(2)}°W,{' '}
+                  {stadium.timezone}).
+                </p>
+                <div className={styles.summaryTableWrap}>
+                  <table className={styles.summaryTable} data-testid="mlb-seasonal-shift-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Season Date</th>
+                        <th scope="col">Peak Sun Altitude</th>
+                        <th scope="col">1:05 PM Shade Side</th>
+                        <th scope="col">4:05 PM Shade Side</th>
+                        <th scope="col">Local Sunset</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {shadeSummary.seasonalShifts.map((shift) => (
+                        <tr key={shift.isoDate}>
+                          <th scope="row" className={styles.timeCell}>
+                            {shift.seasonLabel}
+                          </th>
+                          <td className={styles.depthCell}>{shift.peakSolarAltitudeDeg}°</td>
+                          <td>{shift.shadeSides105}</td>
+                          <td>{shift.shadeSides405}</td>
+                          <td className={styles.timeCell}>{shift.sunsetLocal}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -421,6 +659,22 @@ export default function StadiumPageSSR({
                 <p className={styles.faqAnswer}>{item.answer}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Per-Park Measurement Provenance + Share / Embed / Report Bar */}
+      <section className={styles.section} aria-label="Data provenance and sharing tools">
+        <div className={styles.container}>
+          <div className={styles.trustStack}>
+            <VenueProvenanceCard provenance={resolvedProvenance} />
+            <VenueShareEmbedBar
+              venueId={stadium.id}
+              venueName={stadium.name}
+              teamName={stadium.team}
+              league="MLB"
+              markdownSummary={resolvedMarkdown}
+            />
           </div>
         </div>
       </section>

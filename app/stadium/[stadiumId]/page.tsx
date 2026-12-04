@@ -21,6 +21,8 @@ import { getStadiumSectionProvenance } from '../../../src/data/stadiumSectionPro
 import { getStadiumStructure } from '../../../src/data/stadiumStructures';
 import { getOrientationProvenance } from '../../../src/data/stadiumOrientationProvenance';
 import { RelatedStadiums } from '../../../src/components/RelatedStadiums';
+import { VenueProvenanceCard } from '../../../src/components/VenueProvenanceCard';
+import VenueShareEmbedBar from '../../../src/components/VenueShareEmbedBar';
 import { SafeSchema } from '../../../components/SafeSchema';
 import { kickoffSunSides } from '../../../src/utils/nflSunSide';
 import { dayGameShadeSides } from '../../../src/utils/shadeSide';
@@ -39,9 +41,13 @@ import {
   SITE_URL,
 } from '../../../src/utils/pageMetadata';
 import {
+  buildMlbMarkdownSummary,
   buildMlbStadiumFaqs,
+  buildNonMlbMarkdownSummary,
   buildNonMlbStadiumFaqs,
   computeMlbSsrShadeSummary,
+  computeMlbVenueProvenance,
+  computeNonMlbVenueProvenance,
   type StadiumFaqItem,
 } from './mlbShadeSummary';
 import styles from './StadiumPage.module.css';
@@ -588,6 +594,12 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
 
     // Gate MLB-specific fidelity notice off for fixed-roof domes (every seat is covered)
     const note = roof === 'fixed' ? null : fidelityNote(getStadiumDataFidelity(venue.id));
+    const provenance = computeNonMlbVenueProvenance(venue);
+    const markdownSummary = buildNonMlbMarkdownSummary(venue, {
+      nflSunSides,
+      milbShadeSides,
+      orientationMeasured,
+    });
     const { default: ComprehensiveStadiumGuide } = await import(
       '../../../src/components/ComprehensiveStadiumGuide'
     );
@@ -605,6 +617,14 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
           milbShadeSides={milbShadeSides}
           fieldAxisMeasured={fieldMeasured}
           faqs={faqs}
+        />
+        <VenueProvenanceCard provenance={provenance} />
+        <VenueShareEmbedBar
+          venueId={venue.id}
+          venueName={venue.name}
+          teamName={venue.team}
+          league={venue.league}
+          markdownSummary={markdownSummary}
         />
         <RelatedStadiums venueId={venue.id} />
         <ShadeDataVerified />
@@ -645,6 +665,8 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
     faqs,
   });
 
+  const provenance = computeMlbVenueProvenance(stadium);
+  const markdownSummary = buildMlbMarkdownSummary(stadium, shadeSummary);
   const { default: StadiumPageSSR } = await import('./StadiumPageSSR');
 
   return (
@@ -657,6 +679,8 @@ export default async function StadiumPage({ params }: StadiumPageProps) {
           amenities={amenities}
           shadeSummary={shadeSummary}
           faqs={faqs}
+          provenance={provenance}
+          markdownSummary={markdownSummary}
         />
       </div>
 

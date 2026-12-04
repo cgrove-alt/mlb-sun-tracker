@@ -1,0 +1,218 @@
+.card {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-lg, 14px);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  background: var(--paper, #FFFFFF);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(11, 31, 58, 0.05));
+  box-sizing: border-box;
+  color: var(--ink-900, #0B1220);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.iconBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--brand-50, #F3F8FE);
+  color: var(--brand-700, #15437D);
+  border: 1px solid var(--brand-100, #E8F1FC);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.eyebrow {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-700, #15437D);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-display, inherit);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--brand-900, #0B1F3A);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full, 9999px);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.badgeVerified {
+  color: var(--conf-high-ink, #14532D);
+  background: var(--conf-high-bg, #DCFCE7);
+  border-color: var(--conf-high-border, #BBF7D0);
+}
+
+.badgeEstimated {
+  color: var(--conf-med-ink, #854D0E);
+  background: var(--conf-med-bg, #FEF3C7);
+  border-color: var(--conf-med-border, #FDE68A);
+}
+
+.badgePending {
+  color: #9A3412;
+  background: #FFF7ED;
+  border-color: #FED7AA;
+}
+
+.badgeDome {
+  color: var(--brand-800, #102F57);
+  background: var(--brand-50, #F3F8FE);
+  border-color: var(--brand-100, #E8F1FC);
+}
+
+.summary {
+  margin: 0 0 1rem;
+  font-size: 0.9125rem;
+  line-height: 1.55;
+  color: var(--ink-700, #334155);
+}
+
+.factsGrid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.factItem {
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--ui-border, #E2E8F0);
+  background: var(--paper-soft, #F8FAFC);
+  min-width: 0;
+}
+
+.factLabel {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-600, #475569);
+}
+
+.factValue {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.factMain {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--brand-900, #0B1F3A);
+  font-variant-numeric: tabular-nums;
+}
+
+.factDetail {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-600, #475569);
+}
+
+.externalLink {
+  margin-top: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-700, #15437D);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  width: fit-content;
+}
+
+.externalLink:hover,
+.externalLink:focus-visible {
+  color: var(--brand-900, #0B1F3A);
+}
+
+.footer {
+  margin-top: 0.95rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ui-border, #E2E8F0);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--ink-600, #475569);
+}
+
+.reviewed time {
+  font-weight: 600;
+  color: var(--ink-800, #1B2432);
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.footerLink {
+  color: var(--brand-700, #15437D);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footerLink:hover,
+.footerLink:focus-visible {
+  color: var(--brand-900, #0B1F3A);
+}
+
+.dot {
+  color: var(--ink-500, #64748B);
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1rem;
+  }
+
+  .factsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
