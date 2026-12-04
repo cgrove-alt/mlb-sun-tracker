@@ -20,6 +20,14 @@
 - Search all venues: https://theshadium.com/stadiums?q={query}
 
 ## Engine-Verified Ballpark Deep-Dive Guides
+- [Camden Yards Inning-by-Inning Shade Playbook](https://theshadium.com/blog/shaded-seats-camden-yards): Inning-by-inning Camden Yards seating playbook for 2026: covered odd-numbered Terrace, third-base shade, and Warehouse glare from lidar data.
+- [Citi Field Inning-by-Inning Shade Playbook](https://theshadium.com/blog/shaded-seats-citi-field): Inning-by-inning Citi Field seating playbook for 2026: Excelsior 300s overhangs, third-base shade timing, and evening glare from lidar data.
+- [Citizens Bank Park Inning-by-Inning Playbook](https://theshadium.com/blog/shaded-seats-citizens-bank-park): Inning-by-inning Citizens Bank Park shade playbook for 2026: 200-level & Terrace Deck cover, third-base shade, and glare from lidar data.
+- [Coors Field Inning-by-Inning Shade Playbook](https://theshadium.com/blog/shaded-seats-coors-field): Inning-by-inning Coors Field seating playbook for 2026: third-base Club & Upper overhangs, Mile High UV exposure, and sunset glare from lidar.
+- [Dodger Stadium Inning-by-Inning Shade Playbook](https://theshadium.com/blog/shaded-seats-dodger-stadium): Inning-by-inning Dodger Stadium seating playbook for 2026: third-base vs. first-base shade, covered overhang rows, and glare windows from lidar data.
+- [Oracle Park Inning-by-Inning Shade Playbook](https://theshadium.com/blog/shaded-seats-oracle-park): Inning-by-inning Oracle Park seating playbook for 2026: first-base vs. home-plate day shade, Club overhangs, and evening glare from lidar data.
+- [Petco Park Inning-by-Inning Shade Playbook](https://theshadium.com/blog/shaded-seats-petco-park): Inning-by-inning Petco Park seating playbook for 2026: third-base even sections, Lexus Club & Terrace overhangs, and glare from lidar data.
+- [Wrigley Field Inning-by-Inning Shade Playbook](https://theshadium.com/blog/shaded-seats-wrigley-field): Inning-by-inning Wrigley Field seating playbook for 2026: covered 200–400 level overhangs, sunny bleachers, and evening glare modeled with lidar.
 - [Yankee Stadium Inning-by-Inning Shade Playbook](https://theshadium.com/blog/complete-guide-shaded-seats-yankee-stadium): Inning-by-inning Yankee Stadium seating playbook for 2026: which sections sit in sun or shade and when shade arrives, built from our lidar shade engine.
 - [Fenway Park Inning-by-Inning Shade Playbook](https://theshadium.com/blog/shaded-seats-fenway-park): Inning-by-inning Fenway Park seating playbook for 2026: which sections stay shaded, which sit in sun, and when shade arrives across day and night games.
 
@@ -45,11 +53,11 @@ Computed for representative mid-July (July 15) local starts (1:05 PM, 4:05 PM, 7
 - Citi Field (New York Mets) — New York, NY | Open air | Orientation: NNE (14°) | Capacity: 41,922 | https://theshadium.com/stadium/mets
   - 1:05 PM shade: seating behind home plate & third base side — Excelsior level (300s) (e.g., Sec. 314, 312, 325, 324); Sterling level (200s) (e.g., Sec. 222, 225) (23% of rated sections average mostly shaded) | Confidence: High
   - 4:05 PM shade: third base side (52% mostly shaded) | 7:05 PM shade: Field level (100s) (e.g., Sec. 121, 119, 120, 122); Field boxes (e.g., Sec. E, 6A, 7, F); Left-field seats (134–139) (e.g., Sec. 134, 135, 136, 137) (87% of rated sections average mostly shaded; full bowl shaded after sunset)
-  - Covered tiers: Field level (100s), Left-field seats (134–139), Excelsior level (300s)
+  - Covered tiers: Field level (100s), Left-field seats (134–139), Excelsior level (300s) | Verified deep-dive: https://theshadium.com/blog/shaded-seats-citi-field
 - Citizens Bank Park (Philadelphia Phillies) — Philadelphia, PA | Open air | Orientation: N (9°) | Capacity: 42,792 | https://theshadium.com/stadium/phillies
   - 1:05 PM shade: seating behind home plate & third base side — 200 level and Hall of Fame Club (e.g., Sec. 231, 230, 232, 225); Field level behind home (119–128) (e.g., Sec. 121); Terrace Deck (400s) (e.g., Sec. 422, 421, 420, 419) (29% of rated sections average mostly shaded) | Confidence: High
   - 4:05 PM shade: third base side (34% mostly shaded) | 7:05 PM shade: Field level (100s) (e.g., Sec. 132, 129, 130, 131); Diamond Club (A–G) (e.g., Sec. B, A, G, F); Terrace Deck (400s) (e.g., Sec. 432, 431, 428, 427) (72% of rated sections average mostly shaded; full bowl shaded after sunset)
-  - Covered tiers: Field level behind home (119–128), Field level (100s), Right-field seats (101–107)
+  - Covered tiers: Field level behind home (119–128), Field level (100s), Right-field seats (101–107) | Verified deep-dive: https://theshadium.com/blog/shaded-seats-citizens-bank-park
 - Comerica Park (Detroit Tigers) — Detroit, MI | Open air | Orientation: SSE (151°) | Capacity: 41,083 | https://theshadium.com/stadium/tigers
   - 1:05 PM shade: first base side — Tiger Den (TD120–TD135) (e.g., Sec. TD121, TD123, TD124, TD120); Terraces (116–117, 136–141) (e.g., Sec. 116A, 116B, 116C, 117A) (8% of rated sections average mostly shaded) | Confidence: Medium
   - 4:05 PM shade: first base side (32% mostly shaded) | 7:05 PM shade: Lower bowl behind home (125–130) (e.g., Sec. L128, L125, L126, L127); Lower bowl, first-base side (116–124) (e.g., Sec. 122, 121, 123, 118); Tiger Den (TD120–TD135) (e.g., Sec. TD121, TD123, TD124, TD125A) (68% of rated sections average mostly shaded; full bowl shaded after sunset)
@@ -57,7 +65,7 @@ Computed for representative mid-July (July 15) local starts (1:05 PM, 4:05 PM, 7
 - Coors Field (Colorado Rockies) — Denver, CO | Open air | Orientation: N (5°) | Capacity: 50,144 | https://theshadium.com/stadium/rockies
   - 1:05 PM shade: seating behind home plate & third base side — Upper level (300s, behind the walkway) (e.g., Sec. U332, U344, U340, U336); Club level (200s) (e.g., Sec. PNC Press Club, 242, 241, 245); Upper level (300s, in front of the walkway) (e.g., Sec. L343) (19% of rated sections average mostly shaded) | Confidence: High–Medium
   - 4:05 PM shade: third base side (30% mostly shaded) | 7:05 PM shade: Field level (100s) (e.g., Sec. 134, 135, 138, 142); Left-field stands (151–160) (e.g., Sec. 152, 153, 158, 156); Club level (200s) (e.g., Sec. 234, 235, 236, 238) (76% of rated sections average mostly shaded; full bowl shaded after sunset)
-  - Covered tiers: Field level (100s), Field level behind home (128–133), Club level (200s)
+  - Covered tiers: Field level (100s), Field level behind home (128–133), Club level (200s) | Verified deep-dive: https://theshadium.com/blog/shaded-seats-coors-field
 - Daikin Park (Houston Astros) — Houston, TX | Retractable roof | Orientation: NNW (345°) | Capacity: 41,168 | https://theshadium.com/stadium/astros
   - 1:05 PM shade: Roof closed shades all seats; when open — third base side — Mezzanine (305–334) (e.g., Sec. 305, 306, 309, 310); Club level (205–236) (e.g., Sec. 207, 208, 209, 210); Upper deck (405–434) (e.g., Sec. 405, 406, 407, 408) (47% of rated sections average mostly shaded) | Confidence: High
   - 4:05 PM shade: third base side (40% mostly shaded) | 7:05 PM shade: Dugout boxes and Diamond Club (A–F, AA, 70–75) (e.g., Sec. AA, B, C, D); Mezzanine (305–334) (e.g., Sec. 305, 306, 307, 309); Club level (205–236) (e.g., Sec. GALCLB, 205CLB, 205, 206) (89% of rated sections average mostly shaded; full bowl shaded after sunset)
@@ -65,7 +73,7 @@ Computed for representative mid-July (July 15) local starts (1:05 PM, 4:05 PM, 7
 - Dodger Stadium (Los Angeles Dodgers) — Los Angeles, CA | Open air | Orientation: NNE (27°) | Capacity: 56,000 | https://theshadium.com/stadium/dodgers
   - 1:05 PM shade: seating behind home plate — Club level (e.g., Sec. 257CL, 255CL, 253CL, 251CL); Reserve (e.g., Sec. 14RS, 13RS, 25RS, 21RS); Loge level (e.g., Sec. 115LG, 117LG, 119LG, 103LG) (29% of rated sections average mostly shaded) | Confidence: High
   - 4:05 PM shade: third base side (45% mostly shaded) | 7:05 PM shade: Baseline Club (e.g., Sec. 31BL, 35BL, 41BL, 33BL); Pavilion (e.g., Sec. 309PL, 307PL, 305PL, 303PL); Lower Reserve (e.g., Sec. 59RS, 51RS, 23RS, 27RS) (96% of rated sections average mostly shaded; full bowl shaded after sunset)
-  - Covered tiers: Field level, Loge level, Club level
+  - Covered tiers: Field level, Loge level, Club level | Verified deep-dive: https://theshadium.com/blog/shaded-seats-dodger-stadium
 - Fenway Park (Boston Red Sox) — Boston, MA | Open air | Orientation: NE (44°) | Capacity: 37,755 | https://theshadium.com/stadium/redsox
   - 1:05 PM shade: seating behind home plate — Loge Box (e.g., Sec. B125, B127, B128, B129); Pavilion club (Aura Club, Dell Technologies Club) (e.g., Sec. DTC1, DTC2, DTC3, DTC4); Grandstand (e.g., Sec. G7, G8, G9, G10) (29% of rated sections average mostly shaded) | Confidence: High
   - 4:05 PM shade: third base side & seating behind home plate (54% mostly shaded) | 7:05 PM shade: Loge Box (e.g., Sec. B127, B128, B129, B130); Pavilion club (Aura Club, Dell Technologies Club) (e.g., Sec. DTC1, DTC2, DTC3, DTC4); Field Box (e.g., Sec. F39, F40, F41, F42) (91% of rated sections average mostly shaded; full bowl shaded after sunset)
@@ -93,15 +101,15 @@ Computed for representative mid-July (July 15) local starts (1:05 PM, 4:05 PM, 7
 - Oracle Park (San Francisco Giants) — San Francisco, CA | Open air | Orientation: E (86°) | Capacity: 41,915 | https://theshadium.com/stadium/giants
   - 1:05 PM shade: seating behind home plate & first base side — Club level (e.g., Sec. 204, 202, 203, 207); Lower level (100s) (e.g., Sec. 133) (18% of rated sections average mostly shaded) | Confidence: High–Medium
   - 4:05 PM shade: seating behind home plate (67% mostly shaded) | 7:05 PM shade: Lower level (100s) (e.g., Sec. 113, 114, 115, 116); Club level (e.g., Sec. 202, 203, 204, 205); View level (300s) (e.g., Sec. 302, 304, 305, 307) (100% of rated sections average mostly shaded; full bowl shaded after sunset)
-  - Covered tiers: Lower level (100s), Club level, View level (300s)
+  - Covered tiers: Lower level (100s), Club level, View level (300s) | Verified deep-dive: https://theshadium.com/blog/shaded-seats-oracle-park
 - Oriole Park at Camden Yards (Baltimore Orioles) — Baltimore, MD | Open air | Orientation: NNE (31°) | Capacity: 45,971 | https://theshadium.com/stadium/orioles
   - 1:05 PM shade: seating behind home plate — Terrace behind home (33–43) (e.g., Sec. C33, C35, C41, C43); Terrace (odd numbers) (e.g., Sec. 59, 55, 53, 49); Upper deck (300s) (e.g., Sec. 381, 336, 340, 334) (44% of rated sections average mostly shaded) | Confidence: High
   - 4:05 PM shade: third base side (65% mostly shaded) | 7:05 PM shade: Terrace (odd numbers) (e.g., Sec. 87, 59, 55, 53); Field level (even numbers) (e.g., Sec. 74, 50, 40, 42); Club level, outfield ends (204–210, 268–288) (e.g., Sec. 284, 280, 278, 276) (89% of rated sections average mostly shaded; full bowl shaded after sunset)
-  - Covered tiers: Terrace (odd numbers), Terrace behind home (33–43), Club level (212–264)
+  - Covered tiers: Terrace (odd numbers), Terrace behind home (33–43), Club level (212–264) | Verified deep-dive: https://theshadium.com/blog/shaded-seats-camden-yards
 - Petco Park (San Diego Padres) — San Diego, CA | Open air | Orientation: N (0°) | Capacity: 40,209 | https://theshadium.com/stadium/padres
   - 1:05 PM shade: third base side & seating behind home plate — Left Field Lower Box (126–134) (e.g., Sec. 126, 132); Lexus Club (A–L) (e.g., Sec. A, C, D, B); Terrace level (205–223) (e.g., Sec. 222, 212, 214, 216) (30% of rated sections average mostly shaded) | Confidence: High–Medium
   - 4:05 PM shade: third base side (43% mostly shaded) | 7:05 PM shade: Field VIP (101–106) (e.g., Sec. 106, 104, 101, 102); Field level (100s) (e.g., Sec. 108, 110, 112, 114); Left Field Lower Box (126–134) (e.g., Sec. 126, 128, 130, 132) (99% of rated sections average mostly shaded; full bowl shaded after sunset)
-  - Covered tiers: Lexus Club (A–L), Field level (100s), Terrace Infield (206–210)
+  - Covered tiers: Lexus Club (A–L), Field level (100s), Terrace Infield (206–210) | Verified deep-dive: https://theshadium.com/blog/shaded-seats-petco-park
 - PNC Park (Pittsburgh Pirates) — Pittsburgh, PA | Open air | Orientation: ESE (116°) | Capacity: 38,362 | https://theshadium.com/stadium/pirates
   - 1:05 PM shade: first base side — Grandstand (300s) (e.g., Sec. 301, 307, 302, 310); Grandstand behind home (313–319) (e.g., Sec. 314, 316) (9% of rated sections average mostly shaded) | Confidence: High–Medium
   - 4:05 PM shade: seating behind home plate (53% mostly shaded) | 7:05 PM shade: Field level (1–32) (e.g., Sec. 1, 2, 4, 5); Left-field corner (133–138) (e.g., Sec. 133); Grandstand behind home (313–319) (e.g., Sec. 317, 313, 314, 315) (83% of rated sections average mostly shaded; full bowl shaded after sunset)
@@ -139,7 +147,7 @@ Computed for representative mid-July (July 15) local starts (1:05 PM, 4:05 PM, 7
 - Wrigley Field (Chicago Cubs) — Chicago, IL | Open air | Orientation: NE (38°) | Capacity: 41,649 | https://theshadium.com/stadium/cubs
   - 1:05 PM shade: seating behind home plate — Upper deck (400s) (e.g., Sec. 423R, 421R, 410L, 411L); Upper deck (300s) (e.g., Sec. 303L, 304L, 305L, 308L); Terrace (200s) (e.g., Sec. 213, 204, 206, 207) (46% of rated sections average mostly shaded) | Confidence: High
   - 4:05 PM shade: third base side & seating behind home plate (46% mostly shaded) | 7:05 PM shade: Upper deck (400s) (e.g., Sec. 410L, 411L, 414L, 413L); Upper deck (300s) (e.g., Sec. 303L, 304L, 305L, 308L); Field level (100s) (e.g., Sec. 114, 107, 104, 103) (72% of rated sections average mostly shaded; full bowl shaded after sunset)
-  - Covered tiers: Field level (100s), Terrace (200s), Upper deck (300s)
+  - Covered tiers: Field level (100s), Terrace (200s), Upper deck (300s) | Verified deep-dive: https://theshadium.com/blog/shaded-seats-wrigley-field
 - Yankee Stadium (New York Yankees) — New York, NY | Open air | Orientation: ENE (75°) | Capacity: 46,537 | https://theshadium.com/stadium/yankees
   - 1:05 PM shade: seating behind home plate — Grandstand (400s) (e.g., Sec. 420B, 420C, 408, 409); Main level (200s) (e.g., Sec. 217, 214A, 216, 214B); Field level (100s) (e.g., Sec. 107) (32% of rated sections average mostly shaded) | Confidence: High
   - 4:05 PM shade: seating behind home plate (73% mostly shaded) | 7:05 PM shade: Legends seats (e.g., Sec. 029W, 029, 028, 027B); Field level (100s) (e.g., Sec. 133, 130, 132, 127A); Main level (200s) (e.g., Sec. 234, 234W, 231, 229) (92% of rated sections average mostly shaded; full bowl shaded after sunset)

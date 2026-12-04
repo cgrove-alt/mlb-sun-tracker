@@ -314,7 +314,7 @@
       "verifiedOn": "2026-11-12",
       "canonicalUrl": "https://theshadium.com/stadium/mets",
       "embedUrl": "https://theshadium.com/embed/mets",
-      "deepDiveUrl": null
+      "deepDiveUrl": "https://theshadium.com/blog/shaded-seats-citi-field"
     },
     {
       "id": "phillies",
@@ -375,7 +375,7 @@
       "verifiedOn": "2026-11-12",
       "canonicalUrl": "https://theshadium.com/stadium/phillies",
       "embedUrl": "https://theshadium.com/embed/phillies",
-      "deepDiveUrl": null
+      "deepDiveUrl": "https://theshadium.com/blog/shaded-seats-citizens-bank-park"
     },
     {
       "id": "tigers",
@@ -496,7 +496,7 @@
       "verifiedOn": "2026-11-12",
       "canonicalUrl": "https://theshadium.com/stadium/rockies",
       "embedUrl": "https://theshadium.com/embed/rockies",
-      "deepDiveUrl": null
+      "deepDiveUrl": "https://theshadium.com/blog/shaded-seats-coors-field"
     },
     {
       "id": "astros",
@@ -616,7 +616,7 @@
       "verifiedOn": "2026-11-12",
       "canonicalUrl": "https://theshadium.com/stadium/dodgers",
       "embedUrl": "https://theshadium.com/embed/dodgers",
-      "deepDiveUrl": null
+      "deepDiveUrl": "https://theshadium.com/blog/shaded-seats-dodger-stadium"
     },
     {
       "id": "redsox",
@@ -1041,7 +1041,7 @@
       "verifiedOn": "2026-11-12",
       "canonicalUrl": "https://theshadium.com/stadium/giants",
       "embedUrl": "https://theshadium.com/embed/giants",
-      "deepDiveUrl": null
+      "deepDiveUrl": "https://theshadium.com/blog/shaded-seats-oracle-park"
     },
     {
       "id": "orioles",
@@ -1101,7 +1101,7 @@
       "verifiedOn": "2026-11-11",
       "canonicalUrl": "https://theshadium.com/stadium/orioles",
       "embedUrl": "https://theshadium.com/embed/orioles",
-      "deepDiveUrl": null
+      "deepDiveUrl": "https://theshadium.com/blog/shaded-seats-camden-yards"
     },
     {
       "id": "padres",
@@ -1162,7 +1162,7 @@
       "verifiedOn": "2026-11-11",
       "canonicalUrl": "https://theshadium.com/stadium/padres",
       "embedUrl": "https://theshadium.com/embed/padres",
-      "deepDiveUrl": null
+      "deepDiveUrl": "https://theshadium.com/blog/shaded-seats-petco-park"
     },
     {
       "id": "pirates",
@@ -1765,7 +1765,7 @@
       "verifiedOn": "2026-11-12",
       "canonicalUrl": "https://theshadium.com/stadium/cubs",
       "embedUrl": "https://theshadium.com/embed/cubs",
-      "deepDiveUrl": null
+      "deepDiveUrl": "https://theshadium.com/blog/shaded-seats-wrigley-field"
     },
     {
       "id": "yankees",
