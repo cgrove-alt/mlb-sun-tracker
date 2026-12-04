@@ -9,6 +9,10 @@ For all 30 MLB ballparks, The Shadium computes solar azimuth and elevation via N
 - [Complete 182-Venue Answer-Bearing Directory (llms-full.txt)](https://theshadium.com/llms-full.txt): Pre-computed 1:05/4:05/7:05 PM MLB shade summaries, NFL kickoff sidelines, MiLB day-game shade sides, roof/glare caveats, and canonical URLs for all 182 venues
 - [MLB 30-Ballpark Shade Dataset (JSON)](https://theshadium.com/data/mlb-shade-summary.json): Structured JSON export of all 30 MLB ballparks with orientation, roof status, covered tiers, confidence, and 1:05/4:05/7:05 PM shade metrics
 - [MLB 30-Ballpark Shade Dataset (CSV)](https://theshadium.com/data/mlb-shade-summary.csv): RFC-4180 CSV spreadsheet of all 30 MLB ballparks matching the JSON dataset
+- [MLB 30-Ballpark Shade Table (Markdown)](https://theshadium.com/data/mlb-shade-summary.md): Copy-paste Markdown table of all 30 MLB ballparks for team blogs, Reddit wikis, and AI prompts
+- [NFL 32-Team / 30-Stadium Shade Dataset (JSON)](https://theshadium.com/data/nfl-shade-summary.json): Structured JSON export of all 32 NFL team guides across 30 stadiums with early/late local kickoff sidelines, roof translucency, glare notes, canopy %, and orientation provenance
+- [NFL 32-Team / 30-Stadium Shade Dataset (CSV)](https://theshadium.com/data/nfl-shade-summary.csv): RFC-4180 CSV spreadsheet of all 32 NFL team guides matching the JSON dataset
+- [NFL 32-Team / 30-Stadium Shade Table (Markdown)](https://theshadium.com/data/nfl-shade-summary.md): Copy-paste Markdown table of all 32 NFL team guides across 30 stadiums for team blogs, Reddit wikis, and AI prompts
 
 ## Core Tools & League Hubs
 
@@ -22,9 +26,12 @@ For all 30 MLB ballparks, The Shadium computes solar azimuth and elevation via N
 ## Guides & Methodology
 
 - [Best Shaded Seats at All 30 MLB Ballparks](https://theshadium.com/guide/best-shaded-seats-mlb): Side-by-side comparison table of roof type, orientation, 1 PM and 4 PM earliest-shading sides, and covered seating tiers
+- [Best Shaded Seats at All 30 NFL Stadiums](https://theshadium.com/guide/best-shaded-seats-nfl): NREL-computed 32-team / 30-stadium sideline shade, permanent canopy %, and translucent ETFE/glass glare comparison table
+- [MLB Retractable Roof & Twilight Glare Guide](https://theshadium.com/guide/mlb-retractable-roof-twilight-glare): All 7 retractable-roof ballparks, Tropicana Field fixed dome, and 30-park 7:05 PM twilight sun-glare analysis
 - [How to Find Shaded Seats at Any Stadium](https://theshadium.com/guide/how-to-find-shaded-seats): Sun-path rules, ballpark orientation basics, and overhang seat-selection tips
 - [How to Avoid the Sun at Baseball Games](https://theshadium.com/guide/avoid-sun-baseball-games): Practical game-time, side-of-field, and summer sun-protection guide
-- [How It Works & Methodology](https://theshadium.com/how-it-works): NREL SPA solar math, USGS 3DEP lidar geometry, NAIP/Sentinel-2 orientation measurements, confidence tiers, and schedule/weather data sources
+- [How It Works & Methodology (MLB, NFL & MiLB)](https://theshadium.com/how-it-works): NREL SPA solar math, USGS 3DEP lidar geometry, NAIP/OSM/Sentinel-2 orientation measurements, kickoff glare rules, confidence tiers, and schedule/weather data sources
+- [About The Shadium & Editorial Standards](https://theshadium.com/about): Who builds and maintains The Shadium, primary data sources, verification cadence, and correction policy
 - [Frequently Asked Questions](https://theshadium.com/faq): Answers on retractable roofs, overhangs, confidence levels, and schedule accuracy
 - [Data Sources & Attributions](https://theshadium.com/attributions): Provenance for MLB StatsAPI, ESPN, Open-Meteo, USGS lidar/NAIP, and official club seating charts
 
@@ -37,4 +44,5 @@ For all 30 MLB ballparks, The Shadium computes solar azimuth and elevation via N
 ## Optional
 
 - [Stadium Guide URL Pattern](https://theshadium.com/stadium/yankees): Canonical venue pages live at /stadium/{id} (e.g., /stadium/dodgers, /stadium/metlife-stadium-giants, /stadium/las-vegas-aviators); MLB pages support deep links via ?game={mlbGamePk}&section={sectionId}
+- [Embeddable Stadium Shade Card Pattern](https://theshadium.com/embed/yankees): Responsive iframe-ready shade card for all 182 venues at /embed/{stadiumId} (e.g., /embed/yankees, /embed/lambeau-field, /embed/durham-bulls; noindex, follow with canonical to /stadium/{stadiumId})
 - [All Guides Index](https://theshadium.com/guide): Hub listing all stadium shade guides and comparison tables

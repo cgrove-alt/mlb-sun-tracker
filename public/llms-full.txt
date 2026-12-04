@@ -5,10 +5,18 @@
 ## Structured Datasets & Tools
 - [MLB 30-Ballpark Shade Dataset (JSON)](https://theshadium.com/data/mlb-shade-summary.json): Complete structured 1:05/4:05/7:05 PM shade percentages, covered tiers, orientations, and confidence ratings
 - [MLB 30-Ballpark Shade Dataset (CSV)](https://theshadium.com/data/mlb-shade-summary.csv): RFC-4180 tabular export of all 30 MLB ballparks
+- [MLB 30-Ballpark Shade Table (Markdown)](https://theshadium.com/data/mlb-shade-summary.md): Copy-paste Markdown table of all 30 MLB ballparks for team wikis, blogs, and AI prompts
+- [NFL 32-Team / 30-Stadium Shade Dataset (JSON)](https://theshadium.com/data/nfl-shade-summary.json): Structured NFL early/late local kickoff sidelines, roof translucency, glare notes, canopy %, and orientation provenance
+- [NFL 32-Team / 30-Stadium Shade Dataset (CSV)](https://theshadium.com/data/nfl-shade-summary.csv): RFC-4180 tabular export of all 32 NFL team guides across 30 stadiums
+- [NFL 32-Team / 30-Stadium Shade Table (Markdown)](https://theshadium.com/data/nfl-shade-summary.md): Copy-paste Markdown table of all 32 NFL team guides across 30 stadiums
 - [30-Ballpark MLB Comparison Guide](https://theshadium.com/guide/best-shaded-seats-mlb): Side-by-side MLB shade and orientation table
-- [Methodology & Data Sources](https://theshadium.com/how-it-works): NREL SPA + USGS 3DEP lidar + MLB StatsAPI + ESPN + Open-Meteo
+- [30-Stadium NFL Shade & Sideline Comparison Guide](https://theshadium.com/guide/best-shaded-seats-nfl): NREL-computed 32-team / 30-stadium NFL sideline, canopy, and ETFE glare comparison table
+- [MLB Retractable Roof & Twilight Glare Guide](https://theshadium.com/guide/mlb-retractable-roof-twilight-glare): Open/close roof context and 7:05 PM twilight sun-glare breakdown across all 30 MLB ballparks
+- [Methodology & Data Sources (MLB, NFL & MiLB)](https://theshadium.com/how-it-works): NREL SPA + USGS 3DEP lidar + NAIP/OSM/Sentinel-2 orientation + MLB StatsAPI + ESPN + Open-Meteo
+- [About The Shadium & Editorial Standards](https://theshadium.com/about): Who builds The Shadium, primary data provenance, verification cadence, and correction policy
 - MLB interactive section-by-section shade map: https://theshadium.com/stadium/{id} (direct link: ?game={mlbGamePk}&section={sectionId})
 - NFL & MiLB specific-game shade lookup: https://theshadium.com/stadium/{id} or https://theshadium.com/seats-shade-finder?venue={id}&datetime={ISO8601}
+- Embeddable iframe stadium shade card (all 182 venues): https://theshadium.com/embed/{id} (noindex, follow; canonical -> /stadium/{id})
 - Search all venues: https://theshadium.com/stadiums?q={query}
 
 ## Engine-Verified Ballpark Deep-Dive Guides
@@ -180,9 +188,9 @@ Computed for early-season September NFL broadcast kickoffs in each venue’s tru
   - Kickoff shade: 1:00 PM EDT: south sideline shaded first (north sideline in sun) | 4:25 PM EDT: south sideline shaded first (north sideline in sun)
 - Mercedes-Benz Stadium (Atlanta Falcons) — Atlanta, GA | Retractable roof | Orientation: E (80°) | Capacity: 71,000 | https://theshadium.com/stadium/mercedes-benz-stadium
   - Kickoff shade: Roof closed shades all seats; when open — 1:00 PM EDT: south sideline shaded first (north sideline in sun) | 4:25 PM EDT: sun runs along field (west end zone shaded; east end zone faces sun)
-- MetLife Stadium (New York Jets) — East Rutherford, NJ | Open air | Orientation: NNW (346°) | Capacity: 82,500 | https://theshadium.com/stadium/metlife-stadium-jets
-  - Kickoff shade: 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
 - MetLife Stadium (New York Giants) — East Rutherford, NJ | Open air | Orientation: NNW (346°) | Capacity: 82,500 | https://theshadium.com/stadium/metlife-stadium-giants
+  - Kickoff shade: 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
+- MetLife Stadium (New York Jets) — East Rutherford, NJ | Open air | Orientation: NNW (346°) | Capacity: 82,500 | https://theshadium.com/stadium/metlife-stadium-jets
   - Kickoff shade: 1:00 PM EDT: west sideline shaded first (east sideline in sun) | 4:25 PM EDT: west sideline shaded first (east sideline in sun)
 - Nissan Stadium (Tennessee Titans) — Nashville, TN | Open air | Orientation: NNW (336°) | Capacity: 69,143 | https://theshadium.com/stadium/nissan-stadium
   - Kickoff shade: 12:00 PM CDT: southwest sideline shaded first (northeast sideline in sun) | 3:25 PM CDT: southwest sideline shaded first (northeast sideline in sun)

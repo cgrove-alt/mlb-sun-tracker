@@ -126,6 +126,7 @@ const staticPages = [
   'stadiums',
   'seats-shade-finder',
   'how-it-works',
+  'about',
   'faq',
   'attributions',
   'contact',
@@ -140,6 +141,8 @@ const staticPages = [
 const guidePages = [
   'guide',
   'guide/best-shaded-seats-mlb',
+  'guide/best-shaded-seats-nfl',
+  'guide/mlb-retractable-roof-twilight-glare',
   'guide/how-to-find-shaded-seats',
   'guide/avoid-sun-baseball-games',
   'blog',
@@ -214,8 +217,11 @@ const urlEntry = (loc, { changefreq = 'weekly', priority = '0.5', lastmod } = {}
 
 const pageLastmod = (page) => {
   const loc = pageLoc(page);
+  if (page !== '' && !fs.existsSync(path.join(repoRoot, 'app', page))) {
+    return committedLastmod.get(loc) || today;
+  }
   const sources = page === '' ? ['app/page.tsx', 'app/HomePage.tsx'] : [routeFiles(`app/${page}`)];
-  return sourceDate(loc, sources);
+  return sourceDate(loc, sources) || today;
 };
 
 const leagueLastmod = (page) => sourceDate(`${baseUrl}/${page}`, [routeFiles('app/league/[leagueId]')]);
@@ -368,7 +374,7 @@ const imageEntries = [
   // Homepage (root opengraph-image.tsx + site logo)
   [baseUrl, [defaultOgImage, `${baseUrl}/logo512.png`]],
   // Core hubs & editorial guides (share root default OG image)
-  ...['stadiums', 'seats-shade-finder', 'how-it-works', 'faq', ...guidePages].map((page) => [
+  ...['stadiums', 'seats-shade-finder', 'how-it-works', 'about', 'faq', ...guidePages].map((page) => [
     `${baseUrl}/${page}`,
     [defaultOgImage],
   ]),

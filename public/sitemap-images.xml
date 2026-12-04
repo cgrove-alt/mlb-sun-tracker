@@ -29,6 +29,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://theshadium.com/about</loc>
+    <image:image>
+      <image:loc>https://theshadium.com/opengraph-image</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://theshadium.com/faq</loc>
     <image:image>
       <image:loc>https://theshadium.com/opengraph-image</image:loc>
@@ -42,6 +48,18 @@
   </url>
   <url>
     <loc>https://theshadium.com/guide/best-shaded-seats-mlb</loc>
+    <image:image>
+      <image:loc>https://theshadium.com/opengraph-image</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://theshadium.com/guide/best-shaded-seats-nfl</loc>
+    <image:image>
+      <image:loc>https://theshadium.com/opengraph-image</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://theshadium.com/guide/mlb-retractable-roof-twilight-glare</loc>
     <image:image>
       <image:loc>https://theshadium.com/opengraph-image</image:loc>
     </image:image>

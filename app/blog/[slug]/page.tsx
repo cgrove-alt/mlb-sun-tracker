@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ogType: 'article',
     hasSegmentOgImage: true,
     keywords: post.tags,
-    authors: [{ name: post.author }],
+    authors: [{ name: post.author, url: post.authorUrl }],
     publishedTime: post.dateISO,
     modifiedTime: post.dateModifiedISO || post.dateISO,
   });
@@ -92,11 +92,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         '@type': 'Organization',
         '@id': SITE_ORG_ID,
         name: SITE_NAME,
-        url: SITE_URL,
+        url: post.authorUrl,
       }
     : {
         '@type': 'Person',
         name: post.author,
+        url: post.authorUrl,
         worksFor: { '@id': SITE_ORG_ID },
       };
 
@@ -175,7 +176,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="post-description">{post.description}</p>
 
             <div className="post-author">
-              By <strong>{post.author}</strong>
+              By{' '}
+              <Link
+                href={
+                  post.authorUrl.startsWith(SITE_URL)
+                    ? post.authorUrl.slice(SITE_URL.length) || '/about'
+                    : post.authorUrl
+                }
+                className="text-brand-700 hover:text-brand-900 hover:underline underline-offset-2"
+              >
+                <strong>{post.author}</strong>
+              </Link>
             </div>
           </header>
 

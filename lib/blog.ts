@@ -6,6 +6,9 @@ import readingTime from 'reading-time';
 
 const postsDirectory = path.join(process.cwd(), 'content/blog');
 
+export const DEFAULT_BLOG_AUTHOR = 'The Shadium Team';
+export const DEFAULT_BLOG_AUTHOR_URL = 'https://theshadium.com/about';
+
 // Parse a frontmatter date. Bare "YYYY-MM-DD" values are parsed as LOCAL noon so
 // the displayed calendar date can't shift a day under a non-UTC build timezone
 // (new Date("2026-07-17") is UTC midnight, which renders as the 16th in EDT/PDT).
@@ -24,6 +27,7 @@ export interface BlogPost {
   dateModified?: string;
   dateModifiedISO?: string;
   author: string;
+  authorUrl: string;
   category: string;
   tags: string[];
   image?: string;
@@ -70,7 +74,11 @@ export function getPostBySlug(slug: string): BlogPost | null {
       dateISO: rawDate ? rawDate.toISOString() : '',
       dateModified: rawModified ? format(rawModified, 'MMMM d, yyyy') : undefined,
       dateModifiedISO: rawModified ? rawModified.toISOString() : undefined,
-      author: data.author || 'The Shadium Team',
+      author: data.author || DEFAULT_BLOG_AUTHOR,
+      authorUrl:
+        typeof data.authorUrl === 'string' && data.authorUrl.trim().length > 0
+          ? data.authorUrl.trim()
+          : DEFAULT_BLOG_AUTHOR_URL,
       category: data.category || 'general',
       tags: data.tags || [],
       image: data.image,

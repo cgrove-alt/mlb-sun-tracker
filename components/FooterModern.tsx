@@ -111,6 +111,11 @@ const FooterModern: React.FC = () => {
                   </Link>
                 </li>
                 <li className="m-0">
+                  <Link href="/about" className={linkClass}>
+                    About
+                  </Link>
+                </li>
+                <li className="m-0">
                   <Link href="/faq" className={linkClass}>
                     FAQ
                   </Link>

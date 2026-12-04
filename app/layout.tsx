@@ -6,14 +6,8 @@ import '../src/styles/app-utilities.css';
 import type { Metadata } from 'next';
 import { MLB_COUNT } from '../src/data/venueCount';
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
-import GoogleAnalyticsLazy from '../components/GoogleAnalyticsLazy';
 import { CriticalStylesInline } from './critical-styles-inline';
-import StickyTopNav from '../components/StickyTopNav';
-import FooterModern from '../components/FooterModern';
-import CookieBannerLazy from '../components/CookieBannerLazy';
-import DataRetentionInitializer from '../components/DataRetentionInitializer';
-import SkipLinks from '../components/SkipLinks';
-import ServiceWorkerRegistration from '../components/ServiceWorkerRegistration';
+import SiteChrome from '../components/SiteChrome';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -136,16 +130,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://statsapi.mlb.com" />
       </head>
       <body className={`${inter.className} font-sans antialiased bg-canvas text-ink-900`}>
-        <SkipLinks />
-        <GoogleAnalyticsLazy />
-        <ServiceWorkerRegistration />
-        <DataRetentionInitializer />
-        <StickyTopNav />
-        <main id="main-content" tabIndex={-1}>
-          <div id="root">{children}</div>
-        </main>
-        <FooterModern />
-        <CookieBannerLazy />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

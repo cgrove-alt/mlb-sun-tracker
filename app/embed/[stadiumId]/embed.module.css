@@ -1,0 +1,270 @@
+.embedViewport {
+  min-height: 100vh;
+  padding: 10px;
+  background: transparent;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0b1220;
+  box-shadow: 0 2px 10px rgba(11, 31, 58, 0.08);
+  overflow: hidden;
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+}
+
+.header {
+  padding: 14px 16px 12px;
+  background: linear-gradient(135deg, #0b1f3a 0%, #102f57 60%, #15437d 100%);
+  color: #ffffff;
+}
+
+.headerTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.venueName {
+  margin: 0;
+  font-family: var(--font-display, system-ui, -apple-system, sans-serif);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.leaguePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fef3c7;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.metaRow {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #e2e8f0;
+  line-height: 1.35;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.badgeAmber {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fef3c7;
+}
+
+.body {
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leadAnswer {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.caveatBox {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid #fde68a;
+  border-left: 3px solid #d97706;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.miniTableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.miniTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.miniTable th {
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  padding: 5px 6px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.miniTable td {
+  padding: 6px 6px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: top;
+  line-height: 1.35;
+}
+
+.miniTable tr:last-child td {
+  border-bottom: none;
+}
+
+.timeCell {
+  font-weight: 700;
+  color: #0b1f3a;
+  white-space: nowrap;
+}
+
+.pctCell {
+  font-weight: 700;
+  color: #15437d;
+  white-space: nowrap;
+}
+
+.confPill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  background: #e8f1fc;
+  color: #15437d;
+  white-space: nowrap;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.slotCard {
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.slotLabel {
+  margin: 0 0 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #15437d;
+}
+
+.slotValue {
+  margin: 0;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #0b1220;
+  line-height: 1.38;
+}
+
+.slotSub {
+  margin: 3px 0 0;
+  font-size: 0.73rem;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.brandAttribution {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #15437d;
+  text-decoration: none;
+}
+
+.ctaLink:hover,
+.ctaLink:focus-visible {
+  color: #0b1f3a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .embedViewport {
+    padding: 6px;
+  }
+
+  .header,
+  .body,
+  .footer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .venueName {
+    font-size: 0.98rem;
+  }
+}

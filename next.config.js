@@ -48,9 +48,11 @@ function mlbVenueAliasRedirects() {
 }
 
 /**
- * 301s for the blog. An unpublished post (`draft: true` in its frontmatter)
- * redirects to its `redirectTo` page, and a renamed slug goes straight to
- * wherever its new slug ends up, so there are no redirect chains.
+ * 301s for the blog. Draft redirects are derived dynamically from
+ * `content/blog/*.mdx` frontmatter (`draft: true`), so removing `draft: true`
+ * when a post is published automatically removes its 301 redirect while
+ * preserving all remaining draft redirects without a duplicate hardcoded list.
+ * Renamed slugs resolve directly to the final destination (zero redirect chains).
  */
 function blogRedirects() {
   const dir = path.join(__dirname, 'content/blog');
@@ -182,8 +184,30 @@ const nextConfig = {
     ];
   },
 
-  // Headers for caching and crawl hygiene
+  // Headers for caching, framing policy, and crawl hygiene
   async headers() {
+    const isDev = process.env.NODE_ENV !== 'production';
+    const embedScriptSrc = [
+      "script-src 'self' 'unsafe-inline'",
+      isDev ? "'unsafe-eval'" : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    const embedCsp = [
+      "default-src 'self'",
+      embedScriptSrc,
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "img-src 'self' data: https: blob:",
+      "font-src 'self' https://fonts.gstatic.com",
+      "connect-src 'self'",
+      "frame-src 'none'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      'frame-ancestors *',
+      'upgrade-insecure-requests',
+    ].join('; ');
+
     return [
       // No Cache-Control for /_next/static here. In production Next.js
       // already serves those content-hashed files as immutable (and
@@ -203,6 +227,30 @@ const nextConfig = {
           {
             key: 'X-Robots-Tag',
             value: 'noindex, nofollow',
+          },
+        ],
+      },
+      // Strict clickjacking protection on all non-embed routes; `/embed/:path*`
+      // is excluded so third-party sites can iframe stadium shade cards.
+      {
+        source: '/((?!embed(?:/|$)).*)',
+        headers: [
+          {
+            key: 'X-Frame-Options',
+            value: 'DENY',
+          },
+        ],
+      },
+      {
+        source: '/embed/:path*',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: embedCsp,
+          },
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, follow',
           },
         ],
       },
