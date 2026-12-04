@@ -7,15 +7,24 @@ import {
   BookOpenIcon,
   ChevronRightIcon,
   CompassIcon,
+  FootballIcon,
+  RoofRetractableIcon,
   StadiumIcon,
   SunIcon,
 } from '../../src/components/Icons';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Baseball Shade Guides | The Shadium',
-  description: 'Complete guides for finding seats in the shade at MLB stadiums. Learn how to avoid sun exposure and stay comfortable at baseball games.',
+  title: 'MLB & NFL Stadium Shade Guides | The Shadium',
+  description:
+    'Complete guides for finding shaded seats at MLB and NFL stadiums: 30-park MLB and NFL comparison tables, retractable-roof twilight glare, and sun-safety tips.',
   path: '/guide',
-  keywords: ['baseball shade guide', 'MLB shade tips', 'stadium sun protection', 'shaded seats guide'],
+  keywords: [
+    'baseball shade guide',
+    'NFL stadium shade guide',
+    'MLB shade tips',
+    'stadium sun protection',
+    'shaded seats guide',
+  ],
 });
 
 const guides = [
@@ -34,6 +43,20 @@ const guides = [
     icon: 'stadium' as const,
   },
   {
+    title: 'Best Shaded Seats at NFL Stadiums',
+    description: 'Compare all 30 NFL stadiums (32 teams) side by side: early and late shaded sidelines, canopy coverage, and translucent ETFE glare notes.',
+    href: '/guide/best-shaded-seats-nfl',
+    tag: '30-Stadium Table',
+    icon: 'football' as const,
+  },
+  {
+    title: 'MLB Retractable-Roof & 7 PM Twilight Glare Guide',
+    description: 'Open-roof shade for all 7 MLB retractable-roof parks plus Tropicana Field, and an NREL 7:05 PM twilight sun-glare matrix across all 30 parks.',
+    href: '/guide/mlb-retractable-roof-twilight-glare',
+    tag: 'Roof & Twilight',
+    icon: 'roof' as const,
+  },
+  {
     title: 'How to Avoid Sun at Baseball Games',
     description: 'Essential sun protection tips and strategies for staying cool during hot baseball games.',
     href: '/guide/avoid-sun-baseball-games',
@@ -45,14 +68,14 @@ const guides = [
 const collectionJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Baseball Shade Guides',
+  name: 'MLB & NFL Stadium Shade Guides',
   description:
-    'Guides for finding shaded seats at MLB ballparks: a 30-park shade comparison table, seat-picking strategy, and sun-safety tips for day games.',
+    'Guides for finding shaded seats across MLB and NFL stadiums: 30-park MLB and NFL comparison tables, retractable-roof and 7 PM twilight glare matrices, seat-picking strategy, and sun-safety tips.',
   url: `${SITE_URL}/guide`,
   isPartOf: { '@id': SITE_WEBSITE_ID },
   mainEntity: {
     '@type': 'ItemList',
-    name: 'Baseball Shade Guides',
+    name: 'MLB & NFL Stadium Shade Guides',
     numberOfItems: guides.length,
     itemListElement: guides.map((guide, index) => ({
       '@type': 'ListItem',
@@ -72,8 +95,10 @@ const breadcrumbJsonLd = {
   ],
 };
 
-function GuideCardIcon({ icon }: { icon: 'compass' | 'stadium' | 'sun' }) {
+function GuideCardIcon({ icon }: { icon: 'compass' | 'stadium' | 'football' | 'roof' | 'sun' }) {
   if (icon === 'stadium') return <StadiumIcon size={20} />;
+  if (icon === 'football') return <FootballIcon size={20} />;
+  if (icon === 'roof') return <RoofRetractableIcon size={20} />;
   if (icon === 'sun') return <SunIcon size={20} />;
   return <CompassIcon size={20} />;
 }
@@ -103,15 +128,15 @@ export default function GuidesPage() {
               <span>Shade Playbooks</span>
             </span>
             <h1 className="font-display text-balance font-extrabold tracking-tight text-white text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.12] mb-3">
-              Baseball Shade Guides
+              MLB &amp; NFL Stadium Shade Guides
             </h1>
             <p className="text-base md:text-[1.0625rem] text-slate-100 leading-relaxed m-0">
-              Everything you need to know about finding seats in the shade and staying comfortable at MLB stadiums.
+              Data-backed shade comparison tables, retractable-roof twilight glare charts, and seating strategy for MLB and NFL stadiums.
             </p>
           </div>
         </section>
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12" aria-label="Featured guides">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12" aria-label="Featured guides">
           {guides.map((guide) => (
             <article
               key={guide.href}

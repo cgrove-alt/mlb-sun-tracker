@@ -222,6 +222,8 @@ export default function AvoidSunBaseballGamesPage() {
             <h2>Related Guides</h2>
             <ul>
               <li><Link href="/guide/best-shaded-seats-mlb" className="text-brand-700 font-medium hover:underline">Best Shaded Seats at MLB Ballparks</Link></li>
+              <li><Link href="/guide/mlb-retractable-roof-twilight-glare" className="text-brand-700 font-medium hover:underline">MLB Retractable-Roof &amp; 7 PM Twilight Sun-Glare Guide</Link></li>
+              <li><Link href="/guide/best-shaded-seats-nfl" className="text-brand-700 font-medium hover:underline">Best Shaded Seats at All 30 NFL Stadiums (32 Teams)</Link></li>
               <li><Link href="/guide/how-to-find-shaded-seats" className="text-brand-700 font-medium hover:underline">How to Find Shaded Seats</Link></li>
               <li><Link href="/how-it-works" className="text-brand-700 font-medium hover:underline">How It Works: Our Shade Methodology</Link></li>
               <li><Link href="/guide" className="text-brand-700 font-medium hover:underline">View All Guides</Link></li>

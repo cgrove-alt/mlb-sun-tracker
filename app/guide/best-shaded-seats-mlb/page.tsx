@@ -49,9 +49,10 @@ const breadcrumbJsonLd = {
 };
 
 const PAGE_URL = `${SITE_URL}/guide/best-shaded-seats-mlb`;
-// Static datasets generated at build time (public/data/mlb-shade-summary.{json,csv}).
+// Static datasets generated at build time (public/data/mlb-shade-summary.{json,csv,md}).
 const DATASET_JSON_PATH = '/data/mlb-shade-summary.json';
 const DATASET_CSV_PATH = '/data/mlb-shade-summary.csv';
+const DATASET_MD_PATH = '/data/mlb-shade-summary.md';
 const DATASET_JSON_URL = `${SITE_URL}${DATASET_JSON_PATH}`;
 const DATASET_CSV_URL = `${SITE_URL}${DATASET_CSV_PATH}`;
 
@@ -309,6 +310,14 @@ export default function BestShadedSeatsMLBPage() {
                 <VenueSpriteIcon name="download" size={14} />
                 <span>Download CSV</span>
               </a>
+              <a
+                href={DATASET_MD_PATH}
+                download
+                className="inline-flex items-center gap-1.5 text-brand-700 font-medium hover:underline"
+              >
+                <VenueSpriteIcon name="download" size={14} />
+                <span>Download Markdown</span>
+              </a>
               <Link href="/how-it-works" className="text-brand-700 font-medium hover:underline">
                 How we calculate shade (methodology)
               </Link>
@@ -366,6 +375,8 @@ export default function BestShadedSeatsMLBPage() {
           <section>
             <h2>Additional Resources</h2>
             <ul>
+              <li><Link href="/guide/mlb-retractable-roof-twilight-glare" className="text-brand-700 font-medium hover:underline">MLB Retractable-Roof Shade &amp; 7 PM Twilight Sun-Glare Guide</Link></li>
+              <li><Link href="/guide/best-shaded-seats-nfl" className="text-brand-700 font-medium hover:underline">Best Shaded Seats at All 30 NFL Stadiums (32 Teams)</Link></li>
               <li><Link href="/guide/how-to-find-shaded-seats" className="text-brand-700 font-medium hover:underline">How to Find Shaded Seats Guide</Link></li>
               <li><Link href="/guide/avoid-sun-baseball-games" className="text-brand-700 font-medium hover:underline">How to Avoid Sun at Baseball Games</Link></li>
               <li><Link href="/how-it-works" className="text-brand-700 font-medium hover:underline">How It Works: Our Shade Methodology</Link></li>

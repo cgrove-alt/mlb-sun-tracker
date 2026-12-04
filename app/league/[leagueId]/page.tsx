@@ -227,6 +227,85 @@ export default async function LeaguePage({ params }: LeaguePageProps) {
           </div>
         </section>
 
+        {leagueKey === 'NFL' && (
+          <section aria-label="NFL shade comparison guide" className="mb-10">
+            <Link
+              href="/guide/best-shaded-seats-nfl"
+              className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[14px] border border-brand-200 border-l-4 border-l-brand-700 bg-brand-50 px-6 py-5 shadow-card hover:border-brand-600 hover:-translate-y-0.5 transition-all"
+            >
+              <div className="flex items-start gap-3.5 min-w-0">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] bg-white text-brand-700 shrink-0 shadow-xs">
+                  <VenueSpriteIcon name="football" size={20} />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold uppercase tracking-wider text-brand-700 mb-0.5">
+                    30-Stadium NREL Comparison Hub
+                  </div>
+                  <div className="font-display font-bold text-brand-900 text-lg leading-snug">
+                    Best Shaded Seats at All 30 NFL Stadiums (32 Teams)
+                  </div>
+                  <p className="text-sm text-ink-700 mt-1 mb-0">
+                    Compare early and late local kickoff shaded sidelines, permanent canopy coverage (Hard Rock,
+                    Lumen, Highmark), translucent ETFE glare (SoFi, U.S. Bank, Allegiant), and downloadable CSV/JSON data.
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-800 group-hover:text-brand-900 whitespace-nowrap shrink-0">
+                <span>View Comparison Table</span>
+                <VenueSpriteIcon name="arrow-right" size={16} className="transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          </section>
+        )}
+
+        {leagueKey === 'MLB' && (
+          <section aria-label="MLB shade comparison guides" className="mb-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Link
+                href="/guide/best-shaded-seats-mlb"
+                className="group flex items-start justify-between gap-4 rounded-[14px] border border-brand-200 border-l-4 border-l-brand-700 bg-brand-50 px-5 py-4 shadow-card hover:border-brand-600 hover:-translate-y-0.5 transition-all"
+              >
+                <div className="flex items-start gap-3 min-w-0">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-white text-brand-700 shrink-0 shadow-xs mt-0.5">
+                    <VenueSpriteIcon name="stadium" size={18} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold uppercase tracking-wider text-brand-700">30-Park Day &amp; 4 PM Table</div>
+                    <div className="font-display font-bold text-brand-900 text-base leading-snug mt-0.5">
+                      Best Shaded Seats at All 30 MLB Ballparks
+                    </div>
+                    <p className="text-xs text-ink-700 mt-1 mb-0">
+                      Side-by-side roof types, field bearings, 1:05 PM &amp; 4:05 PM earliest-shading sides, and covered tiers.
+                    </p>
+                  </div>
+                </div>
+                <VenueSpriteIcon name="arrow-right" size={17} className="text-brand-700 shrink-0 mt-1 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+
+              <Link
+                href="/guide/mlb-retractable-roof-twilight-glare"
+                className="group flex items-start justify-between gap-4 rounded-[14px] border border-amber-200 border-l-4 border-l-sun-600 bg-sun-50 px-5 py-4 shadow-card hover:border-sun-600 hover:-translate-y-0.5 transition-all"
+              >
+                <div className="flex items-start gap-3 min-w-0">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-white text-sun-700 shrink-0 shadow-xs mt-0.5">
+                    <VenueSpriteIcon name="sun" size={18} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold uppercase tracking-wider text-amber-900">Roof &amp; 7 PM Night Glare</div>
+                    <div className="font-display font-bold text-brand-900 text-base leading-snug mt-0.5">
+                      MLB Retractable-Roof &amp; Twilight Glare Matrix
+                    </div>
+                    <p className="text-xs text-ink-700 mt-1 mb-0">
+                      All 7 retractable-roof parks plus Tropicana Field, and NREL 7:05 PM setting-sun glare for June, August &amp; September.
+                    </p>
+                  </div>
+                </div>
+                <VenueSpriteIcon name="arrow-right" size={17} className="text-amber-900 shrink-0 mt-1 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </section>
+        )}
+
         <section aria-labelledby="league-venues-heading" className="mb-12">
           <div className="mb-5">
             <h2
